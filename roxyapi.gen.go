@@ -55383,7 +55383,7 @@ type ClientInterface interface {
 
 	// CalculateSynastryWithBody Calculate synastry - Relationship compatibility analysis API
 	//
-	// Calculate complete synastry (relationship compatibility) between two natal charts using Western tropical astrology. Analyzes inter-chart aspects between all planets to determine romantic, friendship, and karmic compatibility. Returns compatibility score (0-100), detailed inter-aspects with strength ratings, harmonious vs challenging aspect counts, and relationship dynamics analysis. Perfect for dating apps, matrimonial sites, relationship counseling tools, and astrology compatibility features. Based on professional astrological techniques.
+	// Read the relationship between two natal charts through Western tropical synastry. A pair-specific reading addresses person 1 as you and person 2 as they, bringing together attraction, friction and reciprocal house overlays. Every inter-chart aspect carries a short and detailed reading, themes and relationship guidance, alongside a compatibility score (0-100), aspect counts, strengths and challenges.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -55392,7 +55392,7 @@ type ClientInterface interface {
 
 	// CalculateSynastry Calculate synastry - Relationship compatibility analysis API
 	//
-	// Calculate complete synastry (relationship compatibility) between two natal charts using Western tropical astrology. Analyzes inter-chart aspects between all planets to determine romantic, friendship, and karmic compatibility. Returns compatibility score (0-100), detailed inter-aspects with strength ratings, harmonious vs challenging aspect counts, and relationship dynamics analysis. Perfect for dating apps, matrimonial sites, relationship counseling tools, and astrology compatibility features. Based on professional astrological techniques.
+	// Read the relationship between two natal charts through Western tropical synastry. A pair-specific reading addresses person 1 as you and person 2 as they, bringing together attraction, friction and reciprocal house overlays. Every inter-chart aspect carries a short and detailed reading, themes and relationship guidance, alongside a compatibility score (0-100), aspect counts, strengths and challenges.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -59751,7 +59751,7 @@ func (c *Client) GenerateSolarReturn(ctx context.Context, params *GenerateSolarR
 
 // CalculateSynastryWithBody Calculate synastry - Relationship compatibility analysis API
 //
-// Calculate complete synastry (relationship compatibility) between two natal charts using Western tropical astrology. Analyzes inter-chart aspects between all planets to determine romantic, friendship, and karmic compatibility. Returns compatibility score (0-100), detailed inter-aspects with strength ratings, harmonious vs challenging aspect counts, and relationship dynamics analysis. Perfect for dating apps, matrimonial sites, relationship counseling tools, and astrology compatibility features. Based on professional astrological techniques.
+// Read the relationship between two natal charts through Western tropical synastry. A pair-specific reading addresses person 1 as you and person 2 as they, bringing together attraction, friction and reciprocal house overlays. Every inter-chart aspect carries a short and detailed reading, themes and relationship guidance, alongside a compatibility score (0-100), aspect counts, strengths and challenges.
 //
 // Takes any type of body and a specified content type.
 //
@@ -59770,7 +59770,7 @@ func (c *Client) CalculateSynastryWithBody(ctx context.Context, params *Calculat
 
 // CalculateSynastry Calculate synastry - Relationship compatibility analysis API
 //
-// Calculate complete synastry (relationship compatibility) between two natal charts using Western tropical astrology. Analyzes inter-chart aspects between all planets to determine romantic, friendship, and karmic compatibility. Returns compatibility score (0-100), detailed inter-aspects with strength ratings, harmonious vs challenging aspect counts, and relationship dynamics analysis. Perfect for dating apps, matrimonial sites, relationship counseling tools, and astrology compatibility features. Based on professional astrological techniques.
+// Read the relationship between two natal charts through Western tropical synastry. A pair-specific reading addresses person 1 as you and person 2 as they, bringing together attraction, friction and reciprocal house overlays. Every inter-chart aspect carries a short and detailed reading, themes and relationship guidance, alongside a compatibility score (0-100), aspect counts, strengths and challenges.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -85542,7 +85542,7 @@ type ClientWithResponsesInterface interface {
 
 	// CalculateSynastryWithBodyWithResponse Calculate synastry - Relationship compatibility analysis API
 	//
-	// Calculate complete synastry (relationship compatibility) between two natal charts using Western tropical astrology. Analyzes inter-chart aspects between all planets to determine romantic, friendship, and karmic compatibility. Returns compatibility score (0-100), detailed inter-aspects with strength ratings, harmonious vs challenging aspect counts, and relationship dynamics analysis. Perfect for dating apps, matrimonial sites, relationship counseling tools, and astrology compatibility features. Based on professional astrological techniques.
+	// Read the relationship between two natal charts through Western tropical synastry. A pair-specific reading addresses person 1 as you and person 2 as they, bringing together attraction, friction and reciprocal house overlays. Every inter-chart aspect carries a short and detailed reading, themes and relationship guidance, alongside a compatibility score (0-100), aspect counts, strengths and challenges.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -85551,7 +85551,7 @@ type ClientWithResponsesInterface interface {
 
 	// CalculateSynastryWithResponse Calculate synastry - Relationship compatibility analysis API
 	//
-	// Calculate complete synastry (relationship compatibility) between two natal charts using Western tropical astrology. Analyzes inter-chart aspects between all planets to determine romantic, friendship, and karmic compatibility. Returns compatibility score (0-100), detailed inter-aspects with strength ratings, harmonious vs challenging aspect counts, and relationship dynamics analysis. Perfect for dating apps, matrimonial sites, relationship counseling tools, and astrology compatibility features. Based on professional astrological techniques.
+	// Read the relationship between two natal charts through Western tropical synastry. A pair-specific reading addresses person 1 as you and person 2 as they, bringing together attraction, friction and reciprocal house overlays. Every inter-chart aspect carries a short and detailed reading, themes and relationship guidance, alongside a compatibility score (0-100), aspect counts, strengths and challenges.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -90439,7 +90439,7 @@ type CalculateCompatibilityResponse struct {
 			Spiritual float32 `json:"spiritual"`
 		} `json:"categories"`
 
-		// Challenges Potential friction points based on challenging inter-chart aspects. Each includes specific guidance for navigating the tension.
+		// Challenges Relationship challenges from the leading hard major contacts, prioritizing those not covered in the synastry interpretation, with ways to meet the tension. Matches analysis.challenges on synastry for the same ordered pair.
 		Challenges []string `json:"challenges"`
 
 		// ElementBalance Elemental balance comparison. Shows how fire, earth, air, and water energy is distributed across both charts.
@@ -90486,7 +90486,7 @@ type CalculateCompatibilityResponse struct {
 
 		// KeyAspects The most significant inter-chart aspects involving personal planets (Sun through Saturn), sorted by strength. Each includes a relationship-specific interpretation.
 		KeyAspects []struct {
-			// Description Relationship-specific interpretation of this aspect between the two charts.
+			// Description The inter-chart contact and what it means for this planet pair, addressed to person 1 as you and person 2 as they. Matches meaning.description.short on synastry for the same ordered pair.
 			Description string `json:"description"`
 
 			// Interpretation Aspect nature. Harmonious flows easily. Challenging creates growth-oriented tension.
@@ -90640,7 +90640,7 @@ type CalculateCompatibilityResponse struct {
 			} `json:"venus"`
 		} `json:"signCompatibility"`
 
-		// Strengths Top relationship strengths based on harmonious inter-chart aspects. Each includes the planet pair, aspect type, and relationship-specific interpretation.
+		// Strengths Relationship strengths from the leading harmonious major contacts, prioritizing those not covered in the synastry interpretation. Matches analysis.strengths on synastry for the same ordered pair.
 		Strengths []string `json:"strengths"`
 
 		// Summary Narrative overview of the relationship compatibility, highlighting the dominant themes.
@@ -90704,7 +90704,7 @@ func (r CalculateCompatibilityResponse) GetJSON200() *struct {
 		Spiritual float32 `json:"spiritual"`
 	} `json:"categories"`
 
-	// Challenges Potential friction points based on challenging inter-chart aspects. Each includes specific guidance for navigating the tension.
+	// Challenges Relationship challenges from the leading hard major contacts, prioritizing those not covered in the synastry interpretation, with ways to meet the tension. Matches analysis.challenges on synastry for the same ordered pair.
 	Challenges []string `json:"challenges"`
 
 	// ElementBalance Elemental balance comparison. Shows how fire, earth, air, and water energy is distributed across both charts.
@@ -90751,7 +90751,7 @@ func (r CalculateCompatibilityResponse) GetJSON200() *struct {
 
 	// KeyAspects The most significant inter-chart aspects involving personal planets (Sun through Saturn), sorted by strength. Each includes a relationship-specific interpretation.
 	KeyAspects []struct {
-		// Description Relationship-specific interpretation of this aspect between the two charts.
+		// Description The inter-chart contact and what it means for this planet pair, addressed to person 1 as you and person 2 as they. Matches meaning.description.short on synastry for the same ordered pair.
 		Description string `json:"description"`
 
 		// Interpretation Aspect nature. Harmonious flows easily. Challenging creates growth-oriented tension.
@@ -90905,7 +90905,7 @@ func (r CalculateCompatibilityResponse) GetJSON200() *struct {
 		} `json:"venus"`
 	} `json:"signCompatibility"`
 
-	// Strengths Top relationship strengths based on harmonious inter-chart aspects. Each includes the planet pair, aspect type, and relationship-specific interpretation.
+	// Strengths Relationship strengths from the leading harmonious major contacts, prioritizing those not covered in the synastry interpretation. Matches analysis.strengths on synastry for the same ordered pair.
 	Strengths []string `json:"strengths"`
 
 	// Summary Narrative overview of the relationship compatibility, highlighting the dominant themes.
@@ -96899,15 +96899,15 @@ type CalculateSynastryResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		// Analysis Relationship analysis with strengths, challenges, and overall assessment.
+		// Analysis The weighted relationship balance and further strengths and challenges that complement the interpretation.
 		Analysis struct {
-			// Challenges Potential friction points and growth opportunities from challenging aspects.
+			// Challenges Relationship challenges from the leading hard major contacts, prioritizing those not covered in interpretation, with ways to meet the tension.
 			Challenges []string `json:"challenges"`
 
-			// Overall Overall relationship analysis narrative based on aspect patterns.
+			// Overall The weighted balance of ease and friction across the major inter-chart contacts, addressed to person 1.
 			Overall string `json:"overall"`
 
-			// Strengths Areas where the relationship naturally thrives based on harmonious aspects.
+			// Strengths Relationship strengths from the leading harmonious major contacts, prioritizing those not covered in interpretation, each read for this planet pair.
 			Strengths []string `json:"strengths"`
 		} `json:"analysis"`
 
@@ -96922,27 +96922,27 @@ type CalculateSynastryResponse struct {
 			// Interpretation Aspect nature: harmonious, challenging, or neutral.
 			Interpretation string `json:"interpretation"`
 
-			// Meaning Aspect meaning with relationship-specific context for this planet pair.
+			// Meaning The second-person reading of this contact, with reference name and nature, themes and relationship guidance.
 			Meaning *struct {
-				// Description Aspect meaning in short and long form.
+				// Description The pair-specific reading of this contact in short and long form, addressed to person 1.
 				Description struct {
-					// Long Detailed aspect description.
+					// Long A second reading of this planet pair and how the contact shapes your relationship.
 					Long string `json:"long"`
 
-					// Short Brief aspect description.
+					// Short The inter-chart contact and what it means for this planet pair, addressed to person 1.
 					Short string `json:"short"`
 				} `json:"description"`
 
-				// Keywords Keywords associated with this aspect type.
+				// Keywords Themes of this contact drawn from both planets and the aspect.
 				Keywords []string `json:"keywords"`
 
 				// Name Aspect display name.
 				Name string `json:"name"`
 
-				// Nature How this aspect type is characterised in its reference card, in the requested language, exactly like the name, description and keywords beside it. Branch on the aspect-level interpretation field instead, which is always English.
+				// Nature How this aspect type is characterised in its reference card, in the requested language. Branch on the aspect-level interpretation field instead, which is always English.
 				Nature string `json:"nature"`
 
-				// RelationshipContext How this specific planetary pair aspect manifests in relationships.
+				// RelationshipContext A pair-specific way to keep this contact alive or meet its friction. Contacts between Uranus, Neptune and Pluto describe the shared generational backdrop.
 				RelationshipContext string `json:"relationshipContext"`
 			} `json:"meaning,omitempty"`
 
@@ -96970,6 +96970,15 @@ type CalculateSynastryResponse struct {
 			// TypeLocalized Aspect type name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it.
 			TypeLocalized *string `json:"typeLocalized,omitempty"`
 		} `json:"interAspects"`
+
+		// Interpretation A pair-specific synastry reading in second person, drawn from both birth charts, their inter-aspects and reciprocal house overlays.
+		Interpretation struct {
+			// Detailed A connected relationship reading through easy contacts, hard contacts and reciprocal house overlays, ending with guidance for the bond.
+			Detailed string `json:"detailed"`
+
+			// Summary The strongest personal contact and its counterweight of ease or friction, addressed to person 1 as you and person 2 as they.
+			Summary string `json:"summary"`
+		} `json:"interpretation"`
 
 		// Person1 Person 1 chart highlights: Ascendant, Sun sign, Moon sign, and plotting positions.
 		Person1 struct {
@@ -97125,15 +97134,15 @@ type CalculateSynastryResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r CalculateSynastryResponse) GetJSON200() *struct {
-	// Analysis Relationship analysis with strengths, challenges, and overall assessment.
+	// Analysis The weighted relationship balance and further strengths and challenges that complement the interpretation.
 	Analysis struct {
-		// Challenges Potential friction points and growth opportunities from challenging aspects.
+		// Challenges Relationship challenges from the leading hard major contacts, prioritizing those not covered in interpretation, with ways to meet the tension.
 		Challenges []string `json:"challenges"`
 
-		// Overall Overall relationship analysis narrative based on aspect patterns.
+		// Overall The weighted balance of ease and friction across the major inter-chart contacts, addressed to person 1.
 		Overall string `json:"overall"`
 
-		// Strengths Areas where the relationship naturally thrives based on harmonious aspects.
+		// Strengths Relationship strengths from the leading harmonious major contacts, prioritizing those not covered in interpretation, each read for this planet pair.
 		Strengths []string `json:"strengths"`
 	} `json:"analysis"`
 
@@ -97148,27 +97157,27 @@ func (r CalculateSynastryResponse) GetJSON200() *struct {
 		// Interpretation Aspect nature: harmonious, challenging, or neutral.
 		Interpretation string `json:"interpretation"`
 
-		// Meaning Aspect meaning with relationship-specific context for this planet pair.
+		// Meaning The second-person reading of this contact, with reference name and nature, themes and relationship guidance.
 		Meaning *struct {
-			// Description Aspect meaning in short and long form.
+			// Description The pair-specific reading of this contact in short and long form, addressed to person 1.
 			Description struct {
-				// Long Detailed aspect description.
+				// Long A second reading of this planet pair and how the contact shapes your relationship.
 				Long string `json:"long"`
 
-				// Short Brief aspect description.
+				// Short The inter-chart contact and what it means for this planet pair, addressed to person 1.
 				Short string `json:"short"`
 			} `json:"description"`
 
-			// Keywords Keywords associated with this aspect type.
+			// Keywords Themes of this contact drawn from both planets and the aspect.
 			Keywords []string `json:"keywords"`
 
 			// Name Aspect display name.
 			Name string `json:"name"`
 
-			// Nature How this aspect type is characterised in its reference card, in the requested language, exactly like the name, description and keywords beside it. Branch on the aspect-level interpretation field instead, which is always English.
+			// Nature How this aspect type is characterised in its reference card, in the requested language. Branch on the aspect-level interpretation field instead, which is always English.
 			Nature string `json:"nature"`
 
-			// RelationshipContext How this specific planetary pair aspect manifests in relationships.
+			// RelationshipContext A pair-specific way to keep this contact alive or meet its friction. Contacts between Uranus, Neptune and Pluto describe the shared generational backdrop.
 			RelationshipContext string `json:"relationshipContext"`
 		} `json:"meaning,omitempty"`
 
@@ -97196,6 +97205,15 @@ func (r CalculateSynastryResponse) GetJSON200() *struct {
 		// TypeLocalized Aspect type name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it.
 		TypeLocalized *string `json:"typeLocalized,omitempty"`
 	} `json:"interAspects"`
+
+	// Interpretation A pair-specific synastry reading in second person, drawn from both birth charts, their inter-aspects and reciprocal house overlays.
+	Interpretation struct {
+		// Detailed A connected relationship reading through easy contacts, hard contacts and reciprocal house overlays, ending with guidance for the bond.
+		Detailed string `json:"detailed"`
+
+		// Summary The strongest personal contact and its counterweight of ease or friction, addressed to person 1 as you and person 2 as they.
+		Summary string `json:"summary"`
+	} `json:"interpretation"`
 
 	// Person1 Person 1 chart highlights: Ascendant, Sun sign, Moon sign, and plotting positions.
 	Person1 struct {
@@ -148916,7 +148934,7 @@ func (c *ClientWithResponses) GenerateSolarReturnWithResponse(ctx context.Contex
 
 // CalculateSynastryWithBodyWithResponse Calculate synastry - Relationship compatibility analysis API
 //
-// Calculate complete synastry (relationship compatibility) between two natal charts using Western tropical astrology. Analyzes inter-chart aspects between all planets to determine romantic, friendship, and karmic compatibility. Returns compatibility score (0-100), detailed inter-aspects with strength ratings, harmonious vs challenging aspect counts, and relationship dynamics analysis. Perfect for dating apps, matrimonial sites, relationship counseling tools, and astrology compatibility features. Based on professional astrological techniques.
+// Read the relationship between two natal charts through Western tropical synastry. A pair-specific reading addresses person 1 as you and person 2 as they, bringing together attraction, friction and reciprocal house overlays. Every inter-chart aspect carries a short and detailed reading, themes and relationship guidance, alongside a compatibility score (0-100), aspect counts, strengths and challenges.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -148931,7 +148949,7 @@ func (c *ClientWithResponses) CalculateSynastryWithBodyWithResponse(ctx context.
 
 // CalculateSynastryWithResponse Calculate synastry - Relationship compatibility analysis API
 //
-// Calculate complete synastry (relationship compatibility) between two natal charts using Western tropical astrology. Analyzes inter-chart aspects between all planets to determine romantic, friendship, and karmic compatibility. Returns compatibility score (0-100), detailed inter-aspects with strength ratings, harmonious vs challenging aspect counts, and relationship dynamics analysis. Perfect for dating apps, matrimonial sites, relationship counseling tools, and astrology compatibility features. Based on professional astrological techniques.
+// Read the relationship between two natal charts through Western tropical synastry. A pair-specific reading addresses person 1 as you and person 2 as they, bringing together attraction, friction and reciprocal house overlays. Every inter-chart aspect carries a short and detailed reading, themes and relationship guidance, alongside a compatibility score (0-100), aspect counts, strengths and challenges.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -155615,7 +155633,7 @@ func ParseCalculateCompatibilityResponse(rsp *http.Response) (*CalculateCompatib
 				Spiritual float32 `json:"spiritual"`
 			} `json:"categories"`
 
-			// Challenges Potential friction points based on challenging inter-chart aspects. Each includes specific guidance for navigating the tension.
+			// Challenges Relationship challenges from the leading hard major contacts, prioritizing those not covered in the synastry interpretation, with ways to meet the tension. Matches analysis.challenges on synastry for the same ordered pair.
 			Challenges []string `json:"challenges"`
 
 			// ElementBalance Elemental balance comparison. Shows how fire, earth, air, and water energy is distributed across both charts.
@@ -155662,7 +155680,7 @@ func ParseCalculateCompatibilityResponse(rsp *http.Response) (*CalculateCompatib
 
 			// KeyAspects The most significant inter-chart aspects involving personal planets (Sun through Saturn), sorted by strength. Each includes a relationship-specific interpretation.
 			KeyAspects []struct {
-				// Description Relationship-specific interpretation of this aspect between the two charts.
+				// Description The inter-chart contact and what it means for this planet pair, addressed to person 1 as you and person 2 as they. Matches meaning.description.short on synastry for the same ordered pair.
 				Description string `json:"description"`
 
 				// Interpretation Aspect nature. Harmonious flows easily. Challenging creates growth-oriented tension.
@@ -155816,7 +155834,7 @@ func ParseCalculateCompatibilityResponse(rsp *http.Response) (*CalculateCompatib
 				} `json:"venus"`
 			} `json:"signCompatibility"`
 
-			// Strengths Top relationship strengths based on harmonious inter-chart aspects. Each includes the planet pair, aspect type, and relationship-specific interpretation.
+			// Strengths Relationship strengths from the leading harmonious major contacts, prioritizing those not covered in the synastry interpretation. Matches analysis.strengths on synastry for the same ordered pair.
 			Strengths []string `json:"strengths"`
 
 			// Summary Narrative overview of the relationship compatibility, highlighting the dominant themes.
@@ -159701,15 +159719,15 @@ func ParseCalculateSynastryResponse(rsp *http.Response) (*CalculateSynastryRespo
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			// Analysis Relationship analysis with strengths, challenges, and overall assessment.
+			// Analysis The weighted relationship balance and further strengths and challenges that complement the interpretation.
 			Analysis struct {
-				// Challenges Potential friction points and growth opportunities from challenging aspects.
+				// Challenges Relationship challenges from the leading hard major contacts, prioritizing those not covered in interpretation, with ways to meet the tension.
 				Challenges []string `json:"challenges"`
 
-				// Overall Overall relationship analysis narrative based on aspect patterns.
+				// Overall The weighted balance of ease and friction across the major inter-chart contacts, addressed to person 1.
 				Overall string `json:"overall"`
 
-				// Strengths Areas where the relationship naturally thrives based on harmonious aspects.
+				// Strengths Relationship strengths from the leading harmonious major contacts, prioritizing those not covered in interpretation, each read for this planet pair.
 				Strengths []string `json:"strengths"`
 			} `json:"analysis"`
 
@@ -159724,27 +159742,27 @@ func ParseCalculateSynastryResponse(rsp *http.Response) (*CalculateSynastryRespo
 				// Interpretation Aspect nature: harmonious, challenging, or neutral.
 				Interpretation string `json:"interpretation"`
 
-				// Meaning Aspect meaning with relationship-specific context for this planet pair.
+				// Meaning The second-person reading of this contact, with reference name and nature, themes and relationship guidance.
 				Meaning *struct {
-					// Description Aspect meaning in short and long form.
+					// Description The pair-specific reading of this contact in short and long form, addressed to person 1.
 					Description struct {
-						// Long Detailed aspect description.
+						// Long A second reading of this planet pair and how the contact shapes your relationship.
 						Long string `json:"long"`
 
-						// Short Brief aspect description.
+						// Short The inter-chart contact and what it means for this planet pair, addressed to person 1.
 						Short string `json:"short"`
 					} `json:"description"`
 
-					// Keywords Keywords associated with this aspect type.
+					// Keywords Themes of this contact drawn from both planets and the aspect.
 					Keywords []string `json:"keywords"`
 
 					// Name Aspect display name.
 					Name string `json:"name"`
 
-					// Nature How this aspect type is characterised in its reference card, in the requested language, exactly like the name, description and keywords beside it. Branch on the aspect-level interpretation field instead, which is always English.
+					// Nature How this aspect type is characterised in its reference card, in the requested language. Branch on the aspect-level interpretation field instead, which is always English.
 					Nature string `json:"nature"`
 
-					// RelationshipContext How this specific planetary pair aspect manifests in relationships.
+					// RelationshipContext A pair-specific way to keep this contact alive or meet its friction. Contacts between Uranus, Neptune and Pluto describe the shared generational backdrop.
 					RelationshipContext string `json:"relationshipContext"`
 				} `json:"meaning,omitempty"`
 
@@ -159772,6 +159790,15 @@ func ParseCalculateSynastryResponse(rsp *http.Response) (*CalculateSynastryRespo
 				// TypeLocalized Aspect type name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it.
 				TypeLocalized *string `json:"typeLocalized,omitempty"`
 			} `json:"interAspects"`
+
+			// Interpretation A pair-specific synastry reading in second person, drawn from both birth charts, their inter-aspects and reciprocal house overlays.
+			Interpretation struct {
+				// Detailed A connected relationship reading through easy contacts, hard contacts and reciprocal house overlays, ending with guidance for the bond.
+				Detailed string `json:"detailed"`
+
+				// Summary The strongest personal contact and its counterweight of ease or friction, addressed to person 1 as you and person 2 as they.
+				Summary string `json:"summary"`
+			} `json:"interpretation"`
 
 			// Person1 Person 1 chart highlights: Ascendant, Sun sign, Moon sign, and plotting positions.
 			Person1 struct {
