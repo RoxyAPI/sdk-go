@@ -55161,14 +55161,14 @@ type ClientInterface interface {
 
 	// GetCurrentMoonPhase Get current moon phase - Lunar phase calculator with zodiac sign
 	//
-	// Get current moon phase with illumination percentage, lunar age (days since new moon), zodiac sign, and distance from Earth. Returns phase name (New Moon, Waxing Crescent Moon, First Quarter Moon, Waxing Gibbous Moon, Full Moon, Waning Gibbous Moon, Last Quarter Moon, Waning Crescent Moon) plus exact lunar position. Perfect for moon tracking apps, lunar calendars, astrology widgets, and gardening by moon phase tools.
+	// Get current moon phase with illumination percentage, lunar age (days since new moon), zodiac sign, and distance from Earth. Returns phase name (New Moon, Waxing Crescent Moon, First Quarter Moon, Waxing Gibbous Moon, Full Moon, Waning Gibbous Moon, Last Quarter Moon, Waning Crescent Moon) plus exact lunar position, a reading of the phase in the Moon sign, and a daily interpretation with the next primary phase and its date. Perfect for moon tracking apps, lunar calendars, astrology widgets, and gardening by moon phase tools.
 	//
 	// Corresponds with GET /astrology/moon-phase/current (the `GetCurrentMoonPhase` operationId).
 	GetCurrentMoonPhase(ctx context.Context, params *GetCurrentMoonPhaseParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetUpcomingMoonPhases Get upcoming moon phases - Next new moon, full moon, quarters
 	//
-	// Get upcoming moon phase transitions (New Moon, First Quarter Moon, Full Moon, Third Quarter Moon) for the next weeks/months. Returns dates and phase names for each lunar quarter. Perfect for lunar event calendars, moon phase widgets, and astrology planning tools.
+	// Get upcoming moon phase transitions (New Moon, First Quarter Moon, Full Moon, Last Quarter Moon) for the next weeks/months. Returns dates and canonical English phase names for each lunar quarter. Perfect for lunar event calendars, moon phase widgets, and astrology planning tools.
 	//
 	// Corresponds with GET /astrology/moon-phase/upcoming (the `GetUpcomingMoonPhases` operationId).
 	GetUpcomingMoonPhases(ctx context.Context, params *GetUpcomingMoonPhasesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -57384,7 +57384,7 @@ type ClientInterface interface {
 
 	// CastCelticCrossWithBody Celtic Cross spread, 10 cards - Tarot spread API
 	//
-	// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Recent Past (recent influences), Best Outcome (potential positive result), Near Future (what is approaching in weeks ahead), Your Approach (your attitude and self-perception), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
+	// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what is approaching in weeks ahead), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -57393,7 +57393,7 @@ type ClientInterface interface {
 
 	// CastCelticCross Celtic Cross spread, 10 cards - Tarot spread API
 	//
-	// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Recent Past (recent influences), Best Outcome (potential positive result), Near Future (what is approaching in weeks ahead), Your Approach (your attitude and self-perception), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
+	// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what is approaching in weeks ahead), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -59269,7 +59269,7 @@ func (c *Client) GetMoonCalendar(ctx context.Context, year int, month int, param
 
 // GetCurrentMoonPhase Get current moon phase - Lunar phase calculator with zodiac sign
 //
-// Get current moon phase with illumination percentage, lunar age (days since new moon), zodiac sign, and distance from Earth. Returns phase name (New Moon, Waxing Crescent Moon, First Quarter Moon, Waxing Gibbous Moon, Full Moon, Waning Gibbous Moon, Last Quarter Moon, Waning Crescent Moon) plus exact lunar position. Perfect for moon tracking apps, lunar calendars, astrology widgets, and gardening by moon phase tools.
+// Get current moon phase with illumination percentage, lunar age (days since new moon), zodiac sign, and distance from Earth. Returns phase name (New Moon, Waxing Crescent Moon, First Quarter Moon, Waxing Gibbous Moon, Full Moon, Waning Gibbous Moon, Last Quarter Moon, Waning Crescent Moon) plus exact lunar position, a reading of the phase in the Moon sign, and a daily interpretation with the next primary phase and its date. Perfect for moon tracking apps, lunar calendars, astrology widgets, and gardening by moon phase tools.
 //
 // Corresponds with GET /astrology/moon-phase/current (the `GetCurrentMoonPhase` operationId).
 func (c *Client) GetCurrentMoonPhase(ctx context.Context, params *GetCurrentMoonPhaseParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -59286,7 +59286,7 @@ func (c *Client) GetCurrentMoonPhase(ctx context.Context, params *GetCurrentMoon
 
 // GetUpcomingMoonPhases Get upcoming moon phases - Next new moon, full moon, quarters
 //
-// Get upcoming moon phase transitions (New Moon, First Quarter Moon, Full Moon, Third Quarter Moon) for the next weeks/months. Returns dates and phase names for each lunar quarter. Perfect for lunar event calendars, moon phase widgets, and astrology planning tools.
+// Get upcoming moon phase transitions (New Moon, First Quarter Moon, Full Moon, Last Quarter Moon) for the next weeks/months. Returns dates and canonical English phase names for each lunar quarter. Perfect for lunar event calendars, moon phase widgets, and astrology planning tools.
 //
 // Corresponds with GET /astrology/moon-phase/upcoming (the `GetUpcomingMoonPhases` operationId).
 func (c *Client) GetUpcomingMoonPhases(ctx context.Context, params *GetUpcomingMoonPhasesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -64142,7 +64142,7 @@ func (c *Client) CastCareerSpread(ctx context.Context, params *CastCareerSpreadP
 
 // CastCelticCrossWithBody Celtic Cross spread, 10 cards - Tarot spread API
 //
-// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Recent Past (recent influences), Best Outcome (potential positive result), Near Future (what is approaching in weeks ahead), Your Approach (your attitude and self-perception), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
+// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what is approaching in weeks ahead), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
 //
 // Takes any type of body and a specified content type.
 //
@@ -64161,7 +64161,7 @@ func (c *Client) CastCelticCrossWithBody(ctx context.Context, params *CastCeltic
 
 // CastCelticCross Celtic Cross spread, 10 cards - Tarot spread API
 //
-// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Recent Past (recent influences), Best Outcome (potential positive result), Near Future (what is approaching in weeks ahead), Your Approach (your attitude and self-perception), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
+// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what is approaching in weeks ahead), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -85308,7 +85308,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCurrentMoonPhaseWithResponse Get current moon phase - Lunar phase calculator with zodiac sign
 	//
-	// Get current moon phase with illumination percentage, lunar age (days since new moon), zodiac sign, and distance from Earth. Returns phase name (New Moon, Waxing Crescent Moon, First Quarter Moon, Waxing Gibbous Moon, Full Moon, Waning Gibbous Moon, Last Quarter Moon, Waning Crescent Moon) plus exact lunar position. Perfect for moon tracking apps, lunar calendars, astrology widgets, and gardening by moon phase tools.
+	// Get current moon phase with illumination percentage, lunar age (days since new moon), zodiac sign, and distance from Earth. Returns phase name (New Moon, Waxing Crescent Moon, First Quarter Moon, Waxing Gibbous Moon, Full Moon, Waning Gibbous Moon, Last Quarter Moon, Waning Crescent Moon) plus exact lunar position, a reading of the phase in the Moon sign, and a daily interpretation with the next primary phase and its date. Perfect for moon tracking apps, lunar calendars, astrology widgets, and gardening by moon phase tools.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -85317,7 +85317,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetUpcomingMoonPhasesWithResponse Get upcoming moon phases - Next new moon, full moon, quarters
 	//
-	// Get upcoming moon phase transitions (New Moon, First Quarter Moon, Full Moon, Third Quarter Moon) for the next weeks/months. Returns dates and phase names for each lunar quarter. Perfect for lunar event calendars, moon phase widgets, and astrology planning tools.
+	// Get upcoming moon phase transitions (New Moon, First Quarter Moon, Full Moon, Last Quarter Moon) for the next weeks/months. Returns dates and canonical English phase names for each lunar quarter. Perfect for lunar event calendars, moon phase widgets, and astrology planning tools.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -87693,7 +87693,7 @@ type ClientWithResponsesInterface interface {
 
 	// CastCelticCrossWithBodyWithResponse Celtic Cross spread, 10 cards - Tarot spread API
 	//
-	// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Recent Past (recent influences), Best Outcome (potential positive result), Near Future (what is approaching in weeks ahead), Your Approach (your attitude and self-perception), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
+	// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what is approaching in weeks ahead), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -87702,7 +87702,7 @@ type ClientWithResponsesInterface interface {
 
 	// CastCelticCrossWithResponse Celtic Cross spread, 10 cards - Tarot spread API
 	//
-	// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Recent Past (recent influences), Best Outcome (potential positive result), Near Future (what is approaching in weeks ahead), Your Approach (your attitude and self-perception), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
+	// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what is approaching in weeks ahead), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -93939,7 +93939,7 @@ type GetMoonCalendarResponse struct {
 			// Illumination Moon illumination percentage (0-100) at noon on this date.
 			Illumination float32 `json:"illumination"`
 
-			// Phase Lunar phase name for this date.
+			// Phase Lunar phase name for this date, canonical English in every language. A quarter day carries New Moon, First Quarter Moon, Full Moon or Last Quarter Moon; other days Waxing Crescent Moon, Waxing Gibbous Moon, Waning Gibbous Moon or Waning Crescent Moon.
 			Phase string `json:"phase"`
 
 			// Sign Tropical zodiac sign the Moon occupies at noon UTC on this date, canonical English. Use it to key a sign glyph or a moon-in-sign planting and ritual guide.
@@ -93979,7 +93979,7 @@ func (r GetMoonCalendarResponse) GetJSON200() *struct {
 		// Illumination Moon illumination percentage (0-100) at noon on this date.
 		Illumination float32 `json:"illumination"`
 
-		// Phase Lunar phase name for this date.
+		// Phase Lunar phase name for this date, canonical English in every language. A quarter day carries New Moon, First Quarter Moon, Full Moon or Last Quarter Moon; other days Waxing Crescent Moon, Waxing Gibbous Moon, Waning Gibbous Moon or Waning Crescent Moon.
 		Phase string `json:"phase"`
 
 		// Sign Tropical zodiac sign the Moon occupies at noon UTC on this date, canonical English. Use it to key a sign glyph or a moon-in-sign planting and ritual guide.
@@ -94082,9 +94082,18 @@ type GetCurrentMoonPhaseResponse struct {
 		// Illumination Moon illumination percentage (0-100). 0 = New Moon, 100 = Full Moon.
 		Illumination float32 `json:"illumination"`
 
+		// Interpretation Moon phase interpretation for the requested date, time and timezone, composed from the phase, the Moon sign and the coming primary phase.
+		Interpretation struct {
+			// Detailed Daily moon phase reading: the gift and strain of the phase in the Moon sign; the primary phase (New Moon, First Quarter Moon, Full Moon or Last Quarter Moon) when it is exact today or tomorrow, otherwise how far the phase has run between two primaries; the next primary phase and its date in the request timezone; and a closing line for the day, written with its reading. Paragraphs are separated by blank lines; the same request inputs read the same text.
+			Detailed string `json:"detailed"`
+
+			// Summary One sentence naming the phase and the Moon sign and what the day favors. On the day a primary phase is exact, it names that primary.
+			Summary string `json:"summary"`
+		} `json:"interpretation"`
+
 		// Meaning Moon phase meaning and astrological interpretation. Includes energy direction, keywords, and guidance for this lunar phase.
 		Meaning *struct {
-			// Description Astrological interpretation of this lunar phase and its influence on activities, emotions, and intentions.
+			// Description Reading of this lunar phase with the Moon in its current sign: what the day favors, its gift, and its strain with the way through. Written to the reader in the second person; consecutive days in the same phase and sign read different text.
 			Description string `json:"description"`
 
 			// Energy Lunar energy direction: waxing (building), waning (releasing), new (beginning), or full (culmination).
@@ -94096,7 +94105,7 @@ type GetCurrentMoonPhaseResponse struct {
 			// Keywords Key themes and activities aligned with this moon phase.
 			Keywords []string `json:"keywords"`
 
-			// Name Moon phase display name.
+			// Name Display name of the phase the reading covers, translated to the requested language: on the date a New Moon, First Quarter Moon, Full Moon or Last Quarter Moon is exact, that phase; otherwise the phase in progress. The canonical English value for logic is phase.
 			Name string `json:"name"`
 
 			// Symbol Moon phase emoji symbol.
@@ -94140,9 +94149,18 @@ func (r GetCurrentMoonPhaseResponse) GetJSON200() *struct {
 	// Illumination Moon illumination percentage (0-100). 0 = New Moon, 100 = Full Moon.
 	Illumination float32 `json:"illumination"`
 
+	// Interpretation Moon phase interpretation for the requested date, time and timezone, composed from the phase, the Moon sign and the coming primary phase.
+	Interpretation struct {
+		// Detailed Daily moon phase reading: the gift and strain of the phase in the Moon sign; the primary phase (New Moon, First Quarter Moon, Full Moon or Last Quarter Moon) when it is exact today or tomorrow, otherwise how far the phase has run between two primaries; the next primary phase and its date in the request timezone; and a closing line for the day, written with its reading. Paragraphs are separated by blank lines; the same request inputs read the same text.
+		Detailed string `json:"detailed"`
+
+		// Summary One sentence naming the phase and the Moon sign and what the day favors. On the day a primary phase is exact, it names that primary.
+		Summary string `json:"summary"`
+	} `json:"interpretation"`
+
 	// Meaning Moon phase meaning and astrological interpretation. Includes energy direction, keywords, and guidance for this lunar phase.
 	Meaning *struct {
-		// Description Astrological interpretation of this lunar phase and its influence on activities, emotions, and intentions.
+		// Description Reading of this lunar phase with the Moon in its current sign: what the day favors, its gift, and its strain with the way through. Written to the reader in the second person; consecutive days in the same phase and sign read different text.
 		Description string `json:"description"`
 
 		// Energy Lunar energy direction: waxing (building), waning (releasing), new (beginning), or full (culmination).
@@ -94154,7 +94172,7 @@ func (r GetCurrentMoonPhaseResponse) GetJSON200() *struct {
 		// Keywords Key themes and activities aligned with this moon phase.
 		Keywords []string `json:"keywords"`
 
-		// Name Moon phase display name.
+		// Name Display name of the phase the reading covers, translated to the requested language: on the date a New Moon, First Quarter Moon, Full Moon or Last Quarter Moon is exact, that phase; otherwise the phase in progress. The canonical English value for logic is phase.
 		Name string `json:"name"`
 
 		// Symbol Moon phase emoji symbol.
@@ -94244,7 +94262,7 @@ type GetUpcomingMoonPhasesResponse struct {
 			// Date Date of this moon phase transition (YYYY-MM-DD).
 			Date string `json:"date"`
 
-			// Phase Lunar phase name (New Moon, First Quarter Moon, Full Moon, Third Quarter Moon).
+			// Phase Lunar phase name, canonical English in every language: New Moon, First Quarter Moon, Full Moon or Last Quarter Moon.
 			Phase string `json:"phase"`
 		} `json:"phases"`
 	}
@@ -94269,7 +94287,7 @@ func (r GetUpcomingMoonPhasesResponse) GetJSON200() *struct {
 		// Date Date of this moon phase transition (YYYY-MM-DD).
 		Date string `json:"date"`
 
-		// Phase Lunar phase name (New Moon, First Quarter Moon, Full Moon, Third Quarter Moon).
+		// Phase Lunar phase name, canonical English in every language: New Moon, First Quarter Moon, Full Moon or Last Quarter Moon.
 		Phase string `json:"phase"`
 	} `json:"phases"`
 } {
@@ -139976,8 +139994,8 @@ type GetCurrentDashaResponse struct {
 			// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 			EndDate string `json:"endDate"`
 
-			// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-			Interpretation *string `json:"interpretation,omitempty"`
+			// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+			Interpretation string `json:"interpretation"`
 
 			// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 			MahadashaLord GetCurrentDasha200JSONResponseBodyAntardashaMahadashaLord `json:"mahadashaLord"`
@@ -140058,6 +140076,15 @@ type GetCurrentDashaResponse struct {
 		// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 		HouseThemes *map[string][]string `json:"houseThemes,omitempty"`
 
+		// Interpretation Composed Vimshottari reading of the current life phase and what comes next, based on the birth chart in the selected ayanamsa.
+		Interpretation struct {
+			// Detailed Chart-based reading of the current Vimshottari period, its progress at the reading instant, the finer timing and the next period. Paragraphs are separated by blank lines.
+			Detailed string `json:"detailed"`
+
+			// Summary Overview of the running Mahadasha and Antardasha at datetime, or now when omitted, with the approaching major transition when applicable.
+			Summary string `json:"summary"`
+		} `json:"interpretation"`
+
 		// Mahadasha Mahadasha (major planetary period) in the 120-year Vimshottari dasha cycle. Start and end dates are determined by Moon nakshatra at birth.
 		Mahadasha struct {
 			// DurationYears Duration of this dasha period in years. Mahadasha durations range from 6 years (Sun) to 20 years (Venus).
@@ -140066,8 +140093,8 @@ type GetCurrentDashaResponse struct {
 			// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 			EndDate string `json:"endDate"`
 
-			// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-			Interpretation *string `json:"interpretation,omitempty"`
+			// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+			Interpretation string `json:"interpretation"`
 
 			// NominalStartDate Theoretical start of this period, present ONLY when the birth date truncated it. The Vimshottari cycle is already running when a native is born, so the period in force at birth began earlier: startDate is clipped to the birth moment while this field keeps the real start. Its presence is also why the first period of a chart can contain fewer than 9 sub-periods, the earlier ones having finished before birth. Absent on every period that runs its full length.
 			NominalStartDate *string `json:"nominalStartDate,omitempty"`
@@ -140147,8 +140174,8 @@ type GetCurrentDashaResponse struct {
 			// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 			EndDate string `json:"endDate"`
 
-			// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-			Interpretation *string `json:"interpretation,omitempty"`
+			// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+			Interpretation string `json:"interpretation"`
 
 			// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 			MahadashaLord GetCurrentDasha200JSONResponseBodyPranaDashaMahadashaLord `json:"mahadashaLord"`
@@ -140225,8 +140252,8 @@ type GetCurrentDashaResponse struct {
 			// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 			EndDate string `json:"endDate"`
 
-			// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-			Interpretation *string `json:"interpretation,omitempty"`
+			// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+			Interpretation string `json:"interpretation"`
 
 			// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 			MahadashaLord GetCurrentDasha200JSONResponseBodyPratyantardashaMahadashaLord `json:"mahadashaLord"`
@@ -140372,8 +140399,8 @@ type GetCurrentDashaResponse struct {
 			// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 			EndDate string `json:"endDate"`
 
-			// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-			Interpretation *string `json:"interpretation,omitempty"`
+			// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+			Interpretation string `json:"interpretation"`
 
 			// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 			MahadashaLord GetCurrentDasha200JSONResponseBodySookshmaDashaMahadashaLord `json:"mahadashaLord"`
@@ -140460,8 +140487,8 @@ func (r GetCurrentDashaResponse) GetJSON200() *struct {
 		// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 		EndDate string `json:"endDate"`
 
-		// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-		Interpretation *string `json:"interpretation,omitempty"`
+		// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+		Interpretation string `json:"interpretation"`
 
 		// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 		MahadashaLord GetCurrentDasha200JSONResponseBodyAntardashaMahadashaLord `json:"mahadashaLord"`
@@ -140542,6 +140569,15 @@ func (r GetCurrentDashaResponse) GetJSON200() *struct {
 	// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 	HouseThemes *map[string][]string `json:"houseThemes,omitempty"`
 
+	// Interpretation Composed Vimshottari reading of the current life phase and what comes next, based on the birth chart in the selected ayanamsa.
+	Interpretation struct {
+		// Detailed Chart-based reading of the current Vimshottari period, its progress at the reading instant, the finer timing and the next period. Paragraphs are separated by blank lines.
+		Detailed string `json:"detailed"`
+
+		// Summary Overview of the running Mahadasha and Antardasha at datetime, or now when omitted, with the approaching major transition when applicable.
+		Summary string `json:"summary"`
+	} `json:"interpretation"`
+
 	// Mahadasha Mahadasha (major planetary period) in the 120-year Vimshottari dasha cycle. Start and end dates are determined by Moon nakshatra at birth.
 	Mahadasha struct {
 		// DurationYears Duration of this dasha period in years. Mahadasha durations range from 6 years (Sun) to 20 years (Venus).
@@ -140550,8 +140586,8 @@ func (r GetCurrentDashaResponse) GetJSON200() *struct {
 		// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 		EndDate string `json:"endDate"`
 
-		// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-		Interpretation *string `json:"interpretation,omitempty"`
+		// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+		Interpretation string `json:"interpretation"`
 
 		// NominalStartDate Theoretical start of this period, present ONLY when the birth date truncated it. The Vimshottari cycle is already running when a native is born, so the period in force at birth began earlier: startDate is clipped to the birth moment while this field keeps the real start. Its presence is also why the first period of a chart can contain fewer than 9 sub-periods, the earlier ones having finished before birth. Absent on every period that runs its full length.
 		NominalStartDate *string `json:"nominalStartDate,omitempty"`
@@ -140631,8 +140667,8 @@ func (r GetCurrentDashaResponse) GetJSON200() *struct {
 		// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 		EndDate string `json:"endDate"`
 
-		// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-		Interpretation *string `json:"interpretation,omitempty"`
+		// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+		Interpretation string `json:"interpretation"`
 
 		// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 		MahadashaLord GetCurrentDasha200JSONResponseBodyPranaDashaMahadashaLord `json:"mahadashaLord"`
@@ -140709,8 +140745,8 @@ func (r GetCurrentDashaResponse) GetJSON200() *struct {
 		// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 		EndDate string `json:"endDate"`
 
-		// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-		Interpretation *string `json:"interpretation,omitempty"`
+		// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+		Interpretation string `json:"interpretation"`
 
 		// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 		MahadashaLord GetCurrentDasha200JSONResponseBodyPratyantardashaMahadashaLord `json:"mahadashaLord"`
@@ -140856,8 +140892,8 @@ func (r GetCurrentDashaResponse) GetJSON200() *struct {
 		// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 		EndDate string `json:"endDate"`
 
-		// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-		Interpretation *string `json:"interpretation,omitempty"`
+		// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+		Interpretation string `json:"interpretation"`
 
 		// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 		MahadashaLord GetCurrentDasha200JSONResponseBodySookshmaDashaMahadashaLord `json:"mahadashaLord"`
@@ -141027,8 +141063,8 @@ type GetMajorDashasResponse struct {
 			// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 			EndDate string `json:"endDate"`
 
-			// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-			Interpretation *string `json:"interpretation,omitempty"`
+			// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+			Interpretation string `json:"interpretation"`
 
 			// NominalStartDate Theoretical start of this period, present ONLY when the birth date truncated it. The Vimshottari cycle is already running when a native is born, so the period in force at birth began earlier: startDate is clipped to the birth moment while this field keeps the real start. Its presence is also why the first period of a chart can contain fewer than 9 sub-periods, the earlier ones having finished before birth. Absent on every period that runs its full length.
 			NominalStartDate *string `json:"nominalStartDate,omitempty"`
@@ -141151,8 +141187,8 @@ func (r GetMajorDashasResponse) GetJSON200() *struct {
 		// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 		EndDate string `json:"endDate"`
 
-		// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-		Interpretation *string `json:"interpretation,omitempty"`
+		// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+		Interpretation string `json:"interpretation"`
 
 		// NominalStartDate Theoretical start of this period, present ONLY when the birth date truncated it. The Vimshottari cycle is already running when a native is born, so the period in force at birth began earlier: startDate is clipped to the birth moment while this field keeps the real start. Its presence is also why the first period of a chart can contain fewer than 9 sub-periods, the earlier ones having finished before birth. Absent on every period that runs its full length.
 		NominalStartDate *string `json:"nominalStartDate,omitempty"`
@@ -141304,8 +141340,8 @@ type GetSubDashasResponse struct {
 			// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 			EndDate string `json:"endDate"`
 
-			// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-			Interpretation *string `json:"interpretation,omitempty"`
+			// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+			Interpretation string `json:"interpretation"`
 
 			// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 			MahadashaLord GetSubDashas200JSONResponseBodyAntardashasMahadashaLord `json:"mahadashaLord"`
@@ -141388,8 +141424,8 @@ type GetSubDashasResponse struct {
 			// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 			EndDate string `json:"endDate"`
 
-			// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-			Interpretation *string `json:"interpretation,omitempty"`
+			// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+			Interpretation string `json:"interpretation"`
 
 			// NominalStartDate Theoretical start of this period, present ONLY when the birth date truncated it. The Vimshottari cycle is already running when a native is born, so the period in force at birth began earlier: startDate is clipped to the birth moment while this field keeps the real start. Its presence is also why the first period of a chart can contain fewer than 9 sub-periods, the earlier ones having finished before birth. Absent on every period that runs its full length.
 			NominalStartDate *string `json:"nominalStartDate,omitempty"`
@@ -141473,8 +141509,8 @@ func (r GetSubDashasResponse) GetJSON200() *struct {
 		// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 		EndDate string `json:"endDate"`
 
-		// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-		Interpretation *string `json:"interpretation,omitempty"`
+		// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+		Interpretation string `json:"interpretation"`
 
 		// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 		MahadashaLord GetSubDashas200JSONResponseBodyAntardashasMahadashaLord `json:"mahadashaLord"`
@@ -141557,8 +141593,8 @@ func (r GetSubDashasResponse) GetJSON200() *struct {
 		// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 		EndDate string `json:"endDate"`
 
-		// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-		Interpretation *string `json:"interpretation,omitempty"`
+		// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+		Interpretation string `json:"interpretation"`
 
 		// NominalStartDate Theoretical start of this period, present ONLY when the birth date truncated it. The Vimshottari cycle is already running when a native is born, so the period in force at birth began earlier: startDate is clipped to the birth moment while this field keeps the real start. Its presence is also why the first period of a chart can contain fewer than 9 sub-periods, the earlier ones having finished before birth. Absent on every period that runs its full length.
 		NominalStartDate *string `json:"nominalStartDate,omitempty"`
@@ -141701,8 +141737,8 @@ type GetPratyantardashasResponse struct {
 			// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 			EndDate string `json:"endDate"`
 
-			// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-			Interpretation *string `json:"interpretation,omitempty"`
+			// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+			Interpretation string `json:"interpretation"`
 
 			// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 			MahadashaLord GetPratyantardashas200JSONResponseBodyAntardashaPeriodMahadashaLord `json:"mahadashaLord"`
@@ -141791,8 +141827,8 @@ type GetPratyantardashasResponse struct {
 			// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 			EndDate string `json:"endDate"`
 
-			// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-			Interpretation *string `json:"interpretation,omitempty"`
+			// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+			Interpretation string `json:"interpretation"`
 
 			// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 			MahadashaLord GetPratyantardashas200JSONResponseBodyPratyantardashasMahadashaLord `json:"mahadashaLord"`
@@ -141879,8 +141915,8 @@ func (r GetPratyantardashasResponse) GetJSON200() *struct {
 		// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 		EndDate string `json:"endDate"`
 
-		// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-		Interpretation *string `json:"interpretation,omitempty"`
+		// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+		Interpretation string `json:"interpretation"`
 
 		// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 		MahadashaLord GetPratyantardashas200JSONResponseBodyAntardashaPeriodMahadashaLord `json:"mahadashaLord"`
@@ -141969,8 +142005,8 @@ func (r GetPratyantardashasResponse) GetJSON200() *struct {
 		// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 		EndDate string `json:"endDate"`
 
-		// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-		Interpretation *string `json:"interpretation,omitempty"`
+		// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+		Interpretation string `json:"interpretation"`
 
 		// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 		MahadashaLord GetPratyantardashas200JSONResponseBodyPratyantardashasMahadashaLord `json:"mahadashaLord"`
@@ -142137,8 +142173,8 @@ type GetSookshmaDashasResponse struct {
 			// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 			EndDate string `json:"endDate"`
 
-			// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-			Interpretation *string `json:"interpretation,omitempty"`
+			// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+			Interpretation string `json:"interpretation"`
 
 			// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 			MahadashaLord GetSookshmaDashas200JSONResponseBodyPratyantardashaPeriodMahadashaLord `json:"mahadashaLord"`
@@ -142209,8 +142245,8 @@ type GetSookshmaDashasResponse struct {
 			// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 			EndDate string `json:"endDate"`
 
-			// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-			Interpretation *string `json:"interpretation,omitempty"`
+			// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+			Interpretation string `json:"interpretation"`
 
 			// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 			MahadashaLord GetSookshmaDashas200JSONResponseBodySookshmaDashasMahadashaLord `json:"mahadashaLord"`
@@ -142324,8 +142360,8 @@ func (r GetSookshmaDashasResponse) GetJSON200() *struct {
 		// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 		EndDate string `json:"endDate"`
 
-		// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-		Interpretation *string `json:"interpretation,omitempty"`
+		// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+		Interpretation string `json:"interpretation"`
 
 		// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 		MahadashaLord GetSookshmaDashas200JSONResponseBodyPratyantardashaPeriodMahadashaLord `json:"mahadashaLord"`
@@ -142396,8 +142432,8 @@ func (r GetSookshmaDashasResponse) GetJSON200() *struct {
 		// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 		EndDate string `json:"endDate"`
 
-		// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-		Interpretation *string `json:"interpretation,omitempty"`
+		// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+		Interpretation string `json:"interpretation"`
 
 		// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 		MahadashaLord GetSookshmaDashas200JSONResponseBodySookshmaDashasMahadashaLord `json:"mahadashaLord"`
@@ -142564,8 +142600,8 @@ type GetPranaDashasResponse struct {
 			// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 			EndDate string `json:"endDate"`
 
-			// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-			Interpretation *string `json:"interpretation,omitempty"`
+			// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+			Interpretation string `json:"interpretation"`
 
 			// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 			MahadashaLord GetPranaDashas200JSONResponseBodyPranaDashasMahadashaLord `json:"mahadashaLord"`
@@ -142648,8 +142684,8 @@ type GetPranaDashasResponse struct {
 			// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 			EndDate string `json:"endDate"`
 
-			// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-			Interpretation *string `json:"interpretation,omitempty"`
+			// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+			Interpretation string `json:"interpretation"`
 
 			// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 			MahadashaLord GetPranaDashas200JSONResponseBodySookshmaPeriodMahadashaLord `json:"mahadashaLord"`
@@ -142760,8 +142796,8 @@ func (r GetPranaDashasResponse) GetJSON200() *struct {
 		// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 		EndDate string `json:"endDate"`
 
-		// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-		Interpretation *string `json:"interpretation,omitempty"`
+		// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+		Interpretation string `json:"interpretation"`
 
 		// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 		MahadashaLord GetPranaDashas200JSONResponseBodyPranaDashasMahadashaLord `json:"mahadashaLord"`
@@ -142844,8 +142880,8 @@ func (r GetPranaDashasResponse) GetJSON200() *struct {
 		// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 		EndDate string `json:"endDate"`
 
-		// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-		Interpretation *string `json:"interpretation,omitempty"`
+		// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+		Interpretation string `json:"interpretation"`
 
 		// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 		MahadashaLord GetPranaDashas200JSONResponseBodySookshmaPeriodMahadashaLord `json:"mahadashaLord"`
@@ -148544,7 +148580,7 @@ func (c *ClientWithResponses) GetMoonCalendarWithResponse(ctx context.Context, y
 
 // GetCurrentMoonPhaseWithResponse Get current moon phase - Lunar phase calculator with zodiac sign
 //
-// Get current moon phase with illumination percentage, lunar age (days since new moon), zodiac sign, and distance from Earth. Returns phase name (New Moon, Waxing Crescent Moon, First Quarter Moon, Waxing Gibbous Moon, Full Moon, Waning Gibbous Moon, Last Quarter Moon, Waning Crescent Moon) plus exact lunar position. Perfect for moon tracking apps, lunar calendars, astrology widgets, and gardening by moon phase tools.
+// Get current moon phase with illumination percentage, lunar age (days since new moon), zodiac sign, and distance from Earth. Returns phase name (New Moon, Waxing Crescent Moon, First Quarter Moon, Waxing Gibbous Moon, Full Moon, Waning Gibbous Moon, Last Quarter Moon, Waning Crescent Moon) plus exact lunar position, a reading of the phase in the Moon sign, and a daily interpretation with the next primary phase and its date. Perfect for moon tracking apps, lunar calendars, astrology widgets, and gardening by moon phase tools.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -148559,7 +148595,7 @@ func (c *ClientWithResponses) GetCurrentMoonPhaseWithResponse(ctx context.Contex
 
 // GetUpcomingMoonPhasesWithResponse Get upcoming moon phases - Next new moon, full moon, quarters
 //
-// Get upcoming moon phase transitions (New Moon, First Quarter Moon, Full Moon, Third Quarter Moon) for the next weeks/months. Returns dates and phase names for each lunar quarter. Perfect for lunar event calendars, moon phase widgets, and astrology planning tools.
+// Get upcoming moon phase transitions (New Moon, First Quarter Moon, Full Moon, Last Quarter Moon) for the next weeks/months. Returns dates and canonical English phase names for each lunar quarter. Perfect for lunar event calendars, moon phase widgets, and astrology planning tools.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -152519,7 +152555,7 @@ func (c *ClientWithResponses) CastCareerSpreadWithResponse(ctx context.Context, 
 
 // CastCelticCrossWithBodyWithResponse Celtic Cross spread, 10 cards - Tarot spread API
 //
-// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Recent Past (recent influences), Best Outcome (potential positive result), Near Future (what is approaching in weeks ahead), Your Approach (your attitude and self-perception), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
+// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what is approaching in weeks ahead), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -152534,7 +152570,7 @@ func (c *ClientWithResponses) CastCelticCrossWithBodyWithResponse(ctx context.Co
 
 // CastCelticCrossWithResponse Celtic Cross spread, 10 cards - Tarot spread API
 //
-// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Recent Past (recent influences), Best Outcome (potential positive result), Near Future (what is approaching in weeks ahead), Your Approach (your attitude and self-perception), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
+// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what is approaching in weeks ahead), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -157726,7 +157762,7 @@ func ParseGetMoonCalendarResponse(rsp *http.Response) (*GetMoonCalendarResponse,
 				// Illumination Moon illumination percentage (0-100) at noon on this date.
 				Illumination float32 `json:"illumination"`
 
-				// Phase Lunar phase name for this date.
+				// Phase Lunar phase name for this date, canonical English in every language. A quarter day carries New Moon, First Quarter Moon, Full Moon or Last Quarter Moon; other days Waxing Crescent Moon, Waxing Gibbous Moon, Waning Gibbous Moon or Waning Crescent Moon.
 				Phase string `json:"phase"`
 
 				// Sign Tropical zodiac sign the Moon occupies at noon UTC on this date, canonical English. Use it to key a sign glyph or a moon-in-sign planting and ritual guide.
@@ -157831,9 +157867,18 @@ func ParseGetCurrentMoonPhaseResponse(rsp *http.Response) (*GetCurrentMoonPhaseR
 			// Illumination Moon illumination percentage (0-100). 0 = New Moon, 100 = Full Moon.
 			Illumination float32 `json:"illumination"`
 
+			// Interpretation Moon phase interpretation for the requested date, time and timezone, composed from the phase, the Moon sign and the coming primary phase.
+			Interpretation struct {
+				// Detailed Daily moon phase reading: the gift and strain of the phase in the Moon sign; the primary phase (New Moon, First Quarter Moon, Full Moon or Last Quarter Moon) when it is exact today or tomorrow, otherwise how far the phase has run between two primaries; the next primary phase and its date in the request timezone; and a closing line for the day, written with its reading. Paragraphs are separated by blank lines; the same request inputs read the same text.
+				Detailed string `json:"detailed"`
+
+				// Summary One sentence naming the phase and the Moon sign and what the day favors. On the day a primary phase is exact, it names that primary.
+				Summary string `json:"summary"`
+			} `json:"interpretation"`
+
 			// Meaning Moon phase meaning and astrological interpretation. Includes energy direction, keywords, and guidance for this lunar phase.
 			Meaning *struct {
-				// Description Astrological interpretation of this lunar phase and its influence on activities, emotions, and intentions.
+				// Description Reading of this lunar phase with the Moon in its current sign: what the day favors, its gift, and its strain with the way through. Written to the reader in the second person; consecutive days in the same phase and sign read different text.
 				Description string `json:"description"`
 
 				// Energy Lunar energy direction: waxing (building), waning (releasing), new (beginning), or full (culmination).
@@ -157845,7 +157890,7 @@ func ParseGetCurrentMoonPhaseResponse(rsp *http.Response) (*GetCurrentMoonPhaseR
 				// Keywords Key themes and activities aligned with this moon phase.
 				Keywords []string `json:"keywords"`
 
-				// Name Moon phase display name.
+				// Name Display name of the phase the reading covers, translated to the requested language: on the date a New Moon, First Quarter Moon, Full Moon or Last Quarter Moon is exact, that phase; otherwise the phase in progress. The canonical English value for logic is phase.
 				Name string `json:"name"`
 
 				// Symbol Moon phase emoji symbol.
@@ -157937,7 +157982,7 @@ func ParseGetUpcomingMoonPhasesResponse(rsp *http.Response) (*GetUpcomingMoonPha
 				// Date Date of this moon phase transition (YYYY-MM-DD).
 				Date string `json:"date"`
 
-				// Phase Lunar phase name (New Moon, First Quarter Moon, Full Moon, Third Quarter Moon).
+				// Phase Lunar phase name, canonical English in every language: New Moon, First Quarter Moon, Full Moon or Last Quarter Moon.
 				Phase string `json:"phase"`
 			} `json:"phases"`
 		}
@@ -186947,8 +186992,8 @@ func ParseGetCurrentDashaResponse(rsp *http.Response) (*GetCurrentDashaResponse,
 				// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 				EndDate string `json:"endDate"`
 
-				// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-				Interpretation *string `json:"interpretation,omitempty"`
+				// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+				Interpretation string `json:"interpretation"`
 
 				// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 				MahadashaLord GetCurrentDasha200JSONResponseBodyAntardashaMahadashaLord `json:"mahadashaLord"`
@@ -187029,6 +187074,15 @@ func ParseGetCurrentDashaResponse(rsp *http.Response) (*GetCurrentDashaResponse,
 			// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 			HouseThemes *map[string][]string `json:"houseThemes,omitempty"`
 
+			// Interpretation Composed Vimshottari reading of the current life phase and what comes next, based on the birth chart in the selected ayanamsa.
+			Interpretation struct {
+				// Detailed Chart-based reading of the current Vimshottari period, its progress at the reading instant, the finer timing and the next period. Paragraphs are separated by blank lines.
+				Detailed string `json:"detailed"`
+
+				// Summary Overview of the running Mahadasha and Antardasha at datetime, or now when omitted, with the approaching major transition when applicable.
+				Summary string `json:"summary"`
+			} `json:"interpretation"`
+
 			// Mahadasha Mahadasha (major planetary period) in the 120-year Vimshottari dasha cycle. Start and end dates are determined by Moon nakshatra at birth.
 			Mahadasha struct {
 				// DurationYears Duration of this dasha period in years. Mahadasha durations range from 6 years (Sun) to 20 years (Venus).
@@ -187037,8 +187091,8 @@ func ParseGetCurrentDashaResponse(rsp *http.Response) (*GetCurrentDashaResponse,
 				// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 				EndDate string `json:"endDate"`
 
-				// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-				Interpretation *string `json:"interpretation,omitempty"`
+				// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+				Interpretation string `json:"interpretation"`
 
 				// NominalStartDate Theoretical start of this period, present ONLY when the birth date truncated it. The Vimshottari cycle is already running when a native is born, so the period in force at birth began earlier: startDate is clipped to the birth moment while this field keeps the real start. Its presence is also why the first period of a chart can contain fewer than 9 sub-periods, the earlier ones having finished before birth. Absent on every period that runs its full length.
 				NominalStartDate *string `json:"nominalStartDate,omitempty"`
@@ -187118,8 +187172,8 @@ func ParseGetCurrentDashaResponse(rsp *http.Response) (*GetCurrentDashaResponse,
 				// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 				EndDate string `json:"endDate"`
 
-				// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-				Interpretation *string `json:"interpretation,omitempty"`
+				// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+				Interpretation string `json:"interpretation"`
 
 				// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 				MahadashaLord GetCurrentDasha200JSONResponseBodyPranaDashaMahadashaLord `json:"mahadashaLord"`
@@ -187196,8 +187250,8 @@ func ParseGetCurrentDashaResponse(rsp *http.Response) (*GetCurrentDashaResponse,
 				// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 				EndDate string `json:"endDate"`
 
-				// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-				Interpretation *string `json:"interpretation,omitempty"`
+				// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+				Interpretation string `json:"interpretation"`
 
 				// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 				MahadashaLord GetCurrentDasha200JSONResponseBodyPratyantardashaMahadashaLord `json:"mahadashaLord"`
@@ -187343,8 +187397,8 @@ func ParseGetCurrentDashaResponse(rsp *http.Response) (*GetCurrentDashaResponse,
 				// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 				EndDate string `json:"endDate"`
 
-				// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-				Interpretation *string `json:"interpretation,omitempty"`
+				// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+				Interpretation string `json:"interpretation"`
 
 				// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 				MahadashaLord GetCurrentDasha200JSONResponseBodySookshmaDashaMahadashaLord `json:"mahadashaLord"`
@@ -187516,8 +187570,8 @@ func ParseGetMajorDashasResponse(rsp *http.Response) (*GetMajorDashasResponse, e
 				// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 				EndDate string `json:"endDate"`
 
-				// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-				Interpretation *string `json:"interpretation,omitempty"`
+				// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+				Interpretation string `json:"interpretation"`
 
 				// NominalStartDate Theoretical start of this period, present ONLY when the birth date truncated it. The Vimshottari cycle is already running when a native is born, so the period in force at birth began earlier: startDate is clipped to the birth moment while this field keeps the real start. Its presence is also why the first period of a chart can contain fewer than 9 sub-periods, the earlier ones having finished before birth. Absent on every period that runs its full length.
 				NominalStartDate *string `json:"nominalStartDate,omitempty"`
@@ -187671,8 +187725,8 @@ func ParseGetSubDashasResponse(rsp *http.Response) (*GetSubDashasResponse, error
 				// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 				EndDate string `json:"endDate"`
 
-				// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-				Interpretation *string `json:"interpretation,omitempty"`
+				// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+				Interpretation string `json:"interpretation"`
 
 				// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 				MahadashaLord GetSubDashas200JSONResponseBodyAntardashasMahadashaLord `json:"mahadashaLord"`
@@ -187755,8 +187809,8 @@ func ParseGetSubDashasResponse(rsp *http.Response) (*GetSubDashasResponse, error
 				// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 				EndDate string `json:"endDate"`
 
-				// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-				Interpretation *string `json:"interpretation,omitempty"`
+				// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+				Interpretation string `json:"interpretation"`
 
 				// NominalStartDate Theoretical start of this period, present ONLY when the birth date truncated it. The Vimshottari cycle is already running when a native is born, so the period in force at birth began earlier: startDate is clipped to the birth moment while this field keeps the real start. Its presence is also why the first period of a chart can contain fewer than 9 sub-periods, the earlier ones having finished before birth. Absent on every period that runs its full length.
 				NominalStartDate *string `json:"nominalStartDate,omitempty"`
@@ -187901,8 +187955,8 @@ func ParseGetPratyantardashasResponse(rsp *http.Response) (*GetPratyantardashasR
 				// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 				EndDate string `json:"endDate"`
 
-				// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-				Interpretation *string `json:"interpretation,omitempty"`
+				// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+				Interpretation string `json:"interpretation"`
 
 				// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 				MahadashaLord GetPratyantardashas200JSONResponseBodyAntardashaPeriodMahadashaLord `json:"mahadashaLord"`
@@ -187991,8 +188045,8 @@ func ParseGetPratyantardashasResponse(rsp *http.Response) (*GetPratyantardashasR
 				// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 				EndDate string `json:"endDate"`
 
-				// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-				Interpretation *string `json:"interpretation,omitempty"`
+				// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+				Interpretation string `json:"interpretation"`
 
 				// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 				MahadashaLord GetPratyantardashas200JSONResponseBodyPratyantardashasMahadashaLord `json:"mahadashaLord"`
@@ -188161,8 +188215,8 @@ func ParseGetSookshmaDashasResponse(rsp *http.Response) (*GetSookshmaDashasRespo
 				// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 				EndDate string `json:"endDate"`
 
-				// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-				Interpretation *string `json:"interpretation,omitempty"`
+				// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+				Interpretation string `json:"interpretation"`
 
 				// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 				MahadashaLord GetSookshmaDashas200JSONResponseBodyPratyantardashaPeriodMahadashaLord `json:"mahadashaLord"`
@@ -188233,8 +188287,8 @@ func ParseGetSookshmaDashasResponse(rsp *http.Response) (*GetSookshmaDashasRespo
 				// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 				EndDate string `json:"endDate"`
 
-				// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-				Interpretation *string `json:"interpretation,omitempty"`
+				// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+				Interpretation string `json:"interpretation"`
 
 				// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 				MahadashaLord GetSookshmaDashas200JSONResponseBodySookshmaDashasMahadashaLord `json:"mahadashaLord"`
@@ -188403,8 +188457,8 @@ func ParseGetPranaDashasResponse(rsp *http.Response) (*GetPranaDashasResponse, e
 				// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 				EndDate string `json:"endDate"`
 
-				// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-				Interpretation *string `json:"interpretation,omitempty"`
+				// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+				Interpretation string `json:"interpretation"`
 
 				// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 				MahadashaLord GetPranaDashas200JSONResponseBodyPranaDashasMahadashaLord `json:"mahadashaLord"`
@@ -188487,8 +188541,8 @@ func ParseGetPranaDashasResponse(rsp *http.Response) (*GetPranaDashasResponse, e
 				// EndDate End datetime of this dasha period. Adjusted to the requested timezone offset.
 				EndDate string `json:"endDate"`
 
-				// Interpretation Vedic interpretation of the planetary period describing themes, karmic lessons, and life areas affected by this graha.
-				Interpretation *string `json:"interpretation,omitempty"`
+				// Interpretation Vimshottari period reading composed from the birth chart in the selected ayanamsa: the period lord house, rulership, dignity and relation to the lord above, where applicable. Sookshma and Prana carry a short reading for their finer timing.
+				Interpretation string `json:"interpretation"`
 
 				// MahadashaLord Parent Mahadasha lord under which this Antardasha sub-period runs.
 				MahadashaLord GetPranaDashas200JSONResponseBodySookshmaPeriodMahadashaLord `json:"mahadashaLord"`
