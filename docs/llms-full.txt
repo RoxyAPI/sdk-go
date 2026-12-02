@@ -393,7 +393,7 @@ Crystal healing API covering the most popular and widely-searched healing crysta
 - `getRandomCrystal` - GET `/crystals/random` - Random crystal - Crystal discovery API
 - `searchCrystals` - GET `/crystals/search` - Search crystals - Crystal search API
 - `getCrystalsByZodiac` - GET `/crystals/zodiac/{sign}` - Crystals by zodiac sign - Zodiac birthstone API
-- `getCrystal` - GET `/crystals/{id}` - Get crystal by id - Crystal healing properties API
+- `getCrystal` - GET `/crystals/{id}` - Get crystal by id - Crystal meanings API
 
 ## Dreams - `roxy.Dreams`
 

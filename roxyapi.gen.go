@@ -34106,7 +34106,7 @@ type DrawnCard struct {
 	// Position Position index of this card in the draw sequence (1-based). Useful for mapping cards to spread positions.
 	Position float32 `json:"position"`
 
-	// Reversed True if the card was drawn reversed (upside down). Reversed cards carry modified or blocked energy compared to upright position.
+	// Reversed True if the card was drawn reversed (upside down). Each card has its own reversed meaning, read through the position it lands in.
 	Reversed bool `json:"reversed"`
 
 	// Spirituality Spiritual interpretation for the drawn orientation. Covers personal growth, inner wisdom, soul purpose, and metaphysical development.
@@ -41660,7 +41660,7 @@ type ListCrystalsParams struct {
 	// Zodiac Filter by zodiac sign, case-insensitive. Valid values: aries, taurus, gemini, cancer, leo, virgo, libra, scorpio, sagittarius, capricorn, aquarius, pisces.
 	Zodiac *ListCrystalsParamsZodiac `form:"zodiac,omitempty" json:"zodiac,omitempty"`
 
-	// Element Filter by elemental association, case-insensitive. Valid values: Earth, Water, Fire, Air, Storm.
+	// Element Filter by elemental association, case-insensitive. Valid values: Earth, Water, Fire, Air.
 	Element *ListCrystalsParamsElement `form:"element,omitempty" json:"element,omitempty"`
 
 	// Color Filter by crystal color (partial match, case-insensitive). E.g., "pink", "green", "blue", "purple". Use GET /colors for valid values.
@@ -55852,21 +55852,21 @@ type ClientInterface interface {
 
 	// ListCrystals List all crystals - Crystal healing database API
 	//
-	// Retrieve healing crystals and gemstones with pagination. Supports optional filtering by chakra, zodiac sign, element, color, or planet. Returns minimal summary fields per crystal. Use the detail endpoint for full healing properties. Perfect for building crystal explorer apps, healing stone guides, and personalized crystal recommendation engines.
+	// Retrieve healing crystals and gemstones with pagination. Supports optional filtering by chakra, zodiac sign, element, color, or planet. Returns minimal summary fields per crystal. Use the detail endpoint for full meanings. Perfect for building crystal explorer apps, healing stone guides, and personalized crystal recommendation engines.
 	//
 	// Corresponds with GET /crystals (the `ListCrystals` operationId).
 	ListCrystals(ctx context.Context, params *ListCrystalsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetBirthstones Birthstones by month - Birthstone lookup API
 	//
-	// Get the traditional birthstone crystals for a given birth month. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Based on GIA-authoritative birthstone assignments. Perfect for birthday gift recommendations, personalized crystal suggestions, and birthstone jewelry applications.
+	// Get the traditional birthstone crystals for a given birth month. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Based on GIA-authoritative birthstone assignments. Perfect for birthday gift recommendations, personalized crystal suggestions, and birthstone jewelry applications.
 	//
 	// Corresponds with GET /crystals/birthstone/{month} (the `GetBirthstones` operationId).
 	GetBirthstones(ctx context.Context, month int, params *GetBirthstonesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCrystalsByChakra Crystals by chakra - Chakra healing stones API
 	//
-	// Get healing crystals and gemstones that resonate with a specific chakra energy center. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Supports all 7 primary chakras: Root, Sacral, Solar Plexus, Heart, Throat, Third Eye, and Crown. Essential for crystal grid building, chakra balancing, and energy healing applications.
+	// Get healing crystals and gemstones that resonate with a specific chakra energy center. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Supports all 7 primary chakras: Root, Sacral, Solar Plexus, Heart, Throat, Third Eye, and Crown. Essential for crystal grid building, chakra balancing, and energy healing applications.
 	//
 	// Corresponds with GET /crystals/chakra/{chakra} (the `GetCrystalsByChakra` operationId).
 	GetCrystalsByChakra(ctx context.Context, chakra GetCrystalsByChakraParamsChakra, params *GetCrystalsByChakraParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -55880,7 +55880,7 @@ type ClientInterface interface {
 
 	// GetDailyCrystalWithBody Daily crystal - Crystal of the day API
 	//
-	// Get the crystal of the day as a discovery teaser. Returns a deterministic crystal based on the current date (or a provided seed date), ensuring all users see the same crystal for any given day. Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical healing properties. Perfect for daily guidance features, push notifications, wellness app widgets, and crystal journal integrations.
+	// Get the crystal of the day as a discovery teaser. Returns a deterministic crystal based on the current date (or a provided seed date), ensuring all users see the same crystal for any given day. Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical meanings. Perfect for daily guidance features, push notifications, wellness app widgets, and crystal journal integrations.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -55889,7 +55889,7 @@ type ClientInterface interface {
 
 	// GetDailyCrystal Daily crystal - Crystal of the day API
 	//
-	// Get the crystal of the day as a discovery teaser. Returns a deterministic crystal based on the current date (or a provided seed date), ensuring all users see the same crystal for any given day. Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical healing properties. Perfect for daily guidance features, push notifications, wellness app widgets, and crystal journal integrations.
+	// Get the crystal of the day as a discovery teaser. Returns a deterministic crystal based on the current date (or a provided seed date), ensuring all users see the same crystal for any given day. Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical meanings. Perfect for daily guidance features, push notifications, wellness app widgets, and crystal journal integrations.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -55898,14 +55898,14 @@ type ClientInterface interface {
 
 	// GetCrystalsByElement Crystals by element - Elemental crystal lookup API
 	//
-	// Get healing crystals and gemstones associated with a specific natural element. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Supports five elements: Earth, Water, Fire, Air, and Storm. Essential for elemental crystal selection, nature-based healing, and element-themed crystal grid applications.
+	// Get healing crystals and gemstones associated with a specific natural element. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Supports five elements: Earth, Water, Fire, Air, and Storm. Essential for elemental crystal selection, nature-based healing, and element-themed crystal grid applications.
 	//
 	// Corresponds with GET /crystals/element/{element} (the `GetCrystalsByElement` operationId).
 	GetCrystalsByElement(ctx context.Context, element GetCrystalsByElementParamsElement, params *GetCrystalsByElementParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCrystalPairings Crystal pairings - Crystal combination API
 	//
-	// Get crystals that pair well with a given crystal for enhanced healing combinations. Returns the source crystal along with its recommended companion stones and their properties. Essential for crystal grid building, healing combination recommendations, and crystal shop cross-sell features.
+	// Get crystals that pair well with a given crystal as complementary combinations. Returns the source crystal along with its recommended companion stones and their properties. Essential for crystal grid building, combination recommendations, and crystal shop cross-sell features.
 	//
 	// Corresponds with GET /crystals/pairings/{id} (the `GetCrystalPairings` operationId).
 	GetCrystalPairings(ctx context.Context, id string, params *GetCrystalPairingsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -55919,28 +55919,28 @@ type ClientInterface interface {
 
 	// GetRandomCrystal Random crystal - Crystal discovery API
 	//
-	// Get a randomly selected healing crystal as a discovery teaser. Returns a different crystal on each request (non-deterministic). Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical healing properties. Perfect for crystal discovery features, surprise crystal picks, crystal roulette games, and exploration widgets. For a deterministic daily crystal that is the same for all users on a given date, use the /daily endpoint instead.
+	// Get a randomly selected healing crystal as a discovery teaser. Returns a different crystal on each request (non-deterministic). Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical meanings. Perfect for crystal discovery features, surprise crystal picks, crystal roulette games, and exploration widgets. For a deterministic daily crystal that is the same for all users on a given date, use the /daily endpoint instead.
 	//
 	// Corresponds with GET /crystals/random (the `GetRandomCrystal` operationId).
 	GetRandomCrystal(ctx context.Context, params *GetRandomCrystalParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SearchCrystals Search crystals - Crystal search API
 	//
-	// Search for healing crystals by keyword or name. Matches against crystal names, healing keywords, descriptions, and spiritual/emotional/physical meaning fields. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Useful for building crystal search bars, keyword-based recommendation features, and healing property lookups.
+	// Search for healing crystals by keyword or name. Matches against crystal names, theme keywords, descriptions, and spiritual/emotional/physical meaning fields. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Useful for building crystal search bars, keyword-based recommendation features, and crystal meaning lookups.
 	//
 	// Corresponds with GET /crystals/search (the `SearchCrystals` operationId).
 	SearchCrystals(ctx context.Context, params *SearchCrystalsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCrystalsByZodiac Crystals by zodiac sign - Zodiac birthstone API
 	//
-	// Get healing crystals and gemstones associated with a specific zodiac sign. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Supports all 12 zodiac signs from Aries through Pisces. Perfect for personalized crystal recommendations based on astrological birth chart data.
+	// Get healing crystals and gemstones associated with a specific zodiac sign. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Supports all 12 zodiac signs from Aries through Pisces. Perfect for personalized crystal recommendations based on astrological birth chart data.
 	//
 	// Corresponds with GET /crystals/zodiac/{sign} (the `GetCrystalsByZodiac` operationId).
 	GetCrystalsByZodiac(ctx context.Context, sign GetCrystalsByZodiacParamsSign, params *GetCrystalsByZodiacParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetCrystal Get crystal by id - Crystal healing properties API
+	// GetCrystal Get crystal by id - Crystal meanings API
 	//
-	// Get complete healing properties and metaphysical data for a specific crystal or gemstone. Returns spiritual, emotional, and physical healing interpretations along with chakra associations, zodiac connections, elemental properties, and crystal pairing recommendations. Authoritative interpretations covering all major healing crystals.
+	// Get complete meanings and metaphysical data for a specific crystal or gemstone. Returns spiritual, emotional, and physical interpretations along with chakra associations, zodiac connections, elemental properties, and crystal pairing recommendations. Authoritative interpretations covering all major healing crystals.
 	//
 	// Corresponds with GET /crystals/{id} (the `GetCrystal` operationId).
 	GetCrystal(ctx context.Context, id string, params *GetCrystalParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -57366,7 +57366,7 @@ type ClientInterface interface {
 
 	// CastCareerSpreadWithBody Career spread, 7 cards - Career tarot reading API
 	//
-	// Perform a comprehensive 7-card career tarot spread using SWOT analysis framework (Strengths, Weaknesses, Opportunities, Threats) for professional guidance, business decisions, and vocational clarity. This career-focused reading examines seven strategic business aspects: Current Situation (your present professional position and workplace energy), Strengths (your professional assets, talents, and competitive advantages), Weaknesses (areas needing development, skill gaps, or limiting beliefs), Opportunities (potential growth paths, new ventures, or doors opening), Threats (obstacles, competition, or external challenges), Advice (actionable guidance for navigating your career path), and Outcome (where your professional journey is heading if you follow the guidance). Perfect for career coaching platforms, professional development apps, business consulting tools, job search websites, entrepreneurship platforms, and executive coaching services. Use for career transitions, job offers evaluation, promotion decisions, starting a business, workplace conflicts, finding your calling, or strategic career planning. Combines traditional tarot wisdom with modern SWOT business analysis for practical professional insight. Ideal for employees, entrepreneurs, freelancers, career changers, and anyone seeking vocational direction.
+	// Perform a comprehensive 7-card career tarot spread using SWOT analysis framework (Strengths, Weaknesses, Opportunities, Threats) for professional guidance, business decisions, and vocational clarity. This career-focused reading examines seven strategic business aspects: Current Situation (your present professional position and workplace energy), Strengths (your professional assets, talents, and competitive advantages), Weaknesses (areas needing development, skill gaps, or limiting beliefs), Opportunities (potential growth paths, new ventures, or doors opening), Threats (obstacles, competition, or external challenges), Advice (actionable guidance for navigating your career path), and Outcome (one direction your work could take). Perfect for career coaching platforms, professional development apps, business consulting tools, job search websites, entrepreneurship platforms, and executive coaching services. Use for career transitions, job offers evaluation, promotion decisions, starting a business, workplace conflicts, finding your calling, or strategic career planning. Each position reads its drawn card through its SWOT role, upright or reversed, and the summary weighs strengths against weaknesses and the situation against the outcome. Ideal for employees, entrepreneurs, freelancers, career changers, and anyone seeking vocational direction.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -57375,7 +57375,7 @@ type ClientInterface interface {
 
 	// CastCareerSpread Career spread, 7 cards - Career tarot reading API
 	//
-	// Perform a comprehensive 7-card career tarot spread using SWOT analysis framework (Strengths, Weaknesses, Opportunities, Threats) for professional guidance, business decisions, and vocational clarity. This career-focused reading examines seven strategic business aspects: Current Situation (your present professional position and workplace energy), Strengths (your professional assets, talents, and competitive advantages), Weaknesses (areas needing development, skill gaps, or limiting beliefs), Opportunities (potential growth paths, new ventures, or doors opening), Threats (obstacles, competition, or external challenges), Advice (actionable guidance for navigating your career path), and Outcome (where your professional journey is heading if you follow the guidance). Perfect for career coaching platforms, professional development apps, business consulting tools, job search websites, entrepreneurship platforms, and executive coaching services. Use for career transitions, job offers evaluation, promotion decisions, starting a business, workplace conflicts, finding your calling, or strategic career planning. Combines traditional tarot wisdom with modern SWOT business analysis for practical professional insight. Ideal for employees, entrepreneurs, freelancers, career changers, and anyone seeking vocational direction.
+	// Perform a comprehensive 7-card career tarot spread using SWOT analysis framework (Strengths, Weaknesses, Opportunities, Threats) for professional guidance, business decisions, and vocational clarity. This career-focused reading examines seven strategic business aspects: Current Situation (your present professional position and workplace energy), Strengths (your professional assets, talents, and competitive advantages), Weaknesses (areas needing development, skill gaps, or limiting beliefs), Opportunities (potential growth paths, new ventures, or doors opening), Threats (obstacles, competition, or external challenges), Advice (actionable guidance for navigating your career path), and Outcome (one direction your work could take). Perfect for career coaching platforms, professional development apps, business consulting tools, job search websites, entrepreneurship platforms, and executive coaching services. Use for career transitions, job offers evaluation, promotion decisions, starting a business, workplace conflicts, finding your calling, or strategic career planning. Each position reads its drawn card through its SWOT role, upright or reversed, and the summary weighs strengths against weaknesses and the situation against the outcome. Ideal for employees, entrepreneurs, freelancers, career changers, and anyone seeking vocational direction.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -57384,7 +57384,7 @@ type ClientInterface interface {
 
 	// CastCelticCrossWithBody Celtic Cross spread, 10 cards - Tarot spread API
 	//
-	// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what is approaching in weeks ahead), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
+	// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what may be approaching), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where the pattern could culminate). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each position reads its drawn card in place, upright or reversed, and the summary reads the cross whole.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -57393,7 +57393,7 @@ type ClientInterface interface {
 
 	// CastCelticCross Celtic Cross spread, 10 cards - Tarot spread API
 	//
-	// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what is approaching in weeks ahead), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
+	// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what may be approaching), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where the pattern could culminate). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each position reads its drawn card in place, upright or reversed, and the summary reads the cross whole.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -57420,7 +57420,7 @@ type ClientInterface interface {
 
 	// CastLoveSpreadWithBody Love spread, 5 cards - Relationship tarot reading API
 	//
-	// Perform a specialized 5-card relationship tarot spread analyzing romantic connections, emotional dynamics, and partnership potential. This love-focused reading examines five crucial relationship aspects: You (your current emotional state, needs, and what you bring to the relationship), Partner/Other (their emotional perspective, desires, and energy), Relationship Dynamic (the current energy and connection between you both), Challenge (obstacles needing attention, healing, or communication), and Outcome (where this romantic connection is naturally heading). Perfect for dating apps, relationship counseling platforms, matchmaking services, wellness apps, and romantic guidance tools. Provides deep insight into new relationships, existing partnerships, potential connections, breakup recovery, or self-love journeys. Ideal for understanding compatibility, resolving conflicts, strengthening bonds, or deciding whether to pursue or continue a relationship. Each position reveals emotional truths combining traditional tarot relationship wisdom with modern relationship psychology. Use for individual readings or couples readings to gain perspective on romantic situations from singleness to marriage.
+	// Perform a specialized 5-card relationship tarot spread analyzing romantic connections, emotional dynamics, and partnership potential. This love-focused reading examines five crucial relationship aspects: You (your current emotional state, needs, and what you bring to the relationship), Partner/Other (the other side of the connection, a perspective to weigh), Relationship Dynamic (the current energy and connection between you both), Challenge (the pattern that needs attention or communication), and Outcome (one direction the connection could take). Perfect for dating apps, relationship counseling platforms, matchmaking services, wellness apps, and romantic guidance tools. Provides deep insight into new relationships, existing partnerships, potential connections, breakup recovery, or self-love journeys. Ideal for understanding compatibility, resolving conflicts, strengthening bonds, or deciding whether to pursue or continue a relationship. Each position reads its drawn card in place, upright or reversed, and the summary reads the five cards together. Use for individual readings or couples readings to gain perspective on romantic situations from singleness to marriage.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -57429,7 +57429,7 @@ type ClientInterface interface {
 
 	// CastLoveSpread Love spread, 5 cards - Relationship tarot reading API
 	//
-	// Perform a specialized 5-card relationship tarot spread analyzing romantic connections, emotional dynamics, and partnership potential. This love-focused reading examines five crucial relationship aspects: You (your current emotional state, needs, and what you bring to the relationship), Partner/Other (their emotional perspective, desires, and energy), Relationship Dynamic (the current energy and connection between you both), Challenge (obstacles needing attention, healing, or communication), and Outcome (where this romantic connection is naturally heading). Perfect for dating apps, relationship counseling platforms, matchmaking services, wellness apps, and romantic guidance tools. Provides deep insight into new relationships, existing partnerships, potential connections, breakup recovery, or self-love journeys. Ideal for understanding compatibility, resolving conflicts, strengthening bonds, or deciding whether to pursue or continue a relationship. Each position reveals emotional truths combining traditional tarot relationship wisdom with modern relationship psychology. Use for individual readings or couples readings to gain perspective on romantic situations from singleness to marriage.
+	// Perform a specialized 5-card relationship tarot spread analyzing romantic connections, emotional dynamics, and partnership potential. This love-focused reading examines five crucial relationship aspects: You (your current emotional state, needs, and what you bring to the relationship), Partner/Other (the other side of the connection, a perspective to weigh), Relationship Dynamic (the current energy and connection between you both), Challenge (the pattern that needs attention or communication), and Outcome (one direction the connection could take). Perfect for dating apps, relationship counseling platforms, matchmaking services, wellness apps, and romantic guidance tools. Provides deep insight into new relationships, existing partnerships, potential connections, breakup recovery, or self-love journeys. Ideal for understanding compatibility, resolving conflicts, strengthening bonds, or deciding whether to pursue or continue a relationship. Each position reads its drawn card in place, upright or reversed, and the summary reads the five cards together. Use for individual readings or couples readings to gain perspective on romantic situations from singleness to marriage.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -57438,7 +57438,7 @@ type ClientInterface interface {
 
 	// CastThreeCardWithBody Three card spread, past present future - Tarot spread API
 	//
-	// Perform the classic three-card tarot spread revealing Past, Present, and Future. Past is what led to this situation, Present the current energy and circumstances, and Future the likely outcome if the current path continues. The most popular beginner-friendly spread, perfect for quick insights, daily guidance, or exploring specific questions. Each position includes a drawn card with reversal state, keywords, full meaning, and position-specific interpretation. Returns a summary connecting all three cards. Ideal for tarot reading apps, decision-making tools, and personal growth platforms. Optionally provide a seed for reproducible readings.
+	// Perform the classic three-card tarot spread revealing Past, Present, and Future. Past is what led to this situation, Present the current energy and circumstances, and Future the likely outcome if the current path continues. The most popular beginner-friendly spread, perfect for quick insights, daily guidance, or exploring specific questions. Each position reads its drawn card in place, by its orientation, beside the full card meaning and keywords, and the summary reads the three cards together as one story. Ideal for tarot reading apps, decision-making tools, and personal growth platforms. Optionally provide a seed for reproducible readings.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -57447,7 +57447,7 @@ type ClientInterface interface {
 
 	// CastThreeCard Three card spread, past present future - Tarot spread API
 	//
-	// Perform the classic three-card tarot spread revealing Past, Present, and Future. Past is what led to this situation, Present the current energy and circumstances, and Future the likely outcome if the current path continues. The most popular beginner-friendly spread, perfect for quick insights, daily guidance, or exploring specific questions. Each position includes a drawn card with reversal state, keywords, full meaning, and position-specific interpretation. Returns a summary connecting all three cards. Ideal for tarot reading apps, decision-making tools, and personal growth platforms. Optionally provide a seed for reproducible readings.
+	// Perform the classic three-card tarot spread revealing Past, Present, and Future. Past is what led to this situation, Present the current energy and circumstances, and Future the likely outcome if the current path continues. The most popular beginner-friendly spread, perfect for quick insights, daily guidance, or exploring specific questions. Each position reads its drawn card in place, by its orientation, beside the full card meaning and keywords, and the summary reads the three cards together as one story. Ideal for tarot reading apps, decision-making tools, and personal growth platforms. Optionally provide a seed for reproducible readings.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -60770,7 +60770,7 @@ func (c *Client) GetDailyZodiacReading(ctx context.Context, id GetDailyZodiacRea
 
 // ListCrystals List all crystals - Crystal healing database API
 //
-// Retrieve healing crystals and gemstones with pagination. Supports optional filtering by chakra, zodiac sign, element, color, or planet. Returns minimal summary fields per crystal. Use the detail endpoint for full healing properties. Perfect for building crystal explorer apps, healing stone guides, and personalized crystal recommendation engines.
+// Retrieve healing crystals and gemstones with pagination. Supports optional filtering by chakra, zodiac sign, element, color, or planet. Returns minimal summary fields per crystal. Use the detail endpoint for full meanings. Perfect for building crystal explorer apps, healing stone guides, and personalized crystal recommendation engines.
 //
 // Corresponds with GET /crystals (the `ListCrystals` operationId).
 func (c *Client) ListCrystals(ctx context.Context, params *ListCrystalsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -60787,7 +60787,7 @@ func (c *Client) ListCrystals(ctx context.Context, params *ListCrystalsParams, r
 
 // GetBirthstones Birthstones by month - Birthstone lookup API
 //
-// Get the traditional birthstone crystals for a given birth month. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Based on GIA-authoritative birthstone assignments. Perfect for birthday gift recommendations, personalized crystal suggestions, and birthstone jewelry applications.
+// Get the traditional birthstone crystals for a given birth month. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Based on GIA-authoritative birthstone assignments. Perfect for birthday gift recommendations, personalized crystal suggestions, and birthstone jewelry applications.
 //
 // Corresponds with GET /crystals/birthstone/{month} (the `GetBirthstones` operationId).
 func (c *Client) GetBirthstones(ctx context.Context, month int, params *GetBirthstonesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -60804,7 +60804,7 @@ func (c *Client) GetBirthstones(ctx context.Context, month int, params *GetBirth
 
 // GetCrystalsByChakra Crystals by chakra - Chakra healing stones API
 //
-// Get healing crystals and gemstones that resonate with a specific chakra energy center. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Supports all 7 primary chakras: Root, Sacral, Solar Plexus, Heart, Throat, Third Eye, and Crown. Essential for crystal grid building, chakra balancing, and energy healing applications.
+// Get healing crystals and gemstones that resonate with a specific chakra energy center. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Supports all 7 primary chakras: Root, Sacral, Solar Plexus, Heart, Throat, Third Eye, and Crown. Essential for crystal grid building, chakra balancing, and energy healing applications.
 //
 // Corresponds with GET /crystals/chakra/{chakra} (the `GetCrystalsByChakra` operationId).
 func (c *Client) GetCrystalsByChakra(ctx context.Context, chakra GetCrystalsByChakraParamsChakra, params *GetCrystalsByChakraParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -60838,7 +60838,7 @@ func (c *Client) ListCrystalColors(ctx context.Context, params *ListCrystalColor
 
 // GetDailyCrystalWithBody Daily crystal - Crystal of the day API
 //
-// Get the crystal of the day as a discovery teaser. Returns a deterministic crystal based on the current date (or a provided seed date), ensuring all users see the same crystal for any given day. Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical healing properties. Perfect for daily guidance features, push notifications, wellness app widgets, and crystal journal integrations.
+// Get the crystal of the day as a discovery teaser. Returns a deterministic crystal based on the current date (or a provided seed date), ensuring all users see the same crystal for any given day. Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical meanings. Perfect for daily guidance features, push notifications, wellness app widgets, and crystal journal integrations.
 //
 // Takes any type of body and a specified content type.
 //
@@ -60857,7 +60857,7 @@ func (c *Client) GetDailyCrystalWithBody(ctx context.Context, params *GetDailyCr
 
 // GetDailyCrystal Daily crystal - Crystal of the day API
 //
-// Get the crystal of the day as a discovery teaser. Returns a deterministic crystal based on the current date (or a provided seed date), ensuring all users see the same crystal for any given day. Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical healing properties. Perfect for daily guidance features, push notifications, wellness app widgets, and crystal journal integrations.
+// Get the crystal of the day as a discovery teaser. Returns a deterministic crystal based on the current date (or a provided seed date), ensuring all users see the same crystal for any given day. Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical meanings. Perfect for daily guidance features, push notifications, wellness app widgets, and crystal journal integrations.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -60876,7 +60876,7 @@ func (c *Client) GetDailyCrystal(ctx context.Context, params *GetDailyCrystalPar
 
 // GetCrystalsByElement Crystals by element - Elemental crystal lookup API
 //
-// Get healing crystals and gemstones associated with a specific natural element. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Supports five elements: Earth, Water, Fire, Air, and Storm. Essential for elemental crystal selection, nature-based healing, and element-themed crystal grid applications.
+// Get healing crystals and gemstones associated with a specific natural element. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Supports five elements: Earth, Water, Fire, Air, and Storm. Essential for elemental crystal selection, nature-based healing, and element-themed crystal grid applications.
 //
 // Corresponds with GET /crystals/element/{element} (the `GetCrystalsByElement` operationId).
 func (c *Client) GetCrystalsByElement(ctx context.Context, element GetCrystalsByElementParamsElement, params *GetCrystalsByElementParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -60893,7 +60893,7 @@ func (c *Client) GetCrystalsByElement(ctx context.Context, element GetCrystalsBy
 
 // GetCrystalPairings Crystal pairings - Crystal combination API
 //
-// Get crystals that pair well with a given crystal for enhanced healing combinations. Returns the source crystal along with its recommended companion stones and their properties. Essential for crystal grid building, healing combination recommendations, and crystal shop cross-sell features.
+// Get crystals that pair well with a given crystal as complementary combinations. Returns the source crystal along with its recommended companion stones and their properties. Essential for crystal grid building, combination recommendations, and crystal shop cross-sell features.
 //
 // Corresponds with GET /crystals/pairings/{id} (the `GetCrystalPairings` operationId).
 func (c *Client) GetCrystalPairings(ctx context.Context, id string, params *GetCrystalPairingsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -60927,7 +60927,7 @@ func (c *Client) ListCrystalPlanets(ctx context.Context, params *ListCrystalPlan
 
 // GetRandomCrystal Random crystal - Crystal discovery API
 //
-// Get a randomly selected healing crystal as a discovery teaser. Returns a different crystal on each request (non-deterministic). Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical healing properties. Perfect for crystal discovery features, surprise crystal picks, crystal roulette games, and exploration widgets. For a deterministic daily crystal that is the same for all users on a given date, use the /daily endpoint instead.
+// Get a randomly selected healing crystal as a discovery teaser. Returns a different crystal on each request (non-deterministic). Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical meanings. Perfect for crystal discovery features, surprise crystal picks, crystal roulette games, and exploration widgets. For a deterministic daily crystal that is the same for all users on a given date, use the /daily endpoint instead.
 //
 // Corresponds with GET /crystals/random (the `GetRandomCrystal` operationId).
 func (c *Client) GetRandomCrystal(ctx context.Context, params *GetRandomCrystalParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -60944,7 +60944,7 @@ func (c *Client) GetRandomCrystal(ctx context.Context, params *GetRandomCrystalP
 
 // SearchCrystals Search crystals - Crystal search API
 //
-// Search for healing crystals by keyword or name. Matches against crystal names, healing keywords, descriptions, and spiritual/emotional/physical meaning fields. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Useful for building crystal search bars, keyword-based recommendation features, and healing property lookups.
+// Search for healing crystals by keyword or name. Matches against crystal names, theme keywords, descriptions, and spiritual/emotional/physical meaning fields. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Useful for building crystal search bars, keyword-based recommendation features, and crystal meaning lookups.
 //
 // Corresponds with GET /crystals/search (the `SearchCrystals` operationId).
 func (c *Client) SearchCrystals(ctx context.Context, params *SearchCrystalsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -60961,7 +60961,7 @@ func (c *Client) SearchCrystals(ctx context.Context, params *SearchCrystalsParam
 
 // GetCrystalsByZodiac Crystals by zodiac sign - Zodiac birthstone API
 //
-// Get healing crystals and gemstones associated with a specific zodiac sign. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Supports all 12 zodiac signs from Aries through Pisces. Perfect for personalized crystal recommendations based on astrological birth chart data.
+// Get healing crystals and gemstones associated with a specific zodiac sign. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Supports all 12 zodiac signs from Aries through Pisces. Perfect for personalized crystal recommendations based on astrological birth chart data.
 //
 // Corresponds with GET /crystals/zodiac/{sign} (the `GetCrystalsByZodiac` operationId).
 func (c *Client) GetCrystalsByZodiac(ctx context.Context, sign GetCrystalsByZodiacParamsSign, params *GetCrystalsByZodiacParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -60976,9 +60976,9 @@ func (c *Client) GetCrystalsByZodiac(ctx context.Context, sign GetCrystalsByZodi
 	return c.Client.Do(req)
 }
 
-// GetCrystal Get crystal by id - Crystal healing properties API
+// GetCrystal Get crystal by id - Crystal meanings API
 //
-// Get complete healing properties and metaphysical data for a specific crystal or gemstone. Returns spiritual, emotional, and physical healing interpretations along with chakra associations, zodiac connections, elemental properties, and crystal pairing recommendations. Authoritative interpretations covering all major healing crystals.
+// Get complete meanings and metaphysical data for a specific crystal or gemstone. Returns spiritual, emotional, and physical interpretations along with chakra associations, zodiac connections, elemental properties, and crystal pairing recommendations. Authoritative interpretations covering all major healing crystals.
 //
 // Corresponds with GET /crystals/{id} (the `GetCrystal` operationId).
 func (c *Client) GetCrystal(ctx context.Context, id string, params *GetCrystalParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -64104,7 +64104,7 @@ func (c *Client) DrawCards(ctx context.Context, params *DrawCardsParams, body Dr
 
 // CastCareerSpreadWithBody Career spread, 7 cards - Career tarot reading API
 //
-// Perform a comprehensive 7-card career tarot spread using SWOT analysis framework (Strengths, Weaknesses, Opportunities, Threats) for professional guidance, business decisions, and vocational clarity. This career-focused reading examines seven strategic business aspects: Current Situation (your present professional position and workplace energy), Strengths (your professional assets, talents, and competitive advantages), Weaknesses (areas needing development, skill gaps, or limiting beliefs), Opportunities (potential growth paths, new ventures, or doors opening), Threats (obstacles, competition, or external challenges), Advice (actionable guidance for navigating your career path), and Outcome (where your professional journey is heading if you follow the guidance). Perfect for career coaching platforms, professional development apps, business consulting tools, job search websites, entrepreneurship platforms, and executive coaching services. Use for career transitions, job offers evaluation, promotion decisions, starting a business, workplace conflicts, finding your calling, or strategic career planning. Combines traditional tarot wisdom with modern SWOT business analysis for practical professional insight. Ideal for employees, entrepreneurs, freelancers, career changers, and anyone seeking vocational direction.
+// Perform a comprehensive 7-card career tarot spread using SWOT analysis framework (Strengths, Weaknesses, Opportunities, Threats) for professional guidance, business decisions, and vocational clarity. This career-focused reading examines seven strategic business aspects: Current Situation (your present professional position and workplace energy), Strengths (your professional assets, talents, and competitive advantages), Weaknesses (areas needing development, skill gaps, or limiting beliefs), Opportunities (potential growth paths, new ventures, or doors opening), Threats (obstacles, competition, or external challenges), Advice (actionable guidance for navigating your career path), and Outcome (one direction your work could take). Perfect for career coaching platforms, professional development apps, business consulting tools, job search websites, entrepreneurship platforms, and executive coaching services. Use for career transitions, job offers evaluation, promotion decisions, starting a business, workplace conflicts, finding your calling, or strategic career planning. Each position reads its drawn card through its SWOT role, upright or reversed, and the summary weighs strengths against weaknesses and the situation against the outcome. Ideal for employees, entrepreneurs, freelancers, career changers, and anyone seeking vocational direction.
 //
 // Takes any type of body and a specified content type.
 //
@@ -64123,7 +64123,7 @@ func (c *Client) CastCareerSpreadWithBody(ctx context.Context, params *CastCaree
 
 // CastCareerSpread Career spread, 7 cards - Career tarot reading API
 //
-// Perform a comprehensive 7-card career tarot spread using SWOT analysis framework (Strengths, Weaknesses, Opportunities, Threats) for professional guidance, business decisions, and vocational clarity. This career-focused reading examines seven strategic business aspects: Current Situation (your present professional position and workplace energy), Strengths (your professional assets, talents, and competitive advantages), Weaknesses (areas needing development, skill gaps, or limiting beliefs), Opportunities (potential growth paths, new ventures, or doors opening), Threats (obstacles, competition, or external challenges), Advice (actionable guidance for navigating your career path), and Outcome (where your professional journey is heading if you follow the guidance). Perfect for career coaching platforms, professional development apps, business consulting tools, job search websites, entrepreneurship platforms, and executive coaching services. Use for career transitions, job offers evaluation, promotion decisions, starting a business, workplace conflicts, finding your calling, or strategic career planning. Combines traditional tarot wisdom with modern SWOT business analysis for practical professional insight. Ideal for employees, entrepreneurs, freelancers, career changers, and anyone seeking vocational direction.
+// Perform a comprehensive 7-card career tarot spread using SWOT analysis framework (Strengths, Weaknesses, Opportunities, Threats) for professional guidance, business decisions, and vocational clarity. This career-focused reading examines seven strategic business aspects: Current Situation (your present professional position and workplace energy), Strengths (your professional assets, talents, and competitive advantages), Weaknesses (areas needing development, skill gaps, or limiting beliefs), Opportunities (potential growth paths, new ventures, or doors opening), Threats (obstacles, competition, or external challenges), Advice (actionable guidance for navigating your career path), and Outcome (one direction your work could take). Perfect for career coaching platforms, professional development apps, business consulting tools, job search websites, entrepreneurship platforms, and executive coaching services. Use for career transitions, job offers evaluation, promotion decisions, starting a business, workplace conflicts, finding your calling, or strategic career planning. Each position reads its drawn card through its SWOT role, upright or reversed, and the summary weighs strengths against weaknesses and the situation against the outcome. Ideal for employees, entrepreneurs, freelancers, career changers, and anyone seeking vocational direction.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -64142,7 +64142,7 @@ func (c *Client) CastCareerSpread(ctx context.Context, params *CastCareerSpreadP
 
 // CastCelticCrossWithBody Celtic Cross spread, 10 cards - Tarot spread API
 //
-// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what is approaching in weeks ahead), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
+// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what may be approaching), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where the pattern could culminate). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each position reads its drawn card in place, upright or reversed, and the summary reads the cross whole.
 //
 // Takes any type of body and a specified content type.
 //
@@ -64161,7 +64161,7 @@ func (c *Client) CastCelticCrossWithBody(ctx context.Context, params *CastCeltic
 
 // CastCelticCross Celtic Cross spread, 10 cards - Tarot spread API
 //
-// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what is approaching in weeks ahead), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
+// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what may be approaching), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where the pattern could culminate). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each position reads its drawn card in place, upright or reversed, and the summary reads the cross whole.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -64218,7 +64218,7 @@ func (c *Client) CastCustomSpread(ctx context.Context, params *CastCustomSpreadP
 
 // CastLoveSpreadWithBody Love spread, 5 cards - Relationship tarot reading API
 //
-// Perform a specialized 5-card relationship tarot spread analyzing romantic connections, emotional dynamics, and partnership potential. This love-focused reading examines five crucial relationship aspects: You (your current emotional state, needs, and what you bring to the relationship), Partner/Other (their emotional perspective, desires, and energy), Relationship Dynamic (the current energy and connection between you both), Challenge (obstacles needing attention, healing, or communication), and Outcome (where this romantic connection is naturally heading). Perfect for dating apps, relationship counseling platforms, matchmaking services, wellness apps, and romantic guidance tools. Provides deep insight into new relationships, existing partnerships, potential connections, breakup recovery, or self-love journeys. Ideal for understanding compatibility, resolving conflicts, strengthening bonds, or deciding whether to pursue or continue a relationship. Each position reveals emotional truths combining traditional tarot relationship wisdom with modern relationship psychology. Use for individual readings or couples readings to gain perspective on romantic situations from singleness to marriage.
+// Perform a specialized 5-card relationship tarot spread analyzing romantic connections, emotional dynamics, and partnership potential. This love-focused reading examines five crucial relationship aspects: You (your current emotional state, needs, and what you bring to the relationship), Partner/Other (the other side of the connection, a perspective to weigh), Relationship Dynamic (the current energy and connection between you both), Challenge (the pattern that needs attention or communication), and Outcome (one direction the connection could take). Perfect for dating apps, relationship counseling platforms, matchmaking services, wellness apps, and romantic guidance tools. Provides deep insight into new relationships, existing partnerships, potential connections, breakup recovery, or self-love journeys. Ideal for understanding compatibility, resolving conflicts, strengthening bonds, or deciding whether to pursue or continue a relationship. Each position reads its drawn card in place, upright or reversed, and the summary reads the five cards together. Use for individual readings or couples readings to gain perspective on romantic situations from singleness to marriage.
 //
 // Takes any type of body and a specified content type.
 //
@@ -64237,7 +64237,7 @@ func (c *Client) CastLoveSpreadWithBody(ctx context.Context, params *CastLoveSpr
 
 // CastLoveSpread Love spread, 5 cards - Relationship tarot reading API
 //
-// Perform a specialized 5-card relationship tarot spread analyzing romantic connections, emotional dynamics, and partnership potential. This love-focused reading examines five crucial relationship aspects: You (your current emotional state, needs, and what you bring to the relationship), Partner/Other (their emotional perspective, desires, and energy), Relationship Dynamic (the current energy and connection between you both), Challenge (obstacles needing attention, healing, or communication), and Outcome (where this romantic connection is naturally heading). Perfect for dating apps, relationship counseling platforms, matchmaking services, wellness apps, and romantic guidance tools. Provides deep insight into new relationships, existing partnerships, potential connections, breakup recovery, or self-love journeys. Ideal for understanding compatibility, resolving conflicts, strengthening bonds, or deciding whether to pursue or continue a relationship. Each position reveals emotional truths combining traditional tarot relationship wisdom with modern relationship psychology. Use for individual readings or couples readings to gain perspective on romantic situations from singleness to marriage.
+// Perform a specialized 5-card relationship tarot spread analyzing romantic connections, emotional dynamics, and partnership potential. This love-focused reading examines five crucial relationship aspects: You (your current emotional state, needs, and what you bring to the relationship), Partner/Other (the other side of the connection, a perspective to weigh), Relationship Dynamic (the current energy and connection between you both), Challenge (the pattern that needs attention or communication), and Outcome (one direction the connection could take). Perfect for dating apps, relationship counseling platforms, matchmaking services, wellness apps, and romantic guidance tools. Provides deep insight into new relationships, existing partnerships, potential connections, breakup recovery, or self-love journeys. Ideal for understanding compatibility, resolving conflicts, strengthening bonds, or deciding whether to pursue or continue a relationship. Each position reads its drawn card in place, upright or reversed, and the summary reads the five cards together. Use for individual readings or couples readings to gain perspective on romantic situations from singleness to marriage.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -64256,7 +64256,7 @@ func (c *Client) CastLoveSpread(ctx context.Context, params *CastLoveSpreadParam
 
 // CastThreeCardWithBody Three card spread, past present future - Tarot spread API
 //
-// Perform the classic three-card tarot spread revealing Past, Present, and Future. Past is what led to this situation, Present the current energy and circumstances, and Future the likely outcome if the current path continues. The most popular beginner-friendly spread, perfect for quick insights, daily guidance, or exploring specific questions. Each position includes a drawn card with reversal state, keywords, full meaning, and position-specific interpretation. Returns a summary connecting all three cards. Ideal for tarot reading apps, decision-making tools, and personal growth platforms. Optionally provide a seed for reproducible readings.
+// Perform the classic three-card tarot spread revealing Past, Present, and Future. Past is what led to this situation, Present the current energy and circumstances, and Future the likely outcome if the current path continues. The most popular beginner-friendly spread, perfect for quick insights, daily guidance, or exploring specific questions. Each position reads its drawn card in place, by its orientation, beside the full card meaning and keywords, and the summary reads the three cards together as one story. Ideal for tarot reading apps, decision-making tools, and personal growth platforms. Optionally provide a seed for reproducible readings.
 //
 // Takes any type of body and a specified content type.
 //
@@ -64275,7 +64275,7 @@ func (c *Client) CastThreeCardWithBody(ctx context.Context, params *CastThreeCar
 
 // CastThreeCard Three card spread, past present future - Tarot spread API
 //
-// Perform the classic three-card tarot spread revealing Past, Present, and Future. Past is what led to this situation, Present the current energy and circumstances, and Future the likely outcome if the current path continues. The most popular beginner-friendly spread, perfect for quick insights, daily guidance, or exploring specific questions. Each position includes a drawn card with reversal state, keywords, full meaning, and position-specific interpretation. Returns a summary connecting all three cards. Ideal for tarot reading apps, decision-making tools, and personal growth platforms. Optionally provide a seed for reproducible readings.
+// Perform the classic three-card tarot spread revealing Past, Present, and Future. Past is what led to this situation, Present the current energy and circumstances, and Future the likely outcome if the current path continues. The most popular beginner-friendly spread, perfect for quick insights, daily guidance, or exploring specific questions. Each position reads its drawn card in place, by its orientation, beside the full card meaning and keywords, and the summary reads the three cards together as one story. Ideal for tarot reading apps, decision-making tools, and personal growth platforms. Optionally provide a seed for reproducible readings.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -86037,7 +86037,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListCrystalsWithResponse List all crystals - Crystal healing database API
 	//
-	// Retrieve healing crystals and gemstones with pagination. Supports optional filtering by chakra, zodiac sign, element, color, or planet. Returns minimal summary fields per crystal. Use the detail endpoint for full healing properties. Perfect for building crystal explorer apps, healing stone guides, and personalized crystal recommendation engines.
+	// Retrieve healing crystals and gemstones with pagination. Supports optional filtering by chakra, zodiac sign, element, color, or planet. Returns minimal summary fields per crystal. Use the detail endpoint for full meanings. Perfect for building crystal explorer apps, healing stone guides, and personalized crystal recommendation engines.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -86046,7 +86046,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetBirthstonesWithResponse Birthstones by month - Birthstone lookup API
 	//
-	// Get the traditional birthstone crystals for a given birth month. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Based on GIA-authoritative birthstone assignments. Perfect for birthday gift recommendations, personalized crystal suggestions, and birthstone jewelry applications.
+	// Get the traditional birthstone crystals for a given birth month. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Based on GIA-authoritative birthstone assignments. Perfect for birthday gift recommendations, personalized crystal suggestions, and birthstone jewelry applications.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -86055,7 +86055,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCrystalsByChakraWithResponse Crystals by chakra - Chakra healing stones API
 	//
-	// Get healing crystals and gemstones that resonate with a specific chakra energy center. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Supports all 7 primary chakras: Root, Sacral, Solar Plexus, Heart, Throat, Third Eye, and Crown. Essential for crystal grid building, chakra balancing, and energy healing applications.
+	// Get healing crystals and gemstones that resonate with a specific chakra energy center. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Supports all 7 primary chakras: Root, Sacral, Solar Plexus, Heart, Throat, Third Eye, and Crown. Essential for crystal grid building, chakra balancing, and energy healing applications.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -86073,7 +86073,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDailyCrystalWithBodyWithResponse Daily crystal - Crystal of the day API
 	//
-	// Get the crystal of the day as a discovery teaser. Returns a deterministic crystal based on the current date (or a provided seed date), ensuring all users see the same crystal for any given day. Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical healing properties. Perfect for daily guidance features, push notifications, wellness app widgets, and crystal journal integrations.
+	// Get the crystal of the day as a discovery teaser. Returns a deterministic crystal based on the current date (or a provided seed date), ensuring all users see the same crystal for any given day. Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical meanings. Perfect for daily guidance features, push notifications, wellness app widgets, and crystal journal integrations.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -86082,7 +86082,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDailyCrystalWithResponse Daily crystal - Crystal of the day API
 	//
-	// Get the crystal of the day as a discovery teaser. Returns a deterministic crystal based on the current date (or a provided seed date), ensuring all users see the same crystal for any given day. Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical healing properties. Perfect for daily guidance features, push notifications, wellness app widgets, and crystal journal integrations.
+	// Get the crystal of the day as a discovery teaser. Returns a deterministic crystal based on the current date (or a provided seed date), ensuring all users see the same crystal for any given day. Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical meanings. Perfect for daily guidance features, push notifications, wellness app widgets, and crystal journal integrations.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -86091,7 +86091,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCrystalsByElementWithResponse Crystals by element - Elemental crystal lookup API
 	//
-	// Get healing crystals and gemstones associated with a specific natural element. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Supports five elements: Earth, Water, Fire, Air, and Storm. Essential for elemental crystal selection, nature-based healing, and element-themed crystal grid applications.
+	// Get healing crystals and gemstones associated with a specific natural element. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Supports five elements: Earth, Water, Fire, Air, and Storm. Essential for elemental crystal selection, nature-based healing, and element-themed crystal grid applications.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -86100,7 +86100,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCrystalPairingsWithResponse Crystal pairings - Crystal combination API
 	//
-	// Get crystals that pair well with a given crystal for enhanced healing combinations. Returns the source crystal along with its recommended companion stones and their properties. Essential for crystal grid building, healing combination recommendations, and crystal shop cross-sell features.
+	// Get crystals that pair well with a given crystal as complementary combinations. Returns the source crystal along with its recommended companion stones and their properties. Essential for crystal grid building, combination recommendations, and crystal shop cross-sell features.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -86118,7 +86118,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRandomCrystalWithResponse Random crystal - Crystal discovery API
 	//
-	// Get a randomly selected healing crystal as a discovery teaser. Returns a different crystal on each request (non-deterministic). Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical healing properties. Perfect for crystal discovery features, surprise crystal picks, crystal roulette games, and exploration widgets. For a deterministic daily crystal that is the same for all users on a given date, use the /daily endpoint instead.
+	// Get a randomly selected healing crystal as a discovery teaser. Returns a different crystal on each request (non-deterministic). Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical meanings. Perfect for crystal discovery features, surprise crystal picks, crystal roulette games, and exploration widgets. For a deterministic daily crystal that is the same for all users on a given date, use the /daily endpoint instead.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -86127,7 +86127,7 @@ type ClientWithResponsesInterface interface {
 
 	// SearchCrystalsWithResponse Search crystals - Crystal search API
 	//
-	// Search for healing crystals by keyword or name. Matches against crystal names, healing keywords, descriptions, and spiritual/emotional/physical meaning fields. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Useful for building crystal search bars, keyword-based recommendation features, and healing property lookups.
+	// Search for healing crystals by keyword or name. Matches against crystal names, theme keywords, descriptions, and spiritual/emotional/physical meaning fields. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Useful for building crystal search bars, keyword-based recommendation features, and crystal meaning lookups.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -86136,16 +86136,16 @@ type ClientWithResponsesInterface interface {
 
 	// GetCrystalsByZodiacWithResponse Crystals by zodiac sign - Zodiac birthstone API
 	//
-	// Get healing crystals and gemstones associated with a specific zodiac sign. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Supports all 12 zodiac signs from Aries through Pisces. Perfect for personalized crystal recommendations based on astrological birth chart data.
+	// Get healing crystals and gemstones associated with a specific zodiac sign. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Supports all 12 zodiac signs from Aries through Pisces. Perfect for personalized crystal recommendations based on astrological birth chart data.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /crystals/zodiac/{sign} (the `GetCrystalsByZodiac` operationId).
 	GetCrystalsByZodiacWithResponse(ctx context.Context, sign GetCrystalsByZodiacParamsSign, params *GetCrystalsByZodiacParams, reqEditors ...RequestEditorFn) (*GetCrystalsByZodiacResponse, error)
 
-	// GetCrystalWithResponse Get crystal by id - Crystal healing properties API
+	// GetCrystalWithResponse Get crystal by id - Crystal meanings API
 	//
-	// Get complete healing properties and metaphysical data for a specific crystal or gemstone. Returns spiritual, emotional, and physical healing interpretations along with chakra associations, zodiac connections, elemental properties, and crystal pairing recommendations. Authoritative interpretations covering all major healing crystals.
+	// Get complete meanings and metaphysical data for a specific crystal or gemstone. Returns spiritual, emotional, and physical interpretations along with chakra associations, zodiac connections, elemental properties, and crystal pairing recommendations. Authoritative interpretations covering all major healing crystals.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -87675,7 +87675,7 @@ type ClientWithResponsesInterface interface {
 
 	// CastCareerSpreadWithBodyWithResponse Career spread, 7 cards - Career tarot reading API
 	//
-	// Perform a comprehensive 7-card career tarot spread using SWOT analysis framework (Strengths, Weaknesses, Opportunities, Threats) for professional guidance, business decisions, and vocational clarity. This career-focused reading examines seven strategic business aspects: Current Situation (your present professional position and workplace energy), Strengths (your professional assets, talents, and competitive advantages), Weaknesses (areas needing development, skill gaps, or limiting beliefs), Opportunities (potential growth paths, new ventures, or doors opening), Threats (obstacles, competition, or external challenges), Advice (actionable guidance for navigating your career path), and Outcome (where your professional journey is heading if you follow the guidance). Perfect for career coaching platforms, professional development apps, business consulting tools, job search websites, entrepreneurship platforms, and executive coaching services. Use for career transitions, job offers evaluation, promotion decisions, starting a business, workplace conflicts, finding your calling, or strategic career planning. Combines traditional tarot wisdom with modern SWOT business analysis for practical professional insight. Ideal for employees, entrepreneurs, freelancers, career changers, and anyone seeking vocational direction.
+	// Perform a comprehensive 7-card career tarot spread using SWOT analysis framework (Strengths, Weaknesses, Opportunities, Threats) for professional guidance, business decisions, and vocational clarity. This career-focused reading examines seven strategic business aspects: Current Situation (your present professional position and workplace energy), Strengths (your professional assets, talents, and competitive advantages), Weaknesses (areas needing development, skill gaps, or limiting beliefs), Opportunities (potential growth paths, new ventures, or doors opening), Threats (obstacles, competition, or external challenges), Advice (actionable guidance for navigating your career path), and Outcome (one direction your work could take). Perfect for career coaching platforms, professional development apps, business consulting tools, job search websites, entrepreneurship platforms, and executive coaching services. Use for career transitions, job offers evaluation, promotion decisions, starting a business, workplace conflicts, finding your calling, or strategic career planning. Each position reads its drawn card through its SWOT role, upright or reversed, and the summary weighs strengths against weaknesses and the situation against the outcome. Ideal for employees, entrepreneurs, freelancers, career changers, and anyone seeking vocational direction.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -87684,7 +87684,7 @@ type ClientWithResponsesInterface interface {
 
 	// CastCareerSpreadWithResponse Career spread, 7 cards - Career tarot reading API
 	//
-	// Perform a comprehensive 7-card career tarot spread using SWOT analysis framework (Strengths, Weaknesses, Opportunities, Threats) for professional guidance, business decisions, and vocational clarity. This career-focused reading examines seven strategic business aspects: Current Situation (your present professional position and workplace energy), Strengths (your professional assets, talents, and competitive advantages), Weaknesses (areas needing development, skill gaps, or limiting beliefs), Opportunities (potential growth paths, new ventures, or doors opening), Threats (obstacles, competition, or external challenges), Advice (actionable guidance for navigating your career path), and Outcome (where your professional journey is heading if you follow the guidance). Perfect for career coaching platforms, professional development apps, business consulting tools, job search websites, entrepreneurship platforms, and executive coaching services. Use for career transitions, job offers evaluation, promotion decisions, starting a business, workplace conflicts, finding your calling, or strategic career planning. Combines traditional tarot wisdom with modern SWOT business analysis for practical professional insight. Ideal for employees, entrepreneurs, freelancers, career changers, and anyone seeking vocational direction.
+	// Perform a comprehensive 7-card career tarot spread using SWOT analysis framework (Strengths, Weaknesses, Opportunities, Threats) for professional guidance, business decisions, and vocational clarity. This career-focused reading examines seven strategic business aspects: Current Situation (your present professional position and workplace energy), Strengths (your professional assets, talents, and competitive advantages), Weaknesses (areas needing development, skill gaps, or limiting beliefs), Opportunities (potential growth paths, new ventures, or doors opening), Threats (obstacles, competition, or external challenges), Advice (actionable guidance for navigating your career path), and Outcome (one direction your work could take). Perfect for career coaching platforms, professional development apps, business consulting tools, job search websites, entrepreneurship platforms, and executive coaching services. Use for career transitions, job offers evaluation, promotion decisions, starting a business, workplace conflicts, finding your calling, or strategic career planning. Each position reads its drawn card through its SWOT role, upright or reversed, and the summary weighs strengths against weaknesses and the situation against the outcome. Ideal for employees, entrepreneurs, freelancers, career changers, and anyone seeking vocational direction.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -87693,7 +87693,7 @@ type ClientWithResponsesInterface interface {
 
 	// CastCelticCrossWithBodyWithResponse Celtic Cross spread, 10 cards - Tarot spread API
 	//
-	// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what is approaching in weeks ahead), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
+	// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what may be approaching), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where the pattern could culminate). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each position reads its drawn card in place, upright or reversed, and the summary reads the cross whole.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -87702,7 +87702,7 @@ type ClientWithResponsesInterface interface {
 
 	// CastCelticCrossWithResponse Celtic Cross spread, 10 cards - Tarot spread API
 	//
-	// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what is approaching in weeks ahead), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
+	// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what may be approaching), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where the pattern could culminate). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each position reads its drawn card in place, upright or reversed, and the summary reads the cross whole.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -87729,7 +87729,7 @@ type ClientWithResponsesInterface interface {
 
 	// CastLoveSpreadWithBodyWithResponse Love spread, 5 cards - Relationship tarot reading API
 	//
-	// Perform a specialized 5-card relationship tarot spread analyzing romantic connections, emotional dynamics, and partnership potential. This love-focused reading examines five crucial relationship aspects: You (your current emotional state, needs, and what you bring to the relationship), Partner/Other (their emotional perspective, desires, and energy), Relationship Dynamic (the current energy and connection between you both), Challenge (obstacles needing attention, healing, or communication), and Outcome (where this romantic connection is naturally heading). Perfect for dating apps, relationship counseling platforms, matchmaking services, wellness apps, and romantic guidance tools. Provides deep insight into new relationships, existing partnerships, potential connections, breakup recovery, or self-love journeys. Ideal for understanding compatibility, resolving conflicts, strengthening bonds, or deciding whether to pursue or continue a relationship. Each position reveals emotional truths combining traditional tarot relationship wisdom with modern relationship psychology. Use for individual readings or couples readings to gain perspective on romantic situations from singleness to marriage.
+	// Perform a specialized 5-card relationship tarot spread analyzing romantic connections, emotional dynamics, and partnership potential. This love-focused reading examines five crucial relationship aspects: You (your current emotional state, needs, and what you bring to the relationship), Partner/Other (the other side of the connection, a perspective to weigh), Relationship Dynamic (the current energy and connection between you both), Challenge (the pattern that needs attention or communication), and Outcome (one direction the connection could take). Perfect for dating apps, relationship counseling platforms, matchmaking services, wellness apps, and romantic guidance tools. Provides deep insight into new relationships, existing partnerships, potential connections, breakup recovery, or self-love journeys. Ideal for understanding compatibility, resolving conflicts, strengthening bonds, or deciding whether to pursue or continue a relationship. Each position reads its drawn card in place, upright or reversed, and the summary reads the five cards together. Use for individual readings or couples readings to gain perspective on romantic situations from singleness to marriage.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -87738,7 +87738,7 @@ type ClientWithResponsesInterface interface {
 
 	// CastLoveSpreadWithResponse Love spread, 5 cards - Relationship tarot reading API
 	//
-	// Perform a specialized 5-card relationship tarot spread analyzing romantic connections, emotional dynamics, and partnership potential. This love-focused reading examines five crucial relationship aspects: You (your current emotional state, needs, and what you bring to the relationship), Partner/Other (their emotional perspective, desires, and energy), Relationship Dynamic (the current energy and connection between you both), Challenge (obstacles needing attention, healing, or communication), and Outcome (where this romantic connection is naturally heading). Perfect for dating apps, relationship counseling platforms, matchmaking services, wellness apps, and romantic guidance tools. Provides deep insight into new relationships, existing partnerships, potential connections, breakup recovery, or self-love journeys. Ideal for understanding compatibility, resolving conflicts, strengthening bonds, or deciding whether to pursue or continue a relationship. Each position reveals emotional truths combining traditional tarot relationship wisdom with modern relationship psychology. Use for individual readings or couples readings to gain perspective on romantic situations from singleness to marriage.
+	// Perform a specialized 5-card relationship tarot spread analyzing romantic connections, emotional dynamics, and partnership potential. This love-focused reading examines five crucial relationship aspects: You (your current emotional state, needs, and what you bring to the relationship), Partner/Other (the other side of the connection, a perspective to weigh), Relationship Dynamic (the current energy and connection between you both), Challenge (the pattern that needs attention or communication), and Outcome (one direction the connection could take). Perfect for dating apps, relationship counseling platforms, matchmaking services, wellness apps, and romantic guidance tools. Provides deep insight into new relationships, existing partnerships, potential connections, breakup recovery, or self-love journeys. Ideal for understanding compatibility, resolving conflicts, strengthening bonds, or deciding whether to pursue or continue a relationship. Each position reads its drawn card in place, upright or reversed, and the summary reads the five cards together. Use for individual readings or couples readings to gain perspective on romantic situations from singleness to marriage.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -87747,7 +87747,7 @@ type ClientWithResponsesInterface interface {
 
 	// CastThreeCardWithBodyWithResponse Three card spread, past present future - Tarot spread API
 	//
-	// Perform the classic three-card tarot spread revealing Past, Present, and Future. Past is what led to this situation, Present the current energy and circumstances, and Future the likely outcome if the current path continues. The most popular beginner-friendly spread, perfect for quick insights, daily guidance, or exploring specific questions. Each position includes a drawn card with reversal state, keywords, full meaning, and position-specific interpretation. Returns a summary connecting all three cards. Ideal for tarot reading apps, decision-making tools, and personal growth platforms. Optionally provide a seed for reproducible readings.
+	// Perform the classic three-card tarot spread revealing Past, Present, and Future. Past is what led to this situation, Present the current energy and circumstances, and Future the likely outcome if the current path continues. The most popular beginner-friendly spread, perfect for quick insights, daily guidance, or exploring specific questions. Each position reads its drawn card in place, by its orientation, beside the full card meaning and keywords, and the summary reads the three cards together as one story. Ideal for tarot reading apps, decision-making tools, and personal growth platforms. Optionally provide a seed for reproducible readings.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -87756,7 +87756,7 @@ type ClientWithResponsesInterface interface {
 
 	// CastThreeCardWithResponse Three card spread, past present future - Tarot spread API
 	//
-	// Perform the classic three-card tarot spread revealing Past, Present, and Future. Past is what led to this situation, Present the current energy and circumstances, and Future the likely outcome if the current path continues. The most popular beginner-friendly spread, perfect for quick insights, daily guidance, or exploring specific questions. Each position includes a drawn card with reversal state, keywords, full meaning, and position-specific interpretation. Returns a summary connecting all three cards. Ideal for tarot reading apps, decision-making tools, and personal growth platforms. Optionally provide a seed for reproducible readings.
+	// Perform the classic three-card tarot spread revealing Past, Present, and Future. Past is what led to this situation, Present the current energy and circumstances, and Future the likely outcome if the current path continues. The most popular beginner-friendly spread, perfect for quick insights, daily guidance, or exploring specific questions. Each position reads its drawn card in place, by its orientation, beside the full card meaning and keywords, and the summary reads the three cards together as one story. Ideal for tarot reading apps, decision-making tools, and personal growth platforms. Optionally provide a seed for reproducible readings.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -96618,7 +96618,7 @@ type GenerateSolarReturnResponse struct {
 
 		// Interpretation Solar return interpretation with annual forecast themes. Solar returns are the primary technique in Western astrology for year-ahead predictions.
 		Interpretation struct {
-			// KeyThemes Key life areas and themes highlighted by this solar return chart. Focus on these for the birthday year.
+			// KeyThemes Life areas this solar return emphasizes, most important first: the house of the return Sun, the house of the return Moon, then houses holding two or more bodies (at most four).
 			KeyThemes []string `json:"keyThemes"`
 
 			// Purpose Explanation of how to use solar return charts for annual forecasting, identifying yearly themes, and timing predictions.
@@ -96805,7 +96805,7 @@ func (r GenerateSolarReturnResponse) GetJSON200() *struct {
 
 	// Interpretation Solar return interpretation with annual forecast themes. Solar returns are the primary technique in Western astrology for year-ahead predictions.
 	Interpretation struct {
-		// KeyThemes Key life areas and themes highlighted by this solar return chart. Focus on these for the birthday year.
+		// KeyThemes Life areas this solar return emphasizes, most important first: the house of the return Sun, the house of the return Moon, then houses holding two or more bodies (at most four).
 		KeyThemes []string `json:"keyThemes"`
 
 		// Purpose Explanation of how to use solar return charts for annual forecasting, identifying yearly themes, and timing predictions.
@@ -108866,7 +108866,7 @@ type GetBirthstonesResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		// Crystals Birthstone crystals for this month. Call /crystals/{id} for full healing properties.
+		// Crystals Birthstone crystals for this month. Call /crystals/{id} for full meanings.
 		Crystals []struct {
 			// Colors Primary colors of this crystal variety. Null when color data is unavailable.
 			Colors *[]string `json:"colors"`
@@ -108906,7 +108906,7 @@ type GetBirthstonesResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetBirthstonesResponse) GetJSON200() *struct {
-	// Crystals Birthstone crystals for this month. Call /crystals/{id} for full healing properties.
+	// Crystals Birthstone crystals for this month. Call /crystals/{id} for full meanings.
 	Crystals []struct {
 		// Colors Primary colors of this crystal variety. Null when color data is unavailable.
 		Colors *[]string `json:"colors"`
@@ -109005,7 +109005,7 @@ type GetCrystalsByChakraResponse struct {
 		// Chakra The chakra energy center that was queried.
 		Chakra string `json:"chakra"`
 
-		// Crystals Crystal summaries for this chakra. Call /crystals/{id} for full healing properties.
+		// Crystals Crystal summaries for this chakra. Call /crystals/{id} for full meanings.
 		Crystals []struct {
 			// Colors Primary colors of this crystal variety. Null when color data is unavailable.
 			Colors *[]string `json:"colors"`
@@ -109048,7 +109048,7 @@ func (r GetCrystalsByChakraResponse) GetJSON200() *struct {
 	// Chakra The chakra energy center that was queried.
 	Chakra string `json:"chakra"`
 
-	// Crystals Crystal summaries for this chakra. Call /crystals/{id} for full healing properties.
+	// Crystals Crystal summaries for this chakra. Call /crystals/{id} for full meanings.
 	Crystals []struct {
 		// Colors Primary colors of this crystal variety. Null when color data is unavailable.
 		Colors *[]string `json:"colors"`
@@ -109253,10 +109253,10 @@ type GetDailyCrystalResponse struct {
 		// Date The date used for crystal selection (UTC).
 		Date string `json:"date"`
 
-		// Description Overview of the crystal covering primary healing purpose and benefits.
+		// Description Overview of the crystal: what the stone is and its place in crystal lore.
 		Description string `json:"description"`
 
-		// ID URL-safe identifier. Call /crystals/{id} for full healing properties.
+		// ID URL-safe identifier. Call /crystals/{id} for full meanings.
 		ID string `json:"id"`
 
 		// ImageURL URL to crystal photograph. Use for daily crystal card display and visual features.
@@ -109296,10 +109296,10 @@ func (r GetDailyCrystalResponse) GetJSON200() *struct {
 	// Date The date used for crystal selection (UTC).
 	Date string `json:"date"`
 
-	// Description Overview of the crystal covering primary healing purpose and benefits.
+	// Description Overview of the crystal: what the stone is and its place in crystal lore.
 	Description string `json:"description"`
 
-	// ID URL-safe identifier. Call /crystals/{id} for full healing properties.
+	// ID URL-safe identifier. Call /crystals/{id} for full meanings.
 	ID string `json:"id"`
 
 	// ImageURL URL to crystal photograph. Use for daily crystal card display and visual features.
@@ -109386,7 +109386,7 @@ type GetCrystalsByElementResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		// Crystals Crystal summaries for this element. Call /crystals/{id} for full healing properties.
+		// Crystals Crystal summaries for this element. Call /crystals/{id} for full meanings.
 		Crystals []struct {
 			// Colors Primary colors of this crystal variety. Null when color data is unavailable.
 			Colors *[]string `json:"colors"`
@@ -109429,7 +109429,7 @@ type GetCrystalsByElementResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetCrystalsByElementResponse) GetJSON200() *struct {
-	// Crystals Crystal summaries for this element. Call /crystals/{id} for full healing properties.
+	// Crystals Crystal summaries for this element. Call /crystals/{id} for full meanings.
 	Crystals []struct {
 		// Colors Primary colors of this crystal variety. Null when color data is unavailable.
 		Colors *[]string `json:"colors"`
@@ -109551,7 +109551,7 @@ type GetCrystalPairingsResponse struct {
 			// ImageURL URL to paired crystal photograph.
 			ImageURL *string `json:"imageUrl"`
 
-			// Keywords Healing property keywords for the paired crystal. Null when keyword data is unavailable.
+			// Keywords Theme keywords for the paired crystal. Null when keyword data is unavailable.
 			Keywords *[]string `json:"keywords"`
 
 			// Name Paired crystal display name.
@@ -109599,7 +109599,7 @@ func (r GetCrystalPairingsResponse) GetJSON200() *struct {
 		// ImageURL URL to paired crystal photograph.
 		ImageURL *string `json:"imageUrl"`
 
-		// Keywords Healing property keywords for the paired crystal. Null when keyword data is unavailable.
+		// Keywords Theme keywords for the paired crystal. Null when keyword data is unavailable.
 		Keywords *[]string `json:"keywords"`
 
 		// Name Paired crystal display name.
@@ -109789,10 +109789,10 @@ type GetRandomCrystalResponse struct {
 		// Chakras Chakra energy centers this crystal resonates with.
 		Chakras []string `json:"chakras"`
 
-		// Description Overview of the crystal covering primary healing purpose and benefits.
+		// Description Overview of the crystal: what the stone is and its place in crystal lore.
 		Description string `json:"description"`
 
-		// ID URL-safe identifier. Call /crystals/{id} for full healing properties.
+		// ID URL-safe identifier. Call /crystals/{id} for full meanings.
 		ID string `json:"id"`
 
 		// ImageURL URL to crystal photograph for visual display.
@@ -109826,10 +109826,10 @@ func (r GetRandomCrystalResponse) GetJSON200() *struct {
 	// Chakras Chakra energy centers this crystal resonates with.
 	Chakras []string `json:"chakras"`
 
-	// Description Overview of the crystal covering primary healing purpose and benefits.
+	// Description Overview of the crystal: what the stone is and its place in crystal lore.
 	Description string `json:"description"`
 
-	// ID URL-safe identifier. Call /crystals/{id} for full healing properties.
+	// ID URL-safe identifier. Call /crystals/{id} for full meanings.
 	ID string `json:"id"`
 
 	// ImageURL URL to crystal photograph for visual display.
@@ -109913,7 +109913,7 @@ type SearchCrystalsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		// Crystals Matching crystal summaries. Call /crystals/{id} for full healing properties.
+		// Crystals Matching crystal summaries. Call /crystals/{id} for full meanings.
 		Crystals []struct {
 			// Colors Primary colors of this crystal variety. Null when color data is unavailable.
 			Colors *[]string `json:"colors"`
@@ -109956,7 +109956,7 @@ type SearchCrystalsResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r SearchCrystalsResponse) GetJSON200() *struct {
-	// Crystals Matching crystal summaries. Call /crystals/{id} for full healing properties.
+	// Crystals Matching crystal summaries. Call /crystals/{id} for full meanings.
 	Crystals []struct {
 		// Colors Primary colors of this crystal variety. Null when color data is unavailable.
 		Colors *[]string `json:"colors"`
@@ -110055,7 +110055,7 @@ type GetCrystalsByZodiacResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		// Crystals Crystal summaries for this zodiac sign. Call /crystals/{id} for full healing properties.
+		// Crystals Crystal summaries for this zodiac sign. Call /crystals/{id} for full meanings.
 		Crystals []struct {
 			// Colors Primary colors of this crystal variety. Null when color data is unavailable.
 			Colors *[]string `json:"colors"`
@@ -110098,7 +110098,7 @@ type GetCrystalsByZodiacResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetCrystalsByZodiacResponse) GetJSON200() *struct {
-	// Crystals Crystal summaries for this zodiac sign. Call /crystals/{id} for full healing properties.
+	// Crystals Crystal summaries for this zodiac sign. Call /crystals/{id} for full meanings.
 	Crystals []struct {
 		// Colors Primary colors of this crystal variety. Null when color data is unavailable.
 		Colors *[]string `json:"colors"`
@@ -110209,7 +110209,7 @@ type GetCrystalResponse struct {
 		// Colors Primary colors of this crystal variety. Null when color data is unavailable. Useful for color-based crystal selection and filtering.
 		Colors *[]string `json:"colors"`
 
-		// Description Overview of the crystal covering its primary healing purpose, spiritual significance, and key benefits.
+		// Description Overview of the crystal: what the stone is, where it comes from, and its place in crystal lore.
 		Description string `json:"description"`
 
 		// Elements Elemental associations (Earth, Water, Fire, Air, Storm) connecting the crystal to natural forces and energy types. Null when elemental data is unavailable.
@@ -110224,18 +110224,18 @@ type GetCrystalResponse struct {
 		// ImageURL URL to a high-quality crystal photograph. Use for visual crystal guides, product listings, and crystal identification features.
 		ImageURL *string `json:"imageUrl"`
 
-		// Keywords Keywords capturing the core healing properties and spiritual themes of this crystal. The count varies by stone, from a single keyword up to twenty. Null when keyword data is unavailable.
+		// Keywords Keywords capturing the core themes of this crystal in crystal lore. The count varies by stone, from a single keyword up to twenty. Null when keyword data is unavailable.
 		Keywords *[]string `json:"keywords"`
 
-		// Meaning Detailed healing interpretations across three areas: spiritual and metaphysical, emotional and psychological, and physical body associations.
+		// Meaning Interpretations across three areas: spiritual and metaphysical, emotional and psychological, and the stone in physical practice and care.
 		Meaning struct {
-			// Emotional Emotional healing properties including stress relief, relationship support, and emotional balance benefits.
+			// Emotional Emotional and psychological qualities crystal tradition associates with this stone.
 			Emotional string `json:"emotional"`
 
-			// Physical Physical healing associations traditionally attributed to this crystal in crystal healing practice. Null when physical healing data is unavailable.
+			// Physical The stone in practice: how it is traditionally worn, carried, placed and cared for, with any handling or water safety note. Null when unavailable.
 			Physical *string `json:"physical"`
 
-			// Spiritual Spiritual and metaphysical healing properties including energy work, meditation benefits, and higher consciousness connections. Null when spiritual interpretation is unavailable.
+			// Spiritual Spiritual and metaphysical associations from crystal lore: chakra placement, meditation and contemplative practice. Null when spiritual interpretation is unavailable.
 			Spiritual *string `json:"spiritual"`
 		} `json:"meaning"`
 
@@ -110245,7 +110245,7 @@ type GetCrystalResponse struct {
 		// NumericalVibration Numerological vibration number linking this crystal to numerology meanings. Connects crystal healing with numerology practice.
 		NumericalVibration float32 `json:"numericalVibration"`
 
-		// PairsWith Crystal identifiers that pair well with this stone for enhanced healing combinations. Use for crystal grid and pairing recommendations.
+		// PairsWith Crystal identifiers that pair well with this stone as complementary combinations. Use for crystal grid and pairing recommendations.
 		PairsWith []string `json:"pairsWith"`
 
 		// Planet Ruling planet or celestial body associated with this crystal in astrological tradition. Null when planetary association is unavailable.
@@ -110284,7 +110284,7 @@ func (r GetCrystalResponse) GetJSON200() *struct {
 	// Colors Primary colors of this crystal variety. Null when color data is unavailable. Useful for color-based crystal selection and filtering.
 	Colors *[]string `json:"colors"`
 
-	// Description Overview of the crystal covering its primary healing purpose, spiritual significance, and key benefits.
+	// Description Overview of the crystal: what the stone is, where it comes from, and its place in crystal lore.
 	Description string `json:"description"`
 
 	// Elements Elemental associations (Earth, Water, Fire, Air, Storm) connecting the crystal to natural forces and energy types. Null when elemental data is unavailable.
@@ -110299,18 +110299,18 @@ func (r GetCrystalResponse) GetJSON200() *struct {
 	// ImageURL URL to a high-quality crystal photograph. Use for visual crystal guides, product listings, and crystal identification features.
 	ImageURL *string `json:"imageUrl"`
 
-	// Keywords Keywords capturing the core healing properties and spiritual themes of this crystal. The count varies by stone, from a single keyword up to twenty. Null when keyword data is unavailable.
+	// Keywords Keywords capturing the core themes of this crystal in crystal lore. The count varies by stone, from a single keyword up to twenty. Null when keyword data is unavailable.
 	Keywords *[]string `json:"keywords"`
 
-	// Meaning Detailed healing interpretations across three areas: spiritual and metaphysical, emotional and psychological, and physical body associations.
+	// Meaning Interpretations across three areas: spiritual and metaphysical, emotional and psychological, and the stone in physical practice and care.
 	Meaning struct {
-		// Emotional Emotional healing properties including stress relief, relationship support, and emotional balance benefits.
+		// Emotional Emotional and psychological qualities crystal tradition associates with this stone.
 		Emotional string `json:"emotional"`
 
-		// Physical Physical healing associations traditionally attributed to this crystal in crystal healing practice. Null when physical healing data is unavailable.
+		// Physical The stone in practice: how it is traditionally worn, carried, placed and cared for, with any handling or water safety note. Null when unavailable.
 		Physical *string `json:"physical"`
 
-		// Spiritual Spiritual and metaphysical healing properties including energy work, meditation benefits, and higher consciousness connections. Null when spiritual interpretation is unavailable.
+		// Spiritual Spiritual and metaphysical associations from crystal lore: chakra placement, meditation and contemplative practice. Null when spiritual interpretation is unavailable.
 		Spiritual *string `json:"spiritual"`
 	} `json:"meaning"`
 
@@ -110320,7 +110320,7 @@ func (r GetCrystalResponse) GetJSON200() *struct {
 	// NumericalVibration Numerological vibration number linking this crystal to numerology meanings. Connects crystal healing with numerology practice.
 	NumericalVibration float32 `json:"numericalVibration"`
 
-	// PairsWith Crystal identifiers that pair well with this stone for enhanced healing combinations. Use for crystal grid and pairing recommendations.
+	// PairsWith Crystal identifiers that pair well with this stone as complementary combinations. Use for crystal grid and pairing recommendations.
 	PairsWith []string `json:"pairsWith"`
 
 	// Planet Ruling planet or celestial body associated with this crystal in astrological tradition. Null when planetary association is unavailable.
@@ -133173,7 +133173,7 @@ type CastCareerSpreadResponse struct {
 		Positions []struct {
 			Card DrawnCard `json:"card"`
 
-			// Interpretation Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+			// Interpretation The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
 			Interpretation string `json:"interpretation"`
 
 			// Name Position name describing what this card reveals (e.g. Past, Present, Future, Challenge).
@@ -133192,7 +133192,7 @@ type CastCareerSpreadResponse struct {
 		// Spread Name of the tarot spread used (e.g. Three-Card, Celtic Cross, Career, Love).
 		Spread string `json:"spread"`
 
-		// Summary Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.
+		// Summary The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.
 		Summary *string `json:"summary,omitempty"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
@@ -133215,7 +133215,7 @@ func (r CastCareerSpreadResponse) GetJSON200() *struct {
 	Positions []struct {
 		Card DrawnCard `json:"card"`
 
-		// Interpretation Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+		// Interpretation The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
 		Interpretation string `json:"interpretation"`
 
 		// Name Position name describing what this card reveals (e.g. Past, Present, Future, Challenge).
@@ -133234,7 +133234,7 @@ func (r CastCareerSpreadResponse) GetJSON200() *struct {
 	// Spread Name of the tarot spread used (e.g. Three-Card, Celtic Cross, Career, Love).
 	Spread string `json:"spread"`
 
-	// Summary Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.
+	// Summary The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.
 	Summary *string `json:"summary,omitempty"`
 } {
 	return r.JSON200
@@ -133313,7 +133313,7 @@ type CastCelticCrossResponse struct {
 		Positions []struct {
 			Card DrawnCard `json:"card"`
 
-			// Interpretation Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+			// Interpretation The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
 			Interpretation string `json:"interpretation"`
 
 			// Name Position name describing what this card reveals (e.g. Past, Present, Future, Challenge).
@@ -133332,7 +133332,7 @@ type CastCelticCrossResponse struct {
 		// Spread Name of the tarot spread used (e.g. Three-Card, Celtic Cross, Career, Love).
 		Spread string `json:"spread"`
 
-		// Summary Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.
+		// Summary The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.
 		Summary *string `json:"summary,omitempty"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
@@ -133355,7 +133355,7 @@ func (r CastCelticCrossResponse) GetJSON200() *struct {
 	Positions []struct {
 		Card DrawnCard `json:"card"`
 
-		// Interpretation Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+		// Interpretation The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
 		Interpretation string `json:"interpretation"`
 
 		// Name Position name describing what this card reveals (e.g. Past, Present, Future, Challenge).
@@ -133374,7 +133374,7 @@ func (r CastCelticCrossResponse) GetJSON200() *struct {
 	// Spread Name of the tarot spread used (e.g. Three-Card, Celtic Cross, Career, Love).
 	Spread string `json:"spread"`
 
-	// Summary Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.
+	// Summary The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.
 	Summary *string `json:"summary,omitempty"`
 } {
 	return r.JSON200
@@ -133453,7 +133453,7 @@ type CastCustomSpreadResponse struct {
 		Positions []struct {
 			Card DrawnCard `json:"card"`
 
-			// Interpretation Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+			// Interpretation The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
 			Interpretation string `json:"interpretation"`
 
 			// Name Position name describing what this card reveals (e.g. Past, Present, Future, Challenge).
@@ -133492,7 +133492,7 @@ func (r CastCustomSpreadResponse) GetJSON200() *struct {
 	Positions []struct {
 		Card DrawnCard `json:"card"`
 
-		// Interpretation Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+		// Interpretation The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
 		Interpretation string `json:"interpretation"`
 
 		// Name Position name describing what this card reveals (e.g. Past, Present, Future, Challenge).
@@ -133587,7 +133587,7 @@ type CastLoveSpreadResponse struct {
 		Positions []struct {
 			Card DrawnCard `json:"card"`
 
-			// Interpretation Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+			// Interpretation The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
 			Interpretation string `json:"interpretation"`
 
 			// Name Position name describing what this card reveals (e.g. Past, Present, Future, Challenge).
@@ -133606,7 +133606,7 @@ type CastLoveSpreadResponse struct {
 		// Spread Name of the tarot spread used (e.g. Three-Card, Celtic Cross, Career, Love).
 		Spread string `json:"spread"`
 
-		// Summary Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.
+		// Summary The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.
 		Summary *string `json:"summary,omitempty"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
@@ -133629,7 +133629,7 @@ func (r CastLoveSpreadResponse) GetJSON200() *struct {
 	Positions []struct {
 		Card DrawnCard `json:"card"`
 
-		// Interpretation Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+		// Interpretation The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
 		Interpretation string `json:"interpretation"`
 
 		// Name Position name describing what this card reveals (e.g. Past, Present, Future, Challenge).
@@ -133648,7 +133648,7 @@ func (r CastLoveSpreadResponse) GetJSON200() *struct {
 	// Spread Name of the tarot spread used (e.g. Three-Card, Celtic Cross, Career, Love).
 	Spread string `json:"spread"`
 
-	// Summary Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.
+	// Summary The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.
 	Summary *string `json:"summary,omitempty"`
 } {
 	return r.JSON200
@@ -133727,7 +133727,7 @@ type CastThreeCardResponse struct {
 		Positions []struct {
 			Card DrawnCard `json:"card"`
 
-			// Interpretation Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+			// Interpretation The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
 			Interpretation string `json:"interpretation"`
 
 			// Name Position name describing what this card reveals (e.g. Past, Present, Future, Challenge).
@@ -133746,7 +133746,7 @@ type CastThreeCardResponse struct {
 		// Spread Name of the tarot spread used (e.g. Three-Card, Celtic Cross, Career, Love).
 		Spread string `json:"spread"`
 
-		// Summary Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.
+		// Summary The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.
 		Summary *string `json:"summary,omitempty"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
@@ -133769,7 +133769,7 @@ func (r CastThreeCardResponse) GetJSON200() *struct {
 	Positions []struct {
 		Card DrawnCard `json:"card"`
 
-		// Interpretation Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+		// Interpretation The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
 		Interpretation string `json:"interpretation"`
 
 		// Name Position name describing what this card reveals (e.g. Past, Present, Future, Challenge).
@@ -133788,7 +133788,7 @@ func (r CastThreeCardResponse) GetJSON200() *struct {
 	// Spread Name of the tarot spread used (e.g. Three-Card, Celtic Cross, Career, Love).
 	Spread string `json:"spread"`
 
-	// Summary Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.
+	// Summary The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.
 	Summary *string `json:"summary,omitempty"`
 } {
 	return r.JSON200
@@ -149795,7 +149795,7 @@ func (c *ClientWithResponses) GetDailyZodiacReadingWithResponse(ctx context.Cont
 
 // ListCrystalsWithResponse List all crystals - Crystal healing database API
 //
-// Retrieve healing crystals and gemstones with pagination. Supports optional filtering by chakra, zodiac sign, element, color, or planet. Returns minimal summary fields per crystal. Use the detail endpoint for full healing properties. Perfect for building crystal explorer apps, healing stone guides, and personalized crystal recommendation engines.
+// Retrieve healing crystals and gemstones with pagination. Supports optional filtering by chakra, zodiac sign, element, color, or planet. Returns minimal summary fields per crystal. Use the detail endpoint for full meanings. Perfect for building crystal explorer apps, healing stone guides, and personalized crystal recommendation engines.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -149810,7 +149810,7 @@ func (c *ClientWithResponses) ListCrystalsWithResponse(ctx context.Context, para
 
 // GetBirthstonesWithResponse Birthstones by month - Birthstone lookup API
 //
-// Get the traditional birthstone crystals for a given birth month. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Based on GIA-authoritative birthstone assignments. Perfect for birthday gift recommendations, personalized crystal suggestions, and birthstone jewelry applications.
+// Get the traditional birthstone crystals for a given birth month. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Based on GIA-authoritative birthstone assignments. Perfect for birthday gift recommendations, personalized crystal suggestions, and birthstone jewelry applications.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -149825,7 +149825,7 @@ func (c *ClientWithResponses) GetBirthstonesWithResponse(ctx context.Context, mo
 
 // GetCrystalsByChakraWithResponse Crystals by chakra - Chakra healing stones API
 //
-// Get healing crystals and gemstones that resonate with a specific chakra energy center. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Supports all 7 primary chakras: Root, Sacral, Solar Plexus, Heart, Throat, Third Eye, and Crown. Essential for crystal grid building, chakra balancing, and energy healing applications.
+// Get healing crystals and gemstones that resonate with a specific chakra energy center. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Supports all 7 primary chakras: Root, Sacral, Solar Plexus, Heart, Throat, Third Eye, and Crown. Essential for crystal grid building, chakra balancing, and energy healing applications.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -149855,7 +149855,7 @@ func (c *ClientWithResponses) ListCrystalColorsWithResponse(ctx context.Context,
 
 // GetDailyCrystalWithBodyWithResponse Daily crystal - Crystal of the day API
 //
-// Get the crystal of the day as a discovery teaser. Returns a deterministic crystal based on the current date (or a provided seed date), ensuring all users see the same crystal for any given day. Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical healing properties. Perfect for daily guidance features, push notifications, wellness app widgets, and crystal journal integrations.
+// Get the crystal of the day as a discovery teaser. Returns a deterministic crystal based on the current date (or a provided seed date), ensuring all users see the same crystal for any given day. Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical meanings. Perfect for daily guidance features, push notifications, wellness app widgets, and crystal journal integrations.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -149870,7 +149870,7 @@ func (c *ClientWithResponses) GetDailyCrystalWithBodyWithResponse(ctx context.Co
 
 // GetDailyCrystalWithResponse Daily crystal - Crystal of the day API
 //
-// Get the crystal of the day as a discovery teaser. Returns a deterministic crystal based on the current date (or a provided seed date), ensuring all users see the same crystal for any given day. Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical healing properties. Perfect for daily guidance features, push notifications, wellness app widgets, and crystal journal integrations.
+// Get the crystal of the day as a discovery teaser. Returns a deterministic crystal based on the current date (or a provided seed date), ensuring all users see the same crystal for any given day. Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical meanings. Perfect for daily guidance features, push notifications, wellness app widgets, and crystal journal integrations.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -149885,7 +149885,7 @@ func (c *ClientWithResponses) GetDailyCrystalWithResponse(ctx context.Context, p
 
 // GetCrystalsByElementWithResponse Crystals by element - Elemental crystal lookup API
 //
-// Get healing crystals and gemstones associated with a specific natural element. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Supports five elements: Earth, Water, Fire, Air, and Storm. Essential for elemental crystal selection, nature-based healing, and element-themed crystal grid applications.
+// Get healing crystals and gemstones associated with a specific natural element. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Supports five elements: Earth, Water, Fire, Air, and Storm. Essential for elemental crystal selection, nature-based healing, and element-themed crystal grid applications.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -149900,7 +149900,7 @@ func (c *ClientWithResponses) GetCrystalsByElementWithResponse(ctx context.Conte
 
 // GetCrystalPairingsWithResponse Crystal pairings - Crystal combination API
 //
-// Get crystals that pair well with a given crystal for enhanced healing combinations. Returns the source crystal along with its recommended companion stones and their properties. Essential for crystal grid building, healing combination recommendations, and crystal shop cross-sell features.
+// Get crystals that pair well with a given crystal as complementary combinations. Returns the source crystal along with its recommended companion stones and their properties. Essential for crystal grid building, combination recommendations, and crystal shop cross-sell features.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -149930,7 +149930,7 @@ func (c *ClientWithResponses) ListCrystalPlanetsWithResponse(ctx context.Context
 
 // GetRandomCrystalWithResponse Random crystal - Crystal discovery API
 //
-// Get a randomly selected healing crystal as a discovery teaser. Returns a different crystal on each request (non-deterministic). Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical healing properties. Perfect for crystal discovery features, surprise crystal picks, crystal roulette games, and exploration widgets. For a deterministic daily crystal that is the same for all users on a given date, use the /daily endpoint instead.
+// Get a randomly selected healing crystal as a discovery teaser. Returns a different crystal on each request (non-deterministic). Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical meanings. Perfect for crystal discovery features, surprise crystal picks, crystal roulette games, and exploration widgets. For a deterministic daily crystal that is the same for all users on a given date, use the /daily endpoint instead.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -149945,7 +149945,7 @@ func (c *ClientWithResponses) GetRandomCrystalWithResponse(ctx context.Context, 
 
 // SearchCrystalsWithResponse Search crystals - Crystal search API
 //
-// Search for healing crystals by keyword or name. Matches against crystal names, healing keywords, descriptions, and spiritual/emotional/physical meaning fields. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Useful for building crystal search bars, keyword-based recommendation features, and healing property lookups.
+// Search for healing crystals by keyword or name. Matches against crystal names, theme keywords, descriptions, and spiritual/emotional/physical meaning fields. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Useful for building crystal search bars, keyword-based recommendation features, and crystal meaning lookups.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -149960,7 +149960,7 @@ func (c *ClientWithResponses) SearchCrystalsWithResponse(ctx context.Context, pa
 
 // GetCrystalsByZodiacWithResponse Crystals by zodiac sign - Zodiac birthstone API
 //
-// Get healing crystals and gemstones associated with a specific zodiac sign. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Supports all 12 zodiac signs from Aries through Pisces. Perfect for personalized crystal recommendations based on astrological birth chart data.
+// Get healing crystals and gemstones associated with a specific zodiac sign. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Supports all 12 zodiac signs from Aries through Pisces. Perfect for personalized crystal recommendations based on astrological birth chart data.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -149973,9 +149973,9 @@ func (c *ClientWithResponses) GetCrystalsByZodiacWithResponse(ctx context.Contex
 	return ParseGetCrystalsByZodiacResponse(rsp)
 }
 
-// GetCrystalWithResponse Get crystal by id - Crystal healing properties API
+// GetCrystalWithResponse Get crystal by id - Crystal meanings API
 //
-// Get complete healing properties and metaphysical data for a specific crystal or gemstone. Returns spiritual, emotional, and physical healing interpretations along with chakra associations, zodiac connections, elemental properties, and crystal pairing recommendations. Authoritative interpretations covering all major healing crystals.
+// Get complete meanings and metaphysical data for a specific crystal or gemstone. Returns spiritual, emotional, and physical interpretations along with chakra associations, zodiac connections, elemental properties, and crystal pairing recommendations. Authoritative interpretations covering all major healing crystals.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -152525,7 +152525,7 @@ func (c *ClientWithResponses) DrawCardsWithResponse(ctx context.Context, params 
 
 // CastCareerSpreadWithBodyWithResponse Career spread, 7 cards - Career tarot reading API
 //
-// Perform a comprehensive 7-card career tarot spread using SWOT analysis framework (Strengths, Weaknesses, Opportunities, Threats) for professional guidance, business decisions, and vocational clarity. This career-focused reading examines seven strategic business aspects: Current Situation (your present professional position and workplace energy), Strengths (your professional assets, talents, and competitive advantages), Weaknesses (areas needing development, skill gaps, or limiting beliefs), Opportunities (potential growth paths, new ventures, or doors opening), Threats (obstacles, competition, or external challenges), Advice (actionable guidance for navigating your career path), and Outcome (where your professional journey is heading if you follow the guidance). Perfect for career coaching platforms, professional development apps, business consulting tools, job search websites, entrepreneurship platforms, and executive coaching services. Use for career transitions, job offers evaluation, promotion decisions, starting a business, workplace conflicts, finding your calling, or strategic career planning. Combines traditional tarot wisdom with modern SWOT business analysis for practical professional insight. Ideal for employees, entrepreneurs, freelancers, career changers, and anyone seeking vocational direction.
+// Perform a comprehensive 7-card career tarot spread using SWOT analysis framework (Strengths, Weaknesses, Opportunities, Threats) for professional guidance, business decisions, and vocational clarity. This career-focused reading examines seven strategic business aspects: Current Situation (your present professional position and workplace energy), Strengths (your professional assets, talents, and competitive advantages), Weaknesses (areas needing development, skill gaps, or limiting beliefs), Opportunities (potential growth paths, new ventures, or doors opening), Threats (obstacles, competition, or external challenges), Advice (actionable guidance for navigating your career path), and Outcome (one direction your work could take). Perfect for career coaching platforms, professional development apps, business consulting tools, job search websites, entrepreneurship platforms, and executive coaching services. Use for career transitions, job offers evaluation, promotion decisions, starting a business, workplace conflicts, finding your calling, or strategic career planning. Each position reads its drawn card through its SWOT role, upright or reversed, and the summary weighs strengths against weaknesses and the situation against the outcome. Ideal for employees, entrepreneurs, freelancers, career changers, and anyone seeking vocational direction.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -152540,7 +152540,7 @@ func (c *ClientWithResponses) CastCareerSpreadWithBodyWithResponse(ctx context.C
 
 // CastCareerSpreadWithResponse Career spread, 7 cards - Career tarot reading API
 //
-// Perform a comprehensive 7-card career tarot spread using SWOT analysis framework (Strengths, Weaknesses, Opportunities, Threats) for professional guidance, business decisions, and vocational clarity. This career-focused reading examines seven strategic business aspects: Current Situation (your present professional position and workplace energy), Strengths (your professional assets, talents, and competitive advantages), Weaknesses (areas needing development, skill gaps, or limiting beliefs), Opportunities (potential growth paths, new ventures, or doors opening), Threats (obstacles, competition, or external challenges), Advice (actionable guidance for navigating your career path), and Outcome (where your professional journey is heading if you follow the guidance). Perfect for career coaching platforms, professional development apps, business consulting tools, job search websites, entrepreneurship platforms, and executive coaching services. Use for career transitions, job offers evaluation, promotion decisions, starting a business, workplace conflicts, finding your calling, or strategic career planning. Combines traditional tarot wisdom with modern SWOT business analysis for practical professional insight. Ideal for employees, entrepreneurs, freelancers, career changers, and anyone seeking vocational direction.
+// Perform a comprehensive 7-card career tarot spread using SWOT analysis framework (Strengths, Weaknesses, Opportunities, Threats) for professional guidance, business decisions, and vocational clarity. This career-focused reading examines seven strategic business aspects: Current Situation (your present professional position and workplace energy), Strengths (your professional assets, talents, and competitive advantages), Weaknesses (areas needing development, skill gaps, or limiting beliefs), Opportunities (potential growth paths, new ventures, or doors opening), Threats (obstacles, competition, or external challenges), Advice (actionable guidance for navigating your career path), and Outcome (one direction your work could take). Perfect for career coaching platforms, professional development apps, business consulting tools, job search websites, entrepreneurship platforms, and executive coaching services. Use for career transitions, job offers evaluation, promotion decisions, starting a business, workplace conflicts, finding your calling, or strategic career planning. Each position reads its drawn card through its SWOT role, upright or reversed, and the summary weighs strengths against weaknesses and the situation against the outcome. Ideal for employees, entrepreneurs, freelancers, career changers, and anyone seeking vocational direction.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -152555,7 +152555,7 @@ func (c *ClientWithResponses) CastCareerSpreadWithResponse(ctx context.Context, 
 
 // CastCelticCrossWithBodyWithResponse Celtic Cross spread, 10 cards - Tarot spread API
 //
-// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what is approaching in weeks ahead), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
+// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what may be approaching), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where the pattern could culminate). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each position reads its drawn card in place, upright or reversed, and the summary reads the cross whole.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -152570,7 +152570,7 @@ func (c *ClientWithResponses) CastCelticCrossWithBodyWithResponse(ctx context.Co
 
 // CastCelticCrossWithResponse Celtic Cross spread, 10 cards - Tarot spread API
 //
-// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what is approaching in weeks ahead), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.
+// Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what may be approaching), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where the pattern could culminate). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each position reads its drawn card in place, upright or reversed, and the summary reads the cross whole.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -152615,7 +152615,7 @@ func (c *ClientWithResponses) CastCustomSpreadWithResponse(ctx context.Context, 
 
 // CastLoveSpreadWithBodyWithResponse Love spread, 5 cards - Relationship tarot reading API
 //
-// Perform a specialized 5-card relationship tarot spread analyzing romantic connections, emotional dynamics, and partnership potential. This love-focused reading examines five crucial relationship aspects: You (your current emotional state, needs, and what you bring to the relationship), Partner/Other (their emotional perspective, desires, and energy), Relationship Dynamic (the current energy and connection between you both), Challenge (obstacles needing attention, healing, or communication), and Outcome (where this romantic connection is naturally heading). Perfect for dating apps, relationship counseling platforms, matchmaking services, wellness apps, and romantic guidance tools. Provides deep insight into new relationships, existing partnerships, potential connections, breakup recovery, or self-love journeys. Ideal for understanding compatibility, resolving conflicts, strengthening bonds, or deciding whether to pursue or continue a relationship. Each position reveals emotional truths combining traditional tarot relationship wisdom with modern relationship psychology. Use for individual readings or couples readings to gain perspective on romantic situations from singleness to marriage.
+// Perform a specialized 5-card relationship tarot spread analyzing romantic connections, emotional dynamics, and partnership potential. This love-focused reading examines five crucial relationship aspects: You (your current emotional state, needs, and what you bring to the relationship), Partner/Other (the other side of the connection, a perspective to weigh), Relationship Dynamic (the current energy and connection between you both), Challenge (the pattern that needs attention or communication), and Outcome (one direction the connection could take). Perfect for dating apps, relationship counseling platforms, matchmaking services, wellness apps, and romantic guidance tools. Provides deep insight into new relationships, existing partnerships, potential connections, breakup recovery, or self-love journeys. Ideal for understanding compatibility, resolving conflicts, strengthening bonds, or deciding whether to pursue or continue a relationship. Each position reads its drawn card in place, upright or reversed, and the summary reads the five cards together. Use for individual readings or couples readings to gain perspective on romantic situations from singleness to marriage.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -152630,7 +152630,7 @@ func (c *ClientWithResponses) CastLoveSpreadWithBodyWithResponse(ctx context.Con
 
 // CastLoveSpreadWithResponse Love spread, 5 cards - Relationship tarot reading API
 //
-// Perform a specialized 5-card relationship tarot spread analyzing romantic connections, emotional dynamics, and partnership potential. This love-focused reading examines five crucial relationship aspects: You (your current emotional state, needs, and what you bring to the relationship), Partner/Other (their emotional perspective, desires, and energy), Relationship Dynamic (the current energy and connection between you both), Challenge (obstacles needing attention, healing, or communication), and Outcome (where this romantic connection is naturally heading). Perfect for dating apps, relationship counseling platforms, matchmaking services, wellness apps, and romantic guidance tools. Provides deep insight into new relationships, existing partnerships, potential connections, breakup recovery, or self-love journeys. Ideal for understanding compatibility, resolving conflicts, strengthening bonds, or deciding whether to pursue or continue a relationship. Each position reveals emotional truths combining traditional tarot relationship wisdom with modern relationship psychology. Use for individual readings or couples readings to gain perspective on romantic situations from singleness to marriage.
+// Perform a specialized 5-card relationship tarot spread analyzing romantic connections, emotional dynamics, and partnership potential. This love-focused reading examines five crucial relationship aspects: You (your current emotional state, needs, and what you bring to the relationship), Partner/Other (the other side of the connection, a perspective to weigh), Relationship Dynamic (the current energy and connection between you both), Challenge (the pattern that needs attention or communication), and Outcome (one direction the connection could take). Perfect for dating apps, relationship counseling platforms, matchmaking services, wellness apps, and romantic guidance tools. Provides deep insight into new relationships, existing partnerships, potential connections, breakup recovery, or self-love journeys. Ideal for understanding compatibility, resolving conflicts, strengthening bonds, or deciding whether to pursue or continue a relationship. Each position reads its drawn card in place, upright or reversed, and the summary reads the five cards together. Use for individual readings or couples readings to gain perspective on romantic situations from singleness to marriage.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -152645,7 +152645,7 @@ func (c *ClientWithResponses) CastLoveSpreadWithResponse(ctx context.Context, pa
 
 // CastThreeCardWithBodyWithResponse Three card spread, past present future - Tarot spread API
 //
-// Perform the classic three-card tarot spread revealing Past, Present, and Future. Past is what led to this situation, Present the current energy and circumstances, and Future the likely outcome if the current path continues. The most popular beginner-friendly spread, perfect for quick insights, daily guidance, or exploring specific questions. Each position includes a drawn card with reversal state, keywords, full meaning, and position-specific interpretation. Returns a summary connecting all three cards. Ideal for tarot reading apps, decision-making tools, and personal growth platforms. Optionally provide a seed for reproducible readings.
+// Perform the classic three-card tarot spread revealing Past, Present, and Future. Past is what led to this situation, Present the current energy and circumstances, and Future the likely outcome if the current path continues. The most popular beginner-friendly spread, perfect for quick insights, daily guidance, or exploring specific questions. Each position reads its drawn card in place, by its orientation, beside the full card meaning and keywords, and the summary reads the three cards together as one story. Ideal for tarot reading apps, decision-making tools, and personal growth platforms. Optionally provide a seed for reproducible readings.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -152660,7 +152660,7 @@ func (c *ClientWithResponses) CastThreeCardWithBodyWithResponse(ctx context.Cont
 
 // CastThreeCardWithResponse Three card spread, past present future - Tarot spread API
 //
-// Perform the classic three-card tarot spread revealing Past, Present, and Future. Past is what led to this situation, Present the current energy and circumstances, and Future the likely outcome if the current path continues. The most popular beginner-friendly spread, perfect for quick insights, daily guidance, or exploring specific questions. Each position includes a drawn card with reversal state, keywords, full meaning, and position-specific interpretation. Returns a summary connecting all three cards. Ideal for tarot reading apps, decision-making tools, and personal growth platforms. Optionally provide a seed for reproducible readings.
+// Perform the classic three-card tarot spread revealing Past, Present, and Future. Past is what led to this situation, Present the current energy and circumstances, and Future the likely outcome if the current path continues. The most popular beginner-friendly spread, perfect for quick insights, daily guidance, or exploring specific questions. Each position reads its drawn card in place, by its orientation, beside the full card meaning and keywords, and the summary reads the three cards together as one story. Ideal for tarot reading apps, decision-making tools, and personal growth platforms. Optionally provide a seed for reproducible readings.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -159650,7 +159650,7 @@ func ParseGenerateSolarReturnResponse(rsp *http.Response) (*GenerateSolarReturnR
 
 			// Interpretation Solar return interpretation with annual forecast themes. Solar returns are the primary technique in Western astrology for year-ahead predictions.
 			Interpretation struct {
-				// KeyThemes Key life areas and themes highlighted by this solar return chart. Focus on these for the birthday year.
+				// KeyThemes Life areas this solar return emphasizes, most important first: the house of the return Sun, the house of the return Moon, then houses holding two or more bodies (at most four).
 				KeyThemes []string `json:"keyThemes"`
 
 				// Purpose Explanation of how to use solar return charts for annual forecasting, identifying yearly themes, and timing predictions.
@@ -166792,7 +166792,7 @@ func ParseGetBirthstonesResponse(rsp *http.Response) (*GetBirthstonesResponse, e
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			// Crystals Birthstone crystals for this month. Call /crystals/{id} for full healing properties.
+			// Crystals Birthstone crystals for this month. Call /crystals/{id} for full meanings.
 			Crystals []struct {
 				// Colors Primary colors of this crystal variety. Null when color data is unavailable.
 				Colors *[]string `json:"colors"`
@@ -166893,7 +166893,7 @@ func ParseGetCrystalsByChakraResponse(rsp *http.Response) (*GetCrystalsByChakraR
 			// Chakra The chakra energy center that was queried.
 			Chakra string `json:"chakra"`
 
-			// Crystals Crystal summaries for this chakra. Call /crystals/{id} for full healing properties.
+			// Crystals Crystal summaries for this chakra. Call /crystals/{id} for full meanings.
 			Crystals []struct {
 				// Colors Primary colors of this crystal variety. Null when color data is unavailable.
 				Colors *[]string `json:"colors"`
@@ -167080,10 +167080,10 @@ func ParseGetDailyCrystalResponse(rsp *http.Response) (*GetDailyCrystalResponse,
 			// Date The date used for crystal selection (UTC).
 			Date string `json:"date"`
 
-			// Description Overview of the crystal covering primary healing purpose and benefits.
+			// Description Overview of the crystal: what the stone is and its place in crystal lore.
 			Description string `json:"description"`
 
-			// ID URL-safe identifier. Call /crystals/{id} for full healing properties.
+			// ID URL-safe identifier. Call /crystals/{id} for full meanings.
 			ID string `json:"id"`
 
 			// ImageURL URL to crystal photograph. Use for daily crystal card display and visual features.
@@ -167172,7 +167172,7 @@ func ParseGetCrystalsByElementResponse(rsp *http.Response) (*GetCrystalsByElemen
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			// Crystals Crystal summaries for this element. Call /crystals/{id} for full healing properties.
+			// Crystals Crystal summaries for this element. Call /crystals/{id} for full meanings.
 			Crystals []struct {
 				// Colors Primary colors of this crystal variety. Null when color data is unavailable.
 				Colors *[]string `json:"colors"`
@@ -167296,7 +167296,7 @@ func ParseGetCrystalPairingsResponse(rsp *http.Response) (*GetCrystalPairingsRes
 				// ImageURL URL to paired crystal photograph.
 				ImageURL *string `json:"imageUrl"`
 
-				// Keywords Healing property keywords for the paired crystal. Null when keyword data is unavailable.
+				// Keywords Theme keywords for the paired crystal. Null when keyword data is unavailable.
 				Keywords *[]string `json:"keywords"`
 
 				// Name Paired crystal display name.
@@ -167470,10 +167470,10 @@ func ParseGetRandomCrystalResponse(rsp *http.Response) (*GetRandomCrystalRespons
 			// Chakras Chakra energy centers this crystal resonates with.
 			Chakras []string `json:"chakras"`
 
-			// Description Overview of the crystal covering primary healing purpose and benefits.
+			// Description Overview of the crystal: what the stone is and its place in crystal lore.
 			Description string `json:"description"`
 
-			// ID URL-safe identifier. Call /crystals/{id} for full healing properties.
+			// ID URL-safe identifier. Call /crystals/{id} for full meanings.
 			ID string `json:"id"`
 
 			// ImageURL URL to crystal photograph for visual display.
@@ -167559,7 +167559,7 @@ func ParseSearchCrystalsResponse(rsp *http.Response) (*SearchCrystalsResponse, e
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			// Crystals Matching crystal summaries. Call /crystals/{id} for full healing properties.
+			// Crystals Matching crystal summaries. Call /crystals/{id} for full meanings.
 			Crystals []struct {
 				// Colors Primary colors of this crystal variety. Null when color data is unavailable.
 				Colors *[]string `json:"colors"`
@@ -167660,7 +167660,7 @@ func ParseGetCrystalsByZodiacResponse(rsp *http.Response) (*GetCrystalsByZodiacR
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			// Crystals Crystal summaries for this zodiac sign. Call /crystals/{id} for full healing properties.
+			// Crystals Crystal summaries for this zodiac sign. Call /crystals/{id} for full meanings.
 			Crystals []struct {
 				// Colors Primary colors of this crystal variety. Null when color data is unavailable.
 				Colors *[]string `json:"colors"`
@@ -167773,7 +167773,7 @@ func ParseGetCrystalResponse(rsp *http.Response) (*GetCrystalResponse, error) {
 			// Colors Primary colors of this crystal variety. Null when color data is unavailable. Useful for color-based crystal selection and filtering.
 			Colors *[]string `json:"colors"`
 
-			// Description Overview of the crystal covering its primary healing purpose, spiritual significance, and key benefits.
+			// Description Overview of the crystal: what the stone is, where it comes from, and its place in crystal lore.
 			Description string `json:"description"`
 
 			// Elements Elemental associations (Earth, Water, Fire, Air, Storm) connecting the crystal to natural forces and energy types. Null when elemental data is unavailable.
@@ -167788,18 +167788,18 @@ func ParseGetCrystalResponse(rsp *http.Response) (*GetCrystalResponse, error) {
 			// ImageURL URL to a high-quality crystal photograph. Use for visual crystal guides, product listings, and crystal identification features.
 			ImageURL *string `json:"imageUrl"`
 
-			// Keywords Keywords capturing the core healing properties and spiritual themes of this crystal. The count varies by stone, from a single keyword up to twenty. Null when keyword data is unavailable.
+			// Keywords Keywords capturing the core themes of this crystal in crystal lore. The count varies by stone, from a single keyword up to twenty. Null when keyword data is unavailable.
 			Keywords *[]string `json:"keywords"`
 
-			// Meaning Detailed healing interpretations across three areas: spiritual and metaphysical, emotional and psychological, and physical body associations.
+			// Meaning Interpretations across three areas: spiritual and metaphysical, emotional and psychological, and the stone in physical practice and care.
 			Meaning struct {
-				// Emotional Emotional healing properties including stress relief, relationship support, and emotional balance benefits.
+				// Emotional Emotional and psychological qualities crystal tradition associates with this stone.
 				Emotional string `json:"emotional"`
 
-				// Physical Physical healing associations traditionally attributed to this crystal in crystal healing practice. Null when physical healing data is unavailable.
+				// Physical The stone in practice: how it is traditionally worn, carried, placed and cared for, with any handling or water safety note. Null when unavailable.
 				Physical *string `json:"physical"`
 
-				// Spiritual Spiritual and metaphysical healing properties including energy work, meditation benefits, and higher consciousness connections. Null when spiritual interpretation is unavailable.
+				// Spiritual Spiritual and metaphysical associations from crystal lore: chakra placement, meditation and contemplative practice. Null when spiritual interpretation is unavailable.
 				Spiritual *string `json:"spiritual"`
 			} `json:"meaning"`
 
@@ -167809,7 +167809,7 @@ func ParseGetCrystalResponse(rsp *http.Response) (*GetCrystalResponse, error) {
 			// NumericalVibration Numerological vibration number linking this crystal to numerology meanings. Connects crystal healing with numerology practice.
 			NumericalVibration float32 `json:"numericalVibration"`
 
-			// PairsWith Crystal identifiers that pair well with this stone for enhanced healing combinations. Use for crystal grid and pairing recommendations.
+			// PairsWith Crystal identifiers that pair well with this stone as complementary combinations. Use for crystal grid and pairing recommendations.
 			PairsWith []string `json:"pairsWith"`
 
 			// Planet Ruling planet or celestial body associated with this crystal in astrological tradition. Null when planetary association is unavailable.
@@ -182616,7 +182616,7 @@ func ParseCastCareerSpreadResponse(rsp *http.Response) (*CastCareerSpreadRespons
 			Positions []struct {
 				Card DrawnCard `json:"card"`
 
-				// Interpretation Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+				// Interpretation The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
 				Interpretation string `json:"interpretation"`
 
 				// Name Position name describing what this card reveals (e.g. Past, Present, Future, Challenge).
@@ -182635,7 +182635,7 @@ func ParseCastCareerSpreadResponse(rsp *http.Response) (*CastCareerSpreadRespons
 			// Spread Name of the tarot spread used (e.g. Three-Card, Celtic Cross, Career, Love).
 			Spread string `json:"spread"`
 
-			// Summary Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.
+			// Summary The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.
 			Summary *string `json:"summary,omitempty"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -182716,7 +182716,7 @@ func ParseCastCelticCrossResponse(rsp *http.Response) (*CastCelticCrossResponse,
 			Positions []struct {
 				Card DrawnCard `json:"card"`
 
-				// Interpretation Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+				// Interpretation The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
 				Interpretation string `json:"interpretation"`
 
 				// Name Position name describing what this card reveals (e.g. Past, Present, Future, Challenge).
@@ -182735,7 +182735,7 @@ func ParseCastCelticCrossResponse(rsp *http.Response) (*CastCelticCrossResponse,
 			// Spread Name of the tarot spread used (e.g. Three-Card, Celtic Cross, Career, Love).
 			Spread string `json:"spread"`
 
-			// Summary Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.
+			// Summary The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.
 			Summary *string `json:"summary,omitempty"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -182816,7 +182816,7 @@ func ParseCastCustomSpreadResponse(rsp *http.Response) (*CastCustomSpreadRespons
 			Positions []struct {
 				Card DrawnCard `json:"card"`
 
-				// Interpretation Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+				// Interpretation The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
 				Interpretation string `json:"interpretation"`
 
 				// Name Position name describing what this card reveals (e.g. Past, Present, Future, Challenge).
@@ -182913,7 +182913,7 @@ func ParseCastLoveSpreadResponse(rsp *http.Response) (*CastLoveSpreadResponse, e
 			Positions []struct {
 				Card DrawnCard `json:"card"`
 
-				// Interpretation Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+				// Interpretation The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
 				Interpretation string `json:"interpretation"`
 
 				// Name Position name describing what this card reveals (e.g. Past, Present, Future, Challenge).
@@ -182932,7 +182932,7 @@ func ParseCastLoveSpreadResponse(rsp *http.Response) (*CastLoveSpreadResponse, e
 			// Spread Name of the tarot spread used (e.g. Three-Card, Celtic Cross, Career, Love).
 			Spread string `json:"spread"`
 
-			// Summary Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.
+			// Summary The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.
 			Summary *string `json:"summary,omitempty"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -183013,7 +183013,7 @@ func ParseCastThreeCardResponse(rsp *http.Response) (*CastThreeCardResponse, err
 			Positions []struct {
 				Card DrawnCard `json:"card"`
 
-				// Interpretation Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.
+				// Interpretation The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.
 				Interpretation string `json:"interpretation"`
 
 				// Name Position name describing what this card reveals (e.g. Past, Present, Future, Challenge).
@@ -183032,7 +183032,7 @@ func ParseCastThreeCardResponse(rsp *http.Response) (*CastThreeCardResponse, err
 			// Spread Name of the tarot spread used (e.g. Three-Card, Celtic Cross, Career, Love).
 			Spread string `json:"spread"`
 
-			// Summary Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.
+			// Summary The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.
 			Summary *string `json:"summary,omitempty"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {

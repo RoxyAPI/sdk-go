@@ -1653,7 +1653,7 @@
                     },
                     "interpretation": {
                       "description": "Plain language meaning of this rising (Ascendant) planetary line for relocation, suitable for chart reports and AI agents.",
-                      "example": "Your Sun Ascendant line runs through places where Self-awareness and ego colors your identity, vitality, and how you first come across to others. This part of you feels switched on here.",
+                      "example": "Your Sun Ascendant line (self-awareness and ego) runs through places where these themes color your identity, vitality, and how you first come across to others. This part of you feels switched on here.",
                       "type": "string"
                     },
                     "points": {
@@ -1705,7 +1705,7 @@
                     },
                     "interpretation": {
                       "description": "Plain language meaning of this setting (Descendant) planetary line for relocation, suitable for chart reports and AI agents.",
-                      "example": "Your Sun Descendant line runs through places where Self-awareness and ego shapes your close relationships, partnerships, and the people you attract. Connection themes stand out along this line.",
+                      "example": "Your Sun Descendant line (self-awareness and ego) runs through places where these themes shape your close relationships, partnerships, and the people you attract. Connection themes stand out along this line.",
                       "type": "string"
                     },
                     "points": {
@@ -1744,7 +1744,7 @@
                   "properties": {
                     "interpretation": {
                       "description": "Plain language meaning of this Imum Coeli planetary line for relocation, suitable for chart reports and AI agents.",
-                      "example": "Your Sun Imum Coeli line runs through places where Self-awareness and ego settles into your home, family, and inner foundations. This line deepens your sense of roots and private life.",
+                      "example": "Your Sun Imum Coeli line (self-awareness and ego) runs through places where these themes settle into your home, family, and inner foundations. This line deepens your sense of roots and private life.",
                       "type": "string"
                     },
                     "longitude": {
@@ -1764,7 +1764,7 @@
                   "properties": {
                     "interpretation": {
                       "description": "Plain language meaning of this Midheaven planetary line for relocation, suitable for chart reports and AI agents.",
-                      "example": "Your Sun Midheaven line runs through places where Self-awareness and ego comes forward in your public life, career, and reputation. Living or working along this line tends to push this part of you into the spotlight.",
+                      "example": "Your Sun Midheaven line (self-awareness and ego) runs through places where these themes come forward in your public life, career, and reputation. Living or working along this line tends to push this part of you into the spotlight.",
                       "type": "string"
                     },
                     "longitude": {
@@ -6702,7 +6702,7 @@
             "type": "number"
           },
           "reversed": {
-            "description": "True if the card was drawn reversed (upside down). Reversed cards carry modified or blocked energy compared to upright position.",
+            "description": "True if the card was drawn reversed (upside down). Each card has its own reversed meaning, read through the position it lands in.",
             "example": false,
             "type": "boolean"
           },
@@ -12554,7 +12554,7 @@
         "properties": {
           "description": {
             "description": "Human-readable Manglik dosha analysis with Mars house placement",
-            "example": "Manglik Dosha present. Mars in house 12 creates matrimonial afflictions.",
+            "example": "Manglik Dosha present. Mars in house 12 is traditionally read as a strain on marriage.",
             "type": "string"
           },
           "effects": {
@@ -12562,22 +12562,22 @@
             "properties": {
               "marriage": {
                 "description": "Impact of Manglik dosha on marriage and marital harmony",
-                "example": "Delays in marriage, marital discord, separation, or multiple marriages",
+                "example": "Classically associated with delayed marriage and marital friction",
                 "type": "string"
               },
               "personality": {
                 "description": "Influence on temperament and behavioral traits",
-                "example": "Aggressive behavior, impatience, dominance, short temper",
+                "example": "Classically associated with a forceful, impatient temperament to temper",
                 "type": "string"
               },
               "relationships": {
                 "description": "Impact on interpersonal and spousal relationships",
-                "example": "Conflicts with spouse, power struggles, lack of harmony",
+                "example": "Classically associated with friction between spouses; patience and shared decisions are the traditional counsel",
                 "type": "string"
               },
               "timing": {
                 "description": "Age-related intensity and Mars maturity effects",
-                "example": "Effects significantly reduce after age 28 (Mars maturity age)",
+                "example": "Tradition holds that the dosha softens after age 28, the maturity age of Mars",
                 "type": "string"
               }
             },
@@ -12964,7 +12964,7 @@
                 },
                 "mantras": {
                   "description": "Recommended mantras for this nakshatra to enhance positive qualities.",
-                  "example": "Chanting mantras dedicated to the Ashwini Kumaras can boost healing and vitality.",
+                  "example": "Mantras to the Ashwini Kumaras are the traditional devotion for this star.",
                   "type": "string"
                 },
                 "rituals": {
@@ -13048,7 +13048,7 @@
               },
               "mantras": {
                 "description": "Recommended mantras for this nakshatra to enhance positive qualities.",
-                "example": "Chanting mantras dedicated to the Ashwini Kumaras can boost healing and vitality.",
+                "example": "Mantras to the Ashwini Kumaras are the traditional devotion for this star.",
                 "type": "string"
               },
               "rituals": {
@@ -13720,7 +13720,7 @@
                   "properties": {
                     "detailed": {
                       "description": "The full reading of this placement: its sign and house, and where they apply its dignity, retrograde motion, the Moon phase at birth, a nearby angle and its tightest aspect.",
-                      "example": "You remember birthdays, keep every handwritten note, and notice who stopped talking halfway through dinner. Your instincts catch a mood before anyone names it, and they are seldom wrong about who needs care. When exposed, you pull into your shell and wait to be guessed, though putting words to the need works faster. Home is wherever you set down your care, and even a rented room soon starts to feel lived in. A map, a syllabus or a heated debate about what life is for wakes you up. You shine as a seeker who loves explaining what you found to anyone curious enough to ask. A single trip abroad can change how you see everything back home for years. Optimism sits near the core with Jupiter beside the Sun, so big ideas get an easy welcome and the details are trusted to sort themselves out.",
+                      "example": "You tend to remember birthdays, keep handwritten notes and notice who goes quiet at dinner. Your instincts catch a mood before anyone names it, and they are seldom wrong about who needs care. When exposed, you pull into your shell and wait to be guessed, though putting words to the need works faster. Home is wherever you set down your care, and even a rented room soon starts to feel lived in. A map, a syllabus or a heated debate about what life is for wakes you up. You shine as a seeker who loves explaining what you found to anyone curious enough to ask. A single trip abroad can change how you see everything back home for years. Optimism sits near the core with Jupiter beside the Sun, so big ideas get an easy welcome and the details are trusted to sort themselves out.",
                       "type": "string"
                     },
                     "keywords": {
@@ -18717,7 +18717,7 @@
       "name": "RoxyAPI Support",
       "url": "https://roxyapi.com/contact"
     },
-    "description": "# RoxyAPI: the Spiritual OS layer for agentic AI\n\n\u003e **Base URL:** `https://roxyapi.com/api/v2`. Every path below is relative to it.\n\nOne API key for 18+ insight domains (Western Astrology, Vedic Astrology, Forecast, Human Design, Chinese Astrology, Feng Shui, Mesoamerican Astrology, Vastu Shastra, Numerology, Kabbalah, Tarot Reading, Biorhythm, Ayurveda, I-Ching Oracle, Crystals and Healing Stones, Dream Interpretation, Angel Numbers, Location and Timezone), 261+ endpoints, planetary positions read directly from the NASA JPL DE440 ephemeris and verified against NASA JPL Horizons, and every calculation held by 3,683 gold standard tests. Readings come back as structured data with editorial interpretation text, translated into 10+ languages via `?lang=` on translated endpoints. Remote MCP servers, typed SDKs for TypeScript, Python, PHP, C#, Go, Rust, and Dart, drop-in UI components and copy-paste widgets, and open source Templates all run on this one document.\n\n## Who builds on RoxyAPI\n\n- **Developers** shipping astrology, tarot, numerology and wellness apps without learning each system first\n- **AI agent builders** giving Claude, GPT or Gemini real calculations instead of guesses, over Remote MCP\n- **Vibe coders** building with Cursor, Claude Code, Bolt or Replit from the spec and AGENTS.md\n- **Founders and brands** launching insight products for their audience on one key\n\n## Quick start\n\n**1. Get a key** at [roxyapi.com/pricing](https://roxyapi.com/pricing). It is ready the moment payment clears.\n\n**2. Make your first call:**\n```bash\ncurl -H \"X-API-Key: YOUR_KEY\" https://roxyapi.com/api/v2/astrology/horoscope/aries/daily\n```\n\n**3. Check your usage:**\n```bash\ncurl -H \"X-API-Key: YOUR_KEY\" https://roxyapi.com/api/v2/usage\n```\n\n## AI agents: Remote MCP\n\nEvery domain has its own Remote MCP server over Streamable HTTP at `https://roxyapi.com/mcp/{domain}` (for example `/mcp/astrology`), 258+ tools in all, with nothing to install or host. Add the URL to Claude, Cursor, VS Code, ChatGPT or any MCP client, or connect from the OpenAI Agents SDK and Gemini ADK. Coding agents that build against this API use the documentation server at `/mcp/docs`. Setup for every client: [roxyapi.com/docs/mcp](https://roxyapi.com/docs/mcp).\n\n## Authentication\n\nSend your key as `X-API-Key: YOUR_KEY` (recommended), as `Authorization: Bearer YOUR_KEY`, or as the `?api_key=` query parameter for quick tests. Keep secret keys on a server; publishable keys are for the browser.\n\n## Responses and limits\n\nClean JSON with no wrapper. An error returns `{ \"error\", \"code\", \"doc_url\" }`: `error` is readable and may change wording, `code` is stable and the one to switch on, and `doc_url` links to the fix for that exact code.\n\nEvery response carries `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Used` and `X-RateLimit-Reset` for your monthly allowance, which resets on the 1st of each month at 00:00 UTC. Each plan also has a per-minute limit for bursts, from 600 requests per minute on Starter; going over it answers `429` with a `Retry-After` and never counts against the month.\n\n## Errors\n\nEvery code the API returns, also published machine-readably as `x-error-codes` on the `info` object of this document:\n\n| Status | Code | When |\n|--------|------|------|\n| 400 | [`validation_error`](https://roxyapi.com/docs/errors#validation_error) | A field is missing or invalid. The body lists every failing field at once in issues, each with its path and the expected shape. |\n| 400 | [`bad_request`](https://roxyapi.com/docs/errors#bad_request) | The request was rejected as a whole, for example a body that is not valid JSON or a date range that ends before it starts. |\n| 400 | [`date_out_of_range`](https://roxyapi.com/docs/errors#date_out_of_range) | A date lies outside the span the planetary positions are served for. The error names the supported dates. |\n| 400 | [`invalid_branding`](https://roxyapi.com/docs/errors#invalid_branding) | The report branding cannot be used, for example a logo that is not a PNG, JPEG, WebP or SVG image. |\n| 400 | [`logo_fetch_failed`](https://roxyapi.com/docs/errors#logo_fetch_failed) | The report logo could not be fetched: it must be an HTTPS URL on a public host that answers within the size limit. |\n| 400 | [`unsupported_character`](https://roxyapi.com/docs/errors#unsupported_character) | The report text holds a character no report font draws. The error names it: remove or replace it. |\n| 401 | [`api_key_required`](https://roxyapi.com/docs/errors#api_key_required) | No API key was sent. |\n| 401 | [`invalid_api_key`](https://roxyapi.com/docs/errors#invalid_api_key) | The key sent is malformed or cannot be verified. |\n| 401 | [`api_key_revoked`](https://roxyapi.com/docs/errors#api_key_revoked) | The key was valid once and has since been revoked from the account page. |\n| 401 | [`subscription_not_found`](https://roxyapi.com/docs/errors#subscription_not_found) | The key verifies, but the subscription behind it no longer exists. |\n| 401 | [`subscription_inactive`](https://roxyapi.com/docs/errors#subscription_inactive) | The subscription behind the key is cancelled, expired or suspended, or a trial is past its end date. |\n| 401 | [`publishable_key_not_allowed_on_mcp`](https://roxyapi.com/docs/errors#publishable_key_not_allowed_on_mcp) | A publishable key was used on a Remote MCP server, which takes a secret key. |\n| 401 | [`invalid_client_ip`](https://roxyapi.com/docs/errors#invalid_client_ip) | A keyless request could not be attributed to a caller. |\n| 401 | [`unauthorized`](https://roxyapi.com/docs/errors#unauthorized) | Authentication failed with no more specific reason to give. |\n| 403 | [`forbidden`](https://roxyapi.com/docs/errors#forbidden) | The key is valid, but this request is not permitted. |\n| 403 | [`origin_required`](https://roxyapi.com/docs/errors#origin_required) | A publishable key with an origin allowlist was used with no Origin header, as from a server or a native app. |\n| 403 | [`origin_not_allowed`](https://roxyapi.com/docs/errors#origin_not_allowed) | The calling site is not on the origin allowlist of this publishable key. |\n| 404 | [`not_found`](https://roxyapi.com/docs/errors#not_found) | Nothing is served at this path, or the identifier in it does not exist. A path miss adds suggestions, the closest real endpoints. |\n| 405 | [`method_not_allowed`](https://roxyapi.com/docs/errors#method_not_allowed) | The path exists for a different HTTP method. The body lists the accepted methods in allow, as does the Allow header. |\n| 409 | [`conflict`](https://roxyapi.com/docs/errors#conflict) | The request cannot be applied in the current state. |\n| 410 | [`gone`](https://roxyapi.com/docs/errors#gone) | The path was removed permanently. |\n| 413 | [`payload_too_large`](https://roxyapi.com/docs/errors#payload_too_large) | The request body is larger than the API accepts. A body far over the cap is refused before it reaches the API and returns a bare 413 with no JSON body. |\n| 415 | [`unsupported_media_type`](https://roxyapi.com/docs/errors#unsupported_media_type) | A request with a body was sent without Content-Type: application/json. |\n| 422 | [`unprocessable_entity`](https://roxyapi.com/docs/errors#unprocessable_entity) | Every field is valid, but the combination cannot be computed. |\n| 429 | [`rate_limit_exceeded`](https://roxyapi.com/docs/errors#rate_limit_exceeded) | The monthly request allowance is used up. Retry-After gives the seconds to the reset. |\n| 429 | [`rate_limit_per_minute`](https://roxyapi.com/docs/errors#rate_limit_per_minute) | The per-minute limit of the plan was reached. Retry-After gives the seconds to the next minute, and the monthly allowance is not charged. |\n| 429 | [`rate_limited`](https://roxyapi.com/docs/errors#rate_limited) | A rate limit was reached, reported without the plan detail. |\n| 429 | [`free_tier_exhausted`](https://roxyapi.com/docs/errors#free_tier_exhausted) | A keyless request has used up its trial allowance. |\n| 429 | [`reports_rate_limited`](https://roxyapi.com/docs/errors#reports_rate_limited) | Too many reports were requested this minute. Retry-After gives the seconds to the next minute. |\n| 500 | [`internal_error`](https://roxyapi.com/docs/errors#internal_error) | The request failed inside our service. Retry with exponential backoff. |\n| 503 | [`compute_saturated`](https://roxyapi.com/docs/errors#compute_saturated) | Heavy calculations are briefly at capacity. Send the same request again after Retry-After seconds. |\n| 503 | [`reports_busy`](https://roxyapi.com/docs/errors#reports_busy) | Report rendering is briefly at capacity. Send the same request again after Retry-After seconds. |\n| 503 | [`report_render_timeout`](https://roxyapi.com/docs/errors#report_render_timeout) | The report took too long to render. Send the same request again. |\n| Any | [`error`](https://roxyapi.com/docs/errors#error) | A fallback for a status with no more specific code. The status and the error field carry the signal. |\n\n## Pricing\n\nOne flat subscription covers every domain, every endpoint, Remote MCP, the SDKs, UI components, widgets and every language. Every data endpoint is one request, a planet position or a full birth chart, with no credits and no per-product fees. From $39 per month for 50K requests, up to 3M requests, with custom volume above that: [roxyapi.com/pricing](https://roxyapi.com/pricing).\n\n## Resources\n\n- [Quickstart](https://roxyapi.com/docs/quickstart): the first call in three steps\n- [Documentation](https://roxyapi.com/docs): guides, tutorials and a reference per domain\n- [Remote MCP](https://roxyapi.com/docs/mcp): connect an AI agent\n- [SDKs](https://roxyapi.com/docs/sdk) and [UI components](https://roxyapi.com/ui)\n- [Templates](https://roxyapi.com/templates): open source apps to clone and deploy\n- [Methodology](https://roxyapi.com/methodology): how accuracy is verified\n- [Contact](https://roxyapi.com/contact): support and key recovery\n",
+    "description": "# RoxyAPI: the Spiritual OS layer for agentic AI\n\n\u003e **Base URL:** `https://roxyapi.com/api/v2`. Every path below is relative to it.\n\nOne API key for 18+ insight domains (Western Astrology, Vedic Astrology, Forecast, Human Design, Chinese Astrology, Feng Shui, Mesoamerican Astrology, Vastu Shastra, Numerology, Kabbalah, Tarot Reading, Biorhythm, Ayurveda, I-Ching Oracle, Crystals and Healing Stones, Dream Interpretation, Angel Numbers, Location and Timezone), 261+ endpoints, planetary positions read directly from the NASA JPL DE440 ephemeris and verified against NASA JPL Horizons, and every calculation held by 3,692 gold standard tests. Readings come back as structured data with editorial interpretation text, translated into 10+ languages via `?lang=` on translated endpoints. Remote MCP servers, typed SDKs for TypeScript, Python, PHP, C#, Go, Rust, and Dart, drop-in UI components and copy-paste widgets, and open source Templates all run on this one document.\n\n## Who builds on RoxyAPI\n\n- **Developers** shipping astrology, tarot, numerology and wellness apps without learning each system first\n- **AI agent builders** giving Claude, GPT or Gemini real calculations instead of guesses, over Remote MCP\n- **Vibe coders** building with Cursor, Claude Code, Bolt or Replit from the spec and AGENTS.md\n- **Founders and brands** launching insight products for their audience on one key\n\n## Quick start\n\n**1. Get a key** at [roxyapi.com/pricing](https://roxyapi.com/pricing). It is ready the moment payment clears.\n\n**2. Make your first call:**\n```bash\ncurl -H \"X-API-Key: YOUR_KEY\" https://roxyapi.com/api/v2/astrology/horoscope/aries/daily\n```\n\n**3. Check your usage:**\n```bash\ncurl -H \"X-API-Key: YOUR_KEY\" https://roxyapi.com/api/v2/usage\n```\n\n## AI agents: Remote MCP\n\nEvery domain has its own Remote MCP server over Streamable HTTP at `https://roxyapi.com/mcp/{domain}` (for example `/mcp/astrology`), 258+ tools in all, with nothing to install or host. Add the URL to Claude, Cursor, VS Code, ChatGPT or any MCP client, or connect from the OpenAI Agents SDK and Gemini ADK. Coding agents that build against this API use the documentation server at `/mcp/docs`. Setup for every client: [roxyapi.com/docs/mcp](https://roxyapi.com/docs/mcp).\n\n## Authentication\n\nSend your key as `X-API-Key: YOUR_KEY` (recommended), as `Authorization: Bearer YOUR_KEY`, or as the `?api_key=` query parameter for quick tests. Keep secret keys on a server; publishable keys are for the browser.\n\n## Responses and limits\n\nClean JSON with no wrapper. An error returns `{ \"error\", \"code\", \"doc_url\" }`: `error` is readable and may change wording, `code` is stable and the one to switch on, and `doc_url` links to the fix for that exact code.\n\nEvery response carries `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Used` and `X-RateLimit-Reset` for your monthly allowance, which resets on the 1st of each month at 00:00 UTC. Each plan also has a per-minute limit for bursts, from 600 requests per minute on Starter; going over it answers `429` with a `Retry-After` and never counts against the month.\n\n## Errors\n\nEvery code the API returns, also published machine-readably as `x-error-codes` on the `info` object of this document:\n\n| Status | Code | When |\n|--------|------|------|\n| 400 | [`validation_error`](https://roxyapi.com/docs/errors#validation_error) | A field is missing or invalid. The body lists every failing field at once in issues, each with its path and the expected shape. |\n| 400 | [`bad_request`](https://roxyapi.com/docs/errors#bad_request) | The request was rejected as a whole, for example a body that is not valid JSON or a date range that ends before it starts. |\n| 400 | [`date_out_of_range`](https://roxyapi.com/docs/errors#date_out_of_range) | A date lies outside the span the planetary positions are served for. The error names the supported dates. |\n| 400 | [`invalid_branding`](https://roxyapi.com/docs/errors#invalid_branding) | The report branding cannot be used, for example a logo that is not a PNG, JPEG, WebP or SVG image. |\n| 400 | [`logo_fetch_failed`](https://roxyapi.com/docs/errors#logo_fetch_failed) | The report logo could not be fetched: it must be an HTTPS URL on a public host that answers within the size limit. |\n| 400 | [`unsupported_character`](https://roxyapi.com/docs/errors#unsupported_character) | The report text holds a character no report font draws. The error names it: remove or replace it. |\n| 401 | [`api_key_required`](https://roxyapi.com/docs/errors#api_key_required) | No API key was sent. |\n| 401 | [`invalid_api_key`](https://roxyapi.com/docs/errors#invalid_api_key) | The key sent is malformed or cannot be verified. |\n| 401 | [`api_key_revoked`](https://roxyapi.com/docs/errors#api_key_revoked) | The key was valid once and has since been revoked from the account page. |\n| 401 | [`subscription_not_found`](https://roxyapi.com/docs/errors#subscription_not_found) | The key verifies, but the subscription behind it no longer exists. |\n| 401 | [`subscription_inactive`](https://roxyapi.com/docs/errors#subscription_inactive) | The subscription behind the key is cancelled, expired or suspended, or a trial is past its end date. |\n| 401 | [`publishable_key_not_allowed_on_mcp`](https://roxyapi.com/docs/errors#publishable_key_not_allowed_on_mcp) | A publishable key was used on a Remote MCP server, which takes a secret key. |\n| 401 | [`invalid_client_ip`](https://roxyapi.com/docs/errors#invalid_client_ip) | A keyless request could not be attributed to a caller. |\n| 401 | [`unauthorized`](https://roxyapi.com/docs/errors#unauthorized) | Authentication failed with no more specific reason to give. |\n| 403 | [`forbidden`](https://roxyapi.com/docs/errors#forbidden) | The key is valid, but this request is not permitted. |\n| 403 | [`origin_required`](https://roxyapi.com/docs/errors#origin_required) | A publishable key with an origin allowlist was used with no Origin header, as from a server or a native app. |\n| 403 | [`origin_not_allowed`](https://roxyapi.com/docs/errors#origin_not_allowed) | The calling site is not on the origin allowlist of this publishable key. |\n| 404 | [`not_found`](https://roxyapi.com/docs/errors#not_found) | Nothing is served at this path, or the identifier in it does not exist. A path miss adds suggestions, the closest real endpoints. |\n| 405 | [`method_not_allowed`](https://roxyapi.com/docs/errors#method_not_allowed) | The path exists for a different HTTP method. The body lists the accepted methods in allow, as does the Allow header. |\n| 409 | [`conflict`](https://roxyapi.com/docs/errors#conflict) | The request cannot be applied in the current state. |\n| 410 | [`gone`](https://roxyapi.com/docs/errors#gone) | The path was removed permanently. |\n| 413 | [`payload_too_large`](https://roxyapi.com/docs/errors#payload_too_large) | The request body is larger than the API accepts. A body far over the cap is refused before it reaches the API and returns a bare 413 with no JSON body. |\n| 415 | [`unsupported_media_type`](https://roxyapi.com/docs/errors#unsupported_media_type) | A request with a body was sent without Content-Type: application/json. |\n| 422 | [`unprocessable_entity`](https://roxyapi.com/docs/errors#unprocessable_entity) | Every field is valid, but the combination cannot be computed. |\n| 429 | [`rate_limit_exceeded`](https://roxyapi.com/docs/errors#rate_limit_exceeded) | The monthly request allowance is used up. Retry-After gives the seconds to the reset. |\n| 429 | [`rate_limit_per_minute`](https://roxyapi.com/docs/errors#rate_limit_per_minute) | The per-minute limit of the plan was reached. Retry-After gives the seconds to the next minute, and the monthly allowance is not charged. |\n| 429 | [`rate_limited`](https://roxyapi.com/docs/errors#rate_limited) | A rate limit was reached, reported without the plan detail. |\n| 429 | [`free_tier_exhausted`](https://roxyapi.com/docs/errors#free_tier_exhausted) | A keyless request has used up its trial allowance. |\n| 429 | [`reports_rate_limited`](https://roxyapi.com/docs/errors#reports_rate_limited) | Too many reports were requested this minute. Retry-After gives the seconds to the next minute. |\n| 500 | [`internal_error`](https://roxyapi.com/docs/errors#internal_error) | The request failed inside our service. Retry with exponential backoff. |\n| 503 | [`compute_saturated`](https://roxyapi.com/docs/errors#compute_saturated) | Heavy calculations are briefly at capacity. Send the same request again after Retry-After seconds. |\n| 503 | [`reports_busy`](https://roxyapi.com/docs/errors#reports_busy) | Report rendering is briefly at capacity. Send the same request again after Retry-After seconds. |\n| 503 | [`report_render_timeout`](https://roxyapi.com/docs/errors#report_render_timeout) | The report took too long to render. Send the same request again. |\n| Any | [`error`](https://roxyapi.com/docs/errors#error) | A fallback for a status with no more specific code. The status and the error field carry the signal. |\n\n## Pricing\n\nOne flat subscription covers every domain, every endpoint, Remote MCP, the SDKs, UI components, widgets and every language. Every data endpoint is one request, a planet position or a full birth chart, with no credits and no per-product fees. From $39 per month for 50K requests, up to 3M requests, with custom volume above that: [roxyapi.com/pricing](https://roxyapi.com/pricing).\n\n## Resources\n\n- [Quickstart](https://roxyapi.com/docs/quickstart): the first call in three steps\n- [Documentation](https://roxyapi.com/docs): guides, tutorials and a reference per domain\n- [Remote MCP](https://roxyapi.com/docs/mcp): connect an AI agent\n- [SDKs](https://roxyapi.com/docs/sdk) and [UI components](https://roxyapi.com/ui)\n- [Templates](https://roxyapi.com/templates): open source apps to clone and deploy\n- [Methodology](https://roxyapi.com/methodology): how accuracy is verified\n- [Contact](https://roxyapi.com/contact): support and key recovery\n",
     "license": {
       "name": "Proprietary",
       "url": "https://roxyapi.com/policy/terms"
@@ -31293,13 +31293,11 @@
                       "description": "Solar return interpretation with annual forecast themes. Solar returns are the primary technique in Western astrology for year-ahead predictions.",
                       "properties": {
                         "keyThemes": {
-                          "description": "Key life areas and themes highlighted by this solar return chart. Focus on these for the birthday year.",
+                          "description": "Life areas this solar return emphasizes, most important first: the house of the return Sun, the house of the return Moon, then houses holding two or more bodies (at most four).",
                           "example": [
-                            "Annual themes and life direction",
-                            "Career and public life developments",
-                            "Relationships and partnerships",
-                            "Personal growth and self-expression",
-                            "Home and family matters"
+                            "Career and public image",
+                            "Home and emotional foundations",
+                            "Partnerships and relationships"
                           ],
                           "items": {
                             "type": "string"
@@ -47135,7 +47133,7 @@
                     },
                     "interpretation": {
                       "description": "Composed reading of the sign under its year phase. The sign contributes the temperament and the phase contributes the register.",
-                      "example": "Born under the Horse in a Metal year. The sign supplies the temperament and the year phase supplies the register it plays in.",
+                      "example": "Born under the Horse, in a year of Metal. The sign supplies the temperament and the year phase supplies the register it plays in.",
                       "type": "string"
                     },
                     "polarity": {
@@ -47620,7 +47618,7 @@
     },
     "/crystals": {
       "get": {
-        "description": "Retrieve healing crystals and gemstones with pagination. Supports optional filtering by chakra, zodiac sign, element, color, or planet. Returns minimal summary fields per crystal. Use the detail endpoint for full healing properties. Perfect for building crystal explorer apps, healing stone guides, and personalized crystal recommendation engines.",
+        "description": "Retrieve healing crystals and gemstones with pagination. Supports optional filtering by chakra, zodiac sign, element, color, or planet. Returns minimal summary fields per crystal. Use the detail endpoint for full meanings. Perfect for building crystal explorer apps, healing stone guides, and personalized crystal recommendation engines.",
         "operationId": "listCrystals",
         "parameters": [
           {
@@ -47693,12 +47691,12 @@
             }
           },
           {
-            "description": "Filter by elemental association, case-insensitive. Valid values: Earth, Water, Fire, Air, Storm.",
+            "description": "Filter by elemental association, case-insensitive. Valid values: Earth, Water, Fire, Air.",
             "in": "query",
             "name": "element",
             "required": false,
             "schema": {
-              "description": "Filter by elemental association, case-insensitive. Valid values: Earth, Water, Fire, Air, Storm.",
+              "description": "Filter by elemental association, case-insensitive. Valid values: Earth, Water, Fire, Air.",
               "enum": [
                 "Earth",
                 "Water",
@@ -47925,7 +47923,7 @@
     },
     "/crystals/birthstone/{month}": {
       "get": {
-        "description": "Get the traditional birthstone crystals for a given birth month. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Based on GIA-authoritative birthstone assignments. Perfect for birthday gift recommendations, personalized crystal suggestions, and birthstone jewelry applications.",
+        "description": "Get the traditional birthstone crystals for a given birth month. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Based on GIA-authoritative birthstone assignments. Perfect for birthday gift recommendations, personalized crystal suggestions, and birthstone jewelry applications.",
         "operationId": "getBirthstones",
         "parameters": [
           {
@@ -47973,7 +47971,7 @@
                 "schema": {
                   "properties": {
                     "crystals": {
-                      "description": "Birthstone crystals for this month. Call /crystals/{id} for full healing properties.",
+                      "description": "Birthstone crystals for this month. Call /crystals/{id} for full meanings.",
                       "items": {
                         "properties": {
                           "colors": {
@@ -48119,7 +48117,7 @@
     },
     "/crystals/chakra/{chakra}": {
       "get": {
-        "description": "Get healing crystals and gemstones that resonate with a specific chakra energy center. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Supports all 7 primary chakras: Root, Sacral, Solar Plexus, Heart, Throat, Third Eye, and Crown. Essential for crystal grid building, chakra balancing, and energy healing applications.",
+        "description": "Get healing crystals and gemstones that resonate with a specific chakra energy center. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Supports all 7 primary chakras: Root, Sacral, Solar Plexus, Heart, Throat, Third Eye, and Crown. Essential for crystal grid building, chakra balancing, and energy healing applications.",
         "operationId": "getCrystalsByChakra",
         "parameters": [
           {
@@ -48206,7 +48204,7 @@
                       "type": "string"
                     },
                     "crystals": {
-                      "description": "Crystal summaries for this chakra. Call /crystals/{id} for full healing properties.",
+                      "description": "Crystal summaries for this chakra. Call /crystals/{id} for full meanings.",
                       "items": {
                         "properties": {
                           "colors": {
@@ -48489,7 +48487,7 @@
     },
     "/crystals/daily": {
       "post": {
-        "description": "Get the crystal of the day as a discovery teaser. Returns a deterministic crystal based on the current date (or a provided seed date), ensuring all users see the same crystal for any given day. Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical healing properties. Perfect for daily guidance features, push notifications, wellness app widgets, and crystal journal integrations.",
+        "description": "Get the crystal of the day as a discovery teaser. Returns a deterministic crystal based on the current date (or a provided seed date), ensuring all users see the same crystal for any given day. Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical meanings. Perfect for daily guidance features, push notifications, wellness app widgets, and crystal journal integrations.",
         "operationId": "getDailyCrystal",
         "parameters": [
           {
@@ -48548,7 +48546,7 @@
                   "properties": {
                     "affirmation": {
                       "description": "Positive affirmation aligned with the selected crystal. Use for daily affirmation features and meditation guidance.",
-                      "example": "I am aligned with the energy of unconditional love.",
+                      "example": "I meet myself with the kindness I offer others.",
                       "type": "string"
                     },
                     "chakras": {
@@ -48567,12 +48565,12 @@
                       "type": "string"
                     },
                     "description": {
-                      "description": "Overview of the crystal covering primary healing purpose and benefits.",
-                      "example": "Rose quartz is the classic stone of love. It helps dissolve old hurts and open the heart to trust in love and have faith in the benevolence of the Universe.",
+                      "description": "Overview of the crystal: what the stone is and its place in crystal lore.",
+                      "example": "Pale blush to deep rose, and nearly always softly hazed: that haze is why rose quartz is more often tumbled, carved or strung as beads than faceted. It is a pink variety of quartz that grows in large masses, so hearts, spheres and bowls of it are easy to find, and now and then a polished stone shows a six-rayed star. In crystal lore it is the stone of tender regard, given between friends, partners and family alike.",
                       "type": "string"
                     },
                     "id": {
-                      "description": "URL-safe identifier. Call /crystals/{id} for full healing properties.",
+                      "description": "URL-safe identifier. Call /crystals/{id} for full meanings.",
                       "example": "rose-quartz",
                       "type": "string"
                     },
@@ -48698,7 +48696,7 @@
     },
     "/crystals/element/{element}": {
       "get": {
-        "description": "Get healing crystals and gemstones associated with a specific natural element. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Supports five elements: Earth, Water, Fire, Air, and Storm. Essential for elemental crystal selection, nature-based healing, and element-themed crystal grid applications.",
+        "description": "Get healing crystals and gemstones associated with a specific natural element. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Supports five elements: Earth, Water, Fire, Air, and Storm. Essential for elemental crystal selection, nature-based healing, and element-themed crystal grid applications.",
         "operationId": "getCrystalsByElement",
         "parameters": [
           {
@@ -48778,7 +48776,7 @@
                 "schema": {
                   "properties": {
                     "crystals": {
-                      "description": "Crystal summaries for this element. Call /crystals/{id} for full healing properties.",
+                      "description": "Crystal summaries for this element. Call /crystals/{id} for full meanings.",
                       "items": {
                         "properties": {
                           "colors": {
@@ -48930,7 +48928,7 @@
     },
     "/crystals/pairings/{id}": {
       "get": {
-        "description": "Get crystals that pair well with a given crystal for enhanced healing combinations. Returns the source crystal along with its recommended companion stones and their properties. Essential for crystal grid building, healing combination recommendations, and crystal shop cross-sell features.",
+        "description": "Get crystals that pair well with a given crystal as complementary combinations. Returns the source crystal along with its recommended companion stones and their properties. Essential for crystal grid building, combination recommendations, and crystal shop cross-sell features.",
         "operationId": "getCrystalPairings",
         "parameters": [
           {
@@ -49008,7 +49006,7 @@
                           },
                           "description": {
                             "description": "Brief overview of the paired crystal.",
-                            "example": "To manifest your dreams, you first need to know what they are. By activating both your imagination and your will, citrine helps you clearly envision what you want, and then gives you the persistence to see it through.",
+                            "example": "Natural citrine is scarce, and most stones sold under the name began as amethyst that turned golden under heat. The name goes back to the citron, a lemon-like fruit, and like all quartz it rates 7 on the Mohs hardness scale. Crystal lore reads it as stored sunlight, a stone of cheer and open-handed warmth, and it shares the November birthstone with topaz.",
                             "type": "string"
                           },
                           "id": {
@@ -49025,7 +49023,7 @@
                             ]
                           },
                           "keywords": {
-                            "description": "Healing property keywords for the paired crystal. Null when keyword data is unavailable.",
+                            "description": "Theme keywords for the paired crystal. Null when keyword data is unavailable.",
                             "example": [
                               "Happiness",
                               "Prosperity",
@@ -49290,7 +49288,7 @@
     },
     "/crystals/random": {
       "get": {
-        "description": "Get a randomly selected healing crystal as a discovery teaser. Returns a different crystal on each request (non-deterministic). Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical healing properties. Perfect for crystal discovery features, surprise crystal picks, crystal roulette games, and exploration widgets. For a deterministic daily crystal that is the same for all users on a given date, use the /daily endpoint instead.",
+        "description": "Get a randomly selected healing crystal as a discovery teaser. Returns a different crystal on each request (non-deterministic). Use the /crystals/{id} detail endpoint for complete spiritual, emotional, and physical meanings. Perfect for crystal discovery features, surprise crystal picks, crystal roulette games, and exploration widgets. For a deterministic daily crystal that is the same for all users on a given date, use the /daily endpoint instead.",
         "operationId": "getRandomCrystal",
         "parameters": [
           {
@@ -49326,7 +49324,7 @@
                   "properties": {
                     "affirmation": {
                       "description": "Positive affirmation aligned with the selected crystal energy.",
-                      "example": "I am aligned with the energy of happiness.",
+                      "example": "I let my own light show.",
                       "type": "string"
                     },
                     "chakras": {
@@ -49342,12 +49340,12 @@
                       "type": "array"
                     },
                     "description": {
-                      "description": "Overview of the crystal covering primary healing purpose and benefits.",
-                      "example": "To manifest your dreams, you first need to know what they are. By activating both your imagination and your will, citrine helps you clearly envision what you want, and then gives you the persistence to see it through.",
+                      "description": "Overview of the crystal: what the stone is and its place in crystal lore.",
+                      "example": "Natural citrine is scarce, and most stones sold under the name began as amethyst that turned golden under heat. The name goes back to the citron, a lemon-like fruit, and like all quartz it rates 7 on the Mohs hardness scale. Crystal lore reads it as stored sunlight, a stone of cheer and open-handed warmth, and it shares the November birthstone with topaz.",
                       "type": "string"
                     },
                     "id": {
-                      "description": "URL-safe identifier. Call /crystals/{id} for full healing properties.",
+                      "description": "URL-safe identifier. Call /crystals/{id} for full meanings.",
                       "example": "citrine",
                       "type": "string"
                     },
@@ -49468,7 +49466,7 @@
     },
     "/crystals/search": {
       "get": {
-        "description": "Search for healing crystals by keyword or name. Matches against crystal names, healing keywords, descriptions, and spiritual/emotional/physical meaning fields. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Useful for building crystal search bars, keyword-based recommendation features, and healing property lookups.",
+        "description": "Search for healing crystals by keyword or name. Matches against crystal names, theme keywords, descriptions, and spiritual/emotional/physical meaning fields. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Useful for building crystal search bars, keyword-based recommendation features, and crystal meaning lookups.",
         "operationId": "searchCrystals",
         "parameters": [
           {
@@ -49543,7 +49541,7 @@
                 "schema": {
                   "properties": {
                     "crystals": {
-                      "description": "Matching crystal summaries. Call /crystals/{id} for full healing properties.",
+                      "description": "Matching crystal summaries. Call /crystals/{id} for full meanings.",
                       "items": {
                         "properties": {
                           "colors": {
@@ -49695,7 +49693,7 @@
     },
     "/crystals/zodiac/{sign}": {
       "get": {
-        "description": "Get healing crystals and gemstones associated with a specific zodiac sign. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full healing properties. Supports all 12 zodiac signs from Aries through Pisces. Perfect for personalized crystal recommendations based on astrological birth chart data.",
+        "description": "Get healing crystals and gemstones associated with a specific zodiac sign. Returns summary data for each crystal. Use the /crystals/{id} detail endpoint for full meanings. Supports all 12 zodiac signs from Aries through Pisces. Perfect for personalized crystal recommendations based on astrological birth chart data.",
         "operationId": "getCrystalsByZodiac",
         "parameters": [
           {
@@ -49782,7 +49780,7 @@
                 "schema": {
                   "properties": {
                     "crystals": {
-                      "description": "Crystal summaries for this zodiac sign. Call /crystals/{id} for full healing properties.",
+                      "description": "Crystal summaries for this zodiac sign. Call /crystals/{id} for full meanings.",
                       "items": {
                         "properties": {
                           "colors": {
@@ -49934,7 +49932,7 @@
     },
     "/crystals/{id}": {
       "get": {
-        "description": "Get complete healing properties and metaphysical data for a specific crystal or gemstone. Returns spiritual, emotional, and physical healing interpretations along with chakra associations, zodiac connections, elemental properties, and crystal pairing recommendations. Authoritative interpretations covering all major healing crystals.",
+        "description": "Get complete meanings and metaphysical data for a specific crystal or gemstone. Returns spiritual, emotional, and physical interpretations along with chakra associations, zodiac connections, elemental properties, and crystal pairing recommendations. Authoritative interpretations covering all major healing crystals.",
         "operationId": "getCrystal",
         "parameters": [
           {
@@ -49981,7 +49979,7 @@
                   "properties": {
                     "affirmation": {
                       "description": "Positive affirmation aligned with this crystal energy. Use for meditation, journaling, or daily affirmation features.",
-                      "example": "I am filled with nobility.",
+                      "example": "I keep a clear head and a quiet heart.",
                       "type": "string"
                     },
                     "birthMonth": {
@@ -50018,8 +50016,8 @@
                       ]
                     },
                     "description": {
-                      "description": "Overview of the crystal covering its primary healing purpose, spiritual significance, and key benefits.",
-                      "example": "Amethyst is a powerful purple quartz prized for protection, intuition, and spiritual growth. It is used for breaking bad habits, deepening meditation, and connecting with higher consciousness.",
+                      "description": "Overview of the crystal: what the stone is, where it comes from, and its place in crystal lore.",
+                      "example": "Amethyst is the violet variety of quartz, colored by traces of iron, and it rates 7 on the Mohs hardness scale. Its name comes from the Greek amethystos, not intoxicated, after an ancient belief that the stone kept its wearer sober. For centuries it was priced beside ruby and emerald, until large finds in the nineteenth century turned it into a jewelry staple. In crystal lore it is the stone of the clear head, kept close for meditation and for good resolutions.",
                       "type": "string"
                     },
                     "elements": {
@@ -50055,7 +50053,7 @@
                       ]
                     },
                     "keywords": {
-                      "description": "Keywords capturing the core healing properties and spiritual themes of this crystal. The count varies by stone, from a single keyword up to twenty. Null when keyword data is unavailable.",
+                      "description": "Keywords capturing the core themes of this crystal in crystal lore. The count varies by stone, from a single keyword up to twenty. Null when keyword data is unavailable.",
                       "example": [
                         "Nobility",
                         "Spiritual Awareness",
@@ -50072,24 +50070,24 @@
                       ]
                     },
                     "meaning": {
-                      "description": "Detailed healing interpretations across three areas: spiritual and metaphysical, emotional and psychological, and physical body associations.",
+                      "description": "Interpretations across three areas: spiritual and metaphysical, emotional and psychological, and the stone in physical practice and care.",
                       "properties": {
                         "emotional": {
-                          "description": "Emotional healing properties including stress relief, relationship support, and emotional balance benefits.",
-                          "example": "Its calming energy supports emotional balance, encourages spiritual awareness, and promotes mindfulness. It encourages mental focus, memory, motivation, and dream recall, while assisting in maintaining inner calm and spiritual wisdom.",
+                          "description": "Emotional and psychological qualities crystal tradition associates with this stone.",
+                          "example": "Crystal practice reaches for amethyst when the mind runs ahead of itself. It is linked in tradition with restraint and steadiness, a quiet nudge toward moderation when habit pulls hard, and with the patience to sit with a feeling before acting on it.",
                           "type": "string"
                         },
                         "physical": {
-                          "description": "Physical healing associations traditionally attributed to this crystal in crystal healing practice. Null when physical healing data is unavailable.",
-                          "example": "Amethyst is traditionally believed to support overall vitality and holistic well-being. Crystal enthusiasts associate its energy with enhancing hormone balance, tuning the endocrine system, and strengthening the immune system.",
+                          "description": "The stone in practice: how it is traditionally worn, carried, placed and cared for, with any handling or water safety note. Null when unavailable.",
+                          "example": "Amethyst is commonly kept on a nightstand or tucked under a pillow, where lore says it invites vivid, well remembered dreams. It is worn as a ring or pendant, and at 7 on the Mohs scale it stands up to daily wear. Practitioners often cleanse it under running water.",
                           "type": [
                             "string",
                             "null"
                           ]
                         },
                         "spiritual": {
-                          "description": "Spiritual and metaphysical healing properties including energy work, meditation benefits, and higher consciousness connections. Null when spiritual interpretation is unavailable.",
-                          "example": "Amethyst is thought to provide a protective shield against negative energies, transmuting them into loving, positive vibrations. It is also traditionally associated with clarity of thought, intuition, and inspiration.",
+                          "description": "Spiritual and metaphysical associations from crystal lore: chakra placement, meditation and contemplative practice. Null when spiritual interpretation is unavailable.",
+                          "example": "In crystal lore amethyst stands at the threshold between ordinary thought and the inner life. Tradition places it on the Third Eye chakra and the Crown chakra during meditation, and associates it with intuition, prayer, and a quieter route into contemplation. Many practitioners keep a cluster where they sit to reflect.",
                           "type": [
                             "string",
                             "null"
@@ -50114,7 +50112,7 @@
                       "type": "number"
                     },
                     "pairsWith": {
-                      "description": "Crystal identifiers that pair well with this stone for enhanced healing combinations. Use for crystal grid and pairing recommendations.",
+                      "description": "Crystal identifiers that pair well with this stone as complementary combinations. Use for crystal grid and pairing recommendations.",
                       "example": [
                         "citrine",
                         "rose-quartz",
@@ -50175,7 +50173,7 @@
                 }
               }
             },
-            "description": "Complete crystal healing properties with all associations"
+            "description": "Complete crystal meanings with all associations"
           },
           "400": {
             "content": {
@@ -50251,7 +50249,7 @@
             "apiKey": []
           }
         ],
-        "summary": "Get crystal by id - Crystal healing properties API",
+        "summary": "Get crystal by id - Crystal meanings API",
         "tags": [
           "Crystals and Healing Stones"
         ]
@@ -57740,7 +57738,7 @@
                       "properties": {
                         "detailed": {
                           "description": "The whole-chart reading in two paragraphs separated by a blank line: the shape of your definition and what drives your Throat, then your two Sun gates and the two Earth gates that complete your incarnation cross.",
-                          "example": "Company tends to complete your thinking, and a good partner often supplies the very piece your own definition leaves open. Speech is always within reach for you, but no inner push stands behind it, which makes your words land best when the moment calls for them.\n\nYour conscious Sun offers you clear terms that carry understanding across, and the Design Sun, working out of your sight, brings the patience to carry each cycle to its natural close. Opposite each Sun stands its Earth, lending awe at the riddle behind all things in awareness and an instinct for what is built to last out of view, which completes your Right Angle Cross of Maya 2.",
+                          "example": "Company tends to complete your thinking, and a good partner often supplies the very piece your own definition leaves open. Speech is always within reach for you, but no inner push stands behind it, which makes your words land best when the moment calls for them.\n\nYour conscious Sun offers you clear terms that carry understanding across, and the Design Sun, working out of your sight, brings the patience to carry each cycle to its natural close. Opposite each Sun stands its Earth, the seen one lending awe at the riddle behind all things, the one out of view an instinct for what is built to last, which completes your Right Angle Cross of Maya 2.",
                           "type": "string"
                         },
                         "summary": {
@@ -57837,7 +57835,7 @@
                     },
                     "strategyDescription": {
                       "description": "How to actually apply the strategy. The strategy field alone is a bare label such as Respond or Inform; this is the operating instruction behind it.",
-                      "example": "Being invited is your starting line for the big things, and an unhurried yes is how you cross it. A former colleague spots your eye for structure and asks you to lead a project, and you thank them, take your time, and accept from calm. Saying yes on the high of being seen, or counseling people who never requested it, sours into bitterness once the excitement fades and the work remains.",
+                      "example": "Being invited is your starting line for the big things, and an unhurried yes is how you cross it. When someone who sees your eye for structure asks you to lead, you can thank them, take your time, and answer from calm. Saying yes on the high of being seen, or counseling people who never requested it, sours into bitterness once the excitement fades and the work remains.",
                       "type": "string"
                     },
                     "strategyLocalized": {
@@ -57852,7 +57850,7 @@
                     },
                     "typeDescription": {
                       "description": "What the aura of this type does and how it is designed to engage life. The grounding text for the type label, so a consuming agent does not have to supply the meaning itself.",
-                      "example": "Your aura acts like a lens rather than a floodlight, settling on one person and taking in the shape of how they live and work. In a busy post office queue, you find yourself tracking how the clerk manages the line and spotting the small change that would ease it. Close attention from you can be a gift or an intrusion, and the difference lies in whether the other side invited it. A sense of success means your insight was wanted and your hours were your own, while bitterness creeping in points to borrowed pace or advice given uninvited.",
+                      "example": "Your aura acts like a lens rather than a floodlight, settling on one person and taking in the shape of how they live and work. In a busy queue, you may find yourself tracking how the line is managed and spotting the small change that would ease it. Close attention from you can be a gift or an intrusion, and the difference lies in whether the other side invited it. A sense of success means your insight was wanted and your hours were your own, while bitterness creeping in points to borrowed pace or advice given uninvited.",
                       "type": "string"
                     },
                     "typeLocalized": {
@@ -60907,7 +60905,7 @@
                     },
                     "strategyDescription": {
                       "description": "How to actually apply the strategy. The strategy field alone is a bare label such as Respond or Inform; this is the operating instruction behind it.",
-                      "example": "Being invited is your starting line for the big things, and an unhurried yes is how you cross it. A former colleague spots your eye for structure and asks you to lead a project, and you thank them, take your time, and accept from calm. Saying yes on the high of being seen, or counseling people who never requested it, sours into bitterness once the excitement fades and the work remains.",
+                      "example": "Being invited is your starting line for the big things, and an unhurried yes is how you cross it. When someone who sees your eye for structure asks you to lead, you can thank them, take your time, and answer from calm. Saying yes on the high of being seen, or counseling people who never requested it, sours into bitterness once the excitement fades and the work remains.",
                       "type": "string"
                     },
                     "strategyLocalized": {
@@ -60922,7 +60920,7 @@
                     },
                     "typeDescription": {
                       "description": "What the aura of this type does and how it is designed to engage life. The grounding text for the type label, so a consuming agent does not have to supply the meaning itself.",
-                      "example": "Your aura acts like a lens rather than a floodlight, settling on one person and taking in the shape of how they live and work. In a busy post office queue, you find yourself tracking how the clerk manages the line and spotting the small change that would ease it. Close attention from you can be a gift or an intrusion, and the difference lies in whether the other side invited it. A sense of success means your insight was wanted and your hours were your own, while bitterness creeping in points to borrowed pace or advice given uninvited.",
+                      "example": "Your aura acts like a lens rather than a floodlight, settling on one person and taking in the shape of how they live and work. In a busy queue, you may find yourself tracking how the line is managed and spotting the small change that would ease it. Close attention from you can be a gift or an intrusion, and the difference lies in whether the other side invited it. A sense of success means your insight was wanted and your hours were your own, while bitterness creeping in points to borrowed pace or advice given uninvited.",
                       "type": "string"
                     },
                     "typeLocalized": {
@@ -82207,7 +82205,7 @@
     },
     "/tarot/spreads/career": {
       "post": {
-        "description": "Perform a comprehensive 7-card career tarot spread using SWOT analysis framework (Strengths, Weaknesses, Opportunities, Threats) for professional guidance, business decisions, and vocational clarity. This career-focused reading examines seven strategic business aspects: Current Situation (your present professional position and workplace energy), Strengths (your professional assets, talents, and competitive advantages), Weaknesses (areas needing development, skill gaps, or limiting beliefs), Opportunities (potential growth paths, new ventures, or doors opening), Threats (obstacles, competition, or external challenges), Advice (actionable guidance for navigating your career path), and Outcome (where your professional journey is heading if you follow the guidance). Perfect for career coaching platforms, professional development apps, business consulting tools, job search websites, entrepreneurship platforms, and executive coaching services. Use for career transitions, job offers evaluation, promotion decisions, starting a business, workplace conflicts, finding your calling, or strategic career planning. Combines traditional tarot wisdom with modern SWOT business analysis for practical professional insight. Ideal for employees, entrepreneurs, freelancers, career changers, and anyone seeking vocational direction.",
+        "description": "Perform a comprehensive 7-card career tarot spread using SWOT analysis framework (Strengths, Weaknesses, Opportunities, Threats) for professional guidance, business decisions, and vocational clarity. This career-focused reading examines seven strategic business aspects: Current Situation (your present professional position and workplace energy), Strengths (your professional assets, talents, and competitive advantages), Weaknesses (areas needing development, skill gaps, or limiting beliefs), Opportunities (potential growth paths, new ventures, or doors opening), Threats (obstacles, competition, or external challenges), Advice (actionable guidance for navigating your career path), and Outcome (one direction your work could take). Perfect for career coaching platforms, professional development apps, business consulting tools, job search websites, entrepreneurship platforms, and executive coaching services. Use for career transitions, job offers evaluation, promotion decisions, starting a business, workplace conflicts, finding your calling, or strategic career planning. Each position reads its drawn card through its SWOT role, upright or reversed, and the summary weighs strengths against weaknesses and the situation against the outcome. Ideal for employees, entrepreneurs, freelancers, career changers, and anyone seeking vocational direction.",
         "operationId": "castCareerSpread",
         "parameters": [
           {
@@ -82271,8 +82269,8 @@
                             "$ref": "#/components/schemas/DrawnCard"
                           },
                           "interpretation": {
-                            "description": "Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.",
-                            "example": "What has led to this situation and the foundational influences at play. Shows the events, decisions, and energies that have brought you to where you are now. Understanding the past provides context for the present.",
+                            "description": "The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.",
+                            "example": "What led up to this carries the mark of the Eight of Wands. A burst of fast progress may still carry the matter forward, events lining up quickly and pulling plans along.",
                             "type": "string"
                           },
                           "name": {
@@ -82312,8 +82310,8 @@
                       "type": "string"
                     },
                     "summary": {
-                      "description": "Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.",
-                      "example": "This SWOT-based spread provides comprehensive career guidance and identifies growth opportunities.",
+                      "description": "The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.",
+                      "example": "Taken together, the Four of Swords reversed and the Lovers reversed set prudent groundwork and the pull of overextension next to values out of step and a choice unmade. With four of seven drawn from the Major Arcana, the cards of big life chapters, this reads as more than a passing question. The path from the Eight of Wands to Justice reversed traces a possible move from swift movement with events gathering pace to judgment tilted by bias or avoidance. Your own lever here is what the Ten of Cups reversed makes available. Honesty could be the opening, a chance to bring hidden friction into view so things rest on something true.",
                       "type": "string"
                     }
                   },
@@ -82399,7 +82397,7 @@
     },
     "/tarot/spreads/celtic-cross": {
       "post": {
-        "description": "Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what is approaching in weeks ahead), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where everything is headed). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each card position provides layered insight combining traditional tarot wisdom with modern psychological interpretation for actionable guidance.",
+        "description": "Perform the legendary Celtic Cross spread, the most comprehensive and detailed tarot reading available, used by professional tarot readers worldwide for over a century. This 10-card layout reveals the complete picture of any situation through distinct positions: Present Situation (what is happening now), Challenge (obstacles crossing your path), Distant Past (root causes), Near Future (what may be approaching), Above (your conscious goal), Below (the underlying foundation), Advice (the approach to take), External Influences (environment and other people impact), Hopes and Fears (your desires and anxieties), and Final Outcome (where the pattern could culminate). Perfect for life-changing decisions, complex relationship questions, career transitions, spiritual guidance, and deep self-discovery. Ideal for professional tarot apps, life coaching platforms, spiritual wellness websites, and divination tools requiring authoritative comprehensive readings. Each position reads its drawn card in place, upright or reversed, and the summary reads the cross whole.",
         "operationId": "castCelticCross",
         "parameters": [
           {
@@ -82463,8 +82461,8 @@
                             "$ref": "#/components/schemas/DrawnCard"
                           },
                           "interpretation": {
-                            "description": "Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.",
-                            "example": "What has led to this situation and the foundational influences at play. Shows the events, decisions, and energies that have brought you to where you are now. Understanding the past provides context for the present.",
+                            "description": "The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.",
+                            "example": "What led up to this carries the mark of the Eight of Wands. A burst of fast progress may still carry the matter forward, events lining up quickly and pulling plans along.",
                             "type": "string"
                           },
                           "name": {
@@ -82504,8 +82502,8 @@
                       "type": "string"
                     },
                     "summary": {
-                      "description": "Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.",
-                      "example": "The Celtic Cross provides deep insight into your situation, revealing past influences, present challenges, and future possibilities.",
+                      "description": "The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.",
+                      "example": "Everything here turns on the pull between swift movement with events gathering pace in the Eight of Wands and prudent groundwork and the pull of overextension in the Four of Swords reversed. Beneath it all lies the Ten of Cups reversed, harmony strained by differing priorities, and the pattern could lean toward the Seven of Cups, dazzling options of uncertain substance. The way ahead can lean on Justice reversed too. A clear eye for bias may emerge, spotting where judgment has tipped and reclaiming the share of the outcome still yours to own.",
                       "type": "string"
                     }
                   },
@@ -82702,8 +82700,8 @@
                             "$ref": "#/components/schemas/DrawnCard"
                           },
                           "interpretation": {
-                            "description": "Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.",
-                            "example": "What has led to this situation and the foundational influences at play. Shows the events, decisions, and energies that have brought you to where you are now. Understanding the past provides context for the present.",
+                            "description": "The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.",
+                            "example": "What led up to this carries the mark of the Eight of Wands. A burst of fast progress may still carry the matter forward, events lining up quickly and pulling plans along.",
                             "type": "string"
                           },
                           "name": {
@@ -82825,7 +82823,7 @@
     },
     "/tarot/spreads/love": {
       "post": {
-        "description": "Perform a specialized 5-card relationship tarot spread analyzing romantic connections, emotional dynamics, and partnership potential. This love-focused reading examines five crucial relationship aspects: You (your current emotional state, needs, and what you bring to the relationship), Partner/Other (their emotional perspective, desires, and energy), Relationship Dynamic (the current energy and connection between you both), Challenge (obstacles needing attention, healing, or communication), and Outcome (where this romantic connection is naturally heading). Perfect for dating apps, relationship counseling platforms, matchmaking services, wellness apps, and romantic guidance tools. Provides deep insight into new relationships, existing partnerships, potential connections, breakup recovery, or self-love journeys. Ideal for understanding compatibility, resolving conflicts, strengthening bonds, or deciding whether to pursue or continue a relationship. Each position reveals emotional truths combining traditional tarot relationship wisdom with modern relationship psychology. Use for individual readings or couples readings to gain perspective on romantic situations from singleness to marriage.",
+        "description": "Perform a specialized 5-card relationship tarot spread analyzing romantic connections, emotional dynamics, and partnership potential. This love-focused reading examines five crucial relationship aspects: You (your current emotional state, needs, and what you bring to the relationship), Partner/Other (the other side of the connection, a perspective to weigh), Relationship Dynamic (the current energy and connection between you both), Challenge (the pattern that needs attention or communication), and Outcome (one direction the connection could take). Perfect for dating apps, relationship counseling platforms, matchmaking services, wellness apps, and romantic guidance tools. Provides deep insight into new relationships, existing partnerships, potential connections, breakup recovery, or self-love journeys. Ideal for understanding compatibility, resolving conflicts, strengthening bonds, or deciding whether to pursue or continue a relationship. Each position reads its drawn card in place, upright or reversed, and the summary reads the five cards together. Use for individual readings or couples readings to gain perspective on romantic situations from singleness to marriage.",
         "operationId": "castLoveSpread",
         "parameters": [
           {
@@ -82889,8 +82887,8 @@
                             "$ref": "#/components/schemas/DrawnCard"
                           },
                           "interpretation": {
-                            "description": "Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.",
-                            "example": "What has led to this situation and the foundational influences at play. Shows the events, decisions, and energies that have brought you to where you are now. Understanding the past provides context for the present.",
+                            "description": "The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.",
+                            "example": "What led up to this carries the mark of the Eight of Wands. A burst of fast progress may still carry the matter forward, events lining up quickly and pulling plans along.",
                             "type": "string"
                           },
                           "name": {
@@ -82930,8 +82928,8 @@
                       "type": "string"
                     },
                     "summary": {
-                      "description": "Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.",
-                      "example": "This spread reveals the emotional landscape of your relationship and offers guidance for deepening connection.",
+                      "description": "The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.",
+                      "example": "With the Eight of Wands on your side and the Four of Swords reversed on the other, the connection holds swift movement with events gathering pace next to prudent groundwork and the pull of overextension. Fully three of the five are Major Arcana, the cards of larger life turns, which marks a question reaching past routine. The shared pattern in the Lovers reversed carries values out of step and a choice unmade, and Judgement adds the possibility of a clear call for honest review and renewal further on. The move within your own reach comes from the Eight of Wands. When events start moving quickly, answering the most important message first could keep you in step.",
                       "type": "string"
                     }
                   },
@@ -83017,7 +83015,7 @@
     },
     "/tarot/spreads/three-card": {
       "post": {
-        "description": "Perform the classic three-card tarot spread revealing Past, Present, and Future. Past is what led to this situation, Present the current energy and circumstances, and Future the likely outcome if the current path continues. The most popular beginner-friendly spread, perfect for quick insights, daily guidance, or exploring specific questions. Each position includes a drawn card with reversal state, keywords, full meaning, and position-specific interpretation. Returns a summary connecting all three cards. Ideal for tarot reading apps, decision-making tools, and personal growth platforms. Optionally provide a seed for reproducible readings.",
+        "description": "Perform the classic three-card tarot spread revealing Past, Present, and Future. Past is what led to this situation, Present the current energy and circumstances, and Future the likely outcome if the current path continues. The most popular beginner-friendly spread, perfect for quick insights, daily guidance, or exploring specific questions. Each position reads its drawn card in place, by its orientation, beside the full card meaning and keywords, and the summary reads the three cards together as one story. Ideal for tarot reading apps, decision-making tools, and personal growth platforms. Optionally provide a seed for reproducible readings.",
         "operationId": "castThreeCard",
         "parameters": [
           {
@@ -83081,8 +83079,8 @@
                             "$ref": "#/components/schemas/DrawnCard"
                           },
                           "interpretation": {
-                            "description": "Position-specific interpretation of the drawn card, explaining how this card meaning applies to this particular spread position.",
-                            "example": "What has led to this situation and the foundational influences at play. Shows the events, decisions, and energies that have brought you to where you are now. Understanding the past provides context for the present.",
+                            "description": "The drawn card read in this position, by its orientation: the card named, the role of the position, then what the card means there. On a custom spread, the interpretation you supplied for the position.",
+                            "example": "What led up to this carries the mark of the Eight of Wands. A burst of fast progress may still carry the matter forward, events lining up quickly and pulling plans along.",
                             "type": "string"
                           },
                           "name": {
@@ -83122,8 +83120,8 @@
                       "type": "string"
                     },
                     "summary": {
-                      "description": "Narrative summary that connects the cards drawn across the spread positions into one cohesive reading.",
-                      "example": "Your past (Eight of Wands) has shaped your present situation (Four of Swords reversed). The future (The Lovers reversed) suggests challenges to overcome if you continue on this path.",
+                      "description": "The whole spread read together: how its key cards connect, the weight of Major Arcana, a leading suit and notable reversals, closing on where your own choices come in.",
+                      "example": "The story could run from swift movement with events gathering pace, with the Eight of Wands, to values out of step and a choice unmade, with the Lovers reversed, and the present is where it can still bend. What you can work with now is the Four of Swords reversed, prudent groundwork and the pull of overextension. If the urge to move again is strong, checking what reserves remain could keep the pace sustainable.",
                       "type": "string"
                     }
                   },
@@ -92728,13 +92726,13 @@
                     "interpretation": {
                       "description": "Composed Vimshottari reading of the current life phase and what comes next, based on the birth chart in the selected ayanamsa.",
                       "example": {
-                        "detailed": "Angular to Ketu and neutral, Rahu brings events into the open and asks for decisions.\n\nYou are in the first stretch of your Rahu antardasha, which lasts until August 15, 2027, with most of it still ahead.\n\nNext comes the Ketu sookshma on August 30, 2026, touching your house of retreat. Your Venus sookshma opens on September 2, 2026, bringing your house of career to the fore. On September 12, 2026, the Sun sookshma begins and turns to your house of gains.\n\nNext, the Jupiter antardasha begins on August 15, 2027. Honor and success in work arrive more readily, at their most rewarding when you ground them in principle rather than display.\n\nTreat the pressure as training, and the skills it builds will outlast the period.",
+                        "detailed": "Angular to Ketu and neutral, Rahu brings events into the open and asks for decisions.\n\nYou are in the first stretch of your Rahu antardasha, which lasts until August 15, 2027, with most of it still ahead.\n\nNext comes the Ketu sookshma on August 30, 2026, touching your house of retreat. Your Venus sookshma opens on September 2, 2026, bringing your house of career to the fore. On September 12, 2026, the Sun sookshma begins and turns to your house of gains.\n\nNext, the Jupiter antardasha begins on August 15, 2027. Honor and success in work arrive more readily, at their most rewarding when you ground them in principle rather than display.\n\nTreat the pressure as training, and notice the skills it builds.",
                         "summary": "The long cycle you are in is your Ketu mahadasha, and the shorter cycle inside it is your Rahu antardasha: swinging between craving everything and wanting nothing, you find sensible middle ground with the help of a trusted adviser."
                       },
                       "properties": {
                         "detailed": {
                           "description": "Chart-based reading of the current Vimshottari period, its progress at the reading instant, the finer timing and the next period. Paragraphs are separated by blank lines.",
-                          "example": "Angular to Ketu and neutral, Rahu brings events into the open and asks for decisions.\n\nYou are in the first stretch of your Rahu antardasha, which lasts until August 15, 2027, with most of it still ahead.\n\nNext comes the Ketu sookshma on August 30, 2026, touching your house of retreat. Your Venus sookshma opens on September 2, 2026, bringing your house of career to the fore. On September 12, 2026, the Sun sookshma begins and turns to your house of gains.\n\nNext, the Jupiter antardasha begins on August 15, 2027. Honor and success in work arrive more readily, at their most rewarding when you ground them in principle rather than display.\n\nTreat the pressure as training, and the skills it builds will outlast the period.",
+                          "example": "Angular to Ketu and neutral, Rahu brings events into the open and asks for decisions.\n\nYou are in the first stretch of your Rahu antardasha, which lasts until August 15, 2027, with most of it still ahead.\n\nNext comes the Ketu sookshma on August 30, 2026, touching your house of retreat. Your Venus sookshma opens on September 2, 2026, bringing your house of career to the fore. On September 12, 2026, the Sun sookshma begins and turns to your house of gains.\n\nNext, the Jupiter antardasha begins on August 15, 2027. Honor and success in work arrive more readily, at their most rewarding when you ground them in principle rather than display.\n\nTreat the pressure as training, and notice the skills it builds.",
                           "type": "string"
                         },
                         "summary": {
