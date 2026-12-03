@@ -31740,7 +31740,7 @@ type AspectsResponse struct {
 	// AspectsFound Total number of aspects found after any filters applied.
 	AspectsFound float32 `json:"aspectsFound"`
 
-	// Date Date used for this aspect calculation (YYYY-MM-DD).
+	// Date Date used for this aspect calculation, on the clock of the request timezone (YYYY-MM-DD).
 	Date string `json:"date"`
 
 	// Patterns Detected multi-planet aspect configurations (Grand Trine, Kite, T-Square, Grand Cross, Yod, Mystic Rectangle, Stellium).
@@ -31797,7 +31797,7 @@ type AspectsResponse struct {
 		TotalAspects float32 `json:"totalAspects"`
 	} `json:"summary"`
 
-	// Time Time used for this calculation (HH:MM:SS).
+	// Time Time used for this calculation, on the clock of the request timezone (HH:MM:SS).
 	Time string `json:"time"`
 
 	// Timezone Timezone offset from UTC in decimal hours.
@@ -32121,7 +32121,7 @@ type BasicCard struct {
 	// ID Unique card identifier in kebab-case, with no leading article on Major Arcana (e.g. fool, star, ace-of-cups, queen-of-swords). This is the canonical form, whatever spelling was requested.
 	ID string `json:"id"`
 
-	// ImageURL URL to the tarot card artwork image in the Rider-Waite-Smith style.
+	// ImageURL Card image from the original RoxyAPI deck: text-free Art Deco art above a title band, 600x1072 JPEG. Swap the extension for .png or .webp. Optional query parameters restyle the card: theme (a preset palette), primary and accent (brand hex colours, sent with the sig issued for that pair), font (title typeface), lang (title language), or deck=1909 for the classic 1909 deck.
 	ImageURL string `json:"imageUrl"`
 
 	// Name Display name of the tarot card as it appears in the Rider-Waite-Smith tradition.
@@ -32353,7 +32353,7 @@ type BhavChalitRequest_Timezone struct {
 
 // BhavChalitResponse Bhav Chalit (Chalit Kundli): every graha placed by unequal Sripati bhava, with the whole-sign placement beside it for comparison.
 type BhavChalitResponse struct {
-	// Ascendant Sidereal Lahiri Ascendant in degrees. The madhya of bhava 1.
+	// Ascendant Sidereal Ascendant in degrees, in the frame reported by `frame`. The madhya of bhava 1.
 	Ascendant float32 `json:"ascendant"`
 
 	// Bhavas The twelve Sripati bhavas in order with their boundaries and occupants.
@@ -32394,13 +32394,16 @@ type BhavChalitResponse struct {
 
 	// Grahas All nine grahas with both their Chalit bhava and their whole-sign Rashi house, plus a moved flag.
 	Grahas []struct {
-		// Bhava Bhava the graha falls in under the unequal Sripati cusps. This is the Bhav Chalit placement and the reason the chart exists.
+		// Bhava Chalit house 1-12: the bhava the graha falls in under the unequal Sripati cusps, the same numbering as house on bhavas. This is the Bhav Chalit placement and the reason the chart exists; it can differ from rashiHouse, the whole-sign house the birth chart reports.
 		Bhava float32 `json:"bhava"`
+
+		// DegreeInRashi Degree within the rashi (0-29.999).
+		DegreeInRashi float32 `json:"degreeInRashi"`
 
 		// Graha Graha name. All nine are placed, the seven classical grahas plus the lunar nodes Rahu and Ketu.
 		Graha string `json:"graha"`
 
-		// Longitude Sidereal Lahiri longitude in degrees.
+		// Longitude Sidereal longitude in degrees (0-360), in the frame reported by `frame`.
 		Longitude float32 `json:"longitude"`
 
 		// Moved True when bhava and rashiHouse disagree, i.e. the graha changes house between the Rashi chart and the Chalit chart. These are the placements a practitioner opens this chart to check.
@@ -32419,7 +32422,7 @@ type BhavChalitResponse struct {
 	// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 	HouseThemes map[string][]string `json:"houseThemes"`
 
-	// Midheaven Sidereal Lahiri Midheaven in degrees. The madhya of bhava 10.
+	// Midheaven Sidereal Midheaven in degrees, in the frame reported by `frame`. The madhya of bhava 10.
 	Midheaven float32 `json:"midheaven"`
 
 	// MovedCount How many of the nine grahas change house between the Rashi chart and the Chalit chart. Zero is a perfectly normal result and means the two charts agree for this nativity.
@@ -32582,6 +32585,9 @@ type BirthChartResponse struct {
 			// Deeptadi Deeptadi avastha, the dispositional state of the graha, one of nine: Dipta (exalted, blazing), Svastha (own sign, healthy), Pramudita (great friend sign, delighted), Shanta (friendly sign, at peace), Dina (neutral sign, helpless), Duhkhita (enemy sign, sorrowful), Khala (great enemy sign, harsh), Vikala (joined by a natural malefic, disabled), Kopa (eclipsed by the Sun, enraged). Where more than one applies the more severe is returned, so combustion outranks a malefic conjunction, which outranks the sign reading. Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna are omitted.
 			Deeptadi *BirthChartResponseAquariusSignsDeeptadi `json:"deeptadi,omitempty"`
 
+			// DegreeInRashi Degree within this rashi (0-29.999).
+			DegreeInRashi float32 `json:"degreeInRashi"`
+
 			// Graha Planet (graha) placed in this sign.
 			Graha string `json:"graha"`
 
@@ -32594,7 +32600,7 @@ type BirthChartResponse struct {
 			// Jagradadi Jagradadi avastha, the waking state of the graha set by its sign dignity: Jagrat (awake, own sign or exaltation, full results), Swapna (dreaming, a friendly or neutral sign, medium results), Sushupti (sleeping, an enemy sign or debilitation, no results). Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna own no sign and are omitted.
 			Jagradadi *BirthChartResponseAquariusSignsJagradadi `json:"jagradadi,omitempty"`
 
-			// Longitude Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+			// Longitude Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
 			Longitude float32 `json:"longitude"`
 			Nakshatra struct {
 				// Key Nakshatra index (1-27) in the zodiac sequence starting from Ashwini.
@@ -32623,6 +32629,9 @@ type BirthChartResponse struct {
 			// Deeptadi Deeptadi avastha, the dispositional state of the graha, one of nine: Dipta (exalted, blazing), Svastha (own sign, healthy), Pramudita (great friend sign, delighted), Shanta (friendly sign, at peace), Dina (neutral sign, helpless), Duhkhita (enemy sign, sorrowful), Khala (great enemy sign, harsh), Vikala (joined by a natural malefic, disabled), Kopa (eclipsed by the Sun, enraged). Where more than one applies the more severe is returned, so combustion outranks a malefic conjunction, which outranks the sign reading. Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna are omitted.
 			Deeptadi *BirthChartResponseAriesSignsDeeptadi `json:"deeptadi,omitempty"`
 
+			// DegreeInRashi Degree within this rashi (0-29.999).
+			DegreeInRashi float32 `json:"degreeInRashi"`
+
 			// Graha Planet (graha) placed in this sign.
 			Graha string `json:"graha"`
 
@@ -32635,7 +32644,7 @@ type BirthChartResponse struct {
 			// Jagradadi Jagradadi avastha, the waking state of the graha set by its sign dignity: Jagrat (awake, own sign or exaltation, full results), Swapna (dreaming, a friendly or neutral sign, medium results), Sushupti (sleeping, an enemy sign or debilitation, no results). Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna own no sign and are omitted.
 			Jagradadi *BirthChartResponseAriesSignsJagradadi `json:"jagradadi,omitempty"`
 
-			// Longitude Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+			// Longitude Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
 			Longitude float32 `json:"longitude"`
 			Nakshatra struct {
 				// Key Nakshatra index (1-27) in the zodiac sequence starting from Ashwini.
@@ -32664,6 +32673,9 @@ type BirthChartResponse struct {
 			// Deeptadi Deeptadi avastha, the dispositional state of the graha, one of nine: Dipta (exalted, blazing), Svastha (own sign, healthy), Pramudita (great friend sign, delighted), Shanta (friendly sign, at peace), Dina (neutral sign, helpless), Duhkhita (enemy sign, sorrowful), Khala (great enemy sign, harsh), Vikala (joined by a natural malefic, disabled), Kopa (eclipsed by the Sun, enraged). Where more than one applies the more severe is returned, so combustion outranks a malefic conjunction, which outranks the sign reading. Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna are omitted.
 			Deeptadi *BirthChartResponseCancerSignsDeeptadi `json:"deeptadi,omitempty"`
 
+			// DegreeInRashi Degree within this rashi (0-29.999).
+			DegreeInRashi float32 `json:"degreeInRashi"`
+
 			// Graha Planet (graha) placed in this sign.
 			Graha string `json:"graha"`
 
@@ -32676,7 +32688,7 @@ type BirthChartResponse struct {
 			// Jagradadi Jagradadi avastha, the waking state of the graha set by its sign dignity: Jagrat (awake, own sign or exaltation, full results), Swapna (dreaming, a friendly or neutral sign, medium results), Sushupti (sleeping, an enemy sign or debilitation, no results). Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna own no sign and are omitted.
 			Jagradadi *BirthChartResponseCancerSignsJagradadi `json:"jagradadi,omitempty"`
 
-			// Longitude Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+			// Longitude Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
 			Longitude float32 `json:"longitude"`
 			Nakshatra struct {
 				// Key Nakshatra index (1-27) in the zodiac sequence starting from Ashwini.
@@ -32705,6 +32717,9 @@ type BirthChartResponse struct {
 			// Deeptadi Deeptadi avastha, the dispositional state of the graha, one of nine: Dipta (exalted, blazing), Svastha (own sign, healthy), Pramudita (great friend sign, delighted), Shanta (friendly sign, at peace), Dina (neutral sign, helpless), Duhkhita (enemy sign, sorrowful), Khala (great enemy sign, harsh), Vikala (joined by a natural malefic, disabled), Kopa (eclipsed by the Sun, enraged). Where more than one applies the more severe is returned, so combustion outranks a malefic conjunction, which outranks the sign reading. Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna are omitted.
 			Deeptadi *BirthChartResponseCapricornSignsDeeptadi `json:"deeptadi,omitempty"`
 
+			// DegreeInRashi Degree within this rashi (0-29.999).
+			DegreeInRashi float32 `json:"degreeInRashi"`
+
 			// Graha Planet (graha) placed in this sign.
 			Graha string `json:"graha"`
 
@@ -32717,7 +32732,7 @@ type BirthChartResponse struct {
 			// Jagradadi Jagradadi avastha, the waking state of the graha set by its sign dignity: Jagrat (awake, own sign or exaltation, full results), Swapna (dreaming, a friendly or neutral sign, medium results), Sushupti (sleeping, an enemy sign or debilitation, no results). Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna own no sign and are omitted.
 			Jagradadi *BirthChartResponseCapricornSignsJagradadi `json:"jagradadi,omitempty"`
 
-			// Longitude Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+			// Longitude Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
 			Longitude float32 `json:"longitude"`
 			Nakshatra struct {
 				// Key Nakshatra index (1-27) in the zodiac sequence starting from Ashwini.
@@ -32767,6 +32782,9 @@ type BirthChartResponse struct {
 			// Deeptadi Deeptadi avastha, the dispositional state of the graha, one of nine: Dipta (exalted, blazing), Svastha (own sign, healthy), Pramudita (great friend sign, delighted), Shanta (friendly sign, at peace), Dina (neutral sign, helpless), Duhkhita (enemy sign, sorrowful), Khala (great enemy sign, harsh), Vikala (joined by a natural malefic, disabled), Kopa (eclipsed by the Sun, enraged). Where more than one applies the more severe is returned, so combustion outranks a malefic conjunction, which outranks the sign reading. Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna are omitted.
 			Deeptadi *BirthChartResponseGeminiSignsDeeptadi `json:"deeptadi,omitempty"`
 
+			// DegreeInRashi Degree within this rashi (0-29.999).
+			DegreeInRashi float32 `json:"degreeInRashi"`
+
 			// Graha Planet (graha) placed in this sign.
 			Graha string `json:"graha"`
 
@@ -32779,7 +32797,7 @@ type BirthChartResponse struct {
 			// Jagradadi Jagradadi avastha, the waking state of the graha set by its sign dignity: Jagrat (awake, own sign or exaltation, full results), Swapna (dreaming, a friendly or neutral sign, medium results), Sushupti (sleeping, an enemy sign or debilitation, no results). Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna own no sign and are omitted.
 			Jagradadi *BirthChartResponseGeminiSignsJagradadi `json:"jagradadi,omitempty"`
 
-			// Longitude Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+			// Longitude Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
 			Longitude float32 `json:"longitude"`
 			Nakshatra struct {
 				// Key Nakshatra index (1-27) in the zodiac sequence starting from Ashwini.
@@ -32841,6 +32859,9 @@ type BirthChartResponse struct {
 			// Deeptadi Deeptadi avastha, the dispositional state of the graha, one of nine: Dipta (exalted, blazing), Svastha (own sign, healthy), Pramudita (great friend sign, delighted), Shanta (friendly sign, at peace), Dina (neutral sign, helpless), Duhkhita (enemy sign, sorrowful), Khala (great enemy sign, harsh), Vikala (joined by a natural malefic, disabled), Kopa (eclipsed by the Sun, enraged). Where more than one applies the more severe is returned, so combustion outranks a malefic conjunction, which outranks the sign reading. Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna are omitted.
 			Deeptadi *BirthChartResponseLeoSignsDeeptadi `json:"deeptadi,omitempty"`
 
+			// DegreeInRashi Degree within this rashi (0-29.999).
+			DegreeInRashi float32 `json:"degreeInRashi"`
+
 			// Graha Planet (graha) placed in this sign.
 			Graha string `json:"graha"`
 
@@ -32853,7 +32874,7 @@ type BirthChartResponse struct {
 			// Jagradadi Jagradadi avastha, the waking state of the graha set by its sign dignity: Jagrat (awake, own sign or exaltation, full results), Swapna (dreaming, a friendly or neutral sign, medium results), Sushupti (sleeping, an enemy sign or debilitation, no results). Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna own no sign and are omitted.
 			Jagradadi *BirthChartResponseLeoSignsJagradadi `json:"jagradadi,omitempty"`
 
-			// Longitude Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+			// Longitude Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
 			Longitude float32 `json:"longitude"`
 			Nakshatra struct {
 				// Key Nakshatra index (1-27) in the zodiac sequence starting from Ashwini.
@@ -32882,6 +32903,9 @@ type BirthChartResponse struct {
 			// Deeptadi Deeptadi avastha, the dispositional state of the graha, one of nine: Dipta (exalted, blazing), Svastha (own sign, healthy), Pramudita (great friend sign, delighted), Shanta (friendly sign, at peace), Dina (neutral sign, helpless), Duhkhita (enemy sign, sorrowful), Khala (great enemy sign, harsh), Vikala (joined by a natural malefic, disabled), Kopa (eclipsed by the Sun, enraged). Where more than one applies the more severe is returned, so combustion outranks a malefic conjunction, which outranks the sign reading. Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna are omitted.
 			Deeptadi *BirthChartResponseLibraSignsDeeptadi `json:"deeptadi,omitempty"`
 
+			// DegreeInRashi Degree within this rashi (0-29.999).
+			DegreeInRashi float32 `json:"degreeInRashi"`
+
 			// Graha Planet (graha) placed in this sign.
 			Graha string `json:"graha"`
 
@@ -32894,7 +32918,7 @@ type BirthChartResponse struct {
 			// Jagradadi Jagradadi avastha, the waking state of the graha set by its sign dignity: Jagrat (awake, own sign or exaltation, full results), Swapna (dreaming, a friendly or neutral sign, medium results), Sushupti (sleeping, an enemy sign or debilitation, no results). Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna own no sign and are omitted.
 			Jagradadi *BirthChartResponseLibraSignsJagradadi `json:"jagradadi,omitempty"`
 
-			// Longitude Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+			// Longitude Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
 			Longitude float32 `json:"longitude"`
 			Nakshatra struct {
 				// Key Nakshatra index (1-27) in the zodiac sequence starting from Ashwini.
@@ -32945,6 +32969,9 @@ type BirthChartResponse struct {
 		// Deeptadi Deeptadi avastha, the dispositional state of the graha, one of nine: Dipta (exalted, blazing), Svastha (own sign, healthy), Pramudita (great friend sign, delighted), Shanta (friendly sign, at peace), Dina (neutral sign, helpless), Duhkhita (enemy sign, sorrowful), Khala (great enemy sign, harsh), Vikala (joined by a natural malefic, disabled), Kopa (eclipsed by the Sun, enraged). Where more than one applies the more severe is returned, so combustion outranks a malefic conjunction, which outranks the sign reading. Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna are omitted.
 		Deeptadi *BirthChartResponseMetaDeeptadi `json:"deeptadi,omitempty"`
 
+		// DegreeInRashi Degree within the rashi (0-29.999).
+		DegreeInRashi float32 `json:"degreeInRashi"`
+
 		// Graha Planet (graha) name. One of 9 Navagraha (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu) or Lagna (Ascendant). Used for matching transits and dasha lords to natal positions.
 		Graha string `json:"graha"`
 
@@ -32957,7 +32984,7 @@ type BirthChartResponse struct {
 		// Jagradadi Jagradadi avastha, the waking state of the graha set by its sign dignity: Jagrat (awake, own sign or exaltation, full results), Swapna (dreaming, a friendly or neutral sign, medium results), Sushupti (sleeping, an enemy sign or debilitation, no results). Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna own no sign and are omitted.
 		Jagradadi *BirthChartResponseMetaJagradadi `json:"jagradadi,omitempty"`
 
-		// Longitude Sidereal longitude in degrees (0-360) using Lahiri ayanamsa. Precise position used for aspect calculations, divisional chart mapping, and transit analysis.
+		// Longitude Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Precise position used for aspect calculations, divisional chart mapping, and transit analysis.
 		Longitude float32 `json:"longitude"`
 
 		// Nakshatra Nakshatra (lunar mansion) data for this planet. Nakshatras are the 27-fold division of the zodiac central to Vedic timing and compatibility systems.
@@ -32981,7 +33008,7 @@ type BirthChartResponse struct {
 
 	// ModernPlanets Uranus, Neptune and Pluto, present only when modernPlanets true was sent. Deliberately separate from meta and deliberately without dignity, avastha, combustion or aspect fields: those are constructs of the nine-graha system and the modern planets rule no sign, so no classical value exists for them. Order is always Uranus, Neptune, Pluto.
 	ModernPlanets *[]struct {
-		// DegreeInRashi Degrees advanced into the sign, 0 to 30. This is the figure a chart displays beside the sign.
+		// DegreeInRashi Degree within the rashi (0-29.999).
 		DegreeInRashi float32 `json:"degreeInRashi"`
 
 		// IsRetrograde True when the body appears to move backward. All three are retrograde for roughly 40 percent of each year, so this is the normal case rather than the exception.
@@ -33026,6 +33053,9 @@ type BirthChartResponse struct {
 			// Deeptadi Deeptadi avastha, the dispositional state of the graha, one of nine: Dipta (exalted, blazing), Svastha (own sign, healthy), Pramudita (great friend sign, delighted), Shanta (friendly sign, at peace), Dina (neutral sign, helpless), Duhkhita (enemy sign, sorrowful), Khala (great enemy sign, harsh), Vikala (joined by a natural malefic, disabled), Kopa (eclipsed by the Sun, enraged). Where more than one applies the more severe is returned, so combustion outranks a malefic conjunction, which outranks the sign reading. Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna are omitted.
 			Deeptadi *BirthChartResponsePiscesSignsDeeptadi `json:"deeptadi,omitempty"`
 
+			// DegreeInRashi Degree within this rashi (0-29.999).
+			DegreeInRashi float32 `json:"degreeInRashi"`
+
 			// Graha Planet (graha) placed in this sign.
 			Graha string `json:"graha"`
 
@@ -33038,7 +33068,7 @@ type BirthChartResponse struct {
 			// Jagradadi Jagradadi avastha, the waking state of the graha set by its sign dignity: Jagrat (awake, own sign or exaltation, full results), Swapna (dreaming, a friendly or neutral sign, medium results), Sushupti (sleeping, an enemy sign or debilitation, no results). Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna own no sign and are omitted.
 			Jagradadi *BirthChartResponsePiscesSignsJagradadi `json:"jagradadi,omitempty"`
 
-			// Longitude Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+			// Longitude Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
 			Longitude float32 `json:"longitude"`
 			Nakshatra struct {
 				// Key Nakshatra index (1-27) in the zodiac sequence starting from Ashwini.
@@ -33082,6 +33112,9 @@ type BirthChartResponse struct {
 			// Deeptadi Deeptadi avastha, the dispositional state of the graha, one of nine: Dipta (exalted, blazing), Svastha (own sign, healthy), Pramudita (great friend sign, delighted), Shanta (friendly sign, at peace), Dina (neutral sign, helpless), Duhkhita (enemy sign, sorrowful), Khala (great enemy sign, harsh), Vikala (joined by a natural malefic, disabled), Kopa (eclipsed by the Sun, enraged). Where more than one applies the more severe is returned, so combustion outranks a malefic conjunction, which outranks the sign reading. Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna are omitted.
 			Deeptadi *BirthChartResponseSagittariusSignsDeeptadi `json:"deeptadi,omitempty"`
 
+			// DegreeInRashi Degree within this rashi (0-29.999).
+			DegreeInRashi float32 `json:"degreeInRashi"`
+
 			// Graha Planet (graha) placed in this sign.
 			Graha string `json:"graha"`
 
@@ -33094,7 +33127,7 @@ type BirthChartResponse struct {
 			// Jagradadi Jagradadi avastha, the waking state of the graha set by its sign dignity: Jagrat (awake, own sign or exaltation, full results), Swapna (dreaming, a friendly or neutral sign, medium results), Sushupti (sleeping, an enemy sign or debilitation, no results). Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna own no sign and are omitted.
 			Jagradadi *BirthChartResponseSagittariusSignsJagradadi `json:"jagradadi,omitempty"`
 
-			// Longitude Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+			// Longitude Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
 			Longitude float32 `json:"longitude"`
 			Nakshatra struct {
 				// Key Nakshatra index (1-27) in the zodiac sequence starting from Ashwini.
@@ -33123,6 +33156,9 @@ type BirthChartResponse struct {
 			// Deeptadi Deeptadi avastha, the dispositional state of the graha, one of nine: Dipta (exalted, blazing), Svastha (own sign, healthy), Pramudita (great friend sign, delighted), Shanta (friendly sign, at peace), Dina (neutral sign, helpless), Duhkhita (enemy sign, sorrowful), Khala (great enemy sign, harsh), Vikala (joined by a natural malefic, disabled), Kopa (eclipsed by the Sun, enraged). Where more than one applies the more severe is returned, so combustion outranks a malefic conjunction, which outranks the sign reading. Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna are omitted.
 			Deeptadi *BirthChartResponseScorpioSignsDeeptadi `json:"deeptadi,omitempty"`
 
+			// DegreeInRashi Degree within this rashi (0-29.999).
+			DegreeInRashi float32 `json:"degreeInRashi"`
+
 			// Graha Planet (graha) placed in this sign.
 			Graha string `json:"graha"`
 
@@ -33135,7 +33171,7 @@ type BirthChartResponse struct {
 			// Jagradadi Jagradadi avastha, the waking state of the graha set by its sign dignity: Jagrat (awake, own sign or exaltation, full results), Swapna (dreaming, a friendly or neutral sign, medium results), Sushupti (sleeping, an enemy sign or debilitation, no results). Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna own no sign and are omitted.
 			Jagradadi *BirthChartResponseScorpioSignsJagradadi `json:"jagradadi,omitempty"`
 
-			// Longitude Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+			// Longitude Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
 			Longitude float32 `json:"longitude"`
 			Nakshatra struct {
 				// Key Nakshatra index (1-27) in the zodiac sequence starting from Ashwini.
@@ -33164,6 +33200,9 @@ type BirthChartResponse struct {
 			// Deeptadi Deeptadi avastha, the dispositional state of the graha, one of nine: Dipta (exalted, blazing), Svastha (own sign, healthy), Pramudita (great friend sign, delighted), Shanta (friendly sign, at peace), Dina (neutral sign, helpless), Duhkhita (enemy sign, sorrowful), Khala (great enemy sign, harsh), Vikala (joined by a natural malefic, disabled), Kopa (eclipsed by the Sun, enraged). Where more than one applies the more severe is returned, so combustion outranks a malefic conjunction, which outranks the sign reading. Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna are omitted.
 			Deeptadi *BirthChartResponseTaurusSignsDeeptadi `json:"deeptadi,omitempty"`
 
+			// DegreeInRashi Degree within this rashi (0-29.999).
+			DegreeInRashi float32 `json:"degreeInRashi"`
+
 			// Graha Planet (graha) placed in this sign.
 			Graha string `json:"graha"`
 
@@ -33176,7 +33215,7 @@ type BirthChartResponse struct {
 			// Jagradadi Jagradadi avastha, the waking state of the graha set by its sign dignity: Jagrat (awake, own sign or exaltation, full results), Swapna (dreaming, a friendly or neutral sign, medium results), Sushupti (sleeping, an enemy sign or debilitation, no results). Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna own no sign and are omitted.
 			Jagradadi *BirthChartResponseTaurusSignsJagradadi `json:"jagradadi,omitempty"`
 
-			// Longitude Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+			// Longitude Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
 			Longitude float32 `json:"longitude"`
 			Nakshatra struct {
 				// Key Nakshatra index (1-27) in the zodiac sequence starting from Ashwini.
@@ -33205,6 +33244,9 @@ type BirthChartResponse struct {
 			// Deeptadi Deeptadi avastha, the dispositional state of the graha, one of nine: Dipta (exalted, blazing), Svastha (own sign, healthy), Pramudita (great friend sign, delighted), Shanta (friendly sign, at peace), Dina (neutral sign, helpless), Duhkhita (enemy sign, sorrowful), Khala (great enemy sign, harsh), Vikala (joined by a natural malefic, disabled), Kopa (eclipsed by the Sun, enraged). Where more than one applies the more severe is returned, so combustion outranks a malefic conjunction, which outranks the sign reading. Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna are omitted.
 			Deeptadi *BirthChartResponseVirgoSignsDeeptadi `json:"deeptadi,omitempty"`
 
+			// DegreeInRashi Degree within this rashi (0-29.999).
+			DegreeInRashi float32 `json:"degreeInRashi"`
+
 			// Graha Planet (graha) placed in this sign.
 			Graha string `json:"graha"`
 
@@ -33217,7 +33259,7 @@ type BirthChartResponse struct {
 			// Jagradadi Jagradadi avastha, the waking state of the graha set by its sign dignity: Jagrat (awake, own sign or exaltation, full results), Swapna (dreaming, a friendly or neutral sign, medium results), Sushupti (sleeping, an enemy sign or debilitation, no results). Present for the seven classical grahas on the D1 chart; Rahu, Ketu and the Lagna own no sign and are omitted.
 			Jagradadi *BirthChartResponseVirgoSignsJagradadi `json:"jagradadi,omitempty"`
 
-			// Longitude Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+			// Longitude Sidereal longitude in degrees (0-360), in the frame reported by `frame`. Always inside the sign of the block it sits in.
 			Longitude float32 `json:"longitude"`
 			Nakshatra struct {
 				// Key Nakshatra index (1-27) in the zodiac sequence starting from Ashwini.
@@ -33448,7 +33490,7 @@ type Card struct {
 	// ID Unique card identifier in kebab-case, with no leading article on Major Arcana (e.g. fool, star, ace-of-cups, queen-of-swords). This is the canonical form, whatever spelling was requested.
 	ID string `json:"id"`
 
-	// ImageURL URL to the tarot card artwork image in the Rider-Waite-Smith style.
+	// ImageURL Card image from the original RoxyAPI deck: text-free Art Deco art above a title band, 600x1072 JPEG. Swap the extension for .png or .webp. Optional query parameters restyle the card: theme (a preset palette), primary and accent (brand hex colours, sent with the sig issued for that pair), font (title typeface), lang (title language), or deck=1909 for the classic 1909 deck.
 	ImageURL string `json:"imageUrl"`
 
 	// Keywords Keywords for both upright and reversed orientations of this tarot card, useful for quick divination reference.
@@ -34004,6 +34046,9 @@ type DivisionalChartResponse_Chart struct {
 
 		// Signs Planets placed in this divisional sign.
 		Signs []struct {
+			// DegreeInRashi Degrees advanced into this divisional sign, 0 to 30. The figure a varga chart displays beside the sign. Absent on D30.
+			DegreeInRashi *float32 `json:"degreeInRashi,omitempty"`
+
 			// Graha Planet (graha) placed in this divisional sign.
 			Graha string `json:"graha"`
 
@@ -34013,7 +34058,7 @@ type DivisionalChartResponse_Chart struct {
 			// IsRetrograde True if the planet is in retrograde motion.
 			IsRetrograde bool `json:"isRetrograde"`
 
-			// Longitude Original sidereal longitude in degrees (0-360), same as the D1 birth chart. Preserved for cross-chart reference.
+			// Longitude D1 sidereal longitude in degrees (0-360), carried over from the birth chart for cross-chart reference.
 			Longitude float32 `json:"longitude"`
 
 			// Nakshatra Nakshatra (lunar mansion) data for this planet, carried over from the D1 chart.
@@ -34035,6 +34080,9 @@ type DivisionalChartResponse_Chart struct {
 
 	// Meta Planet positions in the divisional chart keyed by planet name. Contains all 9 Navagraha plus Lagna.
 	Meta map[string]struct {
+		// DegreeInRashi Degrees advanced into the divisional sign, 0 to 30. This is the figure a varga chart displays beside the sign: the D1 degree within its rashi multiplied by the division number. Absent on D30, whose unequal segments define no degree.
+		DegreeInRashi *float32 `json:"degreeInRashi,omitempty"`
+
 		// Graha Planet (graha) name. One of 9 Navagraha (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu) or Lagna (Ascendant). Used to match transits and dasha lords to divisional chart placements.
 		Graha string `json:"graha"`
 
@@ -34044,7 +34092,7 @@ type DivisionalChartResponse_Chart struct {
 		// IsRetrograde True if the planet is in retrograde motion (appears to move backward through the zodiac). Retrograde planets carry intensified or internalized significations in Vedic interpretation.
 		IsRetrograde bool `json:"isRetrograde"`
 
-		// Longitude Original sidereal longitude in degrees (0-360) using Lahiri ayanamsa, same as D1 birth chart. Sign placement changes per division but longitude is preserved for cross-chart reference.
+		// Longitude D1 sidereal longitude in degrees (0-360), in the frame reported by `frame`. Carried over from the birth chart for cross-chart reference; it is not a position in the divisional sign, which is `degreeInRashi`.
 		Longitude float32 `json:"longitude"`
 
 		// Nakshatra Nakshatra (lunar mansion) data for this planet. Nakshatras are the 27-fold division of the zodiac central to Vedic timing and compatibility systems.
@@ -34085,7 +34133,7 @@ type DrawnCard struct {
 	// ID Unique card identifier in kebab-case (e.g. the-fool, ace-of-cups).
 	ID string `json:"id"`
 
-	// ImageURL URL to the tarot card artwork image.
+	// ImageURL Card image from the original RoxyAPI deck: text-free Art Deco art above a title band, 600x1072 JPEG. Swap the extension for .png or .webp. Optional query parameters restyle the card: theme (a preset palette), primary and accent (brand hex colours, sent with the sig issued for that pair), font (title typeface), lang (title language), or deck=1909 for the classic 1909 deck.
 	ImageURL string `json:"imageUrl"`
 
 	// Keywords Key themes and concepts associated with this card in its current orientation (upright or reversed).
@@ -34694,10 +34742,13 @@ type KPChartRequest_Timezone struct {
 type KPChartResponse struct {
 	// Ascendant Ascendant (Lagna) details with full KP stellar hierarchy.
 	Ascendant struct {
+		// Degree Degree within the zodiac sign (0-29.999).
+		Degree float32 `json:"degree"`
+
 		// KpNumber KP number (1-249) for the Ascendant degree.
 		KpNumber float32 `json:"kpNumber"`
 
-		// Longitude Sidereal longitude of Ascendant (Lagna) in degrees.
+		// Longitude Sidereal longitude of Ascendant (Lagna) in degrees (0-360), in the ayanamsa reported by frame.
 		Longitude float32 `json:"longitude"`
 
 		// Nakshatra Nakshatra (star) of the Ascendant.
@@ -34715,7 +34766,7 @@ type KPChartResponse struct {
 		// SignLord Ruling planet of the Ascendant sign (the rashi lord). In KP this is the weakest of the four lords, ranked below the star lord and sub lord, but it still sets the broad temperament of the Lagna.
 		SignLord string `json:"signLord"`
 
-		// StarLord KP star lord of the Ascendant position.
+		// StarLord KP star lord of the Ascendant position, the KP name for the nakshatra lord: always the same value as nakshatraLord.
 		StarLord string `json:"starLord"`
 
 		// SubLord KP sub lord of the Ascendant. crucial for KP predictions. The Ascendant sub lord determines overall life promise.
@@ -34727,13 +34778,16 @@ type KPChartResponse struct {
 
 	// Cusps All 12 Placidus house cusps with KP stellar hierarchy. Cusp sub lords are the primary predictive tool in KP astrology.
 	Cusps []struct {
+		// Degree Degree within the zodiac sign (0-29.999).
+		Degree float32 `json:"degree"`
+
 		// House House number (1-12).
 		House float32 `json:"house"`
 
 		// KpNumber KP number (1-249) for the cusp degree.
 		KpNumber float32 `json:"kpNumber"`
 
-		// Longitude Placidus cusp longitude in sidereal degrees.
+		// Longitude Placidus cusp longitude in sidereal degrees (0-360), in the ayanamsa reported by frame.
 		Longitude float32 `json:"longitude"`
 
 		// Nakshatra Nakshatra at the cusp degree.
@@ -34751,7 +34805,7 @@ type KPChartResponse struct {
 		// SignLord Lord of the zodiac sign at the cusp (house owner).
 		SignLord string `json:"signLord"`
 
-		// StarLord KP star lord of the cusp.
+		// StarLord KP star lord of the cusp, the KP name for the nakshatra lord: always the same value as nakshatraLord.
 		StarLord string `json:"starLord"`
 
 		// SubLord KP sub lord of the cusp. the deciding factor for house-level predictions in KP astrology.
@@ -34764,12 +34818,21 @@ type KPChartResponse struct {
 	// Focus Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and "general" when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.
 	Focus KPChartResponseFocus `json:"focus"`
 
+	// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+	Frame struct {
+		// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+		Ayanamsa string `json:"ayanamsa"`
+
+		// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+	} `json:"frame"`
+
 	// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 	HouseThemes map[string][]string `json:"houseThemes"`
 
 	// Meta Chart metadata including birth data, ayanamsa, and house system.
 	Meta struct {
-		// Ayanamsa KP Newcomb ayanamsa value in degrees. Precession correction applied to convert tropical to sidereal positions.
+		// Ayanamsa Degrees of the requested ayanamsa (named in ayanamsaType) subtracted from every tropical longitude to give the sidereal positions in this chart. The same value as frame.ayanamsaDegrees.
 		Ayanamsa float32 `json:"ayanamsa"`
 
 		// AyanamsaType Ayanamsa system used, echoing the ayanamsa field of the request: "kp-newcomb", "kp-old", "lahiri", "raman" or "custom".
@@ -34798,13 +34861,16 @@ type KPChartResponse struct {
 	Nodes struct {
 		// Ketu Ketu (South Lunar Node), shadow planet, spiritual karmic indicator.
 		Ketu struct {
+			// Degree Degree within the zodiac sign (0-29.999).
+			Degree float32 `json:"degree"`
+
 			// House Occupied house number (1-12) based on Placidus cusps.
 			House float32 `json:"house"`
 
 			// KpNumber KP number (1-249) locating Ketu in the 249-division sub-lord scheme. Each of the 249 divisions maps to a unique sign, star lord and sub lord triple, so one integer pins the position precisely enough for KP event timing.
 			KpNumber float32 `json:"kpNumber"`
 
-			// Longitude Sidereal longitude of Ketu (South Node). Always 180 degrees from Rahu.
+			// Longitude Sidereal longitude of Ketu (South Node) in degrees (0-360), in the ayanamsa reported by frame. Always 180 degrees from Rahu.
 			Longitude float32 `json:"longitude"`
 
 			// Nakshatra Nakshatra of Ketu.
@@ -34831,13 +34897,16 @@ type KPChartResponse struct {
 
 		// Rahu Rahu (North Lunar Node), shadow planet, always retrograde, acts as agent of its sign lord and star lord.
 		Rahu struct {
+			// Degree Degree within the zodiac sign (0-29.999).
+			Degree float32 `json:"degree"`
+
 			// House Occupied house number (1-12) based on Placidus cusps.
 			House float32 `json:"house"`
 
 			// KpNumber KP number (1-249) locating Rahu in the 249-division sub-lord scheme. Each of the 249 divisions maps to a unique sign, star lord and sub lord triple, so one integer pins the position precisely enough for KP event timing.
 			KpNumber float32 `json:"kpNumber"`
 
-			// Longitude Sidereal longitude of Rahu (North Node).
+			// Longitude Sidereal longitude of Rahu (North Node) in degrees (0-360), in the ayanamsa reported by frame.
 			Longitude float32 `json:"longitude"`
 
 			// Nakshatra Nakshatra of Rahu.
@@ -34865,13 +34934,16 @@ type KPChartResponse struct {
 
 	// Planets Positions of all 7 visible planets with complete KP stellar breakdown.
 	Planets []struct {
+		// Degree Degree within the zodiac sign (0-29.999).
+		Degree float32 `json:"degree"`
+
 		// House House number (1-12) based on Placidus cusps.
 		House float32 `json:"house"`
 
 		// KpNumber KP number (1-249).
 		KpNumber float32 `json:"kpNumber"`
 
-		// Longitude Sidereal longitude in degrees (KP ayanamsa corrected).
+		// Longitude Sidereal longitude in degrees (0-360), in the ayanamsa reported by frame.
 		Longitude float32 `json:"longitude"`
 
 		// Nakshatra Nakshatra the planet occupies.
@@ -34895,7 +34967,7 @@ type KPChartResponse struct {
 		// SignLord Rashi lord (sign ruler). First level of the KP significator hierarchy. Its house ownership determines L4 significations.
 		SignLord string `json:"signLord"`
 
-		// StarLord KP star lord, determines primary house signification.
+		// StarLord KP star lord, the KP name for the nakshatra lord: always the same value as nakshatraLord. Determines primary house signification.
 		StarLord string `json:"starLord"`
 
 		// SubLord KP sub lord, the decisive factor. Planet gives results of the houses signified by its sub lord.
@@ -34984,16 +35056,19 @@ type KPCuspsRequest_Timezone struct {
 
 // KPCuspsResponse defines model for KPCuspsResponse.
 type KPCuspsResponse struct {
-	// Ayanamsa Applied ayanamsa value in degrees
+	// Ayanamsa Degrees subtracted from every tropical longitude in this response, the same value as frame.ayanamsaDegrees.
 	Ayanamsa float32 `json:"ayanamsa"`
 	Cusps    []struct {
+		// Degree Degree within the zodiac sign (0-29.999).
+		Degree float32 `json:"degree"`
+
 		// House House number (1-12)
 		House float32 `json:"house"`
 
 		// KpNumber KP horary number (1-249)
 		KpNumber float32 `json:"kpNumber"`
 
-		// Longitude Cusp longitude in degrees (0-360)
+		// Longitude Sidereal cusp longitude in degrees (0-360), in the ayanamsa reported by frame.
 		Longitude float32 `json:"longitude"`
 
 		// Nakshatra Nakshatra (lunar mansion) at this cusp degree. The cusp nakshatra lord and sublord together determine the houses complete significator chain.
@@ -35005,13 +35080,13 @@ type KPCuspsResponse struct {
 		// Pada Nakshatra pada/quarter (1-4)
 		Pada float32 `json:"pada"`
 
-		// Sign Zodiac sign of the cusp
+		// Sign Zodiac sign of the cusp, read from longitude.
 		Sign string `json:"sign"`
 
 		// SignLord Rashi lord (sign ruler) of this cusp. In KP, the cusp sign lord is a significator for this house.
 		SignLord string `json:"signLord"`
 
-		// StarLord Star-lord (nakshatra lord)
+		// StarLord Star lord, the KP name for the nakshatra lord: always the same value as nakshatraLord.
 		StarLord string `json:"starLord"`
 
 		// SubLord Sub-lord based on KP 249-level subdivision
@@ -35023,6 +35098,15 @@ type KPCuspsResponse struct {
 
 	// Focus Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and "general" when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.
 	Focus KPCuspsResponseFocus `json:"focus"`
+
+	// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+	Frame struct {
+		// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+		Ayanamsa string `json:"ayanamsa"`
+
+		// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+	} `json:"frame"`
 
 	// HouseSystem House system used for calculations
 	HouseSystem string `json:"houseSystem"`
@@ -35107,7 +35191,7 @@ type KPDailyFinanceResponse struct {
 	// Ayanamsa Ayanamsa system for sidereal conversion. "kp-newcomb" uses the KP-Newcomb dynamic formula, the most common choice for KP astrology. "kp-old" uses the Krishnamurti original table from KP Reader-1 with constant precession rate. "lahiri" uses Lahiri/Chitrapaksha ayanamsa, matching most traditional Vedic software. "raman" uses the B.V. Raman ayanamsa from Hindu Predictive Astrology, a recognised traditional school that sits about 1.45 degrees below Lahiri. Defaults to "kp-newcomb".
 	Ayanamsa *KPDailyFinanceResponseAyanamsa `json:"ayanamsa,omitempty"`
 
-	// AyanamsaDegrees Degrees subtracted from the tropical longitudes, resolved at the birth date. One frame for the whole reading: cusps, significators, Vimshottari balance, ruling planets and Moon windows alike.
+	// AyanamsaDegrees Degrees subtracted from the tropical longitudes, resolved at the birth date. One frame for the whole reading: cusps, significators, Vimshottari balance, ruling planets and Moon windows alike. The same value as frame.ayanamsaDegrees.
 	AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
 
 	// Band The score as one of five bands, each entered at its edge: "strong" from 70, "favourable" from 55, "mixed" from 45, "caution" from 30, "unfavourable" below 30. "mixed" is the ordinary day. Canonical English machine values.
@@ -35138,7 +35222,16 @@ type KPDailyFinanceResponse struct {
 	} `json:"bestWindow"`
 
 	// Date The civil date read.
-	Date   string `json:"date"`
+	Date string `json:"date"`
+
+	// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+	Frame struct {
+		// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+		Ayanamsa string `json:"ayanamsa"`
+
+		// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+	} `json:"frame"`
 	Houses struct {
 		// Gain The gain houses this reading used, the request override or the convention.
 		Gain []float32 `json:"gain"`
@@ -35442,13 +35535,13 @@ type KPHoraryRequest_Timezone struct {
 type KPHoraryResponse struct {
 	// Ascendant The Ascendant the horary number produced. This is the ONLY part of the chart that comes from the number; everything else comes from the sky at the moment of the question.
 	Ascendant struct {
-		// DegreeInSign Degrees into the sign, 0 to 30, which is what a chart displays.
+		// DegreeInSign Degree within the zodiac sign (0-29.999).
 		DegreeInSign float32 `json:"degreeInSign"`
 
 		// KpNumber KP horary number 1 to 249 of the sub division holding this point. Matches the standard published KP table.
 		KpNumber int `json:"kpNumber"`
 
-		// Longitude Sidereal longitude of the horary Ascendant, taken as the MIDPOINT of the sub division the number names.
+		// Longitude Sidereal longitude of the horary Ascendant in the ayanamsa reported by frame, taken as the MIDPOINT of the sub division the number names.
 		Longitude float32 `json:"longitude"`
 
 		// Sign Zodiac sign (rashi) of this point.
@@ -35470,7 +35563,7 @@ type KPHoraryResponse struct {
 		SubLord string `json:"subLord"`
 	} `json:"ascendant"`
 
-	// AyanamsaDegrees Degrees subtracted from every tropical longitude to produce this chart. Compare it against your reference software before treating a placement difference as a disagreement.
+	// AyanamsaDegrees Degrees subtracted from every tropical longitude to produce this chart, the same value as frame.ayanamsaDegrees. Compare it against your reference software before treating a placement difference as a disagreement.
 	AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
 
 	// AyanamsaType Sidereal frame used, echoed back.
@@ -35478,13 +35571,16 @@ type KPHoraryResponse struct {
 
 	// Cusps Twelve Placidus cusps, house 1 first. House 1 is the horary Ascendant; the other eleven follow from the house frame that Ascendant implies at this latitude.
 	Cusps []struct {
+		// Degree Degree within the zodiac sign (0-29.999).
+		Degree float32 `json:"degree"`
+
 		// House House (bhava) number 1 to 12.
 		House int `json:"house"`
 
 		// KpNumber KP horary number 1 to 249 of the sub division holding this point. Matches the standard published KP table.
 		KpNumber int `json:"kpNumber"`
 
-		// Longitude Sidereal longitude of the cusp.
+		// Longitude Sidereal longitude of the cusp, in the ayanamsa reported by frame.
 		Longitude float32 `json:"longitude"`
 
 		// Sign Zodiac sign (rashi) of this point.
@@ -35503,6 +35599,15 @@ type KPHoraryResponse struct {
 	// Focus Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and "general" when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.
 	Focus KPHoraryResponseFocus `json:"focus"`
 
+	// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+	Frame struct {
+		// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+		Ayanamsa string `json:"ayanamsa"`
+
+		// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+	} `json:"frame"`
+
 	// HoraryNumber The number that was asked for, echoed so a stored chart is self describing.
 	HoraryNumber int `json:"horaryNumber"`
 
@@ -35511,6 +35616,9 @@ type KPHoraryResponse struct {
 
 	// Planets The nine grahas at the moment of the question, placed against the horary cusps. These come from the real sky, not from the number.
 	Planets []struct {
+		// Degree Degree within the zodiac sign (0-29.999).
+		Degree float32 `json:"degree"`
+
 		// House Placidus house the graha occupies in this horary chart, counted against the cusps above rather than by whole sign.
 		House int `json:"house"`
 
@@ -35520,7 +35628,7 @@ type KPHoraryResponse struct {
 		// KpNumber KP horary number 1 to 249 of the sub division holding this point. Matches the standard published KP table.
 		KpNumber int `json:"kpNumber"`
 
-		// Longitude Sidereal longitude at the moment of the question.
+		// Longitude Sidereal longitude at the moment of the question, in the ayanamsa reported by frame.
 		Longitude float32 `json:"longitude"`
 
 		// Planet Graha name.
@@ -35663,24 +35771,33 @@ type KPPlanetsIntervalRequest_Timezone struct {
 
 // KPPlanetsIntervalResponse defines model for KPPlanetsIntervalResponse.
 type KPPlanetsIntervalResponse struct {
-	// Ayanamsa Ayanamsa system used for this calculation. "kp-newcomb" = KP-Newcomb (dynamic), "kp-old" = Krishnamurti original (constant rate), "lahiri" = Lahiri/Chitrapaksha.
+	// Ayanamsa Ayanamsa system used for this calculation, echoing the ayanamsa request field: "kp-newcomb", "kp-old", "lahiri" or "raman". The same value as frame.ayanamsa.
 	Ayanamsa string `json:"ayanamsa"`
 
-	// AyanamsaValue Ayanamsa value in degrees used for sidereal conversion. Verify this against your reference source to confirm correct ayanamsa is applied.
+	// AyanamsaValue Ayanamsa value in degrees at startDatetime, the same value as frame.ayanamsaDegrees. Verify this against your reference source to confirm correct ayanamsa is applied.
 	AyanamsaValue float32 `json:"ayanamsaValue"`
 
-	// EndDatetime End of the KP ephemeris interval range (ISO 8601).
+	// EndDatetime End of the KP ephemeris interval range, echoed exactly as sent. Read as local time in the request timezone, as the request field is.
 	EndDatetime string `json:"endDatetime"`
+
+	// Frame The sidereal frame every longitude in this response was computed in, so a cached or forwarded payload is self describing. ayanamsaDegrees is read at startDatetime; each interval resolves the same named frame at its own instant, which moves by about 50 arcseconds a year.
+	Frame struct {
+		// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+		Ayanamsa string `json:"ayanamsa"`
+
+		// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+	} `json:"frame"`
 
 	// IntervalMinutes Time gap between consecutive planetary snapshots in minutes. Determines the granularity of the KP transit table.
 	IntervalMinutes float32 `json:"intervalMinutes"`
 
 	// Intervals Array of planetary snapshots at each time interval
 	Intervals []struct {
-		// Date Date for this data point (YYYY-MM-DD). Adjusted to requested timezone.
+		// Date Date for this data point (YYYY-MM-DD), local time in the request timezone.
 		Date string `json:"date"`
 
-		// Datetime Full datetime for this data point. Adjusted to requested timezone.
+		// Datetime Full datetime for this data point (YYYY-MM-DDTHH:MM:SS, no offset suffix), local time in the request timezone.
 		Datetime string `json:"datetime"`
 
 		// Planets Planet positions keyed by planet name (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu)
@@ -35694,7 +35811,7 @@ type KPPlanetsIntervalResponse struct {
 			// KpNumber KP number (1-249) identifying the exact Vimshottari subdivision. Each number maps to a unique star lord and sublord combination.
 			KpNumber float32 `json:"kpNumber"`
 
-			// Longitude Sidereal longitude in degrees (0-360) using KP ayanamsa. The primary coordinate for all KP sublord lookups.
+			// Longitude Sidereal longitude in degrees (0-360), in the ayanamsa reported by frame. The primary coordinate for all KP sublord lookups.
 			Longitude float32 `json:"longitude"`
 
 			// Nakshatra Nakshatra (lunar mansion) the planet occupies. One of 27 Vedic nakshatras spanning 13 degrees 20 minutes each.
@@ -35716,11 +35833,11 @@ type KPPlanetsIntervalResponse struct {
 			Sublord string `json:"sublord"`
 		} `json:"planets"`
 
-		// Time Time for this data point (HH:MM). Adjusted to requested timezone.
+		// Time Time for this data point (HH:MM, 24-hour), local time in the request timezone.
 		Time string `json:"time"`
 	} `json:"intervals"`
 
-	// StartDatetime Start of the KP ephemeris interval range (ISO 8601).
+	// StartDatetime Start of the KP ephemeris interval range, echoed exactly as sent. Read as local time in the request timezone, as the request field is.
 	StartDatetime string `json:"startDatetime"`
 
 	// TotalIntervals Total number of time points calculated (inclusive of both start and end).
@@ -35773,13 +35890,25 @@ type KPPlanetsRequest_Timezone struct {
 
 // KPPlanetsResponse defines model for KPPlanetsResponse.
 type KPPlanetsResponse struct {
-	// Ayanamsa Applied ayanamsa value in degrees
+	// Ayanamsa Degrees subtracted from every tropical longitude in this response, the same value as frame.ayanamsaDegrees.
 	Ayanamsa float32 `json:"ayanamsa"`
-	Planets  []struct {
+
+	// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+	Frame struct {
+		// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+		Ayanamsa string `json:"ayanamsa"`
+
+		// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+	} `json:"frame"`
+	Planets []struct {
+		// Degree Degree within the zodiac sign (0-29.999).
+		Degree float32 `json:"degree"`
+
 		// KpNumber KP horary number (1-249)
 		KpNumber float32 `json:"kpNumber"`
 
-		// Longitude KP sidereal longitude in degrees (0-360). Used to determine Placidus house placement and KP subdivision (sign, star, sub).
+		// Longitude Sidereal longitude in degrees (0-360), in the ayanamsa reported by frame. Sets the KP subdivision (sign, star, sub) of the planet.
 		Longitude float32 `json:"longitude"`
 
 		// Nakshatra Nakshatra (lunar mansion) this planet occupies. One of 27 nakshatras, each spanning 13 degrees 20 minutes.
@@ -35800,13 +35929,13 @@ type KPPlanetsResponse struct {
 		// Retrograde Whether planet is in retrograde motion
 		Retrograde bool `json:"retrograde"`
 
-		// Sign Zodiac sign (rashi) this planet occupies in the sidereal zodiac.
+		// Sign Zodiac sign (rashi) this planet occupies in the sidereal zodiac, read from longitude.
 		Sign string `json:"sign"`
 
 		// SignLord Rashi lord (sign ruler). First level of the KP significator hierarchy. Its house ownership determines L4 significations.
 		SignLord string `json:"signLord"`
 
-		// StarLord Star-lord (same as nakshatra lord in KP system)
+		// StarLord Star lord, the KP name for the nakshatra lord: always the same value as nakshatraLord.
 		StarLord string `json:"starLord"`
 
 		// SubLord Sub-lord based on 249-level KP subdivision
@@ -35862,19 +35991,19 @@ type KPRasiChangesRequest_Timezone struct {
 type KPRasiChangesResponse struct {
 	// Changes Chronological list of rasi parivartan (zodiac sign change) events with precise ingress timestamps. Each entry marks when the tracked graha crosses a 30-degree sign boundary.
 	Changes []struct {
-		// Date Date of the rasi ingress event (YYYY-MM-DD). Adjusted to requested timezone for local panchang use.
+		// Date Date of the rasi ingress event (YYYY-MM-DD), local time in the request timezone (UTC when timezone is omitted).
 		Date string `json:"date"`
 
-		// Datetime Full rasi parivartan datetime. Adjusted to requested timezone for transit calendar integration.
+		// Datetime Full rasi parivartan datetime (YYYY-MM-DDTHH:MM:SS, no offset suffix), local time in the request timezone (UTC when timezone is omitted).
 		Datetime string `json:"datetime"`
 
-		// FromSign Zodiac sign (rashi) the planet is leaving. One of 12 sidereal signs using KP ayanamsa.
+		// FromSign Zodiac sign (rashi) the planet is leaving. One of 12 sidereal signs in the requested ayanamsa.
 		FromSign string `json:"fromSign"`
 
 		// FromSignLord Rashi lord (planetary ruler) of the departing sign. Determines the Vimshottari dasha connection.
 		FromSignLord string `json:"fromSignLord"`
 
-		// Time Ingress time (HH:MM, 24-hour): the instant is found to the second and shown rounded to the nearest minute. Adjusted to requested timezone.
+		// Time Ingress time (HH:MM, 24-hour), local time in the request timezone (UTC when timezone is omitted): the instant is found to the second and shown rounded to the nearest minute.
 		Time string `json:"time"`
 
 		// ToSign New zodiac sign entered by the planet. Marks the beginning of a new transit phase in Vedic gochar analysis.
@@ -35899,7 +36028,7 @@ type KPRasiChangesResponse struct {
 
 // KPRulingPlanetsIntervalResponse defines model for KPRulingPlanetsIntervalResponse.
 type KPRulingPlanetsIntervalResponse struct {
-	// EndDatetime End of the KP ruling planets interval range (ISO 8601).
+	// EndDatetime End of the KP ruling planets interval range, echoed exactly as sent. Read as local time in the request timezone, as the request field is.
 	EndDatetime string `json:"endDatetime"`
 
 	// Focus Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and "general" when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.
@@ -35913,10 +36042,10 @@ type KPRulingPlanetsIntervalResponse struct {
 
 	// Intervals Ruling planets with significators at each interval
 	Intervals []struct {
-		// Date UTC date for this interval (YYYY-MM-DD).
+		// Date Date for this interval (YYYY-MM-DD), local time in the request timezone.
 		Date string `json:"date"`
 
-		// Datetime Full ISO 8601 timestamp for this interval.
+		// Datetime Full datetime for this interval (YYYY-MM-DDTHH:MM:SS, no offset suffix), local time in the request timezone.
 		Datetime string `json:"datetime"`
 
 		// DayLord Ruling planet of the weekday based on Hindu sunrise Vara. Changes at local sunrise, not midnight.
@@ -36018,7 +36147,7 @@ type KPRulingPlanetsIntervalResponse struct {
 			Signifies []float32 `json:"signifies"`
 		} `json:"significators"`
 
-		// Time UTC time for this interval (HH:MM, 24-hour).
+		// Time Time for this interval (HH:MM, 24-hour), local time in the request timezone.
 		Time string `json:"time"`
 	} `json:"intervals"`
 
@@ -36034,7 +36163,7 @@ type KPRulingPlanetsIntervalResponse struct {
 		Timezone float32 `json:"timezone"`
 	} `json:"location"`
 
-	// StartDatetime Start of the KP ruling planets interval range (ISO 8601).
+	// StartDatetime Start of the KP ruling planets interval range, echoed exactly as sent. Read as local time in the request timezone, as the request field is.
 	StartDatetime string `json:"startDatetime"`
 
 	// TotalIntervals Total number of intervals returned
@@ -36046,7 +36175,7 @@ type KPRulingPlanetsIntervalResponseFocus string
 
 // KPRulingPlanetsResponse defines model for KPRulingPlanetsResponse.
 type KPRulingPlanetsResponse struct {
-	// Datetime Calculation datetime (ISO 8601)
+	// Datetime The instant the ruling planets were read, in UTC (ISO 8601 with a Z suffix). The request datetime is local time in the request timezone, so 10:30 sent with timezone 5.5 comes back as 05:00Z; with datetime omitted it is the moment of computation.
 	Datetime string `json:"datetime"`
 
 	// DayLord Lord of the weekday (Sun=Sunday through Saturn=Saturday)
@@ -36099,7 +36228,7 @@ type KPRulingPlanetsResponse struct {
 
 	// Significators Houses signified by each ruling planet (only when birthDate and birthTime provided). Based on 4-level KP significator hierarchy from birth chart.
 	Significators *[]struct {
-		// Planet Planet abbreviation.
+		// Planet Ruling planet name.
 		Planet string `json:"planet"`
 
 		// Signifies Houses this planet signifies, ordered by KP 4-level strength: L1 (planet in star of occupant, strongest), L2 (planet occupies), L3 (planet in star of owner), L4 (planet owns). First element is the strongest signification, not the occupied house.
@@ -36155,10 +36284,10 @@ type KPSublordChangesRequest_Timezone struct {
 type KPSublordChangesResponse struct {
 	// Changes Chronological list of KP sublord boundary crossings. Each entry marks when the tracked graha moves from one Krishnamurti subdivision to the next in the 249-part zodiac.
 	Changes []struct {
-		// Date Date of the sublord boundary crossing (YYYY-MM-DD). Adjusted to requested timezone.
+		// Date Date of the sublord boundary crossing (YYYY-MM-DD), local time in the request timezone (UTC when timezone is omitted).
 		Date string `json:"date"`
 
-		// Datetime Full datetime of the KP sublord change. Adjusted to requested timezone for prashna kundali timing.
+		// Datetime Full datetime of the KP sublord change (YYYY-MM-DDTHH:MM:SS, no offset suffix), local time in the request timezone (UTC when timezone is omitted).
 		Datetime string `json:"datetime"`
 
 		// FromKp Previous KP number (1-249) in the Vimshottari-based zodiac subdivision the planet occupied.
@@ -36170,7 +36299,7 @@ type KPSublordChangesResponse struct {
 		// FromSublord KP sublord planet before transition. The sublord determines whether an event signified by the star lord will manifest.
 		FromSublord string `json:"fromSublord"`
 
-		// Time Sublord transition time (HH:MM, 24-hour): the instant is found to the second and shown rounded to the nearest minute. Adjusted to requested timezone.
+		// Time Sublord transition time (HH:MM, 24-hour), local time in the request timezone (UTC when timezone is omitted): the instant is found to the second and shown rounded to the nearest minute.
 		Time string `json:"time"`
 
 		// ToKp New KP number (1-249) the planet enters. Each number maps to a unique star lord and sublord combination.
@@ -37390,6 +37519,9 @@ type NavamsaResponse_Chart struct {
 
 		// Signs Planets placed in this navamsa sign.
 		Signs []struct {
+			// DegreeInRashi Degrees advanced into this Navamsa sign, 0 to 30. The figure a D9 chart displays beside the sign.
+			DegreeInRashi float32 `json:"degreeInRashi"`
+
 			// Graha Planet (graha) placed in this navamsa sign.
 			Graha string `json:"graha"`
 
@@ -37399,7 +37531,7 @@ type NavamsaResponse_Chart struct {
 			// IsRetrograde True if the planet is in retrograde motion.
 			IsRetrograde bool `json:"isRetrograde"`
 
-			// Longitude Original sidereal longitude in degrees (0-360), same as the D1 birth chart. Preserved for cross-chart reference.
+			// Longitude D1 sidereal longitude in degrees (0-360), carried over from the birth chart for cross-chart reference.
 			Longitude float32 `json:"longitude"`
 
 			// Nakshatra Nakshatra (lunar mansion) data for this planet, carried over from the D1 chart.
@@ -37421,6 +37553,9 @@ type NavamsaResponse_Chart struct {
 
 	// Meta Planet positions in the Navamsa (D9) chart keyed by planet name. Contains all 9 Navagraha plus Lagna.
 	Meta map[string]struct {
+		// DegreeInRashi Degrees advanced into the Navamsa sign, 0 to 30. This is the figure a D9 chart displays beside the sign: the D1 degree within its rashi multiplied by nine.
+		DegreeInRashi float32 `json:"degreeInRashi"`
+
 		// Graha Planet (graha) name. One of 9 Navagraha (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu) or Lagna (Ascendant). In Navamsa, Venus and Jupiter placements are especially significant for marriage and spiritual growth.
 		Graha string `json:"graha"`
 
@@ -37430,7 +37565,7 @@ type NavamsaResponse_Chart struct {
 		// IsRetrograde True if the planet is in retrograde motion (appears to move backward through the zodiac). Retrograde planets carry intensified or internalized significations in Vedic interpretation.
 		IsRetrograde bool `json:"isRetrograde"`
 
-		// Longitude Sidereal longitude in degrees (0-360) using Lahiri ayanamsa. Same as D1 birth chart longitude, preserved for cross-chart reference and aspect analysis.
+		// Longitude D1 sidereal longitude in degrees (0-360), in the frame reported by `frame`. Carried over from the birth chart for cross-chart reference; it is not a position in the D9 sign, which is `degreeInRashi`.
 		Longitude float32 `json:"longitude"`
 
 		// Nakshatra Nakshatra (lunar mansion) data for this planet. Nakshatras are the 27-fold division of the zodiac central to Vedic timing and compatibility systems.
@@ -37729,6 +37864,9 @@ type PlanetaryPositionsResponse map[string]struct {
 	// CombustionDistance Angular distance from the Sun in degrees (0-180). Smaller values indicate closer proximity. Null for Sun, Rahu, Ketu, and Lagna. Useful for gauging combustion severity and planetary strength analysis.
 	CombustionDistance *float32 `json:"combustionDistance,omitempty"`
 
+	// DegreeInRashi Degree within the rashi (0-29.999).
+	DegreeInRashi float32 `json:"degreeInRashi"`
+
 	// Graha Vedic planet (graha) name. One of the Navagraha: Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu, or Lagna (Ascendant).
 	Graha string `json:"graha"`
 
@@ -37744,7 +37882,7 @@ type PlanetaryPositionsResponse map[string]struct {
 	// Latitude Ecliptic latitude in degrees, the angular distance north (positive) or south (negative) of the ecliptic. Used in planetary war (graha yuddha) winner resolution and latitude-sensitive analysis. Omitted for the Lagna (Ascendant).
 	Latitude *float32 `json:"latitude,omitempty"`
 
-	// Longitude Sidereal longitude in degrees (0-360) using Lahiri ayanamsa. Precise planetary position for chart calculations.
+	// Longitude Sidereal longitude in degrees (0-360), in the frame selected by the ayanamsa request field (Lahiri when omitted). Precise planetary position for chart calculations.
 	Longitude float32 `json:"longitude"`
 
 	// Nakshatra Nakshatra (lunar mansion) data with optional interpretive details from Vedic tradition.
@@ -38975,7 +39113,7 @@ type TransitsResponse struct {
 		TypeLocalized *string `json:"typeLocalized,omitempty"`
 	} `json:"transitAspects,omitempty"`
 
-	// TransitDate Date of the transit calculation (YYYY-MM-DD).
+	// TransitDate Date of the transit calculation, on the clock of the request timezone (YYYY-MM-DD).
 	TransitDate string `json:"transitDate"`
 
 	// TransitPlanets Current positions of all 14 celestial bodies (10 classical planets, lunar nodes, Chiron, Black Moon Lilith) in the tropical zodiac. Use for daily transit tracking, horoscope generation, and aspect monitoring.
@@ -39008,7 +39146,7 @@ type TransitsResponse struct {
 		Speed float32 `json:"speed"`
 	} `json:"transitPlanets"`
 
-	// TransitTime Time of the transit calculation (HH:MM:SS, 24-hour).
+	// TransitTime Time of the transit calculation, on the clock of the request timezone (HH:MM:SS, 24-hour).
 	TransitTime string `json:"transitTime"`
 }
 
@@ -39111,10 +39249,13 @@ type UpagrahaResponse struct {
 
 	// SunBased Sun-longitude-based upagrahas (Dhuma group). Pure arithmetic from the Sun sidereal position. Dhuma = Sun + 133d20m, then each derived from the previous.
 	SunBased []struct {
-		// DegreeInSign Degree position within the occupied rashi (0 to 30).
+		// DegreeInRashi Degree within the rashi (0-29.999).
+		DegreeInRashi float32 `json:"degreeInRashi"`
+
+		// DegreeInSign Degree position within the occupied rashi (0 to 30). Same value as degreeInRashi.
 		DegreeInSign float32 `json:"degreeInSign"`
 
-		// Longitude Sidereal longitude in degrees (0 to 360). Used for house placement and aspect analysis.
+		// Longitude Sidereal longitude in degrees (0 to 360), in the frame reported by `frame`. Used for house placement and aspect analysis.
 		Longitude float32 `json:"longitude"`
 
 		// Nakshatra Nakshatra (lunar mansion) the upagraha occupies. One of 27 Vedic nakshatras.
@@ -39135,10 +39276,13 @@ type UpagrahaResponse struct {
 
 	// TimeBased Time-based upagrahas derived from the 8-part division of day or night. Gulika and Mandi are from Saturn segment, others from Sun, Mars, Mercury, Jupiter segments. Positions depend on birth time, location, and weekday.
 	TimeBased []struct {
-		// DegreeInSign Degree position within the occupied rashi (0 to 30).
+		// DegreeInRashi Degree within the rashi (0-29.999).
+		DegreeInRashi float32 `json:"degreeInRashi"`
+
+		// DegreeInSign Degree position within the occupied rashi (0 to 30). Same value as degreeInRashi.
 		DegreeInSign float32 `json:"degreeInSign"`
 
-		// Longitude Sidereal longitude in degrees (0 to 360). Used for house placement and aspect analysis.
+		// Longitude Sidereal longitude in degrees (0 to 360), in the frame reported by `frame`. Used for house placement and aspect analysis.
 		Longitude float32 `json:"longitude"`
 
 		// Nakshatra Nakshatra (lunar mansion) the upagraha occupies. One of 27 Vedic nakshatras.
@@ -41792,7 +41936,7 @@ type SearchCrystalsParams struct {
 	// Lang Response language (BCP 47). Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en. Coverage varies by domain, and a field with no translation in the requested language returns English.
 	Lang *SearchCrystalsParamsLang `form:"lang,omitempty" json:"lang,omitempty"`
 
-	// Q Search query (2-50 characters). Matches against crystal names, keywords, descriptions, and meaning fields. Case-insensitive partial matching.
+	// Q Search query (2-50 characters). Matches words and word beginnings in crystal names, keywords, descriptions, and meaning fields, case and accent insensitive, with typos forgiven. Name matches rank first.
 	Q string `form:"q" json:"q"`
 
 	// Limit Maximum items to return per page. Range: 1-50, default 20.
@@ -44487,7 +44631,7 @@ type CastYesNoJSONBody struct {
 	// Question Your specific yes/no question. Be clear and focused. Good: "Should I move to a new city?" Bad: "What should I do about my life?" The more specific the question, the more useful the tarot guidance.
 	Question *string `json:"question,omitempty"`
 
-	// Seed Optional seed for reproducible results. Same seed + same question = same answer. Useful for testing, sharing readings, or ensuring consistency. Omit for random draws each time.
+	// Seed Optional seed for reproducible results. The same seed always draws the same card, whatever the question, so build it from your user and the question (for example `user-42:` plus a hash of the question) to give each question one answer. Useful for testing, sharing readings, or ensuring consistency. Omit for random draws each time.
 	Seed *string `json:"seed,omitempty"`
 }
 
@@ -57316,14 +57460,14 @@ type ClientInterface interface {
 
 	// ListCards List all 78 tarot cards - Tarot deck catalog API
 	//
-	// Retrieve the complete Rider-Waite-Smith tarot deck of 78 cards. The 22 Major Arcana (numbered 0-21) carry life lessons, spiritual themes, and karmic influences like The Fool, Death, The Tower; the 56 Minor Arcana (4 suits × 14 cards each) cover daily situations and practical matters. Filter by arcana type (major for spiritual guidance, minor for everyday concerns), suit (cups for emotions and relationships, wands for creativity and passion, swords for intellect and conflict, pentacles for material wealth and finances), or card number (Ace=1 for new beginnings, 2-10 for progression, Page=11 for messages, Knight=12 for action, Queen=13 for mastery, King=14 for authority). Returns lightweight basic card data. Use GET /cards/{id} for full upright and reversed interpretations with keywords. Perfect for building tarot reference libraries, card databases, learning applications, or browsing the complete traditional deck used by professional tarot readers worldwide.
+	// Retrieve the complete Rider-Waite-Smith tarot deck of 78 cards. The 22 Major Arcana (numbered 0-21) carry life lessons, spiritual themes, and karmic influences like The Fool, Death, The Tower; the 56 Minor Arcana (4 suits × 14 cards each) cover daily situations and practical matters. Filter by arcana type (major for spiritual guidance, minor for everyday concerns), suit (cups for emotions and relationships, wands for creativity and passion, swords for intellect and conflict, pentacles for material wealth and finances), or card number (Ace=1 for new beginnings, 2-10 for progression, Page=11 for messages, Knight=12 for action, Queen=13 for mastery, King=14 for authority). Returns lightweight basic card data, each with an imageUrl from an original RoxyAPI deck that takes your brand colours. Use GET /cards/{id} for full upright and reversed interpretations with keywords. Perfect for building tarot reference libraries, card databases, learning applications, or browsing the complete traditional deck used by professional tarot readers worldwide.
 	//
 	// Corresponds with GET /tarot/cards (the `ListCards` operationId).
 	ListCards(ctx context.Context, params *ListCardsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCard Get tarot card by id - Tarot card meaning API
 	//
-	// Retrieve comprehensive details for a specific tarot card from the traditional Rider-Waite-Smith deck including complete upright meanings (card drawn normally) and reversed meanings (inverted/upside down interpretations for nuanced guidance). Each card provides keywords for quick reference, full editorial interpretations for both upright and reversed orientations, and guidance across life domains: love and relationships, career and professional growth, finances and material success, health and wellbeing, spirituality and personal development. Major Arcana cards (0-21) reveal deep spiritual lessons and life-changing themes. Minor Arcana cards (Ace through King in Cups, Wands, Swords, Pentacles) address practical daily situations and specific challenges. Use card ID in kebab-case format: Major Arcana like "fool", "magician", "death", "tower", or Minor Arcana like "ace-of-cups", "seven-of-wands", "queen-of-swords", "king-of-pentacles". Major Arcana IDs carry no leading article, though one is accepted, so "the-star" and "star" both return The Star. Essential for detailed tarot study, reading interpretations, divination apps, fortune-telling platforms, spiritual guidance tools, and professional tarot learning applications.
+	// Retrieve comprehensive details for a specific tarot card from the traditional Rider-Waite-Smith deck including complete upright meanings (card drawn normally) and reversed meanings (inverted/upside down interpretations for nuanced guidance). Each card provides an imageUrl from an original RoxyAPI deck, recoloured to your brand on request, keywords for quick reference, full editorial interpretations for both upright and reversed orientations, and guidance across life domains: love and relationships, career and professional growth, finances and material success, health and wellbeing, spirituality and personal development. Major Arcana cards (0-21) reveal deep spiritual lessons and life-changing themes. Minor Arcana cards (Ace through King in Cups, Wands, Swords, Pentacles) address practical daily situations and specific challenges. Use card ID in kebab-case format: Major Arcana like "fool", "magician", "death", "tower", or Minor Arcana like "ace-of-cups", "seven-of-wands", "queen-of-swords", "king-of-pentacles". Major Arcana IDs carry no leading article, though one is accepted, so "the-star" and "star" both return The Star. Essential for detailed tarot study, reading interpretations, divination apps, fortune-telling platforms, spiritual guidance tools, and professional tarot learning applications.
 	//
 	// Corresponds with GET /tarot/cards/{id} (the `GetCard` operationId).
 	GetCard(ctx context.Context, id string, params *GetCardParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -57689,7 +57833,7 @@ type ClientInterface interface {
 
 	// GetMonthlyAspectsWithBody Monthly Planetary Aspects - Major and minor aspect events for a month
 	//
-	// Calculate all planetary aspect events (excluding Moon) for a given month. Detects 22 aspect types. 5 major (conjunction, opposition, trine, square, sextile) and 17 minor (vigintile, semi-sextile, undecile, semi-quintile, novile, semi-square, septile, quintile, binovile, centile, biseptile, tredecile, sesqui-square, bi-quintile, quincunx, triseptile, quadranovile). Returns exact date and time of closest approach using ternary search refinement. Uses degree-based aspect methodology on sidereal positions (Lahiri ayanamsa). Omit year and month to get the month in progress, so a published aspect calendar stays current without a redeploy. For Moon-specific aspects, use the /aspects/lunar endpoint. Essential for transit timing, muhurta selection, and monthly astrological forecasting. Monthly planetary aspects API, graha drishti calendar, mutual aspect ephemeris, minor aspects.
+	// Calculate all planetary aspect events (excluding Moon) for a given month. Detects 22 aspect types. 5 major (conjunction, opposition, trine, square, sextile) and 17 minor (vigintile, semi-sextile, undecile, semi-quintile, novile, semi-square, septile, quintile, binovile, centile, biseptile, tredecile, sesqui-square, bi-quintile, quincunx, triseptile, quadranovile). Returns exact date and time of closest approach using ternary search refinement. Uses degree-based aspect methodology on sidereal positions (Lahiri ayanamsa) by default, tropical through coordinateSystem. Omit year and month to get the month in progress, so a published aspect calendar stays current without a redeploy. For Moon-specific aspects, use the /aspects/lunar endpoint. Essential for transit timing, muhurta selection, and monthly astrological forecasting. Monthly planetary aspects API, graha drishti calendar, mutual aspect ephemeris, minor aspects.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -57698,7 +57842,7 @@ type ClientInterface interface {
 
 	// GetMonthlyAspects Monthly Planetary Aspects - Major and minor aspect events for a month
 	//
-	// Calculate all planetary aspect events (excluding Moon) for a given month. Detects 22 aspect types. 5 major (conjunction, opposition, trine, square, sextile) and 17 minor (vigintile, semi-sextile, undecile, semi-quintile, novile, semi-square, septile, quintile, binovile, centile, biseptile, tredecile, sesqui-square, bi-quintile, quincunx, triseptile, quadranovile). Returns exact date and time of closest approach using ternary search refinement. Uses degree-based aspect methodology on sidereal positions (Lahiri ayanamsa). Omit year and month to get the month in progress, so a published aspect calendar stays current without a redeploy. For Moon-specific aspects, use the /aspects/lunar endpoint. Essential for transit timing, muhurta selection, and monthly astrological forecasting. Monthly planetary aspects API, graha drishti calendar, mutual aspect ephemeris, minor aspects.
+	// Calculate all planetary aspect events (excluding Moon) for a given month. Detects 22 aspect types. 5 major (conjunction, opposition, trine, square, sextile) and 17 minor (vigintile, semi-sextile, undecile, semi-quintile, novile, semi-square, septile, quintile, binovile, centile, biseptile, tredecile, sesqui-square, bi-quintile, quincunx, triseptile, quadranovile). Returns exact date and time of closest approach using ternary search refinement. Uses degree-based aspect methodology on sidereal positions (Lahiri ayanamsa) by default, tropical through coordinateSystem. Omit year and month to get the month in progress, so a published aspect calendar stays current without a redeploy. For Moon-specific aspects, use the /aspects/lunar endpoint. Essential for transit timing, muhurta selection, and monthly astrological forecasting. Monthly planetary aspects API, graha drishti calendar, mutual aspect ephemeris, minor aspects.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -58426,7 +58570,7 @@ type ClientInterface interface {
 
 	// GetMonthlyEphemerisWithBody Monthly Ephemeris - Daily sidereal planetary positions for a month
 	//
-	// Get daily sidereal ecliptic positions for all 9 Vedic planets (Navagraha) for an entire month. Returns longitude, zodiac sign, degree within sign, and retrograde status for each planet on each day. Calculated at noon UTC. Omit year and month to get the month in progress, so a published ephemeris page stays current without a redeploy. Essential for ephemeris generation, transit tracking, and planetary movement visualization. Monthly planetary ephemeris API, sidereal position table, daily graha gochara positions, ecliptic longitude calculator. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
+	// Get daily ecliptic positions for all 9 Vedic planets (Navagraha) for an entire month, sidereal (Lahiri) by default or tropical through coordinateSystem. Returns longitude, zodiac sign, degree within sign, and retrograde status for each planet on each day. Calculated at noon UTC. Omit year and month to get the month in progress, so a published ephemeris page stays current without a redeploy. Essential for ephemeris generation, transit tracking, and planetary movement visualization. Monthly planetary ephemeris API, sidereal position table, daily graha gochara positions, ecliptic longitude calculator. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -58435,7 +58579,7 @@ type ClientInterface interface {
 
 	// GetMonthlyEphemeris Monthly Ephemeris - Daily sidereal planetary positions for a month
 	//
-	// Get daily sidereal ecliptic positions for all 9 Vedic planets (Navagraha) for an entire month. Returns longitude, zodiac sign, degree within sign, and retrograde status for each planet on each day. Calculated at noon UTC. Omit year and month to get the month in progress, so a published ephemeris page stays current without a redeploy. Essential for ephemeris generation, transit tracking, and planetary movement visualization. Monthly planetary ephemeris API, sidereal position table, daily graha gochara positions, ecliptic longitude calculator. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
+	// Get daily ecliptic positions for all 9 Vedic planets (Navagraha) for an entire month, sidereal (Lahiri) by default or tropical through coordinateSystem. Returns longitude, zodiac sign, degree within sign, and retrograde status for each planet on each day. Calculated at noon UTC. Omit year and month to get the month in progress, so a published ephemeris page stays current without a redeploy. Essential for ephemeris generation, transit tracking, and planetary movement visualization. Monthly planetary ephemeris API, sidereal position table, daily graha gochara positions, ecliptic longitude calculator. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -63994,7 +64138,7 @@ func (c *Client) GenerateYearlyForecastReport(ctx context.Context, params *Gener
 
 // ListCards List all 78 tarot cards - Tarot deck catalog API
 //
-// Retrieve the complete Rider-Waite-Smith tarot deck of 78 cards. The 22 Major Arcana (numbered 0-21) carry life lessons, spiritual themes, and karmic influences like The Fool, Death, The Tower; the 56 Minor Arcana (4 suits × 14 cards each) cover daily situations and practical matters. Filter by arcana type (major for spiritual guidance, minor for everyday concerns), suit (cups for emotions and relationships, wands for creativity and passion, swords for intellect and conflict, pentacles for material wealth and finances), or card number (Ace=1 for new beginnings, 2-10 for progression, Page=11 for messages, Knight=12 for action, Queen=13 for mastery, King=14 for authority). Returns lightweight basic card data. Use GET /cards/{id} for full upright and reversed interpretations with keywords. Perfect for building tarot reference libraries, card databases, learning applications, or browsing the complete traditional deck used by professional tarot readers worldwide.
+// Retrieve the complete Rider-Waite-Smith tarot deck of 78 cards. The 22 Major Arcana (numbered 0-21) carry life lessons, spiritual themes, and karmic influences like The Fool, Death, The Tower; the 56 Minor Arcana (4 suits × 14 cards each) cover daily situations and practical matters. Filter by arcana type (major for spiritual guidance, minor for everyday concerns), suit (cups for emotions and relationships, wands for creativity and passion, swords for intellect and conflict, pentacles for material wealth and finances), or card number (Ace=1 for new beginnings, 2-10 for progression, Page=11 for messages, Knight=12 for action, Queen=13 for mastery, King=14 for authority). Returns lightweight basic card data, each with an imageUrl from an original RoxyAPI deck that takes your brand colours. Use GET /cards/{id} for full upright and reversed interpretations with keywords. Perfect for building tarot reference libraries, card databases, learning applications, or browsing the complete traditional deck used by professional tarot readers worldwide.
 //
 // Corresponds with GET /tarot/cards (the `ListCards` operationId).
 func (c *Client) ListCards(ctx context.Context, params *ListCardsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -64011,7 +64155,7 @@ func (c *Client) ListCards(ctx context.Context, params *ListCardsParams, reqEdit
 
 // GetCard Get tarot card by id - Tarot card meaning API
 //
-// Retrieve comprehensive details for a specific tarot card from the traditional Rider-Waite-Smith deck including complete upright meanings (card drawn normally) and reversed meanings (inverted/upside down interpretations for nuanced guidance). Each card provides keywords for quick reference, full editorial interpretations for both upright and reversed orientations, and guidance across life domains: love and relationships, career and professional growth, finances and material success, health and wellbeing, spirituality and personal development. Major Arcana cards (0-21) reveal deep spiritual lessons and life-changing themes. Minor Arcana cards (Ace through King in Cups, Wands, Swords, Pentacles) address practical daily situations and specific challenges. Use card ID in kebab-case format: Major Arcana like "fool", "magician", "death", "tower", or Minor Arcana like "ace-of-cups", "seven-of-wands", "queen-of-swords", "king-of-pentacles". Major Arcana IDs carry no leading article, though one is accepted, so "the-star" and "star" both return The Star. Essential for detailed tarot study, reading interpretations, divination apps, fortune-telling platforms, spiritual guidance tools, and professional tarot learning applications.
+// Retrieve comprehensive details for a specific tarot card from the traditional Rider-Waite-Smith deck including complete upright meanings (card drawn normally) and reversed meanings (inverted/upside down interpretations for nuanced guidance). Each card provides an imageUrl from an original RoxyAPI deck, recoloured to your brand on request, keywords for quick reference, full editorial interpretations for both upright and reversed orientations, and guidance across life domains: love and relationships, career and professional growth, finances and material success, health and wellbeing, spirituality and personal development. Major Arcana cards (0-21) reveal deep spiritual lessons and life-changing themes. Minor Arcana cards (Ace through King in Cups, Wands, Swords, Pentacles) address practical daily situations and specific challenges. Use card ID in kebab-case format: Major Arcana like "fool", "magician", "death", "tower", or Minor Arcana like "ace-of-cups", "seven-of-wands", "queen-of-swords", "king-of-pentacles". Major Arcana IDs carry no leading article, though one is accepted, so "the-star" and "star" both return The Star. Essential for detailed tarot study, reading interpretations, divination apps, fortune-telling platforms, spiritual guidance tools, and professional tarot learning applications.
 //
 // Corresponds with GET /tarot/cards/{id} (the `GetCard` operationId).
 func (c *Client) GetCard(ctx context.Context, id string, params *GetCardParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -64797,7 +64941,7 @@ func (c *Client) GetLunarAspects(ctx context.Context, params *GetLunarAspectsPar
 
 // GetMonthlyAspectsWithBody Monthly Planetary Aspects - Major and minor aspect events for a month
 //
-// Calculate all planetary aspect events (excluding Moon) for a given month. Detects 22 aspect types. 5 major (conjunction, opposition, trine, square, sextile) and 17 minor (vigintile, semi-sextile, undecile, semi-quintile, novile, semi-square, septile, quintile, binovile, centile, biseptile, tredecile, sesqui-square, bi-quintile, quincunx, triseptile, quadranovile). Returns exact date and time of closest approach using ternary search refinement. Uses degree-based aspect methodology on sidereal positions (Lahiri ayanamsa). Omit year and month to get the month in progress, so a published aspect calendar stays current without a redeploy. For Moon-specific aspects, use the /aspects/lunar endpoint. Essential for transit timing, muhurta selection, and monthly astrological forecasting. Monthly planetary aspects API, graha drishti calendar, mutual aspect ephemeris, minor aspects.
+// Calculate all planetary aspect events (excluding Moon) for a given month. Detects 22 aspect types. 5 major (conjunction, opposition, trine, square, sextile) and 17 minor (vigintile, semi-sextile, undecile, semi-quintile, novile, semi-square, septile, quintile, binovile, centile, biseptile, tredecile, sesqui-square, bi-quintile, quincunx, triseptile, quadranovile). Returns exact date and time of closest approach using ternary search refinement. Uses degree-based aspect methodology on sidereal positions (Lahiri ayanamsa) by default, tropical through coordinateSystem. Omit year and month to get the month in progress, so a published aspect calendar stays current without a redeploy. For Moon-specific aspects, use the /aspects/lunar endpoint. Essential for transit timing, muhurta selection, and monthly astrological forecasting. Monthly planetary aspects API, graha drishti calendar, mutual aspect ephemeris, minor aspects.
 //
 // Takes any type of body and a specified content type.
 //
@@ -64816,7 +64960,7 @@ func (c *Client) GetMonthlyAspectsWithBody(ctx context.Context, params *GetMonth
 
 // GetMonthlyAspects Monthly Planetary Aspects - Major and minor aspect events for a month
 //
-// Calculate all planetary aspect events (excluding Moon) for a given month. Detects 22 aspect types. 5 major (conjunction, opposition, trine, square, sextile) and 17 minor (vigintile, semi-sextile, undecile, semi-quintile, novile, semi-square, septile, quintile, binovile, centile, biseptile, tredecile, sesqui-square, bi-quintile, quincunx, triseptile, quadranovile). Returns exact date and time of closest approach using ternary search refinement. Uses degree-based aspect methodology on sidereal positions (Lahiri ayanamsa). Omit year and month to get the month in progress, so a published aspect calendar stays current without a redeploy. For Moon-specific aspects, use the /aspects/lunar endpoint. Essential for transit timing, muhurta selection, and monthly astrological forecasting. Monthly planetary aspects API, graha drishti calendar, mutual aspect ephemeris, minor aspects.
+// Calculate all planetary aspect events (excluding Moon) for a given month. Detects 22 aspect types. 5 major (conjunction, opposition, trine, square, sextile) and 17 minor (vigintile, semi-sextile, undecile, semi-quintile, novile, semi-square, septile, quintile, binovile, centile, biseptile, tredecile, sesqui-square, bi-quintile, quincunx, triseptile, quadranovile). Returns exact date and time of closest approach using ternary search refinement. Uses degree-based aspect methodology on sidereal positions (Lahiri ayanamsa) by default, tropical through coordinateSystem. Omit year and month to get the month in progress, so a published aspect calendar stays current without a redeploy. For Moon-specific aspects, use the /aspects/lunar endpoint. Essential for transit timing, muhurta selection, and monthly astrological forecasting. Monthly planetary aspects API, graha drishti calendar, mutual aspect ephemeris, minor aspects.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -66364,7 +66508,7 @@ func (c *Client) GetPlanetPositions(ctx context.Context, params *GetPlanetPositi
 
 // GetMonthlyEphemerisWithBody Monthly Ephemeris - Daily sidereal planetary positions for a month
 //
-// Get daily sidereal ecliptic positions for all 9 Vedic planets (Navagraha) for an entire month. Returns longitude, zodiac sign, degree within sign, and retrograde status for each planet on each day. Calculated at noon UTC. Omit year and month to get the month in progress, so a published ephemeris page stays current without a redeploy. Essential for ephemeris generation, transit tracking, and planetary movement visualization. Monthly planetary ephemeris API, sidereal position table, daily graha gochara positions, ecliptic longitude calculator. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
+// Get daily ecliptic positions for all 9 Vedic planets (Navagraha) for an entire month, sidereal (Lahiri) by default or tropical through coordinateSystem. Returns longitude, zodiac sign, degree within sign, and retrograde status for each planet on each day. Calculated at noon UTC. Omit year and month to get the month in progress, so a published ephemeris page stays current without a redeploy. Essential for ephemeris generation, transit tracking, and planetary movement visualization. Monthly planetary ephemeris API, sidereal position table, daily graha gochara positions, ecliptic longitude calculator. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
 //
 // Takes any type of body and a specified content type.
 //
@@ -66383,7 +66527,7 @@ func (c *Client) GetMonthlyEphemerisWithBody(ctx context.Context, params *GetMon
 
 // GetMonthlyEphemeris Monthly Ephemeris - Daily sidereal planetary positions for a month
 //
-// Get daily sidereal ecliptic positions for all 9 Vedic planets (Navagraha) for an entire month. Returns longitude, zodiac sign, degree within sign, and retrograde status for each planet on each day. Calculated at noon UTC. Omit year and month to get the month in progress, so a published ephemeris page stays current without a redeploy. Essential for ephemeris generation, transit tracking, and planetary movement visualization. Monthly planetary ephemeris API, sidereal position table, daily graha gochara positions, ecliptic longitude calculator. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
+// Get daily ecliptic positions for all 9 Vedic planets (Navagraha) for an entire month, sidereal (Lahiri) by default or tropical through coordinateSystem. Returns longitude, zodiac sign, degree within sign, and retrograde status for each planet on each day. Calculated at noon UTC. Omit year and month to get the month in progress, so a published ephemeris page stays current without a redeploy. Essential for ephemeris generation, transit tracking, and planetary movement visualization. Monthly planetary ephemeris API, sidereal position table, daily graha gochara positions, ecliptic longitude calculator. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -87621,7 +87765,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListCardsWithResponse List all 78 tarot cards - Tarot deck catalog API
 	//
-	// Retrieve the complete Rider-Waite-Smith tarot deck of 78 cards. The 22 Major Arcana (numbered 0-21) carry life lessons, spiritual themes, and karmic influences like The Fool, Death, The Tower; the 56 Minor Arcana (4 suits × 14 cards each) cover daily situations and practical matters. Filter by arcana type (major for spiritual guidance, minor for everyday concerns), suit (cups for emotions and relationships, wands for creativity and passion, swords for intellect and conflict, pentacles for material wealth and finances), or card number (Ace=1 for new beginnings, 2-10 for progression, Page=11 for messages, Knight=12 for action, Queen=13 for mastery, King=14 for authority). Returns lightweight basic card data. Use GET /cards/{id} for full upright and reversed interpretations with keywords. Perfect for building tarot reference libraries, card databases, learning applications, or browsing the complete traditional deck used by professional tarot readers worldwide.
+	// Retrieve the complete Rider-Waite-Smith tarot deck of 78 cards. The 22 Major Arcana (numbered 0-21) carry life lessons, spiritual themes, and karmic influences like The Fool, Death, The Tower; the 56 Minor Arcana (4 suits × 14 cards each) cover daily situations and practical matters. Filter by arcana type (major for spiritual guidance, minor for everyday concerns), suit (cups for emotions and relationships, wands for creativity and passion, swords for intellect and conflict, pentacles for material wealth and finances), or card number (Ace=1 for new beginnings, 2-10 for progression, Page=11 for messages, Knight=12 for action, Queen=13 for mastery, King=14 for authority). Returns lightweight basic card data, each with an imageUrl from an original RoxyAPI deck that takes your brand colours. Use GET /cards/{id} for full upright and reversed interpretations with keywords. Perfect for building tarot reference libraries, card databases, learning applications, or browsing the complete traditional deck used by professional tarot readers worldwide.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -87630,7 +87774,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetCardWithResponse Get tarot card by id - Tarot card meaning API
 	//
-	// Retrieve comprehensive details for a specific tarot card from the traditional Rider-Waite-Smith deck including complete upright meanings (card drawn normally) and reversed meanings (inverted/upside down interpretations for nuanced guidance). Each card provides keywords for quick reference, full editorial interpretations for both upright and reversed orientations, and guidance across life domains: love and relationships, career and professional growth, finances and material success, health and wellbeing, spirituality and personal development. Major Arcana cards (0-21) reveal deep spiritual lessons and life-changing themes. Minor Arcana cards (Ace through King in Cups, Wands, Swords, Pentacles) address practical daily situations and specific challenges. Use card ID in kebab-case format: Major Arcana like "fool", "magician", "death", "tower", or Minor Arcana like "ace-of-cups", "seven-of-wands", "queen-of-swords", "king-of-pentacles". Major Arcana IDs carry no leading article, though one is accepted, so "the-star" and "star" both return The Star. Essential for detailed tarot study, reading interpretations, divination apps, fortune-telling platforms, spiritual guidance tools, and professional tarot learning applications.
+	// Retrieve comprehensive details for a specific tarot card from the traditional Rider-Waite-Smith deck including complete upright meanings (card drawn normally) and reversed meanings (inverted/upside down interpretations for nuanced guidance). Each card provides an imageUrl from an original RoxyAPI deck, recoloured to your brand on request, keywords for quick reference, full editorial interpretations for both upright and reversed orientations, and guidance across life domains: love and relationships, career and professional growth, finances and material success, health and wellbeing, spirituality and personal development. Major Arcana cards (0-21) reveal deep spiritual lessons and life-changing themes. Minor Arcana cards (Ace through King in Cups, Wands, Swords, Pentacles) address practical daily situations and specific challenges. Use card ID in kebab-case format: Major Arcana like "fool", "magician", "death", "tower", or Minor Arcana like "ace-of-cups", "seven-of-wands", "queen-of-swords", "king-of-pentacles". Major Arcana IDs carry no leading article, though one is accepted, so "the-star" and "star" both return The Star. Essential for detailed tarot study, reading interpretations, divination apps, fortune-telling platforms, spiritual guidance tools, and professional tarot learning applications.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -88008,7 +88152,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMonthlyAspectsWithBodyWithResponse Monthly Planetary Aspects - Major and minor aspect events for a month
 	//
-	// Calculate all planetary aspect events (excluding Moon) for a given month. Detects 22 aspect types. 5 major (conjunction, opposition, trine, square, sextile) and 17 minor (vigintile, semi-sextile, undecile, semi-quintile, novile, semi-square, septile, quintile, binovile, centile, biseptile, tredecile, sesqui-square, bi-quintile, quincunx, triseptile, quadranovile). Returns exact date and time of closest approach using ternary search refinement. Uses degree-based aspect methodology on sidereal positions (Lahiri ayanamsa). Omit year and month to get the month in progress, so a published aspect calendar stays current without a redeploy. For Moon-specific aspects, use the /aspects/lunar endpoint. Essential for transit timing, muhurta selection, and monthly astrological forecasting. Monthly planetary aspects API, graha drishti calendar, mutual aspect ephemeris, minor aspects.
+	// Calculate all planetary aspect events (excluding Moon) for a given month. Detects 22 aspect types. 5 major (conjunction, opposition, trine, square, sextile) and 17 minor (vigintile, semi-sextile, undecile, semi-quintile, novile, semi-square, septile, quintile, binovile, centile, biseptile, tredecile, sesqui-square, bi-quintile, quincunx, triseptile, quadranovile). Returns exact date and time of closest approach using ternary search refinement. Uses degree-based aspect methodology on sidereal positions (Lahiri ayanamsa) by default, tropical through coordinateSystem. Omit year and month to get the month in progress, so a published aspect calendar stays current without a redeploy. For Moon-specific aspects, use the /aspects/lunar endpoint. Essential for transit timing, muhurta selection, and monthly astrological forecasting. Monthly planetary aspects API, graha drishti calendar, mutual aspect ephemeris, minor aspects.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -88017,7 +88161,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMonthlyAspectsWithResponse Monthly Planetary Aspects - Major and minor aspect events for a month
 	//
-	// Calculate all planetary aspect events (excluding Moon) for a given month. Detects 22 aspect types. 5 major (conjunction, opposition, trine, square, sextile) and 17 minor (vigintile, semi-sextile, undecile, semi-quintile, novile, semi-square, septile, quintile, binovile, centile, biseptile, tredecile, sesqui-square, bi-quintile, quincunx, triseptile, quadranovile). Returns exact date and time of closest approach using ternary search refinement. Uses degree-based aspect methodology on sidereal positions (Lahiri ayanamsa). Omit year and month to get the month in progress, so a published aspect calendar stays current without a redeploy. For Moon-specific aspects, use the /aspects/lunar endpoint. Essential for transit timing, muhurta selection, and monthly astrological forecasting. Monthly planetary aspects API, graha drishti calendar, mutual aspect ephemeris, minor aspects.
+	// Calculate all planetary aspect events (excluding Moon) for a given month. Detects 22 aspect types. 5 major (conjunction, opposition, trine, square, sextile) and 17 minor (vigintile, semi-sextile, undecile, semi-quintile, novile, semi-square, septile, quintile, binovile, centile, biseptile, tredecile, sesqui-square, bi-quintile, quincunx, triseptile, quadranovile). Returns exact date and time of closest approach using ternary search refinement. Uses degree-based aspect methodology on sidereal positions (Lahiri ayanamsa) by default, tropical through coordinateSystem. Omit year and month to get the month in progress, so a published aspect calendar stays current without a redeploy. For Moon-specific aspects, use the /aspects/lunar endpoint. Essential for transit timing, muhurta selection, and monthly astrological forecasting. Monthly planetary aspects API, graha drishti calendar, mutual aspect ephemeris, minor aspects.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -88755,7 +88899,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMonthlyEphemerisWithBodyWithResponse Monthly Ephemeris - Daily sidereal planetary positions for a month
 	//
-	// Get daily sidereal ecliptic positions for all 9 Vedic planets (Navagraha) for an entire month. Returns longitude, zodiac sign, degree within sign, and retrograde status for each planet on each day. Calculated at noon UTC. Omit year and month to get the month in progress, so a published ephemeris page stays current without a redeploy. Essential for ephemeris generation, transit tracking, and planetary movement visualization. Monthly planetary ephemeris API, sidereal position table, daily graha gochara positions, ecliptic longitude calculator. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
+	// Get daily ecliptic positions for all 9 Vedic planets (Navagraha) for an entire month, sidereal (Lahiri) by default or tropical through coordinateSystem. Returns longitude, zodiac sign, degree within sign, and retrograde status for each planet on each day. Calculated at noon UTC. Omit year and month to get the month in progress, so a published ephemeris page stays current without a redeploy. Essential for ephemeris generation, transit tracking, and planetary movement visualization. Monthly planetary ephemeris API, sidereal position table, daily graha gochara positions, ecliptic longitude calculator. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -88764,7 +88908,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMonthlyEphemerisWithResponse Monthly Ephemeris - Daily sidereal planetary positions for a month
 	//
-	// Get daily sidereal ecliptic positions for all 9 Vedic planets (Navagraha) for an entire month. Returns longitude, zodiac sign, degree within sign, and retrograde status for each planet on each day. Calculated at noon UTC. Omit year and month to get the month in progress, so a published ephemeris page stays current without a redeploy. Essential for ephemeris generation, transit tracking, and planetary movement visualization. Monthly planetary ephemeris API, sidereal position table, daily graha gochara positions, ecliptic longitude calculator. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
+	// Get daily ecliptic positions for all 9 Vedic planets (Navagraha) for an entire month, sidereal (Lahiri) by default or tropical through coordinateSystem. Returns longitude, zodiac sign, degree within sign, and retrograde status for each planet on each day. Calculated at noon UTC. Omit year and month to get the month in progress, so a published ephemeris page stays current without a redeploy. Essential for ephemeris generation, transit tracking, and planetary movement visualization. Monthly planetary ephemeris API, sidereal position table, daily graha gochara positions, ecliptic longitude calculator. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -90030,7 +90174,7 @@ type GetMonthlyTropicalAspectsResponse struct {
 			// Date Date the aspect is closest to exact, in the requested timezone (YYYY-MM-DD).
 			Date string `json:"date"`
 
-			// Datetime Combined timestamp of closest approach, in the requested timezone.
+			// Datetime Combined timestamp of closest approach, in the requested timezone. Local wall clock with no offset suffix, seconds always 00 (YYYY-MM-DDTHH:MM:SS).
 			Datetime string `json:"datetime"`
 
 			// Nature Whether the aspect is harmonious, challenging or neutral. Canonical English, so a calendar can color or filter on it directly. natureLocalized carries the reader-facing form.
@@ -90103,7 +90247,7 @@ func (r GetMonthlyTropicalAspectsResponse) GetJSON200() *struct {
 		// Date Date the aspect is closest to exact, in the requested timezone (YYYY-MM-DD).
 		Date string `json:"date"`
 
-		// Datetime Combined timestamp of closest approach, in the requested timezone.
+		// Datetime Combined timestamp of closest approach, in the requested timezone. Local wall clock with no offset suffix, seconds always 00 (YYYY-MM-DDTHH:MM:SS).
 		Datetime string `json:"datetime"`
 
 		// Nature Whether the aspect is harmonious, challenging or neutral. Canonical English, so a calendar can color or filter on it directly. natureLocalized carries the reader-facing form.
@@ -90517,7 +90661,7 @@ type CalculateCompatibilityResponse struct {
 					// Degree Degree within the zodiac sign (0-29.999).
 					Degree float32 `json:"degree"`
 
-					// Sign Zodiac sign this planet occupies in the tropical zodiac.
+					// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 					Sign string `json:"sign"`
 				} `json:"mars"`
 
@@ -90526,7 +90670,7 @@ type CalculateCompatibilityResponse struct {
 					// Degree Degree within the zodiac sign (0-29.999).
 					Degree float32 `json:"degree"`
 
-					// Sign Zodiac sign this planet occupies in the tropical zodiac.
+					// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 					Sign string `json:"sign"`
 				} `json:"moon"`
 
@@ -90535,7 +90679,7 @@ type CalculateCompatibilityResponse struct {
 					// Degree Degree within the zodiac sign (0-29.999).
 					Degree float32 `json:"degree"`
 
-					// Sign Zodiac sign this planet occupies in the tropical zodiac.
+					// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 					Sign string `json:"sign"`
 				} `json:"sun"`
 
@@ -90544,7 +90688,7 @@ type CalculateCompatibilityResponse struct {
 					// Degree Degree within the zodiac sign (0-29.999).
 					Degree float32 `json:"degree"`
 
-					// Sign Zodiac sign this planet occupies in the tropical zodiac.
+					// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 					Sign string `json:"sign"`
 				} `json:"venus"`
 			} `json:"person1"`
@@ -90556,7 +90700,7 @@ type CalculateCompatibilityResponse struct {
 					// Degree Degree within the zodiac sign (0-29.999).
 					Degree float32 `json:"degree"`
 
-					// Sign Zodiac sign this planet occupies in the tropical zodiac.
+					// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 					Sign string `json:"sign"`
 				} `json:"mars"`
 
@@ -90565,7 +90709,7 @@ type CalculateCompatibilityResponse struct {
 					// Degree Degree within the zodiac sign (0-29.999).
 					Degree float32 `json:"degree"`
 
-					// Sign Zodiac sign this planet occupies in the tropical zodiac.
+					// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 					Sign string `json:"sign"`
 				} `json:"moon"`
 
@@ -90574,7 +90718,7 @@ type CalculateCompatibilityResponse struct {
 					// Degree Degree within the zodiac sign (0-29.999).
 					Degree float32 `json:"degree"`
 
-					// Sign Zodiac sign this planet occupies in the tropical zodiac.
+					// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 					Sign string `json:"sign"`
 				} `json:"sun"`
 
@@ -90583,7 +90727,7 @@ type CalculateCompatibilityResponse struct {
 					// Degree Degree within the zodiac sign (0-29.999).
 					Degree float32 `json:"degree"`
 
-					// Sign Zodiac sign this planet occupies in the tropical zodiac.
+					// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 					Sign string `json:"sign"`
 				} `json:"venus"`
 			} `json:"person2"`
@@ -90782,7 +90926,7 @@ func (r CalculateCompatibilityResponse) GetJSON200() *struct {
 				// Degree Degree within the zodiac sign (0-29.999).
 				Degree float32 `json:"degree"`
 
-				// Sign Zodiac sign this planet occupies in the tropical zodiac.
+				// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 				Sign string `json:"sign"`
 			} `json:"mars"`
 
@@ -90791,7 +90935,7 @@ func (r CalculateCompatibilityResponse) GetJSON200() *struct {
 				// Degree Degree within the zodiac sign (0-29.999).
 				Degree float32 `json:"degree"`
 
-				// Sign Zodiac sign this planet occupies in the tropical zodiac.
+				// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 				Sign string `json:"sign"`
 			} `json:"moon"`
 
@@ -90800,7 +90944,7 @@ func (r CalculateCompatibilityResponse) GetJSON200() *struct {
 				// Degree Degree within the zodiac sign (0-29.999).
 				Degree float32 `json:"degree"`
 
-				// Sign Zodiac sign this planet occupies in the tropical zodiac.
+				// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 				Sign string `json:"sign"`
 			} `json:"sun"`
 
@@ -90809,7 +90953,7 @@ func (r CalculateCompatibilityResponse) GetJSON200() *struct {
 				// Degree Degree within the zodiac sign (0-29.999).
 				Degree float32 `json:"degree"`
 
-				// Sign Zodiac sign this planet occupies in the tropical zodiac.
+				// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 				Sign string `json:"sign"`
 			} `json:"venus"`
 		} `json:"person1"`
@@ -90821,7 +90965,7 @@ func (r CalculateCompatibilityResponse) GetJSON200() *struct {
 				// Degree Degree within the zodiac sign (0-29.999).
 				Degree float32 `json:"degree"`
 
-				// Sign Zodiac sign this planet occupies in the tropical zodiac.
+				// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 				Sign string `json:"sign"`
 			} `json:"mars"`
 
@@ -90830,7 +90974,7 @@ func (r CalculateCompatibilityResponse) GetJSON200() *struct {
 				// Degree Degree within the zodiac sign (0-29.999).
 				Degree float32 `json:"degree"`
 
-				// Sign Zodiac sign this planet occupies in the tropical zodiac.
+				// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 				Sign string `json:"sign"`
 			} `json:"moon"`
 
@@ -90839,7 +90983,7 @@ func (r CalculateCompatibilityResponse) GetJSON200() *struct {
 				// Degree Degree within the zodiac sign (0-29.999).
 				Degree float32 `json:"degree"`
 
-				// Sign Zodiac sign this planet occupies in the tropical zodiac.
+				// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 				Sign string `json:"sign"`
 			} `json:"sun"`
 
@@ -90848,7 +90992,7 @@ func (r CalculateCompatibilityResponse) GetJSON200() *struct {
 				// Degree Degree within the zodiac sign (0-29.999).
 				Degree float32 `json:"degree"`
 
-				// Sign Zodiac sign this planet occupies in the tropical zodiac.
+				// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 				Sign string `json:"sign"`
 			} `json:"venus"`
 		} `json:"person2"`
@@ -91430,8 +91574,11 @@ type GetPlanetaryNodePassagesResponse struct {
 			// Date Date of the crossing in the requested timezone (YYYY-MM-DD).
 			Date string `json:"date"`
 
-			// Datetime Combined crossing timestamp in the requested timezone.
+			// Datetime Combined crossing timestamp in the requested timezone. Local wall clock with no offset suffix, seconds always 00 (YYYY-MM-DDTHH:MM:SS).
 			Datetime string `json:"datetime"`
+
+			// Degree Degree within the zodiac sign (0-29.999).
+			Degree float32 `json:"degree"`
 
 			// Direction ascending is the crossing from south of the ecliptic to north, at the body north node. descending is the reverse, at its south node.
 			Direction GetPlanetaryNodePassages200JSONResponseBodyEventsDirection `json:"direction"`
@@ -91482,8 +91629,11 @@ func (r GetPlanetaryNodePassagesResponse) GetJSON200() *struct {
 		// Date Date of the crossing in the requested timezone (YYYY-MM-DD).
 		Date string `json:"date"`
 
-		// Datetime Combined crossing timestamp in the requested timezone.
+		// Datetime Combined crossing timestamp in the requested timezone. Local wall clock with no offset suffix, seconds always 00 (YYYY-MM-DDTHH:MM:SS).
 		Datetime string `json:"datetime"`
+
+		// Degree Degree within the zodiac sign (0-29.999).
+		Degree float32 `json:"degree"`
 
 		// Direction ascending is the crossing from south of the ecliptic to north, at the body north node. descending is the reverse, at its south node.
 		Direction GetPlanetaryNodePassages200JSONResponseBodyEventsDirection `json:"direction"`
@@ -93933,7 +94083,7 @@ type GetMoonCalendarResponse struct {
 	JSON200 *struct {
 		// Calendar Daily moon phase and illumination for every day of the month.
 		Calendar []struct {
-			// Date Calendar date (YYYY-MM-DD).
+			// Date UTC calendar date (YYYY-MM-DD). A New, First Quarter, Full or Last Quarter Moon is named on the UTC day holding its exact instant.
 			Date string `json:"date"`
 
 			// Illumination Moon illumination percentage (0-100) at noon on this date.
@@ -93973,7 +94123,7 @@ type GetMoonCalendarResponse struct {
 func (r GetMoonCalendarResponse) GetJSON200() *struct {
 	// Calendar Daily moon phase and illumination for every day of the month.
 	Calendar []struct {
-		// Date Calendar date (YYYY-MM-DD).
+		// Date UTC calendar date (YYYY-MM-DD). A New, First Quarter, Full or Last Quarter Moon is named on the UTC day holding its exact instant.
 		Date string `json:"date"`
 
 		// Illumination Moon illumination percentage (0-100) at noon on this date.
@@ -94070,7 +94220,7 @@ type GetCurrentMoonPhaseResponse struct {
 		// Age Lunar age in days since the last New Moon. Full lunation cycle is ~29.53 days.
 		Age float32 `json:"age"`
 
-		// Date Date of this moon phase calculation (YYYY-MM-DD).
+		// Date Requested date (YYYY-MM-DD) in the request timezone; with `date` omitted, today in that timezone.
 		Date string `json:"date"`
 
 		// Degree Degree of the Moon within its current zodiac sign (0-29.999).
@@ -94137,7 +94287,7 @@ func (r GetCurrentMoonPhaseResponse) GetJSON200() *struct {
 	// Age Lunar age in days since the last New Moon. Full lunation cycle is ~29.53 days.
 	Age float32 `json:"age"`
 
-	// Date Date of this moon phase calculation (YYYY-MM-DD).
+	// Date Requested date (YYYY-MM-DD) in the request timezone; with `date` omitted, today in that timezone.
 	Date string `json:"date"`
 
 	// Degree Degree of the Moon within its current zodiac sign (0-29.999).
@@ -94259,7 +94409,7 @@ type GetUpcomingMoonPhasesResponse struct {
 	JSON200 *struct {
 		// Phases Upcoming moon phase transition dates in chronological order.
 		Phases []struct {
-			// Date Date of this moon phase transition (YYYY-MM-DD).
+			// Date UTC calendar date of this moon phase transition (YYYY-MM-DD), the day holding its exact instant.
 			Date string `json:"date"`
 
 			// Phase Lunar phase name, canonical English in every language: New Moon, First Quarter Moon, Full Moon or Last Quarter Moon.
@@ -94284,7 +94434,7 @@ type GetUpcomingMoonPhasesResponse struct {
 func (r GetUpcomingMoonPhasesResponse) GetJSON200() *struct {
 	// Phases Upcoming moon phase transition dates in chronological order.
 	Phases []struct {
-		// Date Date of this moon phase transition (YYYY-MM-DD).
+		// Date UTC calendar date of this moon phase transition (YYYY-MM-DD), the day holding its exact instant.
 		Date string `json:"date"`
 
 		// Phase Lunar phase name, canonical English in every language: New Moon, First Quarter Moon, Full Moon or Last Quarter Moon.
@@ -94456,7 +94606,7 @@ type GetMonthlyDeclinationParallelsResponse struct {
 			// Date Date the contact is closest to exact, in the requested timezone (YYYY-MM-DD).
 			Date string `json:"date"`
 
-			// Datetime Combined timestamp of closest approach, in the requested timezone.
+			// Datetime Combined timestamp of closest approach, in the requested timezone. Local wall clock with no offset suffix, seconds always 00 (YYYY-MM-DDTHH:MM:SS).
 			Datetime string `json:"datetime"`
 
 			// Declination1 Geocentric declination of the first body at the reported instant, in degrees. Positive is north of the celestial equator, negative south.
@@ -94520,7 +94670,7 @@ func (r GetMonthlyDeclinationParallelsResponse) GetJSON200() *struct {
 		// Date Date the contact is closest to exact, in the requested timezone (YYYY-MM-DD).
 		Date string `json:"date"`
 
-		// Datetime Combined timestamp of closest approach, in the requested timezone.
+		// Datetime Combined timestamp of closest approach, in the requested timezone. Local wall clock with no offset suffix, seconds always 00 (YYYY-MM-DDTHH:MM:SS).
 		Datetime string `json:"datetime"`
 
 		// Declination1 Geocentric declination of the first body at the reported instant, in degrees. Positive is north of the celestial equator, negative south.
@@ -95596,7 +95746,7 @@ type GetMonthlyTropicalEphemerisResponse struct {
 	JSON200 *struct {
 		// Days Daily planetary position entries for the entire month.
 		Days []struct {
-			// Date Date in YYYY-MM-DD format.
+			// Date UTC calendar date (YYYY-MM-DD). Positions are read at 12:00 UTC on it.
 			Date string `json:"date"`
 
 			// Positions Tropical positions of all 14 Western bodies on this date at noon UTC.
@@ -95648,7 +95798,7 @@ type GetMonthlyTropicalEphemerisResponse struct {
 func (r GetMonthlyTropicalEphemerisResponse) GetJSON200() *struct {
 	// Days Daily planetary position entries for the entire month.
 	Days []struct {
-		// Date Date in YYYY-MM-DD format.
+		// Date UTC calendar date (YYYY-MM-DD). Positions are read at 12:00 UTC on it.
 		Date string `json:"date"`
 
 		// Positions Tropical positions of all 14 Western bodies on this date at noon UTC.
@@ -97005,6 +97155,9 @@ type CalculateSynastryResponse struct {
 				// Degree Degree within the Ascendant sign (0-29.999).
 				Degree float32 `json:"degree"`
 
+				// Longitude Tropical ecliptic longitude of the Ascendant in degrees (0-360), on the same scale as planets[].longitude, so it plots on the same wheel.
+				Longitude float32 `json:"longitude"`
+
 				// Sign Ascendant (rising sign) of this person. Always English, whatever the lang parameter says. Use signLocalized for anything a reader sees.
 				Sign string `json:"sign"`
 
@@ -97064,6 +97217,9 @@ type CalculateSynastryResponse struct {
 			Ascendant struct {
 				// Degree Degree within the Ascendant sign (0-29.999).
 				Degree float32 `json:"degree"`
+
+				// Longitude Tropical ecliptic longitude of the Ascendant in degrees (0-360), on the same scale as planets[].longitude, so it plots on the same wheel.
+				Longitude float32 `json:"longitude"`
 
 				// Sign Ascendant (rising sign) of this person. Always English, whatever the lang parameter says. Use signLocalized for anything a reader sees.
 				Sign string `json:"sign"`
@@ -97240,6 +97396,9 @@ func (r CalculateSynastryResponse) GetJSON200() *struct {
 			// Degree Degree within the Ascendant sign (0-29.999).
 			Degree float32 `json:"degree"`
 
+			// Longitude Tropical ecliptic longitude of the Ascendant in degrees (0-360), on the same scale as planets[].longitude, so it plots on the same wheel.
+			Longitude float32 `json:"longitude"`
+
 			// Sign Ascendant (rising sign) of this person. Always English, whatever the lang parameter says. Use signLocalized for anything a reader sees.
 			Sign string `json:"sign"`
 
@@ -97299,6 +97458,9 @@ func (r CalculateSynastryResponse) GetJSON200() *struct {
 		Ascendant struct {
 			// Degree Degree within the Ascendant sign (0-29.999).
 			Degree float32 `json:"degree"`
+
+			// Longitude Tropical ecliptic longitude of the Ascendant in degrees (0-360), on the same scale as planets[].longitude, so it plots on the same wheel.
+			Longitude float32 `json:"longitude"`
 
 			// Sign Ascendant (rising sign) of this person. Always English, whatever the lang parameter says. Use signLocalized for anything a reader sees.
 			Sign string `json:"sign"`
@@ -97647,7 +97809,7 @@ type CalculateTransitAspectsResponse struct {
 			Total float32 `json:"total"`
 		} `json:"summary"`
 
-		// TransitDate Date and time of the transit calculation.
+		// TransitDate Date and time of the transit calculation (YYYY-MM-DD HH:MM:SS), on the clock of the natal chart timezone at the transit date.
 		TransitDate string `json:"transitDate"`
 
 		// TransitPlanets Current transiting positions in the tropical zodiac, each placed in the natal house it is passing through. All 14 celestial bodies: the 10 classical planets (Sun through Pluto), the lunar nodes, Chiron, and Black Moon Lilith.
@@ -97903,7 +98065,7 @@ func (r CalculateTransitAspectsResponse) GetJSON200() *struct {
 		Total float32 `json:"total"`
 	} `json:"summary"`
 
-	// TransitDate Date and time of the transit calculation.
+	// TransitDate Date and time of the transit calculation (YYYY-MM-DD HH:MM:SS), on the clock of the natal chart timezone at the transit date.
 	TransitDate string `json:"transitDate"`
 
 	// TransitPlanets Current transiting positions in the tropical zodiac, each placed in the natal house it is passing through. All 14 celestial bodies: the 10 classical planets (Sun through Pluto), the lunar nodes, Chiron, and Black Moon Lilith.
@@ -98104,6 +98266,9 @@ type GetMonthlyTropicalTransitsResponse struct {
 
 		// StartingPositions Where every body stands as the month opens, so a calendar can show the run-in as well as the changes.
 		StartingPositions []struct {
+			// Degree Degree within the zodiac sign (0-29.999).
+			Degree float32 `json:"degree"`
+
 			// Longitude Tropical ecliptic longitude in degrees at 00:00 UTC on the first of the month.
 			Longitude float32 `json:"longitude"`
 
@@ -98128,7 +98293,7 @@ type GetMonthlyTropicalTransitsResponse struct {
 			// Date Date of the ingress in the requested timezone (YYYY-MM-DD).
 			Date string `json:"date"`
 
-			// Datetime Combined ingress timestamp in the requested timezone.
+			// Datetime Combined ingress timestamp in the requested timezone. Local wall clock with no offset suffix, seconds always 00 (YYYY-MM-DDTHH:MM:SS).
 			Datetime string `json:"datetime"`
 
 			// FromSign Tropical sign the body leaves. Canonical English.
@@ -98180,6 +98345,9 @@ func (r GetMonthlyTropicalTransitsResponse) GetJSON200() *struct {
 
 	// StartingPositions Where every body stands as the month opens, so a calendar can show the run-in as well as the changes.
 	StartingPositions []struct {
+		// Degree Degree within the zodiac sign (0-29.999).
+		Degree float32 `json:"degree"`
+
 		// Longitude Tropical ecliptic longitude in degrees at 00:00 UTC on the first of the month.
 		Longitude float32 `json:"longitude"`
 
@@ -98204,7 +98372,7 @@ func (r GetMonthlyTropicalTransitsResponse) GetJSON200() *struct {
 		// Date Date of the ingress in the requested timezone (YYYY-MM-DD).
 		Date string `json:"date"`
 
-		// Datetime Combined ingress timestamp in the requested timezone.
+		// Datetime Combined ingress timestamp in the requested timezone. Local wall clock with no offset suffix, seconds always 00 (YYYY-MM-DDTHH:MM:SS).
 		Datetime string `json:"datetime"`
 
 		// FromSign Tropical sign the body leaves. Canonical English.
@@ -110544,7 +110712,7 @@ type SearchDreamSymbolsResponse struct {
 		// Offset Number of symbols skipped. Use with limit for pagination.
 		Offset float32 `json:"offset"`
 
-		// Symbols Dream symbols for the current page, in alphabetical order by name. With q, symbols whose name starts with the query come first, then names containing it, then symbols whose meaning mentions it, each group alphabetical. Use /symbols/{id} to get full interpretation.
+		// Symbols Dream symbols for the current page, in alphabetical order by name. With q, the best matches come first: a name equal to the query, then names starting with it, then names containing its words, then symbols whose meaning mentions them, ties alphabetical. Typos and run-together words are forgiven. Use /symbols/{id} to get full interpretation.
 		Symbols []BasicDreamSymbol `json:"symbols"`
 
 		// Total Total number of dream symbols matching your search or filter criteria.
@@ -110572,7 +110740,7 @@ func (r SearchDreamSymbolsResponse) GetJSON200() *struct {
 	// Offset Number of symbols skipped. Use with limit for pagination.
 	Offset float32 `json:"offset"`
 
-	// Symbols Dream symbols for the current page, in alphabetical order by name. With q, symbols whose name starts with the query come first, then names containing it, then symbols whose meaning mentions it, each group alphabetical. Use /symbols/{id} to get full interpretation.
+	// Symbols Dream symbols for the current page, in alphabetical order by name. With q, the best matches come first: a name equal to the query, then names starting with it, then names containing its words, then symbols whose meaning mentions them, ties alphabetical. Typos and run-together words are forgiven. Use /symbols/{id} to get full interpretation.
 	Symbols []BasicDreamSymbol `json:"symbols"`
 
 	// Total Total number of dream symbols matching your search or filter criteria.
@@ -133875,7 +134043,7 @@ type CastYesNoResponse struct {
 			// ID Unique card identifier in kebab-case (e.g. the-fool, ace-of-cups).
 			ID string `json:"id"`
 
-			// ImageURL URL to the tarot card artwork image.
+			// ImageURL Card image from the original RoxyAPI deck: text-free Art Deco art above a title band, 600x1072 JPEG. Swap the extension for .png or .webp. Optional query parameters restyle the card: theme (a preset palette), primary and accent (brand hex colours, sent with the sig issued for that pair), font (title typeface), lang (title language), or deck=1909 for the classic 1909 deck.
 			ImageURL string `json:"imageUrl"`
 
 			// Keywords Key themes and concepts associated with this card in its current orientation (upright or reversed).
@@ -133931,7 +134099,7 @@ func (r CastYesNoResponse) GetJSON200() *struct {
 		// ID Unique card identifier in kebab-case (e.g. the-fool, ace-of-cups).
 		ID string `json:"id"`
 
-		// ImageURL URL to the tarot card artwork image.
+		// ImageURL Card image from the original RoxyAPI deck: text-free Art Deco art above a title band, 600x1072 JPEG. Swap the extension for .png or .webp. Optional query parameters restyle the card: theme (a preset palette), primary and accent (brand hex colours, sent with the sig issued for that pair), font (title typeface), lang (title language), or deck=1909 for the classic 1909 deck.
 		ImageURL string `json:"imageUrl"`
 
 		// Keywords Key themes and concepts associated with this card in its current orientation (upright or reversed).
@@ -137663,6 +137831,15 @@ type CalculateDrishtiResponse struct {
 		// Datetime Chart time the aspects were calculated for, echoed back as the local wall clock of the request (ISO 8601, no offset). This is the `date` and `time` you sent, NOT a UTC instant: hold them fixed and vary `timezone` and every longitude moves while this field does not. Combine it with the `timezone` you sent to recover the absolute moment.
 		Datetime string `json:"datetime"`
 
+		// Frame The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+		Frame struct {
+			// Ayanamsa Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+			Ayanamsa string `json:"ayanamsa"`
+
+			// AyanamsaDegrees Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the chart time. Subtract it back to recover the tropical positions.
+			AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+		} `json:"frame"`
+
 		// MutualAspects Pairs of planets aspecting each other simultaneously. Mutual aspects amplify planetary influence significantly.
 		MutualAspects []struct {
 			// AspectType The aspect type shared mutually. Mutual aspects are especially strong in Vedic astrology.
@@ -137675,9 +137852,12 @@ type CalculateDrishtiResponse struct {
 			Planet2 string `json:"planet2"`
 		} `json:"mutualAspects"`
 
-		// Planets Sidereal positions of all 9 planets at the given time.
+		// Planets Positions of all 9 planets at the given time, in the frame reported by `frame`.
 		Planets []struct {
-			// Longitude Sidereal longitude in degrees (0-360).
+			// Degree Degree within the zodiac sign (0-29.999).
+			Degree float32 `json:"degree"`
+
+			// Longitude Longitude in degrees (0-360), in the frame reported by `frame`.
 			Longitude float32 `json:"longitude"`
 
 			// Name Planet name (Sun through Ketu, all 9 Vedic grahas).
@@ -137742,6 +137922,15 @@ func (r CalculateDrishtiResponse) GetJSON200() *struct {
 	// Datetime Chart time the aspects were calculated for, echoed back as the local wall clock of the request (ISO 8601, no offset). This is the `date` and `time` you sent, NOT a UTC instant: hold them fixed and vary `timezone` and every longitude moves while this field does not. Combine it with the `timezone` you sent to recover the absolute moment.
 	Datetime string `json:"datetime"`
 
+	// Frame The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+	Frame struct {
+		// Ayanamsa Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+		Ayanamsa string `json:"ayanamsa"`
+
+		// AyanamsaDegrees Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the chart time. Subtract it back to recover the tropical positions.
+		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+	} `json:"frame"`
+
 	// MutualAspects Pairs of planets aspecting each other simultaneously. Mutual aspects amplify planetary influence significantly.
 	MutualAspects []struct {
 		// AspectType The aspect type shared mutually. Mutual aspects are especially strong in Vedic astrology.
@@ -137754,9 +137943,12 @@ func (r CalculateDrishtiResponse) GetJSON200() *struct {
 		Planet2 string `json:"planet2"`
 	} `json:"mutualAspects"`
 
-	// Planets Sidereal positions of all 9 planets at the given time.
+	// Planets Positions of all 9 planets at the given time, in the frame reported by `frame`.
 	Planets []struct {
-		// Longitude Sidereal longitude in degrees (0-360).
+		// Degree Degree within the zodiac sign (0-29.999).
+		Degree float32 `json:"degree"`
+
+		// Longitude Longitude in degrees (0-360), in the frame reported by `frame`.
 		Longitude float32 `json:"longitude"`
 
 		// Name Planet name (Sun through Ketu, all 9 Vedic grahas).
@@ -137852,7 +138044,7 @@ type GetLunarAspectsResponse struct {
 			// Distance Actual angular distance between Moon and the aspected planet in degrees.
 			Distance float32 `json:"distance"`
 
-			// MoonLongitude Sidereal longitude of the Moon at the time of aspect (Lahiri ayanamsa).
+			// MoonLongitude Longitude of the Moon at the time of aspect, in degrees (0-360), in the frame reported by `frame`.
 			MoonLongitude float32 `json:"moonLongitude"`
 
 			// Orb Angular distance from exact lunar aspect in degrees. Smaller orb = stronger Moon influence.
@@ -137864,12 +138056,21 @@ type GetLunarAspectsResponse struct {
 			// PlanetLocalized Planet name in the requested language, for display. Present only when lang is set to a language other than English, since in English it would repeat planet exactly.
 			PlanetLocalized *string `json:"planetLocalized,omitempty"`
 
-			// PlanetLongitude Sidereal longitude of the aspected planet at the time of aspect.
+			// PlanetLongitude Longitude of the aspected planet at the time of aspect, in degrees (0-360), in the frame reported by `frame`.
 			PlanetLongitude float32 `json:"planetLongitude"`
 
 			// Time Time of closest approach for this lunar aspect (HH:MM, 24-hour). Adjusted to requested timezone.
 			Time string `json:"time"`
 		} `json:"events"`
+
+		// Frame The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+		Frame struct {
+			// Ayanamsa Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+			Ayanamsa string `json:"ayanamsa"`
+
+			// AyanamsaDegrees Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the start of the month (day 1, 00:00 UTC); each event subtracts Lahiri read at its own instant, which moves about 4 arcseconds across a month. Subtract it back to recover the tropical positions.
+			AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+		} `json:"frame"`
 
 		// Month Month of the lunar aspect analysis. Echoes the month that was requested, or the current UTC month when it was omitted.
 		Month float32 `json:"month"`
@@ -137910,7 +138111,7 @@ func (r GetLunarAspectsResponse) GetJSON200() *struct {
 		// Distance Actual angular distance between Moon and the aspected planet in degrees.
 		Distance float32 `json:"distance"`
 
-		// MoonLongitude Sidereal longitude of the Moon at the time of aspect (Lahiri ayanamsa).
+		// MoonLongitude Longitude of the Moon at the time of aspect, in degrees (0-360), in the frame reported by `frame`.
 		MoonLongitude float32 `json:"moonLongitude"`
 
 		// Orb Angular distance from exact lunar aspect in degrees. Smaller orb = stronger Moon influence.
@@ -137922,12 +138123,21 @@ func (r GetLunarAspectsResponse) GetJSON200() *struct {
 		// PlanetLocalized Planet name in the requested language, for display. Present only when lang is set to a language other than English, since in English it would repeat planet exactly.
 		PlanetLocalized *string `json:"planetLocalized,omitempty"`
 
-		// PlanetLongitude Sidereal longitude of the aspected planet at the time of aspect.
+		// PlanetLongitude Longitude of the aspected planet at the time of aspect, in degrees (0-360), in the frame reported by `frame`.
 		PlanetLongitude float32 `json:"planetLongitude"`
 
 		// Time Time of closest approach for this lunar aspect (HH:MM, 24-hour). Adjusted to requested timezone.
 		Time string `json:"time"`
 	} `json:"events"`
+
+	// Frame The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+	Frame struct {
+		// Ayanamsa Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+		Ayanamsa string `json:"ayanamsa"`
+
+		// AyanamsaDegrees Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the start of the month (day 1, 00:00 UTC); each event subtracts Lahiri read at its own instant, which moves about 4 arcseconds across a month. Subtract it back to recover the tropical positions.
+		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+	} `json:"frame"`
 
 	// Month Month of the lunar aspect analysis. Echoes the month that was requested, or the current UTC month when it was omitted.
 	Month float32 `json:"month"`
@@ -138033,7 +138243,7 @@ type GetMonthlyAspectsResponse struct {
 			// Planet1Localized First planet name in the requested language, for display. Present only when lang is set to a language other than English, since in English it would repeat planet1 exactly.
 			Planet1Localized *string `json:"planet1Localized,omitempty"`
 
-			// Planet1Longitude Sidereal longitude of the first planet at time of aspect (Lahiri ayanamsa).
+			// Planet1Longitude Longitude of the first planet at the time of aspect, in degrees (0-360), in the frame reported by `frame`.
 			Planet1Longitude float32 `json:"planet1Longitude"`
 
 			// Planet2 Second planet forming the aspect. Always English, whatever the lang parameter says. Use planet2Localized for anything a reader sees.
@@ -138042,12 +138252,21 @@ type GetMonthlyAspectsResponse struct {
 			// Planet2Localized Second planet name in the requested language, for display. Present only when lang is set to a language other than English.
 			Planet2Localized *string `json:"planet2Localized,omitempty"`
 
-			// Planet2Longitude Sidereal longitude of the second planet at time of aspect.
+			// Planet2Longitude Longitude of the second planet at the time of aspect, in degrees (0-360), in the frame reported by `frame`.
 			Planet2Longitude float32 `json:"planet2Longitude"`
 
 			// Time Time when the aspect is closest to exact (HH:MM, 24-hour). Adjusted to requested timezone.
 			Time string `json:"time"`
 		} `json:"events"`
+
+		// Frame The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+		Frame struct {
+			// Ayanamsa Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+			Ayanamsa string `json:"ayanamsa"`
+
+			// AyanamsaDegrees Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the start of the month (day 1, 00:00 UTC); each event subtracts Lahiri read at its own instant, which moves about 4 arcseconds across a month. Subtract it back to recover the tropical positions.
+			AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+		} `json:"frame"`
 
 		// Month Month of the aspect analysis. Echoes the month that was requested, or the current UTC month when it was omitted.
 		Month float32 `json:"month"`
@@ -138097,7 +138316,7 @@ func (r GetMonthlyAspectsResponse) GetJSON200() *struct {
 		// Planet1Localized First planet name in the requested language, for display. Present only when lang is set to a language other than English, since in English it would repeat planet1 exactly.
 		Planet1Localized *string `json:"planet1Localized,omitempty"`
 
-		// Planet1Longitude Sidereal longitude of the first planet at time of aspect (Lahiri ayanamsa).
+		// Planet1Longitude Longitude of the first planet at the time of aspect, in degrees (0-360), in the frame reported by `frame`.
 		Planet1Longitude float32 `json:"planet1Longitude"`
 
 		// Planet2 Second planet forming the aspect. Always English, whatever the lang parameter says. Use planet2Localized for anything a reader sees.
@@ -138106,12 +138325,21 @@ func (r GetMonthlyAspectsResponse) GetJSON200() *struct {
 		// Planet2Localized Second planet name in the requested language, for display. Present only when lang is set to a language other than English.
 		Planet2Localized *string `json:"planet2Localized,omitempty"`
 
-		// Planet2Longitude Sidereal longitude of the second planet at time of aspect.
+		// Planet2Longitude Longitude of the second planet at the time of aspect, in degrees (0-360), in the frame reported by `frame`.
 		Planet2Longitude float32 `json:"planet2Longitude"`
 
 		// Time Time when the aspect is closest to exact (HH:MM, 24-hour). Adjusted to requested timezone.
 		Time string `json:"time"`
 	} `json:"events"`
+
+	// Frame The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+	Frame struct {
+		// Ayanamsa Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+		Ayanamsa string `json:"ayanamsa"`
+
+		// AyanamsaDegrees Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the start of the month (day 1, 00:00 UTC); each event subtracts Lahiri read at its own instant, which moves about 4 arcseconds across a month. Subtract it back to recover the tropical positions.
+		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+	} `json:"frame"`
 
 	// Month Month of the aspect analysis. Echoes the month that was requested, or the current UTC month when it was omitted.
 	Month float32 `json:"month"`
@@ -139270,6 +139498,9 @@ type GetVedicDailyReadingResponse struct {
 			// Combust Gate 4. Whether the graha is combust at the transit moment, or null for the Sun and the two nodes where the question does not arise at all. Combustion voids a good transit under Phaladeepika XXVI.32 and aggravates a bad one.
 			Combust *bool `json:"combust"`
 
+			// Degree Degree within the zodiac sign (0-29.999).
+			Degree float32 `json:"degree"`
+
 			// Dignity Gate 4. Dignity of the graha in the sign it is transiting, or null for Rahu and Ketu which have none. Feeds the Phaladeepika XXVI.31 shield ("exalted" or "own" does no harm in an untoward bhava) and the XXVI.32 weakness ("debilitated" or "enemy" voids a good transit). One of exalted, own, debilitated, enemy, neutral.
 			Dignity *GetVedicDailyReading200JSONResponseBodyGrahasDignity `json:"dignity"`
 
@@ -139712,6 +139943,9 @@ func (r GetVedicDailyReadingResponse) GetJSON200() *struct {
 		// Combust Gate 4. Whether the graha is combust at the transit moment, or null for the Sun and the two nodes where the question does not arise at all. Combustion voids a good transit under Phaladeepika XXVI.32 and aggravates a bad one.
 		Combust *bool `json:"combust"`
 
+		// Degree Degree within the zodiac sign (0-29.999).
+		Degree float32 `json:"degree"`
+
 		// Dignity Gate 4. Dignity of the graha in the sign it is transiting, or null for Rahu and Ketu which have none. Feeds the Phaladeepika XXVI.31 shield ("exalted" or "own" does no harm in an untoward bhava) and the XXVI.32 weakness ("debilitated" or "enemy" voids a good transit). One of exalted, own, debilitated, enemy, neutral.
 		Dignity *GetVedicDailyReading200JSONResponseBodyGrahasDignity `json:"dignity"`
 
@@ -140008,7 +140242,7 @@ type GetCurrentDashaResponse struct {
 
 			// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 			Significators *struct {
-				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 				House int `json:"house"`
 
 				// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -140073,6 +140307,15 @@ type GetCurrentDashaResponse struct {
 		// Focus Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and "general" when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.
 		Focus *GetCurrentDasha200JSONResponseBodyFocus `json:"focus,omitempty"`
 
+		// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+		Frame struct {
+			// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+			Ayanamsa string `json:"ayanamsa"`
+
+			// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+			AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+		} `json:"frame"`
+
 		// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 		HouseThemes *map[string][]string `json:"houseThemes,omitempty"`
 
@@ -140104,7 +140347,7 @@ type GetCurrentDashaResponse struct {
 
 			// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 			Significators *struct {
-				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 				House int `json:"house"`
 
 				// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -140191,7 +140434,7 @@ type GetCurrentDashaResponse struct {
 
 			// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 			Significators *struct {
-				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 				House int `json:"house"`
 
 				// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -140266,7 +140509,7 @@ type GetCurrentDashaResponse struct {
 
 			// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 			Significators *struct {
-				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 				House int `json:"house"`
 
 				// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -140416,7 +140659,7 @@ type GetCurrentDashaResponse struct {
 
 			// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 			Significators *struct {
-				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 				House int `json:"house"`
 
 				// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -140501,7 +140744,7 @@ func (r GetCurrentDashaResponse) GetJSON200() *struct {
 
 		// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 		Significators *struct {
-			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 			House int `json:"house"`
 
 			// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -140566,6 +140809,15 @@ func (r GetCurrentDashaResponse) GetJSON200() *struct {
 	// Focus Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and "general" when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.
 	Focus *GetCurrentDasha200JSONResponseBodyFocus `json:"focus,omitempty"`
 
+	// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+	Frame struct {
+		// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+		Ayanamsa string `json:"ayanamsa"`
+
+		// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+	} `json:"frame"`
+
 	// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 	HouseThemes *map[string][]string `json:"houseThemes,omitempty"`
 
@@ -140597,7 +140849,7 @@ func (r GetCurrentDashaResponse) GetJSON200() *struct {
 
 		// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 		Significators *struct {
-			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 			House int `json:"house"`
 
 			// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -140684,7 +140936,7 @@ func (r GetCurrentDashaResponse) GetJSON200() *struct {
 
 		// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 		Significators *struct {
-			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 			House int `json:"house"`
 
 			// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -140759,7 +141011,7 @@ func (r GetCurrentDashaResponse) GetJSON200() *struct {
 
 		// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 		Significators *struct {
-			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 			House int `json:"house"`
 
 			// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -140909,7 +141161,7 @@ func (r GetCurrentDashaResponse) GetJSON200() *struct {
 
 		// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 		Significators *struct {
-			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 			House int `json:"house"`
 
 			// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -141052,6 +141304,15 @@ type GetMajorDashasResponse struct {
 		// Focus Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and "general" when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.
 		Focus *GetMajorDashas200JSONResponseBodyFocus `json:"focus,omitempty"`
 
+		// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+		Frame struct {
+			// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+			Ayanamsa string `json:"ayanamsa"`
+
+			// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+			AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+		} `json:"frame"`
+
 		// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 		HouseThemes *map[string][]string `json:"houseThemes,omitempty"`
 
@@ -141074,7 +141335,7 @@ type GetMajorDashasResponse struct {
 
 			// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 			Significators *struct {
-				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 				House int `json:"house"`
 
 				// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -141176,6 +141437,15 @@ func (r GetMajorDashasResponse) GetJSON200() *struct {
 	// Focus Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and "general" when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.
 	Focus *GetMajorDashas200JSONResponseBodyFocus `json:"focus,omitempty"`
 
+	// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+	Frame struct {
+		// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+		Ayanamsa string `json:"ayanamsa"`
+
+		// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+	} `json:"frame"`
+
 	// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 	HouseThemes *map[string][]string `json:"houseThemes,omitempty"`
 
@@ -141198,7 +141468,7 @@ func (r GetMajorDashasResponse) GetJSON200() *struct {
 
 		// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 		Significators *struct {
-			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 			House int `json:"house"`
 
 			// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -141354,7 +141624,7 @@ type GetSubDashasResponse struct {
 
 			// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 			Significators *struct {
-				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 				House int `json:"house"`
 
 				// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -141410,6 +141680,15 @@ type GetSubDashasResponse struct {
 		// Focus Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and "general" when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.
 		Focus *GetSubDashas200JSONResponseBodyFocus `json:"focus,omitempty"`
 
+		// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+		Frame struct {
+			// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+			Ayanamsa string `json:"ayanamsa"`
+
+			// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+			AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+		} `json:"frame"`
+
 		// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 		HouseThemes *map[string][]string `json:"houseThemes,omitempty"`
 
@@ -141435,7 +141714,7 @@ type GetSubDashasResponse struct {
 
 			// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 			Significators *struct {
-				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 				House int `json:"house"`
 
 				// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -141523,7 +141802,7 @@ func (r GetSubDashasResponse) GetJSON200() *struct {
 
 		// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 		Significators *struct {
-			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 			House int `json:"house"`
 
 			// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -141579,6 +141858,15 @@ func (r GetSubDashasResponse) GetJSON200() *struct {
 	// Focus Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and "general" when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.
 	Focus *GetSubDashas200JSONResponseBodyFocus `json:"focus,omitempty"`
 
+	// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+	Frame struct {
+		// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+		Ayanamsa string `json:"ayanamsa"`
+
+		// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+	} `json:"frame"`
+
 	// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 	HouseThemes *map[string][]string `json:"houseThemes,omitempty"`
 
@@ -141604,7 +141892,7 @@ func (r GetSubDashasResponse) GetJSON200() *struct {
 
 		// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 		Significators *struct {
-			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 			House int `json:"house"`
 
 			// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -141751,7 +142039,7 @@ type GetPratyantardashasResponse struct {
 
 			// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 			Significators *struct {
-				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 				House int `json:"house"`
 
 				// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -141807,6 +142095,15 @@ type GetPratyantardashasResponse struct {
 		// Focus Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and "general" when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.
 		Focus *GetPratyantardashas200JSONResponseBodyFocus `json:"focus,omitempty"`
 
+		// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+		Frame struct {
+			// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+			Ayanamsa string `json:"ayanamsa"`
+
+			// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+			AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+		} `json:"frame"`
+
 		// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 		HouseThemes *map[string][]string `json:"houseThemes,omitempty"`
 
@@ -141841,7 +142138,7 @@ type GetPratyantardashasResponse struct {
 
 			// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 			Significators *struct {
-				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 				House int `json:"house"`
 
 				// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -141929,7 +142226,7 @@ func (r GetPratyantardashasResponse) GetJSON200() *struct {
 
 		// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 		Significators *struct {
-			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 			House int `json:"house"`
 
 			// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -141985,6 +142282,15 @@ func (r GetPratyantardashasResponse) GetJSON200() *struct {
 	// Focus Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and "general" when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.
 	Focus *GetPratyantardashas200JSONResponseBodyFocus `json:"focus,omitempty"`
 
+	// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+	Frame struct {
+		// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+		Ayanamsa string `json:"ayanamsa"`
+
+		// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+	} `json:"frame"`
+
 	// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 	HouseThemes *map[string][]string `json:"houseThemes,omitempty"`
 
@@ -142019,7 +142325,7 @@ func (r GetPratyantardashasResponse) GetJSON200() *struct {
 
 		// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 		Significators *struct {
-			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 			House int `json:"house"`
 
 			// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -142150,6 +142456,15 @@ type GetSookshmaDashasResponse struct {
 		// Focus Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and "general" when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.
 		Focus *GetSookshmaDashas200JSONResponseBodyFocus `json:"focus,omitempty"`
 
+		// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+		Frame struct {
+			// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+			Ayanamsa string `json:"ayanamsa"`
+
+			// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+			AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+		} `json:"frame"`
+
 		// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 		HouseThemes *map[string][]string `json:"houseThemes,omitempty"`
 
@@ -142187,7 +142502,7 @@ type GetSookshmaDashasResponse struct {
 
 			// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 			Significators *struct {
-				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 				House int `json:"house"`
 
 				// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -142262,7 +142577,7 @@ type GetSookshmaDashasResponse struct {
 
 			// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 			Significators *struct {
-				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 				House int `json:"house"`
 
 				// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -142337,6 +142652,15 @@ func (r GetSookshmaDashasResponse) GetJSON200() *struct {
 	// Focus Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and "general" when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.
 	Focus *GetSookshmaDashas200JSONResponseBodyFocus `json:"focus,omitempty"`
 
+	// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+	Frame struct {
+		// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+		Ayanamsa string `json:"ayanamsa"`
+
+		// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+	} `json:"frame"`
+
 	// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 	HouseThemes *map[string][]string `json:"houseThemes,omitempty"`
 
@@ -142374,7 +142698,7 @@ func (r GetSookshmaDashasResponse) GetJSON200() *struct {
 
 		// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 		Significators *struct {
-			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 			House int `json:"house"`
 
 			// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -142449,7 +142773,7 @@ func (r GetSookshmaDashasResponse) GetJSON200() *struct {
 
 		// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 		Significators *struct {
-			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 			House int `json:"house"`
 
 			// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -142580,6 +142904,15 @@ type GetPranaDashasResponse struct {
 		// Focus Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and "general" when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.
 		Focus *GetPranaDashas200JSONResponseBodyFocus `json:"focus,omitempty"`
 
+		// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+		Frame struct {
+			// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+			Ayanamsa string `json:"ayanamsa"`
+
+			// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+			AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+		} `json:"frame"`
+
 		// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 		HouseThemes *map[string][]string `json:"houseThemes,omitempty"`
 
@@ -142617,7 +142950,7 @@ type GetPranaDashasResponse struct {
 
 			// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 			Significators *struct {
-				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 				House int `json:"house"`
 
 				// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -142701,7 +143034,7 @@ type GetPranaDashasResponse struct {
 
 			// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 			Significators *struct {
-				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+				// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 				House int `json:"house"`
 
 				// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -142776,6 +143109,15 @@ func (r GetPranaDashasResponse) GetJSON200() *struct {
 	// Focus Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and "general" when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.
 	Focus *GetPranaDashas200JSONResponseBodyFocus `json:"focus,omitempty"`
 
+	// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+	Frame struct {
+		// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+		Ayanamsa string `json:"ayanamsa"`
+
+		// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+	} `json:"frame"`
+
 	// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 	HouseThemes *map[string][]string `json:"houseThemes,omitempty"`
 
@@ -142813,7 +143155,7 @@ func (r GetPranaDashasResponse) GetJSON200() *struct {
 
 		// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 		Significators *struct {
-			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 			House int `json:"house"`
 
 			// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -142897,7 +143239,7 @@ func (r GetPranaDashasResponse) GetJSON200() *struct {
 
 		// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 		Significators *struct {
-			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+			// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 			House int `json:"house"`
 
 			// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -143376,10 +143718,13 @@ type GetEclipticCrossingsResponse struct {
 			// Datetime Full datetime of the ecliptic crossing. Adjusted to requested timezone.
 			Datetime string `json:"datetime"`
 
+			// Degree Degree within the zodiac sign at the crossing (0-29.999).
+			Degree float32 `json:"degree"`
+
 			// Direction Ascending = planet moves from south to north of the ecliptic. Descending = north to south.
 			Direction GetEclipticCrossings200JSONResponseBodyEventsDirection `json:"direction"`
 
-			// Longitude Longitude of the planet at the moment of crossing, in the requested coordinateSystem: sidereal (Lahiri ayanamsa) by default, tropical when asked.
+			// Longitude Longitude of the planet at the moment of crossing, in degrees (0-360), in the frame reported by `frame`: sidereal (Lahiri ayanamsa) by default, tropical when coordinateSystem asks for it.
 			Longitude float32 `json:"longitude"`
 
 			// Planet Planet crossing the ecliptic plane. Sun is excluded (always on the ecliptic by definition). Always English, whatever the lang parameter says, so it stays safe to compare against in code. Use planetLocalized for anything a reader sees.
@@ -143397,6 +143742,15 @@ type GetEclipticCrossingsResponse struct {
 			// Time Time of the ecliptic crossing (HH:MM, 24-hour). Adjusted to requested timezone.
 			Time string `json:"time"`
 		} `json:"events"`
+
+		// Frame The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+		Frame struct {
+			// Ayanamsa Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+			Ayanamsa string `json:"ayanamsa"`
+
+			// AyanamsaDegrees Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at 00:00 UTC on 1 January of the year; each crossing subtracts Lahiri read at its own instant, which moves about 50 arcseconds across a year. Subtract it back to recover the tropical positions.
+			AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+		} `json:"frame"`
 
 		// Timezone Timezone offset from UTC in hours that the event dates and times are reported in. Echoes the requested timezone.
 		Timezone float32 `json:"timezone"`
@@ -143428,10 +143782,13 @@ func (r GetEclipticCrossingsResponse) GetJSON200() *struct {
 		// Datetime Full datetime of the ecliptic crossing. Adjusted to requested timezone.
 		Datetime string `json:"datetime"`
 
+		// Degree Degree within the zodiac sign at the crossing (0-29.999).
+		Degree float32 `json:"degree"`
+
 		// Direction Ascending = planet moves from south to north of the ecliptic. Descending = north to south.
 		Direction GetEclipticCrossings200JSONResponseBodyEventsDirection `json:"direction"`
 
-		// Longitude Longitude of the planet at the moment of crossing, in the requested coordinateSystem: sidereal (Lahiri ayanamsa) by default, tropical when asked.
+		// Longitude Longitude of the planet at the moment of crossing, in degrees (0-360), in the frame reported by `frame`: sidereal (Lahiri ayanamsa) by default, tropical when coordinateSystem asks for it.
 		Longitude float32 `json:"longitude"`
 
 		// Planet Planet crossing the ecliptic plane. Sun is excluded (always on the ecliptic by definition). Always English, whatever the lang parameter says, so it stays safe to compare against in code. Use planetLocalized for anything a reader sees.
@@ -143449,6 +143806,15 @@ func (r GetEclipticCrossingsResponse) GetJSON200() *struct {
 		// Time Time of the ecliptic crossing (HH:MM, 24-hour). Adjusted to requested timezone.
 		Time string `json:"time"`
 	} `json:"events"`
+
+	// Frame The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+	Frame struct {
+		// Ayanamsa Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+		Ayanamsa string `json:"ayanamsa"`
+
+		// AyanamsaDegrees Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at 00:00 UTC on 1 January of the year; each crossing subtracts Lahiri read at its own instant, which moves about 50 arcseconds across a year. Subtract it back to recover the tropical positions.
+		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+	} `json:"frame"`
 
 	// Timezone Timezone offset from UTC in hours that the event dates and times are reported in. Echoes the requested timezone.
 	Timezone float32 `json:"timezone"`
@@ -146687,7 +147053,7 @@ type GetMonthlyEphemerisResponse struct {
 			// Date Date in YYYY-MM-DD format.
 			Date string `json:"date"`
 
-			// Positions Sidereal positions of all 9 Vedic planets on this date at noon UTC.
+			// Positions Positions of all 9 Vedic planets on this date at noon UTC, in the frame reported by `frame`.
 			Positions []struct {
 				// DegreeInSign Degrees traversed within the current sign (0-30). Useful for precise transit tracking.
 				DegreeInSign float32 `json:"degreeInSign"`
@@ -146695,13 +147061,13 @@ type GetMonthlyEphemerisResponse struct {
 				// IsRetrograde Whether the planet is in retrograde motion (vakri) on this date.
 				IsRetrograde bool `json:"isRetrograde"`
 
-				// Longitude Sidereal ecliptic longitude in degrees (0-360) using Lahiri ayanamsa.
+				// Longitude Ecliptic longitude in degrees (0-360), in the frame reported by `frame`: Lahiri sidereal by default, tropical when coordinateSystem is tropical.
 				Longitude float32 `json:"longitude"`
 
 				// Planet Planet name, one of the Navagraha (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu). Always English, whatever the lang parameter says, so it stays safe to compare against in code. Use planetLocalized for anything a reader sees.
 				Planet string `json:"planet"`
 
-				// PlanetLocalized Planet name in the requested language, for display. Present only when lang is set to a language other than English, since in English it would repeat planet exactly. Rahu and Ketu are rendered as the lunar nodes they are, so Spanish returns Nodo Norte and Nodo Sur while Hindi returns their Sanskrit names.
+				// PlanetLocalized Planet name in the requested language, for display. Present only when lang is set to a language other than English, since in English it would repeat planet exactly. Rahu and Ketu keep their Jyotish names, written in the script of the language, so Spanish returns Rahu and Ketu while Hindi returns राहु and केतु.
 				PlanetLocalized *string `json:"planetLocalized,omitempty"`
 
 				// Sign Zodiac sign (rashi) the planet occupies on this date. Always English, whatever the lang parameter says, so it stays safe to compare against in code. Use signLocalized for anything a reader sees.
@@ -146711,6 +147077,15 @@ type GetMonthlyEphemerisResponse struct {
 				SignLocalized *string `json:"signLocalized,omitempty"`
 			} `json:"positions"`
 		} `json:"days"`
+
+		// Frame The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+		Frame struct {
+			// Ayanamsa Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+			Ayanamsa string `json:"ayanamsa"`
+
+			// AyanamsaDegrees Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at noon UTC on the first day of the month; each day subtracts Lahiri read at its own noon, which moves about 4 arcseconds across a month. Subtract it back to recover the tropical positions.
+			AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+		} `json:"frame"`
 
 		// Month Month of the ephemeris. Echoes the month that was requested, or the current UTC month when it was omitted.
 		Month float32 `json:"month"`
@@ -146739,7 +147114,7 @@ func (r GetMonthlyEphemerisResponse) GetJSON200() *struct {
 		// Date Date in YYYY-MM-DD format.
 		Date string `json:"date"`
 
-		// Positions Sidereal positions of all 9 Vedic planets on this date at noon UTC.
+		// Positions Positions of all 9 Vedic planets on this date at noon UTC, in the frame reported by `frame`.
 		Positions []struct {
 			// DegreeInSign Degrees traversed within the current sign (0-30). Useful for precise transit tracking.
 			DegreeInSign float32 `json:"degreeInSign"`
@@ -146747,13 +147122,13 @@ func (r GetMonthlyEphemerisResponse) GetJSON200() *struct {
 			// IsRetrograde Whether the planet is in retrograde motion (vakri) on this date.
 			IsRetrograde bool `json:"isRetrograde"`
 
-			// Longitude Sidereal ecliptic longitude in degrees (0-360) using Lahiri ayanamsa.
+			// Longitude Ecliptic longitude in degrees (0-360), in the frame reported by `frame`: Lahiri sidereal by default, tropical when coordinateSystem is tropical.
 			Longitude float32 `json:"longitude"`
 
 			// Planet Planet name, one of the Navagraha (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu). Always English, whatever the lang parameter says, so it stays safe to compare against in code. Use planetLocalized for anything a reader sees.
 			Planet string `json:"planet"`
 
-			// PlanetLocalized Planet name in the requested language, for display. Present only when lang is set to a language other than English, since in English it would repeat planet exactly. Rahu and Ketu are rendered as the lunar nodes they are, so Spanish returns Nodo Norte and Nodo Sur while Hindi returns their Sanskrit names.
+			// PlanetLocalized Planet name in the requested language, for display. Present only when lang is set to a language other than English, since in English it would repeat planet exactly. Rahu and Ketu keep their Jyotish names, written in the script of the language, so Spanish returns Rahu and Ketu while Hindi returns राहु and केतु.
 			PlanetLocalized *string `json:"planetLocalized,omitempty"`
 
 			// Sign Zodiac sign (rashi) the planet occupies on this date. Always English, whatever the lang parameter says, so it stays safe to compare against in code. Use signLocalized for anything a reader sees.
@@ -146763,6 +147138,15 @@ func (r GetMonthlyEphemerisResponse) GetJSON200() *struct {
 			SignLocalized *string `json:"signLocalized,omitempty"`
 		} `json:"positions"`
 	} `json:"days"`
+
+	// Frame The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+	Frame struct {
+		// Ayanamsa Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+		Ayanamsa string `json:"ayanamsa"`
+
+		// AyanamsaDegrees Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at noon UTC on the first day of the month; each day subtracts Lahiri read at its own noon, which moves about 4 arcseconds across a month. Subtract it back to recover the tropical positions.
+		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+	} `json:"frame"`
 
 	// Month Month of the ephemeris. Echoes the month that was requested, or the current UTC month when it was omitted.
 	Month float32 `json:"month"`
@@ -147111,10 +147495,10 @@ type CalculateTransitResponse struct {
 
 		// Frame The zodiac frame every longitude in this response was computed in, so a cached or forwarded payload is self describing. Sidereal requests report the Lahiri ayanamsa, read at the birth instant; the transit positions use the same named frame resolved at their own instant, which moves by about 50 arcseconds a year. A tropical request reports "tropical" with 0 degrees subtracted, which is the one case a Vedic table can otherwise be rendered in the wrong zodiac with nothing on screen saying so.
 		Frame struct {
-			// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+			// Ayanamsa Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
 			Ayanamsa string `json:"ayanamsa"`
 
-			// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+			// AyanamsaDegrees Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the birth instant; the transit positions use the same named frame resolved at their own instant. Subtract it back to recover the tropical positions.
 			AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
 		} `json:"frame"`
 
@@ -147141,10 +147525,13 @@ type CalculateTransitResponse struct {
 
 		// NatalPlanets All 9 planetary positions from the natal (birth) chart.
 		NatalPlanets []struct {
+			// Degree Degree within the zodiac sign (0-29.999).
+			Degree float32 `json:"degree"`
+
 			// House Bhava (house) number 1-12, counted whole-sign from the Lagna (house 1 is the Lagna rashi).
 			House float32 `json:"house"`
 
-			// Longitude Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+			// Longitude Natal longitude in degrees (0-360), in the frame reported by `frame`.
 			Longitude float32 `json:"longitude"`
 
 			// Name Graha name, Sun through Ketu. The Lagna is not one of these entries; it is a house frame rather than a body, and the natal house numbers on every entry are counted from it.
@@ -147170,6 +147557,9 @@ type CalculateTransitResponse struct {
 				// Orb Angular distance from exact aspect in degrees. Smaller orb = stronger influence.
 				Orb float32 `json:"orb"`
 			} `json:"aspectsToNatal"`
+
+			// Degree Degree within the zodiac sign (0-29.999).
+			Degree float32 `json:"degree"`
 
 			// DrishtiToNatal Graha drishti cast by this transiting graha onto the natal grahas, the Vedic reading of transit-to-natal aspects. Rahu and Ketu cast none. Empty when this graha reaches no occupied natal sign.
 			DrishtiToNatal []struct {
@@ -147210,7 +147600,7 @@ type CalculateTransitResponse struct {
 				StartDegree float32 `json:"startDegree"`
 			} `json:"kaksha"`
 
-			// Longitude Current sidereal longitude of the transiting planet.
+			// Longitude Longitude of the transiting planet at the transit datetime, in degrees (0-360), in the frame reported by `frame`.
 			Longitude float32 `json:"longitude"`
 
 			// Name Transiting planet name.
@@ -147244,10 +147634,10 @@ func (r CalculateTransitResponse) GetJSON200() *struct {
 
 	// Frame The zodiac frame every longitude in this response was computed in, so a cached or forwarded payload is self describing. Sidereal requests report the Lahiri ayanamsa, read at the birth instant; the transit positions use the same named frame resolved at their own instant, which moves by about 50 arcseconds a year. A tropical request reports "tropical" with 0 degrees subtracted, which is the one case a Vedic table can otherwise be rendered in the wrong zodiac with nothing on screen saying so.
 	Frame struct {
-		// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+		// Ayanamsa Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
 		Ayanamsa string `json:"ayanamsa"`
 
-		// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+		// AyanamsaDegrees Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the birth instant; the transit positions use the same named frame resolved at their own instant. Subtract it back to recover the tropical positions.
 		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
 	} `json:"frame"`
 
@@ -147274,10 +147664,13 @@ func (r CalculateTransitResponse) GetJSON200() *struct {
 
 	// NatalPlanets All 9 planetary positions from the natal (birth) chart.
 	NatalPlanets []struct {
+		// Degree Degree within the zodiac sign (0-29.999).
+		Degree float32 `json:"degree"`
+
 		// House Bhava (house) number 1-12, counted whole-sign from the Lagna (house 1 is the Lagna rashi).
 		House float32 `json:"house"`
 
-		// Longitude Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+		// Longitude Natal longitude in degrees (0-360), in the frame reported by `frame`.
 		Longitude float32 `json:"longitude"`
 
 		// Name Graha name, Sun through Ketu. The Lagna is not one of these entries; it is a house frame rather than a body, and the natal house numbers on every entry are counted from it.
@@ -147303,6 +147696,9 @@ func (r CalculateTransitResponse) GetJSON200() *struct {
 			// Orb Angular distance from exact aspect in degrees. Smaller orb = stronger influence.
 			Orb float32 `json:"orb"`
 		} `json:"aspectsToNatal"`
+
+		// Degree Degree within the zodiac sign (0-29.999).
+		Degree float32 `json:"degree"`
 
 		// DrishtiToNatal Graha drishti cast by this transiting graha onto the natal grahas, the Vedic reading of transit-to-natal aspects. Rahu and Ketu cast none. Empty when this graha reaches no occupied natal sign.
 		DrishtiToNatal []struct {
@@ -147343,7 +147739,7 @@ func (r CalculateTransitResponse) GetJSON200() *struct {
 			StartDegree float32 `json:"startDegree"`
 		} `json:"kaksha"`
 
-		// Longitude Current sidereal longitude of the transiting planet.
+		// Longitude Longitude of the transiting planet at the transit datetime, in degrees (0-360), in the frame reported by `frame`.
 		Longitude float32 `json:"longitude"`
 
 		// Name Transiting planet name.
@@ -147428,12 +147824,24 @@ type GetMonthlyTransitsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
+		// Frame The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+		Frame struct {
+			// Ayanamsa Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+			Ayanamsa string `json:"ayanamsa"`
+
+			// AyanamsaDegrees Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the start of the month (day 1, 00:00 UTC), the instant of startingPositions; each sign change is found in Lahiri read at its own instant. Subtract it back to recover the tropical positions.
+			AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+		} `json:"frame"`
+
 		// Month Month of the monthly transit analysis. Echoes the month that was requested, or the current UTC month when it was omitted.
 		Month float32 `json:"month"`
 
 		// StartingPositions Planetary positions at the beginning of the month (day 1, 00:00 UTC).
 		StartingPositions []struct {
-			// Longitude Sidereal longitude at the start of the month.
+			// Degree Degree within the zodiac sign at the start of the month (0-29.999).
+			Degree float32 `json:"degree"`
+
+			// Longitude Longitude at the start of the month in degrees (0-360), in the frame reported by `frame`.
 			Longitude float32 `json:"longitude"`
 
 			// Planet Planet (graha) name. One of the 9 Navagraha used in Vedic transit (Gochar) analysis. Always English, whatever the lang parameter says, so it stays safe to compare against in code. Use planetLocalized for anything a reader sees.
@@ -147504,12 +147912,24 @@ type GetMonthlyTransitsResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetMonthlyTransitsResponse) GetJSON200() *struct {
+	// Frame The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+	Frame struct {
+		// Ayanamsa Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+		Ayanamsa string `json:"ayanamsa"`
+
+		// AyanamsaDegrees Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the start of the month (day 1, 00:00 UTC), the instant of startingPositions; each sign change is found in Lahiri read at its own instant. Subtract it back to recover the tropical positions.
+		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+	} `json:"frame"`
+
 	// Month Month of the monthly transit analysis. Echoes the month that was requested, or the current UTC month when it was omitted.
 	Month float32 `json:"month"`
 
 	// StartingPositions Planetary positions at the beginning of the month (day 1, 00:00 UTC).
 	StartingPositions []struct {
-		// Longitude Sidereal longitude at the start of the month.
+		// Degree Degree within the zodiac sign at the start of the month (0-29.999).
+		Degree float32 `json:"degree"`
+
+		// Longitude Longitude at the start of the month in degrees (0-360), in the frame reported by `frame`.
 		Longitude float32 `json:"longitude"`
 
 		// Planet Planet (graha) name. One of the 9 Navagraha used in Vedic transit (Gochar) analysis. Always English, whatever the lang parameter says, so it stays safe to compare against in code. Use planetLocalized for anything a reader sees.
@@ -152435,7 +152855,7 @@ func (c *ClientWithResponses) GenerateYearlyForecastReportWithResponse(ctx conte
 
 // ListCardsWithResponse List all 78 tarot cards - Tarot deck catalog API
 //
-// Retrieve the complete Rider-Waite-Smith tarot deck of 78 cards. The 22 Major Arcana (numbered 0-21) carry life lessons, spiritual themes, and karmic influences like The Fool, Death, The Tower; the 56 Minor Arcana (4 suits × 14 cards each) cover daily situations and practical matters. Filter by arcana type (major for spiritual guidance, minor for everyday concerns), suit (cups for emotions and relationships, wands for creativity and passion, swords for intellect and conflict, pentacles for material wealth and finances), or card number (Ace=1 for new beginnings, 2-10 for progression, Page=11 for messages, Knight=12 for action, Queen=13 for mastery, King=14 for authority). Returns lightweight basic card data. Use GET /cards/{id} for full upright and reversed interpretations with keywords. Perfect for building tarot reference libraries, card databases, learning applications, or browsing the complete traditional deck used by professional tarot readers worldwide.
+// Retrieve the complete Rider-Waite-Smith tarot deck of 78 cards. The 22 Major Arcana (numbered 0-21) carry life lessons, spiritual themes, and karmic influences like The Fool, Death, The Tower; the 56 Minor Arcana (4 suits × 14 cards each) cover daily situations and practical matters. Filter by arcana type (major for spiritual guidance, minor for everyday concerns), suit (cups for emotions and relationships, wands for creativity and passion, swords for intellect and conflict, pentacles for material wealth and finances), or card number (Ace=1 for new beginnings, 2-10 for progression, Page=11 for messages, Knight=12 for action, Queen=13 for mastery, King=14 for authority). Returns lightweight basic card data, each with an imageUrl from an original RoxyAPI deck that takes your brand colours. Use GET /cards/{id} for full upright and reversed interpretations with keywords. Perfect for building tarot reference libraries, card databases, learning applications, or browsing the complete traditional deck used by professional tarot readers worldwide.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -152450,7 +152870,7 @@ func (c *ClientWithResponses) ListCardsWithResponse(ctx context.Context, params 
 
 // GetCardWithResponse Get tarot card by id - Tarot card meaning API
 //
-// Retrieve comprehensive details for a specific tarot card from the traditional Rider-Waite-Smith deck including complete upright meanings (card drawn normally) and reversed meanings (inverted/upside down interpretations for nuanced guidance). Each card provides keywords for quick reference, full editorial interpretations for both upright and reversed orientations, and guidance across life domains: love and relationships, career and professional growth, finances and material success, health and wellbeing, spirituality and personal development. Major Arcana cards (0-21) reveal deep spiritual lessons and life-changing themes. Minor Arcana cards (Ace through King in Cups, Wands, Swords, Pentacles) address practical daily situations and specific challenges. Use card ID in kebab-case format: Major Arcana like "fool", "magician", "death", "tower", or Minor Arcana like "ace-of-cups", "seven-of-wands", "queen-of-swords", "king-of-pentacles". Major Arcana IDs carry no leading article, though one is accepted, so "the-star" and "star" both return The Star. Essential for detailed tarot study, reading interpretations, divination apps, fortune-telling platforms, spiritual guidance tools, and professional tarot learning applications.
+// Retrieve comprehensive details for a specific tarot card from the traditional Rider-Waite-Smith deck including complete upright meanings (card drawn normally) and reversed meanings (inverted/upside down interpretations for nuanced guidance). Each card provides an imageUrl from an original RoxyAPI deck, recoloured to your brand on request, keywords for quick reference, full editorial interpretations for both upright and reversed orientations, and guidance across life domains: love and relationships, career and professional growth, finances and material success, health and wellbeing, spirituality and personal development. Major Arcana cards (0-21) reveal deep spiritual lessons and life-changing themes. Minor Arcana cards (Ace through King in Cups, Wands, Swords, Pentacles) address practical daily situations and specific challenges. Use card ID in kebab-case format: Major Arcana like "fool", "magician", "death", "tower", or Minor Arcana like "ace-of-cups", "seven-of-wands", "queen-of-swords", "king-of-pentacles". Major Arcana IDs carry no leading article, though one is accepted, so "the-star" and "star" both return The Star. Essential for detailed tarot study, reading interpretations, divination apps, fortune-telling platforms, spiritual guidance tools, and professional tarot learning applications.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -153080,7 +153500,7 @@ func (c *ClientWithResponses) GetLunarAspectsWithResponse(ctx context.Context, p
 
 // GetMonthlyAspectsWithBodyWithResponse Monthly Planetary Aspects - Major and minor aspect events for a month
 //
-// Calculate all planetary aspect events (excluding Moon) for a given month. Detects 22 aspect types. 5 major (conjunction, opposition, trine, square, sextile) and 17 minor (vigintile, semi-sextile, undecile, semi-quintile, novile, semi-square, septile, quintile, binovile, centile, biseptile, tredecile, sesqui-square, bi-quintile, quincunx, triseptile, quadranovile). Returns exact date and time of closest approach using ternary search refinement. Uses degree-based aspect methodology on sidereal positions (Lahiri ayanamsa). Omit year and month to get the month in progress, so a published aspect calendar stays current without a redeploy. For Moon-specific aspects, use the /aspects/lunar endpoint. Essential for transit timing, muhurta selection, and monthly astrological forecasting. Monthly planetary aspects API, graha drishti calendar, mutual aspect ephemeris, minor aspects.
+// Calculate all planetary aspect events (excluding Moon) for a given month. Detects 22 aspect types. 5 major (conjunction, opposition, trine, square, sextile) and 17 minor (vigintile, semi-sextile, undecile, semi-quintile, novile, semi-square, septile, quintile, binovile, centile, biseptile, tredecile, sesqui-square, bi-quintile, quincunx, triseptile, quadranovile). Returns exact date and time of closest approach using ternary search refinement. Uses degree-based aspect methodology on sidereal positions (Lahiri ayanamsa) by default, tropical through coordinateSystem. Omit year and month to get the month in progress, so a published aspect calendar stays current without a redeploy. For Moon-specific aspects, use the /aspects/lunar endpoint. Essential for transit timing, muhurta selection, and monthly astrological forecasting. Monthly planetary aspects API, graha drishti calendar, mutual aspect ephemeris, minor aspects.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -153095,7 +153515,7 @@ func (c *ClientWithResponses) GetMonthlyAspectsWithBodyWithResponse(ctx context.
 
 // GetMonthlyAspectsWithResponse Monthly Planetary Aspects - Major and minor aspect events for a month
 //
-// Calculate all planetary aspect events (excluding Moon) for a given month. Detects 22 aspect types. 5 major (conjunction, opposition, trine, square, sextile) and 17 minor (vigintile, semi-sextile, undecile, semi-quintile, novile, semi-square, septile, quintile, binovile, centile, biseptile, tredecile, sesqui-square, bi-quintile, quincunx, triseptile, quadranovile). Returns exact date and time of closest approach using ternary search refinement. Uses degree-based aspect methodology on sidereal positions (Lahiri ayanamsa). Omit year and month to get the month in progress, so a published aspect calendar stays current without a redeploy. For Moon-specific aspects, use the /aspects/lunar endpoint. Essential for transit timing, muhurta selection, and monthly astrological forecasting. Monthly planetary aspects API, graha drishti calendar, mutual aspect ephemeris, minor aspects.
+// Calculate all planetary aspect events (excluding Moon) for a given month. Detects 22 aspect types. 5 major (conjunction, opposition, trine, square, sextile) and 17 minor (vigintile, semi-sextile, undecile, semi-quintile, novile, semi-square, septile, quintile, binovile, centile, biseptile, tredecile, sesqui-square, bi-quintile, quincunx, triseptile, quadranovile). Returns exact date and time of closest approach using ternary search refinement. Uses degree-based aspect methodology on sidereal positions (Lahiri ayanamsa) by default, tropical through coordinateSystem. Omit year and month to get the month in progress, so a published aspect calendar stays current without a redeploy. For Moon-specific aspects, use the /aspects/lunar endpoint. Essential for transit timing, muhurta selection, and monthly astrological forecasting. Monthly planetary aspects API, graha drishti calendar, mutual aspect ephemeris, minor aspects.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -154325,7 +154745,7 @@ func (c *ClientWithResponses) GetPlanetPositionsWithResponse(ctx context.Context
 
 // GetMonthlyEphemerisWithBodyWithResponse Monthly Ephemeris - Daily sidereal planetary positions for a month
 //
-// Get daily sidereal ecliptic positions for all 9 Vedic planets (Navagraha) for an entire month. Returns longitude, zodiac sign, degree within sign, and retrograde status for each planet on each day. Calculated at noon UTC. Omit year and month to get the month in progress, so a published ephemeris page stays current without a redeploy. Essential for ephemeris generation, transit tracking, and planetary movement visualization. Monthly planetary ephemeris API, sidereal position table, daily graha gochara positions, ecliptic longitude calculator. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
+// Get daily ecliptic positions for all 9 Vedic planets (Navagraha) for an entire month, sidereal (Lahiri) by default or tropical through coordinateSystem. Returns longitude, zodiac sign, degree within sign, and retrograde status for each planet on each day. Calculated at noon UTC. Omit year and month to get the month in progress, so a published ephemeris page stays current without a redeploy. Essential for ephemeris generation, transit tracking, and planetary movement visualization. Monthly planetary ephemeris API, sidereal position table, daily graha gochara positions, ecliptic longitude calculator. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -154340,7 +154760,7 @@ func (c *ClientWithResponses) GetMonthlyEphemerisWithBodyWithResponse(ctx contex
 
 // GetMonthlyEphemerisWithResponse Monthly Ephemeris - Daily sidereal planetary positions for a month
 //
-// Get daily sidereal ecliptic positions for all 9 Vedic planets (Navagraha) for an entire month. Returns longitude, zodiac sign, degree within sign, and retrograde status for each planet on each day. Calculated at noon UTC. Omit year and month to get the month in progress, so a published ephemeris page stays current without a redeploy. Essential for ephemeris generation, transit tracking, and planetary movement visualization. Monthly planetary ephemeris API, sidereal position table, daily graha gochara positions, ecliptic longitude calculator. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
+// Get daily ecliptic positions for all 9 Vedic planets (Navagraha) for an entire month, sidereal (Lahiri) by default or tropical through coordinateSystem. Returns longitude, zodiac sign, degree within sign, and retrograde status for each planet on each day. Calculated at noon UTC. Omit year and month to get the month in progress, so a published ephemeris page stays current without a redeploy. Essential for ephemeris generation, transit tracking, and planetary movement visualization. Monthly planetary ephemeris API, sidereal position table, daily graha gochara positions, ecliptic longitude calculator. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -155359,7 +155779,7 @@ func ParseGetMonthlyTropicalAspectsResponse(rsp *http.Response) (*GetMonthlyTrop
 				// Date Date the aspect is closest to exact, in the requested timezone (YYYY-MM-DD).
 				Date string `json:"date"`
 
-				// Datetime Combined timestamp of closest approach, in the requested timezone.
+				// Datetime Combined timestamp of closest approach, in the requested timezone. Local wall clock with no offset suffix, seconds always 00 (YYYY-MM-DDTHH:MM:SS).
 				Datetime string `json:"datetime"`
 
 				// Nature Whether the aspect is harmonious, challenging or neutral. Canonical English, so a calendar can color or filter on it directly. natureLocalized carries the reader-facing form.
@@ -155747,7 +156167,7 @@ func ParseCalculateCompatibilityResponse(rsp *http.Response) (*CalculateCompatib
 						// Degree Degree within the zodiac sign (0-29.999).
 						Degree float32 `json:"degree"`
 
-						// Sign Zodiac sign this planet occupies in the tropical zodiac.
+						// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 						Sign string `json:"sign"`
 					} `json:"mars"`
 
@@ -155756,7 +156176,7 @@ func ParseCalculateCompatibilityResponse(rsp *http.Response) (*CalculateCompatib
 						// Degree Degree within the zodiac sign (0-29.999).
 						Degree float32 `json:"degree"`
 
-						// Sign Zodiac sign this planet occupies in the tropical zodiac.
+						// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 						Sign string `json:"sign"`
 					} `json:"moon"`
 
@@ -155765,7 +156185,7 @@ func ParseCalculateCompatibilityResponse(rsp *http.Response) (*CalculateCompatib
 						// Degree Degree within the zodiac sign (0-29.999).
 						Degree float32 `json:"degree"`
 
-						// Sign Zodiac sign this planet occupies in the tropical zodiac.
+						// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 						Sign string `json:"sign"`
 					} `json:"sun"`
 
@@ -155774,7 +156194,7 @@ func ParseCalculateCompatibilityResponse(rsp *http.Response) (*CalculateCompatib
 						// Degree Degree within the zodiac sign (0-29.999).
 						Degree float32 `json:"degree"`
 
-						// Sign Zodiac sign this planet occupies in the tropical zodiac.
+						// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 						Sign string `json:"sign"`
 					} `json:"venus"`
 				} `json:"person1"`
@@ -155786,7 +156206,7 @@ func ParseCalculateCompatibilityResponse(rsp *http.Response) (*CalculateCompatib
 						// Degree Degree within the zodiac sign (0-29.999).
 						Degree float32 `json:"degree"`
 
-						// Sign Zodiac sign this planet occupies in the tropical zodiac.
+						// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 						Sign string `json:"sign"`
 					} `json:"mars"`
 
@@ -155795,7 +156215,7 @@ func ParseCalculateCompatibilityResponse(rsp *http.Response) (*CalculateCompatib
 						// Degree Degree within the zodiac sign (0-29.999).
 						Degree float32 `json:"degree"`
 
-						// Sign Zodiac sign this planet occupies in the tropical zodiac.
+						// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 						Sign string `json:"sign"`
 					} `json:"moon"`
 
@@ -155804,7 +156224,7 @@ func ParseCalculateCompatibilityResponse(rsp *http.Response) (*CalculateCompatib
 						// Degree Degree within the zodiac sign (0-29.999).
 						Degree float32 `json:"degree"`
 
-						// Sign Zodiac sign this planet occupies in the tropical zodiac.
+						// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 						Sign string `json:"sign"`
 					} `json:"sun"`
 
@@ -155813,7 +156233,7 @@ func ParseCalculateCompatibilityResponse(rsp *http.Response) (*CalculateCompatib
 						// Degree Degree within the zodiac sign (0-29.999).
 						Degree float32 `json:"degree"`
 
-						// Sign Zodiac sign this planet occupies in the tropical zodiac.
+						// Sign Zodiac sign this planet occupies in the tropical zodiac. Canonical English in title case.
 						Sign string `json:"sign"`
 					} `json:"venus"`
 				} `json:"person2"`
@@ -156206,8 +156626,11 @@ func ParseGetPlanetaryNodePassagesResponse(rsp *http.Response) (*GetPlanetaryNod
 				// Date Date of the crossing in the requested timezone (YYYY-MM-DD).
 				Date string `json:"date"`
 
-				// Datetime Combined crossing timestamp in the requested timezone.
+				// Datetime Combined crossing timestamp in the requested timezone. Local wall clock with no offset suffix, seconds always 00 (YYYY-MM-DDTHH:MM:SS).
 				Datetime string `json:"datetime"`
+
+				// Degree Degree within the zodiac sign (0-29.999).
+				Degree float32 `json:"degree"`
 
 				// Direction ascending is the crossing from south of the ecliptic to north, at the body north node. descending is the reverse, at its south node.
 				Direction GetPlanetaryNodePassages200JSONResponseBodyEventsDirection `json:"direction"`
@@ -157756,7 +158179,7 @@ func ParseGetMoonCalendarResponse(rsp *http.Response) (*GetMoonCalendarResponse,
 		var dest struct {
 			// Calendar Daily moon phase and illumination for every day of the month.
 			Calendar []struct {
-				// Date Calendar date (YYYY-MM-DD).
+				// Date UTC calendar date (YYYY-MM-DD). A New, First Quarter, Full or Last Quarter Moon is named on the UTC day holding its exact instant.
 				Date string `json:"date"`
 
 				// Illumination Moon illumination percentage (0-100) at noon on this date.
@@ -157855,7 +158278,7 @@ func ParseGetCurrentMoonPhaseResponse(rsp *http.Response) (*GetCurrentMoonPhaseR
 			// Age Lunar age in days since the last New Moon. Full lunation cycle is ~29.53 days.
 			Age float32 `json:"age"`
 
-			// Date Date of this moon phase calculation (YYYY-MM-DD).
+			// Date Requested date (YYYY-MM-DD) in the request timezone; with `date` omitted, today in that timezone.
 			Date string `json:"date"`
 
 			// Degree Degree of the Moon within its current zodiac sign (0-29.999).
@@ -157979,7 +158402,7 @@ func ParseGetUpcomingMoonPhasesResponse(rsp *http.Response) (*GetUpcomingMoonPha
 		var dest struct {
 			// Phases Upcoming moon phase transition dates in chronological order.
 			Phases []struct {
-				// Date Date of this moon phase transition (YYYY-MM-DD).
+				// Date UTC calendar date of this moon phase transition (YYYY-MM-DD), the day holding its exact instant.
 				Date string `json:"date"`
 
 				// Phase Lunar phase name, canonical English in every language: New Moon, First Quarter Moon, Full Moon or Last Quarter Moon.
@@ -158139,7 +158562,7 @@ func ParseGetMonthlyDeclinationParallelsResponse(rsp *http.Response) (*GetMonthl
 				// Date Date the contact is closest to exact, in the requested timezone (YYYY-MM-DD).
 				Date string `json:"date"`
 
-				// Datetime Combined timestamp of closest approach, in the requested timezone.
+				// Datetime Combined timestamp of closest approach, in the requested timezone. Local wall clock with no offset suffix, seconds always 00 (YYYY-MM-DDTHH:MM:SS).
 				Datetime string `json:"datetime"`
 
 				// Declination1 Geocentric declination of the first body at the reported instant, in degrees. Positive is north of the celestial equator, negative south.
@@ -158861,7 +159284,7 @@ func ParseGetMonthlyTropicalEphemerisResponse(rsp *http.Response) (*GetMonthlyTr
 		var dest struct {
 			// Days Daily planetary position entries for the entire month.
 			Days []struct {
-				// Date Date in YYYY-MM-DD format.
+				// Date UTC calendar date (YYYY-MM-DD). Positions are read at 12:00 UTC on it.
 				Date string `json:"date"`
 
 				// Positions Tropical positions of all 14 Western bodies on this date at noon UTC.
@@ -159852,6 +160275,9 @@ func ParseCalculateSynastryResponse(rsp *http.Response) (*CalculateSynastryRespo
 					// Degree Degree within the Ascendant sign (0-29.999).
 					Degree float32 `json:"degree"`
 
+					// Longitude Tropical ecliptic longitude of the Ascendant in degrees (0-360), on the same scale as planets[].longitude, so it plots on the same wheel.
+					Longitude float32 `json:"longitude"`
+
 					// Sign Ascendant (rising sign) of this person. Always English, whatever the lang parameter says. Use signLocalized for anything a reader sees.
 					Sign string `json:"sign"`
 
@@ -159911,6 +160337,9 @@ func ParseCalculateSynastryResponse(rsp *http.Response) (*CalculateSynastryRespo
 				Ascendant struct {
 					// Degree Degree within the Ascendant sign (0-29.999).
 					Degree float32 `json:"degree"`
+
+					// Longitude Tropical ecliptic longitude of the Ascendant in degrees (0-360), on the same scale as planets[].longitude, so it plots on the same wheel.
+					Longitude float32 `json:"longitude"`
 
 					// Sign Ascendant (rising sign) of this person. Always English, whatever the lang parameter says. Use signLocalized for anything a reader sees.
 					Sign string `json:"sign"`
@@ -160261,7 +160690,7 @@ func ParseCalculateTransitAspectsResponse(rsp *http.Response) (*CalculateTransit
 				Total float32 `json:"total"`
 			} `json:"summary"`
 
-			// TransitDate Date and time of the transit calculation.
+			// TransitDate Date and time of the transit calculation (YYYY-MM-DD HH:MM:SS), on the clock of the natal chart timezone at the transit date.
 			TransitDate string `json:"transitDate"`
 
 			// TransitPlanets Current transiting positions in the tropical zodiac, each placed in the natal house it is passing through. All 14 celestial bodies: the 10 classical planets (Sun through Pluto), the lunar nodes, Chiron, and Black Moon Lilith.
@@ -160450,6 +160879,9 @@ func ParseGetMonthlyTropicalTransitsResponse(rsp *http.Response) (*GetMonthlyTro
 
 			// StartingPositions Where every body stands as the month opens, so a calendar can show the run-in as well as the changes.
 			StartingPositions []struct {
+				// Degree Degree within the zodiac sign (0-29.999).
+				Degree float32 `json:"degree"`
+
 				// Longitude Tropical ecliptic longitude in degrees at 00:00 UTC on the first of the month.
 				Longitude float32 `json:"longitude"`
 
@@ -160474,7 +160906,7 @@ func ParseGetMonthlyTropicalTransitsResponse(rsp *http.Response) (*GetMonthlyTro
 				// Date Date of the ingress in the requested timezone (YYYY-MM-DD).
 				Date string `json:"date"`
 
-				// Datetime Combined ingress timestamp in the requested timezone.
+				// Datetime Combined ingress timestamp in the requested timezone. Local wall clock with no offset suffix, seconds always 00 (YYYY-MM-DDTHH:MM:SS).
 				Datetime string `json:"datetime"`
 
 				// FromSign Tropical sign the body leaves. Canonical English.
@@ -168001,7 +168433,7 @@ func ParseSearchDreamSymbolsResponse(rsp *http.Response) (*SearchDreamSymbolsRes
 			// Offset Number of symbols skipped. Use with limit for pagination.
 			Offset float32 `json:"offset"`
 
-			// Symbols Dream symbols for the current page, in alphabetical order by name. With q, symbols whose name starts with the query come first, then names containing it, then symbols whose meaning mentions it, each group alphabetical. Use /symbols/{id} to get full interpretation.
+			// Symbols Dream symbols for the current page, in alphabetical order by name. With q, the best matches come first: a name equal to the query, then names starting with it, then names containing its words, then symbols whose meaning mentions them, ties alphabetical. Typos and run-together words are forgiven. Use /symbols/{id} to get full interpretation.
 			Symbols []BasicDreamSymbol `json:"symbols"`
 
 			// Total Total number of dream symbols matching your search or filter criteria.
@@ -183121,7 +183553,7 @@ func ParseCastYesNoResponse(rsp *http.Response) (*CastYesNoResponse, error) {
 				// ID Unique card identifier in kebab-case (e.g. the-fool, ace-of-cups).
 				ID string `json:"id"`
 
-				// ImageURL URL to the tarot card artwork image.
+				// ImageURL Card image from the original RoxyAPI deck: text-free Art Deco art above a title band, 600x1072 JPEG. Swap the extension for .png or .webp. Optional query parameters restyle the card: theme (a preset palette), primary and accent (brand hex colours, sent with the sig issued for that pair), font (title typeface), lang (title language), or deck=1909 for the classic 1909 deck.
 				ImageURL string `json:"imageUrl"`
 
 				// Keywords Key themes and concepts associated with this card in its current orientation (upright or reversed).
@@ -185452,6 +185884,15 @@ func ParseCalculateDrishtiResponse(rsp *http.Response) (*CalculateDrishtiRespons
 			// Datetime Chart time the aspects were calculated for, echoed back as the local wall clock of the request (ISO 8601, no offset). This is the `date` and `time` you sent, NOT a UTC instant: hold them fixed and vary `timezone` and every longitude moves while this field does not. Combine it with the `timezone` you sent to recover the absolute moment.
 			Datetime string `json:"datetime"`
 
+			// Frame The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+			Frame struct {
+				// Ayanamsa Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+				Ayanamsa string `json:"ayanamsa"`
+
+				// AyanamsaDegrees Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the chart time. Subtract it back to recover the tropical positions.
+				AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+			} `json:"frame"`
+
 			// MutualAspects Pairs of planets aspecting each other simultaneously. Mutual aspects amplify planetary influence significantly.
 			MutualAspects []struct {
 				// AspectType The aspect type shared mutually. Mutual aspects are especially strong in Vedic astrology.
@@ -185464,9 +185905,12 @@ func ParseCalculateDrishtiResponse(rsp *http.Response) (*CalculateDrishtiRespons
 				Planet2 string `json:"planet2"`
 			} `json:"mutualAspects"`
 
-			// Planets Sidereal positions of all 9 planets at the given time.
+			// Planets Positions of all 9 planets at the given time, in the frame reported by `frame`.
 			Planets []struct {
-				// Longitude Sidereal longitude in degrees (0-360).
+				// Degree Degree within the zodiac sign (0-29.999).
+				Degree float32 `json:"degree"`
+
+				// Longitude Longitude in degrees (0-360), in the frame reported by `frame`.
 				Longitude float32 `json:"longitude"`
 
 				// Name Planet name (Sun through Ketu, all 9 Vedic grahas).
@@ -185564,7 +186008,7 @@ func ParseGetLunarAspectsResponse(rsp *http.Response) (*GetLunarAspectsResponse,
 				// Distance Actual angular distance between Moon and the aspected planet in degrees.
 				Distance float32 `json:"distance"`
 
-				// MoonLongitude Sidereal longitude of the Moon at the time of aspect (Lahiri ayanamsa).
+				// MoonLongitude Longitude of the Moon at the time of aspect, in degrees (0-360), in the frame reported by `frame`.
 				MoonLongitude float32 `json:"moonLongitude"`
 
 				// Orb Angular distance from exact lunar aspect in degrees. Smaller orb = stronger Moon influence.
@@ -185576,12 +186020,21 @@ func ParseGetLunarAspectsResponse(rsp *http.Response) (*GetLunarAspectsResponse,
 				// PlanetLocalized Planet name in the requested language, for display. Present only when lang is set to a language other than English, since in English it would repeat planet exactly.
 				PlanetLocalized *string `json:"planetLocalized,omitempty"`
 
-				// PlanetLongitude Sidereal longitude of the aspected planet at the time of aspect.
+				// PlanetLongitude Longitude of the aspected planet at the time of aspect, in degrees (0-360), in the frame reported by `frame`.
 				PlanetLongitude float32 `json:"planetLongitude"`
 
 				// Time Time of closest approach for this lunar aspect (HH:MM, 24-hour). Adjusted to requested timezone.
 				Time string `json:"time"`
 			} `json:"events"`
+
+			// Frame The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+			Frame struct {
+				// Ayanamsa Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+				Ayanamsa string `json:"ayanamsa"`
+
+				// AyanamsaDegrees Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the start of the month (day 1, 00:00 UTC); each event subtracts Lahiri read at its own instant, which moves about 4 arcseconds across a month. Subtract it back to recover the tropical positions.
+				AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+			} `json:"frame"`
 
 			// Month Month of the lunar aspect analysis. Echoes the month that was requested, or the current UTC month when it was omitted.
 			Month float32 `json:"month"`
@@ -185689,7 +186142,7 @@ func ParseGetMonthlyAspectsResponse(rsp *http.Response) (*GetMonthlyAspectsRespo
 				// Planet1Localized First planet name in the requested language, for display. Present only when lang is set to a language other than English, since in English it would repeat planet1 exactly.
 				Planet1Localized *string `json:"planet1Localized,omitempty"`
 
-				// Planet1Longitude Sidereal longitude of the first planet at time of aspect (Lahiri ayanamsa).
+				// Planet1Longitude Longitude of the first planet at the time of aspect, in degrees (0-360), in the frame reported by `frame`.
 				Planet1Longitude float32 `json:"planet1Longitude"`
 
 				// Planet2 Second planet forming the aspect. Always English, whatever the lang parameter says. Use planet2Localized for anything a reader sees.
@@ -185698,12 +186151,21 @@ func ParseGetMonthlyAspectsResponse(rsp *http.Response) (*GetMonthlyAspectsRespo
 				// Planet2Localized Second planet name in the requested language, for display. Present only when lang is set to a language other than English.
 				Planet2Localized *string `json:"planet2Localized,omitempty"`
 
-				// Planet2Longitude Sidereal longitude of the second planet at time of aspect.
+				// Planet2Longitude Longitude of the second planet at the time of aspect, in degrees (0-360), in the frame reported by `frame`.
 				Planet2Longitude float32 `json:"planet2Longitude"`
 
 				// Time Time when the aspect is closest to exact (HH:MM, 24-hour). Adjusted to requested timezone.
 				Time string `json:"time"`
 			} `json:"events"`
+
+			// Frame The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+			Frame struct {
+				// Ayanamsa Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+				Ayanamsa string `json:"ayanamsa"`
+
+				// AyanamsaDegrees Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the start of the month (day 1, 00:00 UTC); each event subtracts Lahiri read at its own instant, which moves about 4 arcseconds across a month. Subtract it back to recover the tropical positions.
+				AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+			} `json:"frame"`
 
 			// Month Month of the aspect analysis. Echoes the month that was requested, or the current UTC month when it was omitted.
 			Month float32 `json:"month"`
@@ -186708,6 +187170,9 @@ func ParseGetVedicDailyReadingResponse(rsp *http.Response) (*GetVedicDailyReadin
 				// Combust Gate 4. Whether the graha is combust at the transit moment, or null for the Sun and the two nodes where the question does not arise at all. Combustion voids a good transit under Phaladeepika XXVI.32 and aggravates a bad one.
 				Combust *bool `json:"combust"`
 
+				// Degree Degree within the zodiac sign (0-29.999).
+				Degree float32 `json:"degree"`
+
 				// Dignity Gate 4. Dignity of the graha in the sign it is transiting, or null for Rahu and Ketu which have none. Feeds the Phaladeepika XXVI.31 shield ("exalted" or "own" does no harm in an untoward bhava) and the XXVI.32 weakness ("debilitated" or "enemy" voids a good transit). One of exalted, own, debilitated, enemy, neutral.
 				Dignity *GetVedicDailyReading200JSONResponseBodyGrahasDignity `json:"dignity"`
 
@@ -187006,7 +187471,7 @@ func ParseGetCurrentDashaResponse(rsp *http.Response) (*GetCurrentDashaResponse,
 
 				// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 				Significators *struct {
-					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 					House int `json:"house"`
 
 					// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -187071,6 +187536,15 @@ func ParseGetCurrentDashaResponse(rsp *http.Response) (*GetCurrentDashaResponse,
 			// Focus Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and "general" when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.
 			Focus *GetCurrentDasha200JSONResponseBodyFocus `json:"focus,omitempty"`
 
+			// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+			Frame struct {
+				// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+				Ayanamsa string `json:"ayanamsa"`
+
+				// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+				AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+			} `json:"frame"`
+
 			// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 			HouseThemes *map[string][]string `json:"houseThemes,omitempty"`
 
@@ -187102,7 +187576,7 @@ func ParseGetCurrentDashaResponse(rsp *http.Response) (*GetCurrentDashaResponse,
 
 				// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 				Significators *struct {
-					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 					House int `json:"house"`
 
 					// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -187189,7 +187663,7 @@ func ParseGetCurrentDashaResponse(rsp *http.Response) (*GetCurrentDashaResponse,
 
 				// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 				Significators *struct {
-					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 					House int `json:"house"`
 
 					// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -187264,7 +187738,7 @@ func ParseGetCurrentDashaResponse(rsp *http.Response) (*GetCurrentDashaResponse,
 
 				// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 				Significators *struct {
-					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 					House int `json:"house"`
 
 					// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -187414,7 +187888,7 @@ func ParseGetCurrentDashaResponse(rsp *http.Response) (*GetCurrentDashaResponse,
 
 				// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 				Significators *struct {
-					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 					House int `json:"house"`
 
 					// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -187559,6 +188033,15 @@ func ParseGetMajorDashasResponse(rsp *http.Response) (*GetMajorDashasResponse, e
 			// Focus Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and "general" when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.
 			Focus *GetMajorDashas200JSONResponseBodyFocus `json:"focus,omitempty"`
 
+			// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+			Frame struct {
+				// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+				Ayanamsa string `json:"ayanamsa"`
+
+				// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+				AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+			} `json:"frame"`
+
 			// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 			HouseThemes *map[string][]string `json:"houseThemes,omitempty"`
 
@@ -187581,7 +188064,7 @@ func ParseGetMajorDashasResponse(rsp *http.Response) (*GetMajorDashasResponse, e
 
 				// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 				Significators *struct {
-					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 					House int `json:"house"`
 
 					// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -187739,7 +188222,7 @@ func ParseGetSubDashasResponse(rsp *http.Response) (*GetSubDashasResponse, error
 
 				// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 				Significators *struct {
-					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 					House int `json:"house"`
 
 					// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -187795,6 +188278,15 @@ func ParseGetSubDashasResponse(rsp *http.Response) (*GetSubDashasResponse, error
 			// Focus Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and "general" when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.
 			Focus *GetSubDashas200JSONResponseBodyFocus `json:"focus,omitempty"`
 
+			// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+			Frame struct {
+				// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+				Ayanamsa string `json:"ayanamsa"`
+
+				// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+				AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+			} `json:"frame"`
+
 			// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 			HouseThemes *map[string][]string `json:"houseThemes,omitempty"`
 
@@ -187820,7 +188312,7 @@ func ParseGetSubDashasResponse(rsp *http.Response) (*GetSubDashasResponse, error
 
 				// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 				Significators *struct {
-					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 					House int `json:"house"`
 
 					// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -187969,7 +188461,7 @@ func ParseGetPratyantardashasResponse(rsp *http.Response) (*GetPratyantardashasR
 
 				// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 				Significators *struct {
-					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 					House int `json:"house"`
 
 					// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -188025,6 +188517,15 @@ func ParseGetPratyantardashasResponse(rsp *http.Response) (*GetPratyantardashasR
 			// Focus Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and "general" when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.
 			Focus *GetPratyantardashas200JSONResponseBodyFocus `json:"focus,omitempty"`
 
+			// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+			Frame struct {
+				// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+				Ayanamsa string `json:"ayanamsa"`
+
+				// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+				AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+			} `json:"frame"`
+
 			// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 			HouseThemes *map[string][]string `json:"houseThemes,omitempty"`
 
@@ -188059,7 +188560,7 @@ func ParseGetPratyantardashasResponse(rsp *http.Response) (*GetPratyantardashasR
 
 				// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 				Significators *struct {
-					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 					House int `json:"house"`
 
 					// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -188192,6 +188693,15 @@ func ParseGetSookshmaDashasResponse(rsp *http.Response) (*GetSookshmaDashasRespo
 			// Focus Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and "general" when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.
 			Focus *GetSookshmaDashas200JSONResponseBodyFocus `json:"focus,omitempty"`
 
+			// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+			Frame struct {
+				// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+				Ayanamsa string `json:"ayanamsa"`
+
+				// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+				AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+			} `json:"frame"`
+
 			// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 			HouseThemes *map[string][]string `json:"houseThemes,omitempty"`
 
@@ -188229,7 +188739,7 @@ func ParseGetSookshmaDashasResponse(rsp *http.Response) (*GetSookshmaDashasRespo
 
 				// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 				Significators *struct {
-					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 					House int `json:"house"`
 
 					// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -188304,7 +188814,7 @@ func ParseGetSookshmaDashasResponse(rsp *http.Response) (*GetSookshmaDashasRespo
 
 				// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 				Significators *struct {
-					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 					House int `json:"house"`
 
 					// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -188437,6 +188947,15 @@ func ParseGetPranaDashasResponse(rsp *http.Response) (*GetPranaDashasResponse, e
 			// Focus Which signification vocabulary produced the houseThemes keywords in this response, echoing the focus query parameter. Always present, and "general" when the parameter was omitted. Read it to label a rendered house legend, or to tell two cached responses apart when only one asked for the finance lens.
 			Focus *GetPranaDashas200JSONResponseBodyFocus `json:"focus,omitempty"`
 
+			// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
+			Frame struct {
+				// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+				Ayanamsa string `json:"ayanamsa"`
+
+				// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+				AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+			} `json:"frame"`
+
 			// HouseThemes Significations of each of the twelve bhavas (houses), keyed by house number 1 to 12, as short keywords. Bhava 1 is the Lagna (self, body, vitality), 2 wealth and speech, 4 home and mother, 7 marriage and partnership, 10 career and status, 11 gains. Use it to label the house numbers returned elsewhere in the response: a Vimshottari dasha period signifying houses 2, 7 and 8, or a KP significator carrying houses 11 and 6, becomes readable text without a separate lookup call. Returned once per response rather than repeated per period, and localized by the lang query parameter alongside every other interpretation field.
 			HouseThemes *map[string][]string `json:"houseThemes,omitempty"`
 
@@ -188474,7 +188993,7 @@ func ParseGetPranaDashasResponse(rsp *http.Response) (*GetPranaDashasResponse, e
 
 				// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 				Significators *struct {
-					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 					House int `json:"house"`
 
 					// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -188558,7 +189077,7 @@ func ParseGetPranaDashasResponse(rsp *http.Response) (*GetPranaDashasResponse, e
 
 				// Significators KP significators of this period lord, read from the Placidus birth chart in the requested ayanamsa. Present only when the request sets "significators": true.
 				Significators *struct {
-					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at.
+					// House House 1-12 this lord occupies in the Placidus birth chart. Its own Level 2 signification, repeated here because the occupied house is the first thing a KP reading looks at. A Placidus house, so it can differ from the whole-sign house POST /birth-chart reports for the same graha.
 					House int `json:"house"`
 
 					// SignifiedHouses Every house this lord signifies, deduplicated and ordered strongest tier first. Where a house is reached at more than one level it is listed once, at its strongest. This is the flat "houses signified" column of a KP dasha table.
@@ -188983,10 +189502,13 @@ func ParseGetEclipticCrossingsResponse(rsp *http.Response) (*GetEclipticCrossing
 				// Datetime Full datetime of the ecliptic crossing. Adjusted to requested timezone.
 				Datetime string `json:"datetime"`
 
+				// Degree Degree within the zodiac sign at the crossing (0-29.999).
+				Degree float32 `json:"degree"`
+
 				// Direction Ascending = planet moves from south to north of the ecliptic. Descending = north to south.
 				Direction GetEclipticCrossings200JSONResponseBodyEventsDirection `json:"direction"`
 
-				// Longitude Longitude of the planet at the moment of crossing, in the requested coordinateSystem: sidereal (Lahiri ayanamsa) by default, tropical when asked.
+				// Longitude Longitude of the planet at the moment of crossing, in degrees (0-360), in the frame reported by `frame`: sidereal (Lahiri ayanamsa) by default, tropical when coordinateSystem asks for it.
 				Longitude float32 `json:"longitude"`
 
 				// Planet Planet crossing the ecliptic plane. Sun is excluded (always on the ecliptic by definition). Always English, whatever the lang parameter says, so it stays safe to compare against in code. Use planetLocalized for anything a reader sees.
@@ -189004,6 +189526,15 @@ func ParseGetEclipticCrossingsResponse(rsp *http.Response) (*GetEclipticCrossing
 				// Time Time of the ecliptic crossing (HH:MM, 24-hour). Adjusted to requested timezone.
 				Time string `json:"time"`
 			} `json:"events"`
+
+			// Frame The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+			Frame struct {
+				// Ayanamsa Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+				Ayanamsa string `json:"ayanamsa"`
+
+				// AyanamsaDegrees Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at 00:00 UTC on 1 January of the year; each crossing subtracts Lahiri read at its own instant, which moves about 50 arcseconds across a year. Subtract it back to recover the tropical positions.
+				AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+			} `json:"frame"`
 
 			// Timezone Timezone offset from UTC in hours that the event dates and times are reported in. Echoes the requested timezone.
 			Timezone float32 `json:"timezone"`
@@ -191327,7 +191858,7 @@ func ParseGetMonthlyEphemerisResponse(rsp *http.Response) (*GetMonthlyEphemerisR
 				// Date Date in YYYY-MM-DD format.
 				Date string `json:"date"`
 
-				// Positions Sidereal positions of all 9 Vedic planets on this date at noon UTC.
+				// Positions Positions of all 9 Vedic planets on this date at noon UTC, in the frame reported by `frame`.
 				Positions []struct {
 					// DegreeInSign Degrees traversed within the current sign (0-30). Useful for precise transit tracking.
 					DegreeInSign float32 `json:"degreeInSign"`
@@ -191335,13 +191866,13 @@ func ParseGetMonthlyEphemerisResponse(rsp *http.Response) (*GetMonthlyEphemerisR
 					// IsRetrograde Whether the planet is in retrograde motion (vakri) on this date.
 					IsRetrograde bool `json:"isRetrograde"`
 
-					// Longitude Sidereal ecliptic longitude in degrees (0-360) using Lahiri ayanamsa.
+					// Longitude Ecliptic longitude in degrees (0-360), in the frame reported by `frame`: Lahiri sidereal by default, tropical when coordinateSystem is tropical.
 					Longitude float32 `json:"longitude"`
 
 					// Planet Planet name, one of the Navagraha (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu). Always English, whatever the lang parameter says, so it stays safe to compare against in code. Use planetLocalized for anything a reader sees.
 					Planet string `json:"planet"`
 
-					// PlanetLocalized Planet name in the requested language, for display. Present only when lang is set to a language other than English, since in English it would repeat planet exactly. Rahu and Ketu are rendered as the lunar nodes they are, so Spanish returns Nodo Norte and Nodo Sur while Hindi returns their Sanskrit names.
+					// PlanetLocalized Planet name in the requested language, for display. Present only when lang is set to a language other than English, since in English it would repeat planet exactly. Rahu and Ketu keep their Jyotish names, written in the script of the language, so Spanish returns Rahu and Ketu while Hindi returns राहु and केतु.
 					PlanetLocalized *string `json:"planetLocalized,omitempty"`
 
 					// Sign Zodiac sign (rashi) the planet occupies on this date. Always English, whatever the lang parameter says, so it stays safe to compare against in code. Use signLocalized for anything a reader sees.
@@ -191351,6 +191882,15 @@ func ParseGetMonthlyEphemerisResponse(rsp *http.Response) (*GetMonthlyEphemerisR
 					SignLocalized *string `json:"signLocalized,omitempty"`
 				} `json:"positions"`
 			} `json:"days"`
+
+			// Frame The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+			Frame struct {
+				// Ayanamsa Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+				Ayanamsa string `json:"ayanamsa"`
+
+				// AyanamsaDegrees Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at noon UTC on the first day of the month; each day subtracts Lahiri read at its own noon, which moves about 4 arcseconds across a month. Subtract it back to recover the tropical positions.
+				AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+			} `json:"frame"`
 
 			// Month Month of the ephemeris. Echoes the month that was requested, or the current UTC month when it was omitted.
 			Month float32 `json:"month"`
@@ -191659,10 +192199,10 @@ func ParseCalculateTransitResponse(rsp *http.Response) (*CalculateTransitRespons
 
 			// Frame The zodiac frame every longitude in this response was computed in, so a cached or forwarded payload is self describing. Sidereal requests report the Lahiri ayanamsa, read at the birth instant; the transit positions use the same named frame resolved at their own instant, which moves by about 50 arcseconds a year. A tropical request reports "tropical" with 0 degrees subtracted, which is the one case a Vedic table can otherwise be rendered in the wrong zodiac with nothing on screen saying so.
 			Frame struct {
-				// Ayanamsa Sidereal frame this chart was cast in, echoing the ayanamsa request field. "lahiri" when the field was omitted.
+				// Ayanamsa Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
 				Ayanamsa string `json:"ayanamsa"`
 
-				// AyanamsaDegrees Degrees actually subtracted from every tropical longitude to produce this chart, read at the birth instant. Subtract it back to recover the tropical positions, or compare it against your reference software to confirm you are in the same frame before chasing a placement difference.
+				// AyanamsaDegrees Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the birth instant; the transit positions use the same named frame resolved at their own instant. Subtract it back to recover the tropical positions.
 				AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
 			} `json:"frame"`
 
@@ -191689,10 +192229,13 @@ func ParseCalculateTransitResponse(rsp *http.Response) (*CalculateTransitRespons
 
 			// NatalPlanets All 9 planetary positions from the natal (birth) chart.
 			NatalPlanets []struct {
+				// Degree Degree within the zodiac sign (0-29.999).
+				Degree float32 `json:"degree"`
+
 				// House Bhava (house) number 1-12, counted whole-sign from the Lagna (house 1 is the Lagna rashi).
 				House float32 `json:"house"`
 
-				// Longitude Sidereal longitude in degrees (0-360) using Lahiri ayanamsa.
+				// Longitude Natal longitude in degrees (0-360), in the frame reported by `frame`.
 				Longitude float32 `json:"longitude"`
 
 				// Name Graha name, Sun through Ketu. The Lagna is not one of these entries; it is a house frame rather than a body, and the natal house numbers on every entry are counted from it.
@@ -191718,6 +192261,9 @@ func ParseCalculateTransitResponse(rsp *http.Response) (*CalculateTransitRespons
 					// Orb Angular distance from exact aspect in degrees. Smaller orb = stronger influence.
 					Orb float32 `json:"orb"`
 				} `json:"aspectsToNatal"`
+
+				// Degree Degree within the zodiac sign (0-29.999).
+				Degree float32 `json:"degree"`
 
 				// DrishtiToNatal Graha drishti cast by this transiting graha onto the natal grahas, the Vedic reading of transit-to-natal aspects. Rahu and Ketu cast none. Empty when this graha reaches no occupied natal sign.
 				DrishtiToNatal []struct {
@@ -191758,7 +192304,7 @@ func ParseCalculateTransitResponse(rsp *http.Response) (*CalculateTransitRespons
 					StartDegree float32 `json:"startDegree"`
 				} `json:"kaksha"`
 
-				// Longitude Current sidereal longitude of the transiting planet.
+				// Longitude Longitude of the transiting planet at the transit datetime, in degrees (0-360), in the frame reported by `frame`.
 				Longitude float32 `json:"longitude"`
 
 				// Name Transiting planet name.
@@ -191845,12 +192391,24 @@ func ParseGetMonthlyTransitsResponse(rsp *http.Response) (*GetMonthlyTransitsRes
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
+			// Frame The zodiac frame this response was computed in, so a cached or forwarded payload is self describing.
+			Frame struct {
+				// Ayanamsa Zodiac frame of every longitude and sign in this response, echoing the coordinateSystem request field: "lahiri" for sidereal (the default), "tropical" for tropical.
+				Ayanamsa string `json:"ayanamsa"`
+
+				// AyanamsaDegrees Degrees subtracted from every tropical longitude in this response, 0 under tropical. Under sidereal it is Lahiri read at the start of the month (day 1, 00:00 UTC), the instant of startingPositions; each sign change is found in Lahiri read at its own instant. Subtract it back to recover the tropical positions.
+				AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
+			} `json:"frame"`
+
 			// Month Month of the monthly transit analysis. Echoes the month that was requested, or the current UTC month when it was omitted.
 			Month float32 `json:"month"`
 
 			// StartingPositions Planetary positions at the beginning of the month (day 1, 00:00 UTC).
 			StartingPositions []struct {
-				// Longitude Sidereal longitude at the start of the month.
+				// Degree Degree within the zodiac sign at the start of the month (0-29.999).
+				Degree float32 `json:"degree"`
+
+				// Longitude Longitude at the start of the month in degrees (0-360), in the frame reported by `frame`.
 				Longitude float32 `json:"longitude"`
 
 				// Planet Planet (graha) name. One of the 9 Navagraha used in Vedic transit (Gochar) analysis. Always English, whatever the lang parameter says, so it stays safe to compare against in code. Use planetLocalized for anything a reader sees.
