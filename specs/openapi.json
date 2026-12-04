@@ -12097,32 +12097,32 @@
             "properties": {
               "career": {
                 "description": "Impact on professional growth and career progress",
-                "example": "Obstacles in progress, sudden setbacks, delayed success",
+                "example": "Classically associated with uneven progress and success that comes later than hoped",
                 "type": "string"
               },
               "duration": {
                 "description": "When Kalsarpa effects are most active in Vimshottari dasha",
-                "example": "Effects active during Rahu and Ketu Mahadasha/Antardasha periods",
+                "example": "Tradition holds that the dosha is felt most during Rahu and Ketu major and sub periods",
                 "type": "string"
               },
               "health": {
-                "description": "Physical and mental health implications",
-                "example": "Chronic health issues, accidents, mental stress",
+                "description": "Classical counsel on routine and care",
+                "example": "Classically read as a call for steady routines and care in risky pursuits",
                 "type": "string"
               },
               "mindset": {
                 "description": "Psychological and emotional effects",
-                "example": "Anxiety, fear, nightmares, psychological struggles",
+                "example": "Classically associated with worry and a restless inner life",
                 "type": "string"
               },
               "positive": {
                 "description": "Potential spiritual and personal growth benefits",
-                "example": "Can bring spiritual inclination and inner strength when managed well",
+                "example": "Classically credited with spiritual depth and inner resolve",
                 "type": "string"
               },
               "relationships": {
                 "description": "Impact on family bonds and personal relationships",
-                "example": "Family disputes, separation from loved ones",
+                "example": "Classically associated with distance or friction within the family",
                 "type": "string"
               }
             },
@@ -12173,7 +12173,7 @@
             "type": "array"
           },
           "severity": {
-            "description": "Kalsarpa dosha intensity based on Rahu-Ketu house positions",
+            "description": "Kalsarpa dosha intensity; every present Kalsarpa reads Moderate",
             "enum": [
               "Mild",
               "Moderate",
@@ -12183,7 +12183,7 @@
             "type": "string"
           },
           "type": {
-            "description": "One of 12 Kalsarpa types based on Rahu house position (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag)",
+            "description": "One of 12 Kalsarpa types named by the house Rahu occupies from the Lagna (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag)",
             "example": "Vasuki Kalsarpa",
             "type": "string"
           }
@@ -12881,9 +12881,9 @@
             "type": "object"
           },
           "exceptions": {
-            "description": "Classical cancellation factors that reduce Manglik dosha severity (own sign, exaltation, benefic aspects)",
+            "description": "Classical mitigating factors present in the chart (Mars in own sign or exalted); severity keeps its house grade",
             "example": [
-              "Mars in own sign (reduces severity)"
+              "Mars in own sign (traditional mitigating factor)"
             ],
             "items": {
               "type": "string"
@@ -16807,18 +16807,18 @@
             "properties": {
               "general": {
                 "description": "Overall impact of Saturn transit during Sade Sati period",
-                "example": "Overall period brings karmic lessons, maturity, and eventual growth through challenges",
+                "example": "Tradition reads the seven and a half years as a time of responsibility and maturity, with growth earned through effort",
                 "type": "string"
               },
               "phases": {
                 "additionalProperties": {
-                  "description": "What Shani delivers during this Sadhesati phase, keyed by the phase the transit is in. Only the phase the chart is currently in is present, so a client renders it without choosing between three.",
-                  "example": "Health issues, relationship problems, career obstacles, maximum hardships",
+                  "description": "How tradition reads this Sadhesati phase, keyed by the phase the transit is in. Only the phase the chart is currently in is present, so a client renders it without choosing between three.",
+                  "example": "Classically the most demanding phase, read as pressure on work, relationships and stamina",
                   "type": "string"
                 },
                 "description": "Phase-specific effects for the current Sadhesati stage (Rising/Peak/Setting)",
                 "example": {
-                  "Peak phase (1st house)": "Health issues, relationship problems, career obstacles, maximum hardships"
+                  "Peak phase (1st house)": "Classically the most demanding phase, read as pressure on work, relationships and stamina"
                 },
                 "type": "object"
               }
@@ -98883,7 +98883,7 @@
     },
     "/vedic-astrology/dosha/kalsarpa": {
       "post": {
-        "description": "Detect Kalsarpa dosha (Kalsarpa yoga) when all 7 planets are hemmed between Rahu-Ketu axis. Accurate kalsarpa dosha calculator identifying 12 types (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag). Returns severity and effects based on Rahu house position. Essential for Vedic astrology dosha analysis, birth chart evaluation, and matrimonial compatibility. Considered significant dosha affecting life obstacles and spiritual growth.",
+        "description": "Detect Kalsarpa dosha (Kalsarpa yoga) when all 7 planets are hemmed between Rahu-Ketu axis. Accurate kalsarpa dosha calculator identifying 12 types (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag). Returns the type named by the house of Rahu from the Lagna, with severity and traditional effects. Essential for Vedic astrology dosha analysis, birth chart evaluation, and matrimonial compatibility. Traditionally read as a significant dosha for obstacles and spiritual growth.",
         "operationId": "checkKalsarpaDosha",
         "parameters": [
           {
@@ -99123,7 +99123,7 @@
     },
     "/vedic-astrology/dosha/sadhesati": {
       "post": {
-        "description": "Calculate Sadhesati (Sade Sati) periods when Saturn transits 12th, 1st, and 2nd houses from natal Moon. Accurate sade sati calculator with current status and phase identification (Rising/Peak/Setting). Shani sadhesati 7.5 year period tracker. Returns Saturn transit dates and effects on life. Essential for Saturn transit analysis, sadhesati remedies timing, and understanding challenging Saturn periods in Vedic astrology. Important for timing major life decisions.",
+        "description": "Calculate Sadhesati (Sade Sati) periods when Saturn transits 12th, 1st, and 2nd houses from natal Moon. Accurate sade sati calculator with current status and phase identification (Rising/Peak/Setting). Shani sadhesati 7.5 year period tracker. Returns whether Sade Sati is active today and the traditional reading of its phase. Essential for Saturn transit analysis, sadhesati remedies timing, and understanding challenging Saturn periods in Vedic astrology.",
         "operationId": "checkSadhesati",
         "parameters": [
           {

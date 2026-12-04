@@ -36376,7 +36376,7 @@ type KalsarpaResponse struct {
 		// Duration When Kalsarpa effects are most active in Vimshottari dasha
 		Duration string `json:"duration"`
 
-		// Health Physical and mental health implications
+		// Health Classical counsel on routine and care
 		Health string `json:"health"`
 
 		// Mindset Psychological and emotional effects
@@ -36404,14 +36404,14 @@ type KalsarpaResponse struct {
 	// Remedies Traditional Vedic remedies for Kalsarpa dosha including puja, mantras, and spiritual practices
 	Remedies *[]string `json:"remedies,omitempty"`
 
-	// Severity Kalsarpa dosha intensity based on Rahu-Ketu house positions
+	// Severity Kalsarpa dosha intensity; every present Kalsarpa reads Moderate
 	Severity *KalsarpaResponseSeverity `json:"severity,omitempty"`
 
-	// Type One of 12 Kalsarpa types based on Rahu house position (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag)
+	// Type One of 12 Kalsarpa types named by the house Rahu occupies from the Lagna (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag)
 	Type *string `json:"type,omitempty"`
 }
 
-// KalsarpaResponseSeverity Kalsarpa dosha intensity based on Rahu-Ketu house positions
+// KalsarpaResponseSeverity Kalsarpa dosha intensity; every present Kalsarpa reads Moderate
 type KalsarpaResponseSeverity string
 
 // KundliReportRequest defines model for KundliReportRequest.
@@ -36740,7 +36740,7 @@ type ManglikResponse struct {
 		Timing string `json:"timing"`
 	} `json:"effects,omitempty"`
 
-	// Exceptions Classical cancellation factors that reduce Manglik dosha severity (own sign, exaltation, benefic aspects)
+	// Exceptions Classical mitigating factors present in the chart (Mars in own sign or exalted); severity keeps its house grade
 	Exceptions *[]string `json:"exceptions,omitempty"`
 
 	// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
@@ -58135,7 +58135,7 @@ type ClientInterface interface {
 
 	// CheckKalsarpaDoshaWithBody Check Kalsarpa Dosha - Kalsarpa Yoga Calculator API
 	//
-	// Detect Kalsarpa dosha (Kalsarpa yoga) when all 7 planets are hemmed between Rahu-Ketu axis. Accurate kalsarpa dosha calculator identifying 12 types (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag). Returns severity and effects based on Rahu house position. Essential for Vedic astrology dosha analysis, birth chart evaluation, and matrimonial compatibility. Considered significant dosha affecting life obstacles and spiritual growth.
+	// Detect Kalsarpa dosha (Kalsarpa yoga) when all 7 planets are hemmed between Rahu-Ketu axis. Accurate kalsarpa dosha calculator identifying 12 types (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag). Returns the type named by the house of Rahu from the Lagna, with severity and traditional effects. Essential for Vedic astrology dosha analysis, birth chart evaluation, and matrimonial compatibility. Traditionally read as a significant dosha for obstacles and spiritual growth.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -58144,7 +58144,7 @@ type ClientInterface interface {
 
 	// CheckKalsarpaDosha Check Kalsarpa Dosha - Kalsarpa Yoga Calculator API
 	//
-	// Detect Kalsarpa dosha (Kalsarpa yoga) when all 7 planets are hemmed between Rahu-Ketu axis. Accurate kalsarpa dosha calculator identifying 12 types (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag). Returns severity and effects based on Rahu house position. Essential for Vedic astrology dosha analysis, birth chart evaluation, and matrimonial compatibility. Considered significant dosha affecting life obstacles and spiritual growth.
+	// Detect Kalsarpa dosha (Kalsarpa yoga) when all 7 planets are hemmed between Rahu-Ketu axis. Accurate kalsarpa dosha calculator identifying 12 types (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag). Returns the type named by the house of Rahu from the Lagna, with severity and traditional effects. Essential for Vedic astrology dosha analysis, birth chart evaluation, and matrimonial compatibility. Traditionally read as a significant dosha for obstacles and spiritual growth.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -58171,7 +58171,7 @@ type ClientInterface interface {
 
 	// CheckSadhesatiWithBody Check Sadhesati - Sade Sati Calculator API (Saturn Transit)
 	//
-	// Calculate Sadhesati (Sade Sati) periods when Saturn transits 12th, 1st, and 2nd houses from natal Moon. Accurate sade sati calculator with current status and phase identification (Rising/Peak/Setting). Shani sadhesati 7.5 year period tracker. Returns Saturn transit dates and effects on life. Essential for Saturn transit analysis, sadhesati remedies timing, and understanding challenging Saturn periods in Vedic astrology. Important for timing major life decisions.
+	// Calculate Sadhesati (Sade Sati) periods when Saturn transits 12th, 1st, and 2nd houses from natal Moon. Accurate sade sati calculator with current status and phase identification (Rising/Peak/Setting). Shani sadhesati 7.5 year period tracker. Returns whether Sade Sati is active today and the traditional reading of its phase. Essential for Saturn transit analysis, sadhesati remedies timing, and understanding challenging Saturn periods in Vedic astrology.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -58180,7 +58180,7 @@ type ClientInterface interface {
 
 	// CheckSadhesati Check Sadhesati - Sade Sati Calculator API (Saturn Transit)
 	//
-	// Calculate Sadhesati (Sade Sati) periods when Saturn transits 12th, 1st, and 2nd houses from natal Moon. Accurate sade sati calculator with current status and phase identification (Rising/Peak/Setting). Shani sadhesati 7.5 year period tracker. Returns Saturn transit dates and effects on life. Essential for Saturn transit analysis, sadhesati remedies timing, and understanding challenging Saturn periods in Vedic astrology. Important for timing major life decisions.
+	// Calculate Sadhesati (Sade Sati) periods when Saturn transits 12th, 1st, and 2nd houses from natal Moon. Accurate sade sati calculator with current status and phase identification (Rising/Peak/Setting). Shani sadhesati 7.5 year period tracker. Returns whether Sade Sati is active today and the traditional reading of its phase. Essential for Saturn transit analysis, sadhesati remedies timing, and understanding challenging Saturn periods in Vedic astrology.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -65583,7 +65583,7 @@ func (c *Client) GenerateDivisionalChart(ctx context.Context, params *GenerateDi
 
 // CheckKalsarpaDoshaWithBody Check Kalsarpa Dosha - Kalsarpa Yoga Calculator API
 //
-// Detect Kalsarpa dosha (Kalsarpa yoga) when all 7 planets are hemmed between Rahu-Ketu axis. Accurate kalsarpa dosha calculator identifying 12 types (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag). Returns severity and effects based on Rahu house position. Essential for Vedic astrology dosha analysis, birth chart evaluation, and matrimonial compatibility. Considered significant dosha affecting life obstacles and spiritual growth.
+// Detect Kalsarpa dosha (Kalsarpa yoga) when all 7 planets are hemmed between Rahu-Ketu axis. Accurate kalsarpa dosha calculator identifying 12 types (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag). Returns the type named by the house of Rahu from the Lagna, with severity and traditional effects. Essential for Vedic astrology dosha analysis, birth chart evaluation, and matrimonial compatibility. Traditionally read as a significant dosha for obstacles and spiritual growth.
 //
 // Takes any type of body and a specified content type.
 //
@@ -65602,7 +65602,7 @@ func (c *Client) CheckKalsarpaDoshaWithBody(ctx context.Context, params *CheckKa
 
 // CheckKalsarpaDosha Check Kalsarpa Dosha - Kalsarpa Yoga Calculator API
 //
-// Detect Kalsarpa dosha (Kalsarpa yoga) when all 7 planets are hemmed between Rahu-Ketu axis. Accurate kalsarpa dosha calculator identifying 12 types (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag). Returns severity and effects based on Rahu house position. Essential for Vedic astrology dosha analysis, birth chart evaluation, and matrimonial compatibility. Considered significant dosha affecting life obstacles and spiritual growth.
+// Detect Kalsarpa dosha (Kalsarpa yoga) when all 7 planets are hemmed between Rahu-Ketu axis. Accurate kalsarpa dosha calculator identifying 12 types (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag). Returns the type named by the house of Rahu from the Lagna, with severity and traditional effects. Essential for Vedic astrology dosha analysis, birth chart evaluation, and matrimonial compatibility. Traditionally read as a significant dosha for obstacles and spiritual growth.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -65659,7 +65659,7 @@ func (c *Client) CheckManglikDosha(ctx context.Context, params *CheckManglikDosh
 
 // CheckSadhesatiWithBody Check Sadhesati - Sade Sati Calculator API (Saturn Transit)
 //
-// Calculate Sadhesati (Sade Sati) periods when Saturn transits 12th, 1st, and 2nd houses from natal Moon. Accurate sade sati calculator with current status and phase identification (Rising/Peak/Setting). Shani sadhesati 7.5 year period tracker. Returns Saturn transit dates and effects on life. Essential for Saturn transit analysis, sadhesati remedies timing, and understanding challenging Saturn periods in Vedic astrology. Important for timing major life decisions.
+// Calculate Sadhesati (Sade Sati) periods when Saturn transits 12th, 1st, and 2nd houses from natal Moon. Accurate sade sati calculator with current status and phase identification (Rising/Peak/Setting). Shani sadhesati 7.5 year period tracker. Returns whether Sade Sati is active today and the traditional reading of its phase. Essential for Saturn transit analysis, sadhesati remedies timing, and understanding challenging Saturn periods in Vedic astrology.
 //
 // Takes any type of body and a specified content type.
 //
@@ -65678,7 +65678,7 @@ func (c *Client) CheckSadhesatiWithBody(ctx context.Context, params *CheckSadhes
 
 // CheckSadhesati Check Sadhesati - Sade Sati Calculator API (Saturn Transit)
 //
-// Calculate Sadhesati (Sade Sati) periods when Saturn transits 12th, 1st, and 2nd houses from natal Moon. Accurate sade sati calculator with current status and phase identification (Rising/Peak/Setting). Shani sadhesati 7.5 year period tracker. Returns Saturn transit dates and effects on life. Essential for Saturn transit analysis, sadhesati remedies timing, and understanding challenging Saturn periods in Vedic astrology. Important for timing major life decisions.
+// Calculate Sadhesati (Sade Sati) periods when Saturn transits 12th, 1st, and 2nd houses from natal Moon. Accurate sade sati calculator with current status and phase identification (Rising/Peak/Setting). Shani sadhesati 7.5 year period tracker. Returns whether Sade Sati is active today and the traditional reading of its phase. Essential for Saturn transit analysis, sadhesati remedies timing, and understanding challenging Saturn periods in Vedic astrology.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -88458,7 +88458,7 @@ type ClientWithResponsesInterface interface {
 
 	// CheckKalsarpaDoshaWithBodyWithResponse Check Kalsarpa Dosha - Kalsarpa Yoga Calculator API
 	//
-	// Detect Kalsarpa dosha (Kalsarpa yoga) when all 7 planets are hemmed between Rahu-Ketu axis. Accurate kalsarpa dosha calculator identifying 12 types (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag). Returns severity and effects based on Rahu house position. Essential for Vedic astrology dosha analysis, birth chart evaluation, and matrimonial compatibility. Considered significant dosha affecting life obstacles and spiritual growth.
+	// Detect Kalsarpa dosha (Kalsarpa yoga) when all 7 planets are hemmed between Rahu-Ketu axis. Accurate kalsarpa dosha calculator identifying 12 types (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag). Returns the type named by the house of Rahu from the Lagna, with severity and traditional effects. Essential for Vedic astrology dosha analysis, birth chart evaluation, and matrimonial compatibility. Traditionally read as a significant dosha for obstacles and spiritual growth.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -88467,7 +88467,7 @@ type ClientWithResponsesInterface interface {
 
 	// CheckKalsarpaDoshaWithResponse Check Kalsarpa Dosha - Kalsarpa Yoga Calculator API
 	//
-	// Detect Kalsarpa dosha (Kalsarpa yoga) when all 7 planets are hemmed between Rahu-Ketu axis. Accurate kalsarpa dosha calculator identifying 12 types (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag). Returns severity and effects based on Rahu house position. Essential for Vedic astrology dosha analysis, birth chart evaluation, and matrimonial compatibility. Considered significant dosha affecting life obstacles and spiritual growth.
+	// Detect Kalsarpa dosha (Kalsarpa yoga) when all 7 planets are hemmed between Rahu-Ketu axis. Accurate kalsarpa dosha calculator identifying 12 types (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag). Returns the type named by the house of Rahu from the Lagna, with severity and traditional effects. Essential for Vedic astrology dosha analysis, birth chart evaluation, and matrimonial compatibility. Traditionally read as a significant dosha for obstacles and spiritual growth.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -88494,7 +88494,7 @@ type ClientWithResponsesInterface interface {
 
 	// CheckSadhesatiWithBodyWithResponse Check Sadhesati - Sade Sati Calculator API (Saturn Transit)
 	//
-	// Calculate Sadhesati (Sade Sati) periods when Saturn transits 12th, 1st, and 2nd houses from natal Moon. Accurate sade sati calculator with current status and phase identification (Rising/Peak/Setting). Shani sadhesati 7.5 year period tracker. Returns Saturn transit dates and effects on life. Essential for Saturn transit analysis, sadhesati remedies timing, and understanding challenging Saturn periods in Vedic astrology. Important for timing major life decisions.
+	// Calculate Sadhesati (Sade Sati) periods when Saturn transits 12th, 1st, and 2nd houses from natal Moon. Accurate sade sati calculator with current status and phase identification (Rising/Peak/Setting). Shani sadhesati 7.5 year period tracker. Returns whether Sade Sati is active today and the traditional reading of its phase. Essential for Saturn transit analysis, sadhesati remedies timing, and understanding challenging Saturn periods in Vedic astrology.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -88503,7 +88503,7 @@ type ClientWithResponsesInterface interface {
 
 	// CheckSadhesatiWithResponse Check Sadhesati - Sade Sati Calculator API (Saturn Transit)
 	//
-	// Calculate Sadhesati (Sade Sati) periods when Saturn transits 12th, 1st, and 2nd houses from natal Moon. Accurate sade sati calculator with current status and phase identification (Rising/Peak/Setting). Shani sadhesati 7.5 year period tracker. Returns Saturn transit dates and effects on life. Essential for Saturn transit analysis, sadhesati remedies timing, and understanding challenging Saturn periods in Vedic astrology. Important for timing major life decisions.
+	// Calculate Sadhesati (Sade Sati) periods when Saturn transits 12th, 1st, and 2nd houses from natal Moon. Accurate sade sati calculator with current status and phase identification (Rising/Peak/Setting). Shani sadhesati 7.5 year period tracker. Returns whether Sade Sati is active today and the traditional reading of its phase. Essential for Saturn transit analysis, sadhesati remedies timing, and understanding challenging Saturn periods in Vedic astrology.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -154010,7 +154010,7 @@ func (c *ClientWithResponses) GenerateDivisionalChartWithResponse(ctx context.Co
 
 // CheckKalsarpaDoshaWithBodyWithResponse Check Kalsarpa Dosha - Kalsarpa Yoga Calculator API
 //
-// Detect Kalsarpa dosha (Kalsarpa yoga) when all 7 planets are hemmed between Rahu-Ketu axis. Accurate kalsarpa dosha calculator identifying 12 types (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag). Returns severity and effects based on Rahu house position. Essential for Vedic astrology dosha analysis, birth chart evaluation, and matrimonial compatibility. Considered significant dosha affecting life obstacles and spiritual growth.
+// Detect Kalsarpa dosha (Kalsarpa yoga) when all 7 planets are hemmed between Rahu-Ketu axis. Accurate kalsarpa dosha calculator identifying 12 types (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag). Returns the type named by the house of Rahu from the Lagna, with severity and traditional effects. Essential for Vedic astrology dosha analysis, birth chart evaluation, and matrimonial compatibility. Traditionally read as a significant dosha for obstacles and spiritual growth.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -154025,7 +154025,7 @@ func (c *ClientWithResponses) CheckKalsarpaDoshaWithBodyWithResponse(ctx context
 
 // CheckKalsarpaDoshaWithResponse Check Kalsarpa Dosha - Kalsarpa Yoga Calculator API
 //
-// Detect Kalsarpa dosha (Kalsarpa yoga) when all 7 planets are hemmed between Rahu-Ketu axis. Accurate kalsarpa dosha calculator identifying 12 types (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag). Returns severity and effects based on Rahu house position. Essential for Vedic astrology dosha analysis, birth chart evaluation, and matrimonial compatibility. Considered significant dosha affecting life obstacles and spiritual growth.
+// Detect Kalsarpa dosha (Kalsarpa yoga) when all 7 planets are hemmed between Rahu-Ketu axis. Accurate kalsarpa dosha calculator identifying 12 types (Ananta, Kulik, Vasuki, Shankhapala, Padma, Mahapadma, Takshak, Karkotak, Shankhachud, Ghatak, Vishdhar, Sheshnag). Returns the type named by the house of Rahu from the Lagna, with severity and traditional effects. Essential for Vedic astrology dosha analysis, birth chart evaluation, and matrimonial compatibility. Traditionally read as a significant dosha for obstacles and spiritual growth.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -154070,7 +154070,7 @@ func (c *ClientWithResponses) CheckManglikDoshaWithResponse(ctx context.Context,
 
 // CheckSadhesatiWithBodyWithResponse Check Sadhesati - Sade Sati Calculator API (Saturn Transit)
 //
-// Calculate Sadhesati (Sade Sati) periods when Saturn transits 12th, 1st, and 2nd houses from natal Moon. Accurate sade sati calculator with current status and phase identification (Rising/Peak/Setting). Shani sadhesati 7.5 year period tracker. Returns Saturn transit dates and effects on life. Essential for Saturn transit analysis, sadhesati remedies timing, and understanding challenging Saturn periods in Vedic astrology. Important for timing major life decisions.
+// Calculate Sadhesati (Sade Sati) periods when Saturn transits 12th, 1st, and 2nd houses from natal Moon. Accurate sade sati calculator with current status and phase identification (Rising/Peak/Setting). Shani sadhesati 7.5 year period tracker. Returns whether Sade Sati is active today and the traditional reading of its phase. Essential for Saturn transit analysis, sadhesati remedies timing, and understanding challenging Saturn periods in Vedic astrology.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -154085,7 +154085,7 @@ func (c *ClientWithResponses) CheckSadhesatiWithBodyWithResponse(ctx context.Con
 
 // CheckSadhesatiWithResponse Check Sadhesati - Sade Sati Calculator API (Saturn Transit)
 //
-// Calculate Sadhesati (Sade Sati) periods when Saturn transits 12th, 1st, and 2nd houses from natal Moon. Accurate sade sati calculator with current status and phase identification (Rising/Peak/Setting). Shani sadhesati 7.5 year period tracker. Returns Saturn transit dates and effects on life. Essential for Saturn transit analysis, sadhesati remedies timing, and understanding challenging Saturn periods in Vedic astrology. Important for timing major life decisions.
+// Calculate Sadhesati (Sade Sati) periods when Saturn transits 12th, 1st, and 2nd houses from natal Moon. Accurate sade sati calculator with current status and phase identification (Rising/Peak/Setting). Shani sadhesati 7.5 year period tracker. Returns whether Sade Sati is active today and the traditional reading of its phase. Essential for Saturn transit analysis, sadhesati remedies timing, and understanding challenging Saturn periods in Vedic astrology.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
