@@ -145216,7 +145216,7 @@ type GetBasicPanchangResponse struct {
 	JSON200 *struct {
 		// Karana Karana (half-tithi) information. Fourth panchang element, changes twice per tithi.
 		Karana struct {
-			// Characteristics Activity suitability and characteristics of this karana for muhurta selection.
+			// Characteristics What this karana (half of the tithi) makes of the day, as classical muhurta practice reads it.
 			Characteristics *string `json:"characteristics,omitempty"`
 
 			// Name Sanskrit name of the karana. 7 movable karanas (Bava through Naga) repeat 8 times, plus 4 fixed karanas.
@@ -145234,7 +145234,7 @@ type GetBasicPanchangResponse struct {
 
 		// Nakshatra Nakshatra (lunar mansion) information with interpretations
 		Nakshatra struct {
-			// Characteristics Personality traits and behavioral tendencies when the Moon occupies this nakshatra. Useful for daily panchang readings.
+			// Characteristics What the Moon nakshatra makes of the day, as classical muhurta practice reads it: the day meaning for daily panchang readings, never a birth trait.
 			Characteristics *string `json:"characteristics,omitempty"`
 
 			// Deity Presiding deity of this nakshatra from Vedic mythology. Influences spiritual qualities and karmic themes.
@@ -145285,7 +145285,7 @@ type GetBasicPanchangResponse struct {
 
 		// Yoga Nitya Yoga information. Yoga is the third panchang element, derived from combined Sun-Moon longitude.
 		Yoga struct {
-			// Characteristics Characteristics and auspiciousness of this yoga for activity planning.
+			// Characteristics What this nitya yoga makes of the day, as classical muhurta practice reads it, including any hours it holds beginnings back.
 			Characteristics *string `json:"characteristics,omitempty"`
 
 			// Name Sanskrit name of the Nitya Yoga. One of 27 yogas formed by combined Sun-Moon motion, each with distinct auspiciousness.
@@ -145313,7 +145313,7 @@ type GetBasicPanchangResponse struct {
 func (r GetBasicPanchangResponse) GetJSON200() *struct {
 	// Karana Karana (half-tithi) information. Fourth panchang element, changes twice per tithi.
 	Karana struct {
-		// Characteristics Activity suitability and characteristics of this karana for muhurta selection.
+		// Characteristics What this karana (half of the tithi) makes of the day, as classical muhurta practice reads it.
 		Characteristics *string `json:"characteristics,omitempty"`
 
 		// Name Sanskrit name of the karana. 7 movable karanas (Bava through Naga) repeat 8 times, plus 4 fixed karanas.
@@ -145331,7 +145331,7 @@ func (r GetBasicPanchangResponse) GetJSON200() *struct {
 
 	// Nakshatra Nakshatra (lunar mansion) information with interpretations
 	Nakshatra struct {
-		// Characteristics Personality traits and behavioral tendencies when the Moon occupies this nakshatra. Useful for daily panchang readings.
+		// Characteristics What the Moon nakshatra makes of the day, as classical muhurta practice reads it: the day meaning for daily panchang readings, never a birth trait.
 		Characteristics *string `json:"characteristics,omitempty"`
 
 		// Deity Presiding deity of this nakshatra from Vedic mythology. Influences spiritual qualities and karmic themes.
@@ -145382,7 +145382,7 @@ func (r GetBasicPanchangResponse) GetJSON200() *struct {
 
 	// Yoga Nitya Yoga information. Yoga is the third panchang element, derived from combined Sun-Moon longitude.
 	Yoga struct {
-		// Characteristics Characteristics and auspiciousness of this yoga for activity planning.
+		// Characteristics What this nitya yoga makes of the day, as classical muhurta practice reads it, including any hours it holds beginnings back.
 		Characteristics *string `json:"characteristics,omitempty"`
 
 		// Name Sanskrit name of the Nitya Yoga. One of 27 yogas formed by combined Sun-Moon motion, each with distinct auspiciousness.
@@ -145723,9 +145723,18 @@ type GetDetailedPanchangResponse struct {
 			Start string `json:"start"`
 		} `json:"hora"`
 
+		// Interpretation Daily panchang interpretation
+		Interpretation struct {
+			// Detailed The whole-day reading in three paragraphs: tithi, vara and nakshatra; the yoga and karana read beside the tithi, with one invitation; the local Brahma muhurta, Abhijit and Rahu kaal windows and a close.
+			Detailed string `json:"detailed"`
+
+			// Summary The day theme in one line, from the tithi.
+			Summary string `json:"summary"`
+		} `json:"interpretation"`
+
 		// Karana Karana (half-tithi) information. Fourth panchang element, changes twice per tithi.
 		Karana struct {
-			// Characteristics Activity suitability and characteristics of this karana for muhurta selection.
+			// Characteristics What this karana (half of the tithi) makes of the day, as classical muhurta practice reads it.
 			Characteristics *string `json:"characteristics,omitempty"`
 
 			// Name Sanskrit name of the karana. 7 movable karanas (Bava through Naga) repeat 8 times, plus 4 fixed karanas.
@@ -145767,7 +145776,7 @@ type GetDetailedPanchangResponse struct {
 
 		// Nakshatra Nakshatra (lunar mansion) information with interpretations
 		Nakshatra struct {
-			// Characteristics Personality traits and behavioral tendencies when the Moon occupies this nakshatra. Useful for daily panchang readings.
+			// Characteristics What the Moon nakshatra makes of the day, as classical muhurta practice reads it: the day meaning for daily panchang readings, never a birth trait.
 			Characteristics *string `json:"characteristics,omitempty"`
 
 			// Deity Presiding deity of this nakshatra from Vedic mythology. Influences spiritual qualities and karmic themes.
@@ -145998,7 +146007,7 @@ type GetDetailedPanchangResponse struct {
 
 		// Yoga Nitya Yoga information. Yoga is the third panchang element, derived from combined Sun-Moon longitude.
 		Yoga struct {
-			// Characteristics Characteristics and auspiciousness of this yoga for activity planning.
+			// Characteristics What this nitya yoga makes of the day, as classical muhurta practice reads it, including any hours it holds beginnings back.
 			Characteristics *string `json:"characteristics,omitempty"`
 
 			// Name Sanskrit name of the Nitya Yoga. One of 27 yogas formed by combined Sun-Moon motion, each with distinct auspiciousness.
@@ -146117,9 +146126,18 @@ func (r GetDetailedPanchangResponse) GetJSON200() *struct {
 		Start string `json:"start"`
 	} `json:"hora"`
 
+	// Interpretation Daily panchang interpretation
+	Interpretation struct {
+		// Detailed The whole-day reading in three paragraphs: tithi, vara and nakshatra; the yoga and karana read beside the tithi, with one invitation; the local Brahma muhurta, Abhijit and Rahu kaal windows and a close.
+		Detailed string `json:"detailed"`
+
+		// Summary The day theme in one line, from the tithi.
+		Summary string `json:"summary"`
+	} `json:"interpretation"`
+
 	// Karana Karana (half-tithi) information. Fourth panchang element, changes twice per tithi.
 	Karana struct {
-		// Characteristics Activity suitability and characteristics of this karana for muhurta selection.
+		// Characteristics What this karana (half of the tithi) makes of the day, as classical muhurta practice reads it.
 		Characteristics *string `json:"characteristics,omitempty"`
 
 		// Name Sanskrit name of the karana. 7 movable karanas (Bava through Naga) repeat 8 times, plus 4 fixed karanas.
@@ -146161,7 +146179,7 @@ func (r GetDetailedPanchangResponse) GetJSON200() *struct {
 
 	// Nakshatra Nakshatra (lunar mansion) information with interpretations
 	Nakshatra struct {
-		// Characteristics Personality traits and behavioral tendencies when the Moon occupies this nakshatra. Useful for daily panchang readings.
+		// Characteristics What the Moon nakshatra makes of the day, as classical muhurta practice reads it: the day meaning for daily panchang readings, never a birth trait.
 		Characteristics *string `json:"characteristics,omitempty"`
 
 		// Deity Presiding deity of this nakshatra from Vedic mythology. Influences spiritual qualities and karmic themes.
@@ -146392,7 +146410,7 @@ func (r GetDetailedPanchangResponse) GetJSON200() *struct {
 
 	// Yoga Nitya Yoga information. Yoga is the third panchang element, derived from combined Sun-Moon longitude.
 	Yoga struct {
-		// Characteristics Characteristics and auspiciousness of this yoga for activity planning.
+		// Characteristics What this nitya yoga makes of the day, as classical muhurta practice reads it, including any hours it holds beginnings back.
 		Characteristics *string `json:"characteristics,omitempty"`
 
 		// Name Sanskrit name of the Nitya Yoga. One of 27 yogas formed by combined Sun-Moon motion, each with distinct auspiciousness.
@@ -190728,7 +190746,7 @@ func ParseGetBasicPanchangResponse(rsp *http.Response) (*GetBasicPanchangRespons
 		var dest struct {
 			// Karana Karana (half-tithi) information. Fourth panchang element, changes twice per tithi.
 			Karana struct {
-				// Characteristics Activity suitability and characteristics of this karana for muhurta selection.
+				// Characteristics What this karana (half of the tithi) makes of the day, as classical muhurta practice reads it.
 				Characteristics *string `json:"characteristics,omitempty"`
 
 				// Name Sanskrit name of the karana. 7 movable karanas (Bava through Naga) repeat 8 times, plus 4 fixed karanas.
@@ -190746,7 +190764,7 @@ func ParseGetBasicPanchangResponse(rsp *http.Response) (*GetBasicPanchangRespons
 
 			// Nakshatra Nakshatra (lunar mansion) information with interpretations
 			Nakshatra struct {
-				// Characteristics Personality traits and behavioral tendencies when the Moon occupies this nakshatra. Useful for daily panchang readings.
+				// Characteristics What the Moon nakshatra makes of the day, as classical muhurta practice reads it: the day meaning for daily panchang readings, never a birth trait.
 				Characteristics *string `json:"characteristics,omitempty"`
 
 				// Deity Presiding deity of this nakshatra from Vedic mythology. Influences spiritual qualities and karmic themes.
@@ -190797,7 +190815,7 @@ func ParseGetBasicPanchangResponse(rsp *http.Response) (*GetBasicPanchangRespons
 
 			// Yoga Nitya Yoga information. Yoga is the third panchang element, derived from combined Sun-Moon longitude.
 			Yoga struct {
-				// Characteristics Characteristics and auspiciousness of this yoga for activity planning.
+				// Characteristics What this nitya yoga makes of the day, as classical muhurta practice reads it, including any hours it holds beginnings back.
 				Characteristics *string `json:"characteristics,omitempty"`
 
 				// Name Sanskrit name of the Nitya Yoga. One of 27 yogas formed by combined Sun-Moon motion, each with distinct auspiciousness.
@@ -191087,9 +191105,18 @@ func ParseGetDetailedPanchangResponse(rsp *http.Response) (*GetDetailedPanchangR
 				Start string `json:"start"`
 			} `json:"hora"`
 
+			// Interpretation Daily panchang interpretation
+			Interpretation struct {
+				// Detailed The whole-day reading in three paragraphs: tithi, vara and nakshatra; the yoga and karana read beside the tithi, with one invitation; the local Brahma muhurta, Abhijit and Rahu kaal windows and a close.
+				Detailed string `json:"detailed"`
+
+				// Summary The day theme in one line, from the tithi.
+				Summary string `json:"summary"`
+			} `json:"interpretation"`
+
 			// Karana Karana (half-tithi) information. Fourth panchang element, changes twice per tithi.
 			Karana struct {
-				// Characteristics Activity suitability and characteristics of this karana for muhurta selection.
+				// Characteristics What this karana (half of the tithi) makes of the day, as classical muhurta practice reads it.
 				Characteristics *string `json:"characteristics,omitempty"`
 
 				// Name Sanskrit name of the karana. 7 movable karanas (Bava through Naga) repeat 8 times, plus 4 fixed karanas.
@@ -191131,7 +191158,7 @@ func ParseGetDetailedPanchangResponse(rsp *http.Response) (*GetDetailedPanchangR
 
 			// Nakshatra Nakshatra (lunar mansion) information with interpretations
 			Nakshatra struct {
-				// Characteristics Personality traits and behavioral tendencies when the Moon occupies this nakshatra. Useful for daily panchang readings.
+				// Characteristics What the Moon nakshatra makes of the day, as classical muhurta practice reads it: the day meaning for daily panchang readings, never a birth trait.
 				Characteristics *string `json:"characteristics,omitempty"`
 
 				// Deity Presiding deity of this nakshatra from Vedic mythology. Influences spiritual qualities and karmic themes.
@@ -191362,7 +191389,7 @@ func ParseGetDetailedPanchangResponse(rsp *http.Response) (*GetDetailedPanchangR
 
 			// Yoga Nitya Yoga information. Yoga is the third panchang element, derived from combined Sun-Moon longitude.
 			Yoga struct {
-				// Characteristics Characteristics and auspiciousness of this yoga for activity planning.
+				// Characteristics What this nitya yoga makes of the day, as classical muhurta practice reads it, including any hours it holds beginnings back.
 				Characteristics *string `json:"characteristics,omitempty"`
 
 				// Name Sanskrit name of the Nitya Yoga. One of 27 yogas formed by combined Sun-Moon motion, each with distinct auspiciousness.

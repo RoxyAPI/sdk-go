@@ -88481,7 +88481,7 @@
                           },
                           "reading": {
                             "description": "The day as a sentence, for a report or a chat answer. Translated in place when lang is set to a language other than English.",
-                            "example": "The day clears every rule this search can test, on the nakshatra Rohini, the tithi Ṣaṣṭī and a Thursday.",
+                            "example": "The day clears every rule this search can test, on the nakshatra Rohini, the tithi Ṣaṣṭhī and a Thursday.",
                             "type": "string"
                           },
                           "solarLongitude": {
@@ -88499,7 +88499,7 @@
                             "properties": {
                               "name": {
                                 "description": "Display name of the tithi, as the panchang endpoints spell it.",
-                                "example": "Ṣaṣṭī",
+                                "example": "Ṣaṣṭhī",
                                 "type": "string"
                               },
                               "number": {
@@ -101497,8 +101497,8 @@
                       "description": "Karana (half-tithi) information. Fourth panchang element, changes twice per tithi.",
                       "properties": {
                         "characteristics": {
-                          "description": "Activity suitability and characteristics of this karana for muhurta selection.",
-                          "example": "Good for travel and movement",
+                          "description": "What this karana (half of the tithi) makes of the day, as classical muhurta practice reads it.",
+                          "example": "First of the movable half-days, it is read as a sound general start, suited to work meant to last and to work that travels.",
                           "type": "string"
                         },
                         "name": {
@@ -101532,8 +101532,8 @@
                       "description": "Nakshatra (lunar mansion) information with interpretations",
                       "properties": {
                         "characteristics": {
-                          "description": "Personality traits and behavioral tendencies when the Moon occupies this nakshatra. Useful for daily panchang readings.",
-                          "example": "Quick, healing energy",
+                          "description": "What the Moon nakshatra makes of the day, as classical muhurta practice reads it: the day meaning for daily panchang readings, never a birth trait.",
+                          "example": "Named for the horse-headed twins, the day runs light and quick, a classical pick for brisk starts, fresh lessons and useful handiwork.",
                           "type": "string"
                         },
                         "deity": {
@@ -101643,8 +101643,8 @@
                       "description": "Nitya Yoga information. Yoga is the third panchang element, derived from combined Sun-Moon longitude.",
                       "properties": {
                         "characteristics": {
-                          "description": "Characteristics and auspiciousness of this yoga for activity planning.",
-                          "example": "Auspicious for new beginnings",
+                          "description": "What this nitya yoga makes of the day, as classical muhurta practice reads it, including any hours it holds beginnings back.",
+                          "example": "A prop braced against a door gives the day its name, and it suits groundwork done patiently, with fresh starts held back through the first hours.",
                           "type": "string"
                         },
                         "name": {
@@ -102325,12 +102325,36 @@
                       ],
                       "type": "object"
                     },
+                    "interpretation": {
+                      "description": "Daily panchang interpretation",
+                      "example": {
+                        "detailed": "Magha lodges the Moon, Krishna Dwitiya sets the day of the month, Tuesday the weekday, by tradition. Under Vidhatri, who orders what comes, an auspicious waning day suits visits, small ceremonies and wrapping up shared plans. A royal throne is the emblem, and classical practice reads the day as one for lineage, observance and finishing the work an earlier generation left.\n\nShobhana, a yoga of Sun and Moon together, holds the day: a bright stretch for making things look and read their best. The half-tithi called karana is Taitil: civic work the wider community welcomes. If friends are waiting to hear back, call, visit or write and settle what was left open.\n\nPredawn Brahma muhurta runs from 5:32 AM to 6:20 AM for study; Rahu kaal lasts 3:19 PM until 4:40 PM, holding back starts. Close the loop kindly; the gathering can rest.",
+                        "summary": "Blessed and unhurried, a day to finish what gatherings began."
+                      },
+                      "properties": {
+                        "detailed": {
+                          "description": "The whole-day reading in three paragraphs: tithi, vara and nakshatra; the yoga and karana read beside the tithi, with one invitation; the local Brahma muhurta, Abhijit and Rahu kaal windows and a close.",
+                          "example": "Magha lodges the Moon, Krishna Dwitiya sets the day of the month, Tuesday the weekday, by tradition. Under Vidhatri, who orders what comes, an auspicious waning day suits visits, small ceremonies and wrapping up shared plans. A royal throne is the emblem, and classical practice reads the day as one for lineage, observance and finishing the work an earlier generation left.\n\nShobhana, a yoga of Sun and Moon together, holds the day: a bright stretch for making things look and read their best. The half-tithi called karana is Taitil: civic work the wider community welcomes. If friends are waiting to hear back, call, visit or write and settle what was left open.\n\nPredawn Brahma muhurta runs from 5:32 AM to 6:20 AM for study; Rahu kaal lasts 3:19 PM until 4:40 PM, holding back starts. Close the loop kindly; the gathering can rest.",
+                          "type": "string"
+                        },
+                        "summary": {
+                          "description": "The day theme in one line, from the tithi.",
+                          "example": "Blessed and unhurried, a day to finish what gatherings began.",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "summary",
+                        "detailed"
+                      ],
+                      "type": "object"
+                    },
                     "karana": {
                       "description": "Karana (half-tithi) information. Fourth panchang element, changes twice per tithi.",
                       "properties": {
                         "characteristics": {
-                          "description": "Activity suitability and characteristics of this karana for muhurta selection.",
-                          "example": "Good for travel and movement",
+                          "description": "What this karana (half of the tithi) makes of the day, as classical muhurta practice reads it.",
+                          "example": "First of the movable half-days, it is read as a sound general start, suited to work meant to last and to work that travels.",
                           "type": "string"
                         },
                         "name": {
@@ -102421,8 +102445,8 @@
                       "description": "Nakshatra (lunar mansion) information with interpretations",
                       "properties": {
                         "characteristics": {
-                          "description": "Personality traits and behavioral tendencies when the Moon occupies this nakshatra. Useful for daily panchang readings.",
-                          "example": "Quick, healing energy",
+                          "description": "What the Moon nakshatra makes of the day, as classical muhurta practice reads it: the day meaning for daily panchang readings, never a birth trait.",
+                          "example": "Named for the horse-headed twins, the day runs light and quick, a classical pick for brisk starts, fresh lessons and useful handiwork.",
                           "type": "string"
                         },
                         "deity": {
@@ -102970,8 +102994,8 @@
                       "description": "Nitya Yoga information. Yoga is the third panchang element, derived from combined Sun-Moon longitude.",
                       "properties": {
                         "characteristics": {
-                          "description": "Characteristics and auspiciousness of this yoga for activity planning.",
-                          "example": "Auspicious for new beginnings",
+                          "description": "What this nitya yoga makes of the day, as classical muhurta practice reads it, including any hours it holds beginnings back.",
+                          "example": "A prop braced against a door gives the day its name, and it suits groundwork done patiently, with fresh starts held back through the first hours.",
                           "type": "string"
                         },
                         "name": {
@@ -102995,6 +103019,7 @@
                     }
                   },
                   "required": [
+                    "interpretation",
                     "date",
                     "location",
                     "vara",
