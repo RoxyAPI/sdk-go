@@ -469,8 +469,8 @@ func (s *VedicAstrologyService) CalculateShadbala(ctx context.Context, params *C
 	return resp, asRoxyError(resp, resp.HTTPResponse)
 }
 
-func (s *VedicAstrologyService) CalculateTransit(ctx context.Context, body CalculateTransitJSONRequestBody, reqEditors ...RequestEditorFn) (*CalculateTransitResponse, error) {
-	resp, err := s.client.CalculateTransitWithResponse(ctx, body, reqEditors...)
+func (s *VedicAstrologyService) CalculateTransit(ctx context.Context, params *CalculateTransitParams, body CalculateTransitJSONRequestBody, reqEditors ...RequestEditorFn) (*CalculateTransitResponse, error) {
+	resp, err := s.client.CalculateTransitWithResponse(ctx, params, body, reqEditors...)
 	if err != nil {
 		return resp, err
 	}

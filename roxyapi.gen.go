@@ -30033,6 +30033,48 @@ func (e CalculateShadbalaParamsLang) Valid() bool {
 	}
 }
 
+// Defines values for CalculateTransitParamsLang.
+const (
+	CalculateTransitParamsLangDe     CalculateTransitParamsLang = "de"
+	CalculateTransitParamsLangEn     CalculateTransitParamsLang = "en"
+	CalculateTransitParamsLangEs     CalculateTransitParamsLang = "es"
+	CalculateTransitParamsLangFr     CalculateTransitParamsLang = "fr"
+	CalculateTransitParamsLangHi     CalculateTransitParamsLang = "hi"
+	CalculateTransitParamsLangPt     CalculateTransitParamsLang = "pt"
+	CalculateTransitParamsLangRu     CalculateTransitParamsLang = "ru"
+	CalculateTransitParamsLangTr     CalculateTransitParamsLang = "tr"
+	CalculateTransitParamsLangZhHans CalculateTransitParamsLang = "zh-Hans"
+	CalculateTransitParamsLangZhHant CalculateTransitParamsLang = "zh-Hant"
+)
+
+// Valid indicates whether the value is a known member of the CalculateTransitParamsLang enum.
+func (e CalculateTransitParamsLang) Valid() bool {
+	switch e {
+	case CalculateTransitParamsLangDe:
+		return true
+	case CalculateTransitParamsLangEn:
+		return true
+	case CalculateTransitParamsLangEs:
+		return true
+	case CalculateTransitParamsLangFr:
+		return true
+	case CalculateTransitParamsLangHi:
+		return true
+	case CalculateTransitParamsLangPt:
+		return true
+	case CalculateTransitParamsLangRu:
+		return true
+	case CalculateTransitParamsLangTr:
+		return true
+	case CalculateTransitParamsLangZhHans:
+		return true
+	case CalculateTransitParamsLangZhHant:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CalculateTransitJSONBodyCoordinateSystem.
 const (
 	CalculateTransitJSONBodyCoordinateSystemSidereal CalculateTransitJSONBodyCoordinateSystem = "sidereal"
@@ -32264,6 +32306,9 @@ type BaziReportRequest struct {
 
 	// Readings Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
 	Readings *bool `json:"readings,omitempty"`
+
+	// SaveToken The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
+	SaveToken *string `json:"saveToken,omitempty"`
 
 	// Time Birth time in 24-hour HH:MM:SS format. Sets the hour pillar, which is one of the four and carries the whole picture of later life and offspring. Each Earthly Branch covers two hours, so a birth within a few minutes of an odd hour can land in either. All four pillars are read in the local clock of the birth, and the day boundary is applied in that same clock; only the lunisolar calendar date itself is a world constant, fixed at UTC plus 8 so one instant has one Chinese date everywhere.
 	Time string `json:"time"`
@@ -34622,6 +34667,9 @@ type HumanDesignReportRequest struct {
 	// Readings Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
 	Readings *bool `json:"readings,omitempty"`
 
+	// SaveToken The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
+	SaveToken *string `json:"saveToken,omitempty"`
+
 	// Time Birth time in 24-hour HH:MM:SS format. Precision matters: the profile lines and gate boundaries shift with the exact minute of birth.
 	Time string `json:"time"`
 
@@ -36365,27 +36413,27 @@ type KalsarpaRequest_Timezone struct {
 
 // KalsarpaResponse defines model for KalsarpaResponse.
 type KalsarpaResponse struct {
-	// Description Human-readable Kalsarpa dosha analysis with Rahu-Ketu axis details
+	// Description The Kalsarpa reading: when present, the type and the Rahu and Ketu houses named once, then the axis read for this birth; when absent, the planets outside the arc named
 	Description string `json:"description"`
 
 	// Effects Kalsarpa dosha effects on career, health, mindset, and relationships
 	Effects *struct {
-		// Career Impact on professional growth and career progress
+		// Career Work that suits the axis of this Kalsarpa type, read from the house of Rahu
 		Career string `json:"career"`
 
-		// Duration When Kalsarpa effects are most active in Vimshottari dasha
+		// Duration When tradition reads the pattern as most active in the Vimshottari dasha sequence
 		Duration string `json:"duration"`
 
-		// Health Classical counsel on routine and care
+		// Health What tradition advises attending to: routine, rest and pace
 		Health string `json:"health"`
 
-		// Mindset Psychological and emotional effects
+		// Mindset The inner life of this axis
 		Mindset string `json:"mindset"`
 
-		// Positive Potential spiritual and personal growth benefits
+		// Positive The strength tradition credits to this Kalsarpa type
 		Positive string `json:"positive"`
 
-		// Relationships Impact on family bonds and personal relationships
+		// Relationships How the axis of this Kalsarpa type shows in close bonds
 		Relationships string `json:"relationships"`
 	} `json:"effects,omitempty"`
 
@@ -36401,7 +36449,7 @@ type KalsarpaResponse struct {
 	// Present Whether Kalsarpa dosha (Kalsarpa yoga) is present, all planets hemmed between Rahu-Ketu axis
 	Present bool `json:"present"`
 
-	// Remedies Traditional Vedic remedies for Kalsarpa dosha including puja, mantras, and spiritual practices
+	// Remedies Eight practices tradition names for Kalsarpa dosha, one sentence each: mantras, Shiva worship, Nag Panchami, temple puja and giving
 	Remedies *[]string `json:"remedies,omitempty"`
 
 	// Severity Kalsarpa dosha intensity; every present Kalsarpa reads Moderate
@@ -36475,6 +36523,9 @@ type KundliReportRequest struct {
 
 	// Readings Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
 	Readings *bool `json:"readings,omitempty"`
+
+	// SaveToken The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
+	SaveToken *string `json:"saveToken,omitempty"`
 
 	// Time Birth time in 24-hour HH:MM:SS format. Time is CRITICAL for Lagna (Ascendant) calculation and house divisions. It changes every two hours roughly. Even minutes matter for accurate nakshatra pada and divisional chart (D9, D10) calculations. Without exact time, Lagna and house-based predictions will be incorrect.
 	Time string `json:"time"`
@@ -36722,21 +36773,21 @@ type ManglikRequest_Timezone struct {
 
 // ManglikResponse defines model for ManglikResponse.
 type ManglikResponse struct {
-	// Description Human-readable Manglik dosha analysis with Mars house placement
+	// Description The Manglik reading, present or absent: Mars, its house and grade named once, then what tradition reads in that house, written for this birth
 	Description string `json:"description"`
 
 	// Effects Manglik dosha effects on marriage, personality, and relationships
 	Effects *struct {
-		// Marriage Impact of Manglik dosha on marriage and marital harmony
+		// Marriage How tradition reads married life with Mars in this house, one sentence
 		Marriage string `json:"marriage"`
 
-		// Personality Influence on temperament and behavioral traits
+		// Personality The temperament this Mars house brings, one sentence
 		Personality string `json:"personality"`
 
-		// Relationships Impact on interpersonal and spousal relationships
+		// Relationships How this Mars house shows with friends, family and colleagues, one sentence
 		Relationships string `json:"relationships"`
 
-		// Timing Age-related intensity and Mars maturity effects
+		// Timing The traditional easing at age 28, read for this house: ahead of you before the 28th birthday, already applying from it, one sentence
 		Timing string `json:"timing"`
 	} `json:"effects,omitempty"`
 
@@ -36755,7 +36806,7 @@ type ManglikResponse struct {
 	// Present Whether Manglik dosha (Kuja dosha) is present based on Mars placement from Lagna
 	Present bool `json:"present"`
 
-	// Remedies Traditional Vedic remedies for Manglik dosha mitigation based on severity level
+	// Remedies Practices tradition names for Manglik dosha, one sentence each: 4 for Mild, 5 for Moderate and Severe
 	Remedies *[]string `json:"remedies,omitempty"`
 
 	// Severity Manglik dosha intensity, Mild (houses 2, 12), Moderate (houses 4, 7), Severe (houses 1, 8)
@@ -36853,6 +36904,9 @@ type MatchmakingReportRequest struct {
 
 	// Readings Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
 	Readings *bool `json:"readings,omitempty"`
+
+	// SaveToken The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
+	SaveToken *string `json:"saveToken,omitempty"`
 }
 
 // MatchmakingReportRequestAyanamsa Sidereal frame (ayanamsa) the chart is cast in. "lahiri" is Lahiri/Chitrapaksha, the traditional Vedic standard used by most software, and is the default. "raman" is the B.V. Raman ayanamsa from Hindu Predictive Astrology, about 1.45 degrees below Lahiri. "kp-newcomb" and "kp-old" are the two Krishnamurti Paddhati frames. "custom" takes your own value in degrees via ayanamsaValue, for reconciling exactly against a specific reference program. The frame rotates the whole zodiac, so a graha sitting within 1.45 degrees of a boundary can change rashi or nakshatra when you switch: pick the one your reference software uses and keep it.
@@ -37409,6 +37463,9 @@ type NatalReportRequest struct {
 	// Readings Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
 	Readings *bool `json:"readings,omitempty"`
 
+	// SaveToken The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
+	SaveToken *string `json:"saveToken,omitempty"`
+
 	// Time Birth time in 24-hour HH:MM:SS format. Determines the Ascendant (rising sign) and house cusps. Use 12:00:00 if unknown.
 	Time string `json:"time"`
 
@@ -37647,6 +37704,9 @@ type NumerologyReportRequest struct {
 
 	// Readings Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
 	Readings *bool `json:"readings,omitempty"`
+
+	// SaveToken The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
+	SaveToken *string `json:"saveToken,omitempty"`
 
 	// TargetDate Date to read the chart on, in YYYY-MM-DD format, in the years 100 to 2100, on or after the birth date. Send the local date of the user for an exact answer: it sets maturityStatus.currentAge and isActive, the Personal Month, and the Personal Year when currentYear is absent. Defaults to today (UTC).
 	TargetDate *openapi_types.Date `json:"targetDate,omitempty"`
@@ -38128,7 +38188,7 @@ type ProgressionsResponse struct {
 		// House Natal house (1 to 12) the progressed body occupies, read against the natal cusps in the requested houseSystem, the same house number POST /natal-chart gives a body at this longitude. Natal houses are the standard frame for reading progressed planets, the progressed Moon through the houses above all.
 		House int `json:"house"`
 
-		// Interpretation Plain language meaning of this progressed body in its sign, suitable for chart reports and AI agents. Localized to the requested language.
+		// Interpretation Reading of this progressed body in its sign for the target date, in the requested language: what the placement emphasizes, then when they hold whether it left its natal sign or went back into the one before it, whether it turned retrograde or direct since birth, and the natal house area it works through (Sun to Mars).
 		Interpretation string `json:"interpretation"`
 
 		// IsRetrograde Whether the body is retrograde at the progressed instant, true when the daily speed is negative.
@@ -38156,7 +38216,7 @@ type ProgressionsResponse struct {
 	// ProgressedDate UTC calendar date of the progressed moment, the ephemeris day whose real positions stand in for the target date. One day after birth per year of elapsed life.
 	ProgressedDate string `json:"progressedDate"`
 
-	// Summary Short overview of the progressed chart led by the progressed Sun and Moon. Localized to the requested language.
+	// Summary The whole progressed reading for the target date, in the requested language: the progressed Sun and Moon signs, the progressed lunation phase (eight phases of the Sun to Moon angle), the bodies that changed sign since birth, the month the progressed Moon next changes sign, and one invitation.
 	Summary string `json:"summary"`
 
 	// TargetDate The requested date the chart was progressed to.
@@ -38481,12 +38541,12 @@ type SadhesatiRequest_Timezone struct {
 
 // SadhesatiResponse defines model for SadhesatiResponse.
 type SadhesatiResponse struct {
-	// Description Human-readable Sadhesati analysis with current Saturn transit phase relative to natal Moon
+	// Description The Sade Sati reading: the phase and natal Moon sign named once, then the phase and the Moon sign read for this birth; when absent, the sign Saturn holds counted from the Moon
 	Description string `json:"description"`
 
 	// Effects Sadhesati effects by transit phase with general and phase-specific impacts
 	Effects *struct {
-		// General Overall impact of Saturn transit during Sade Sati period
+		// General How the natal Moon sign meets the whole Sade Sati period, one sentence
 		General string `json:"general"`
 
 		// Phases Phase-specific effects for the current Sadhesati stage (Rising/Peak/Setting)
@@ -38505,7 +38565,7 @@ type SadhesatiResponse struct {
 	// Present Whether Sade Sati is currently active, Saturn transiting 12th, 1st, or 2nd house from natal Moon
 	Present bool `json:"present"`
 
-	// Remedies Traditional Vedic remedies for Shani Sade Sati including Shani mantras, donations, and worship
+	// Remedies Eight practices tradition names for Shani Sade Sati, one sentence each: Shani mantras and hymns, giving, service and steady routine
 	Remedies *[]string `json:"remedies,omitempty"`
 
 	// Severity Sadhesati intensity: Moderate for Rising/Setting phases, Severe for Peak phase (Saturn over natal Moon)
@@ -38736,7 +38796,7 @@ type SolarArcResponse struct {
 		// DirectedLongitude Absolute tropical ecliptic longitude after directing, in degrees (0 to 360). Equals the natal longitude plus the solar arc, normalized to a full circle.
 		DirectedLongitude float32 `json:"directedLongitude"`
 
-		// Interpretation Plain language meaning of this directed point, suitable for chart reports and AI agents. Localized to the requested language.
+		// Interpretation Reading of this directed point in its sign for the target date, in the requested language, and the natal point it meets when it forms one of the contacts the summary names.
 		Interpretation string `json:"interpretation"`
 
 		// Name Name of the directed point, covering the planets and the two angles, the Ascendant and the Midheaven, alike. Always English, whatever the lang parameter says, so it stays safe to compare against in code. Use nameLocalized for anything a reader sees.
@@ -38755,7 +38815,7 @@ type SolarArcResponse struct {
 	// SolarArc The solar arc in degrees: the secondary-progressed Sun longitude minus the natal Sun longitude. Approximately one degree per year of life. Every natal point is advanced by exactly this arc.
 	SolarArc float32 `json:"solarArc"`
 
-	// Summary Short overview of the directed chart for previews and report intros. Localized to the requested language.
+	// Summary The whole solar arc reading for the target date, in the requested language: the arc, up to two directed points within one degree of a conjunction, opposition or square to a natal point (about a year of timing), and one invitation.
 	Summary string `json:"summary"`
 
 	// TargetDate Echo of the date the chart was directed to.
@@ -38855,6 +38915,9 @@ type SynastryReportRequest struct {
 
 	// Readings Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
 	Readings *bool `json:"readings,omitempty"`
+
+	// SaveToken The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
+	SaveToken *string `json:"saveToken,omitempty"`
 }
 
 // SynastryReportRequestBrandingFont Font pair for headings and text, the same pairs the RoxyAPI UI components take. Left out, the theme typeface is used.
@@ -38950,6 +39013,9 @@ type TarotReportRequest struct {
 	// Readings Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
 	Readings *bool `json:"readings,omitempty"`
 
+	// SaveToken The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
+	SaveToken *string `json:"saveToken,omitempty"`
+
 	// Seed Optional seed for a reproducible draw: the same seed and spread always produce the same report. Omit for a random draw; the report prints the seed it used.
 	Seed *string `json:"seed,omitempty"`
 
@@ -38979,7 +39045,7 @@ type TransitsRequest struct {
 
 	// NatalChart Optional natal chart data to compare transits against
 	NatalChart *struct {
-		// Date Date in YYYY-MM-DD format. A single-digit month or day is accepted and zero-padded (2026-3-5 becomes 2026-03-05). Impossible calendar dates are rejected. Calculations that read planetary positions support 1550-01-02 to 2650-01-22; outside that span they answer 400 with code date_out_of_range, and a calculation that reads a window around the date (a sunrise search, a run of days) may answer the same 400 for a date within a few days of either end.
+		// Date Date in YYYY-MM-DD format. A single-digit month or day is accepted and zero-padded (2026-3-5 becomes 2026-03-05). Impossible calendar dates are rejected. Calculations that read planetary positions support 1550-01-02 to 2650-01-22; outside that span they answer 400 with code date_out_of_range, and a calculation that reads a window around the date (a sunrise search, a run of days, the stay of a planet in its sign) may answer the same 400 for a date near either end.
 		Date openapi_types.Date `json:"date"`
 
 		// Latitude Natal birth latitude in decimal degrees, positive north. Sets the local sidereal time behind the natal Ascendant and house cusps that the transits are measured against.
@@ -39360,6 +39426,9 @@ type YearlyForecastReportRequest struct {
 
 	// Readings Whether the report carries its written readings. false keeps the charts, tables and key figures and leaves out every interpretation, for a chart-only report at the same cost.
 	Readings *bool `json:"readings,omitempty"`
+
+	// SaveToken The saveToken an earlier response returned. Send it with the same request in another format within 30 minutes, for example the PDF of a report just shown as HTML, and that call is not billed. An expired token, or one for a different request, bills as usual.
+	SaveToken *string `json:"saveToken,omitempty"`
 
 	// Time Birth time in 24-hour HH:MM:SS format. Pins the exact natal Sun position that defines the solar return moment.
 	Time string `json:"time"`
@@ -46446,7 +46515,7 @@ type GetBasicPanchang200JSONResponseBodyTithiPaksha string
 
 // GetChoghadiyaJSONBody defines parameters for GetChoghadiya.
 type GetChoghadiyaJSONBody struct {
-	// Date Date in YYYY-MM-DD format. A single-digit month or day is accepted and zero-padded (2026-3-5 becomes 2026-03-05). Impossible calendar dates are rejected. Calculations that read planetary positions support 1550-01-02 to 2650-01-22; outside that span they answer 400 with code date_out_of_range, and a calculation that reads a window around the date (a sunrise search, a run of days) may answer the same 400 for a date within a few days of either end.
+	// Date Date in YYYY-MM-DD format. A single-digit month or day is accepted and zero-padded (2026-3-5 becomes 2026-03-05). Impossible calendar dates are rejected. Calculations that read planetary positions support 1550-01-02 to 2650-01-22; outside that span they answer 400 with code date_out_of_range, and a calculation that reads a window around the date (a sunrise search, a run of days, the stay of a planet in its sign) may answer the same 400 for a date near either end.
 	Date openapi_types.Date `json:"date"`
 
 	// Latitude Observer latitude in decimal degrees. Determines sunrise and sunset times which define day/night boundaries for muhurta calculations.
@@ -46484,7 +46553,7 @@ type GetChoghadiya200JSONResponseBodyNightChoghadiyaName string
 
 // GetDetailedPanchangJSONBody defines parameters for GetDetailedPanchang.
 type GetDetailedPanchangJSONBody struct {
-	// Date Date in YYYY-MM-DD format. A single-digit month or day is accepted and zero-padded (2026-3-5 becomes 2026-03-05). Impossible calendar dates are rejected. Calculations that read planetary positions support 1550-01-02 to 2650-01-22; outside that span they answer 400 with code date_out_of_range, and a calculation that reads a window around the date (a sunrise search, a run of days) may answer the same 400 for a date within a few days of either end.
+	// Date Date in YYYY-MM-DD format. A single-digit month or day is accepted and zero-padded (2026-3-5 becomes 2026-03-05). Impossible calendar dates are rejected. Calculations that read planetary positions support 1550-01-02 to 2650-01-22; outside that span they answer 400 with code date_out_of_range, and a calculation that reads a window around the date (a sunrise search, a run of days, the stay of a planet in its sign) may answer the same 400 for a date near either end.
 	Date openapi_types.Date `json:"date"`
 
 	// Latitude Observer latitude in decimal degrees. Determines sunrise and sunset times which define day/night boundaries for muhurta calculations.
@@ -46522,7 +46591,7 @@ type GetDetailedPanchang200JSONResponseBodyTithiPaksha string
 
 // GetHoraJSONBody defines parameters for GetHora.
 type GetHoraJSONBody struct {
-	// Date Date in YYYY-MM-DD format. A single-digit month or day is accepted and zero-padded (2026-3-5 becomes 2026-03-05). Impossible calendar dates are rejected. Calculations that read planetary positions support 1550-01-02 to 2650-01-22; outside that span they answer 400 with code date_out_of_range, and a calculation that reads a window around the date (a sunrise search, a run of days) may answer the same 400 for a date within a few days of either end.
+	// Date Date in YYYY-MM-DD format. A single-digit month or day is accepted and zero-padded (2026-3-5 becomes 2026-03-05). Impossible calendar dates are rejected. Calculations that read planetary positions support 1550-01-02 to 2650-01-22; outside that span they answer 400 with code date_out_of_range, and a calculation that reads a window around the date (a sunrise search, a run of days, the stay of a planet in its sign) may answer the same 400 for a date near either end.
 	Date openapi_types.Date `json:"date"`
 
 	// Latitude Observer latitude in decimal degrees. Determines sunrise and sunset times which define day/night boundaries for muhurta calculations.
@@ -46705,6 +46774,15 @@ type CalculateTransitJSONBody struct {
 	// TransitTime Transit time in HH:MM:SS format (24-hour). Affects fast-moving planets like Moon. Defaults to noon.
 	TransitTime *string `json:"transitTime,omitempty"`
 }
+
+// CalculateTransitParams defines parameters for CalculateTransit.
+type CalculateTransitParams struct {
+	// Lang Response language (BCP 47). Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en. Coverage varies by domain, and a field with no translation in the requested language returns English.
+	Lang *CalculateTransitParamsLang `form:"lang,omitempty" json:"lang,omitempty"`
+}
+
+// CalculateTransitParamsLang defines parameters for CalculateTransit.
+type CalculateTransitParamsLang string
 
 // CalculateTransitJSONBodyCoordinateSystem defines parameters for CalculateTransit.
 type CalculateTransitJSONBodyCoordinateSystem string
@@ -58620,21 +58698,21 @@ type ClientInterface interface {
 
 	// CalculateTransitWithBody Transit Analysis - Compare current planets to natal chart (Gochar)
 	//
-	// Analyze planetary transits (Gochar) over natal chart positions. Each transiting graha comes back with TWO whole-sign house numbers, because the two readings answer different questions: houseFromMoon is counted from the natal Moon sign (Janma Rashi), which is the reference classical Gochara uses, and natalHouse is counted from the Lagna. Also returns graha drishti onto the natal grahas (7th for every graha, plus Mars 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th), degree-based angular aspects with orbs, the Gochara Kaksha verdict, and highlighted transits from the slow-moving grahas (Jupiter, Saturn, Rahu, Ketu). Essential for timing predictions, event forecasting, and understanding current planetary influences. Transit analysis API, gochar calculator, vedic transit predictions, Chandra Lagna gochara, graha drishti.
+	// Analyze planetary transits (Gochar) over natal chart positions. Each transiting graha comes back with TWO whole-sign house numbers, because the two readings answer different questions: houseFromMoon is counted from the natal Moon sign (Janma Rashi), which is the reference classical Gochara uses, and natalHouse is counted from the Lagna. Also returns graha drishti onto the natal grahas (7th for every graha, plus Mars 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th), degree-based angular aspects with orbs, the Gochara Kaksha verdict, and highlighted transits from the slow-moving grahas (Jupiter, Saturn, Rahu, Ketu). The interpretation reads the whole gochara from the natal Moon, and each highlighted transit carries its own reading with the months its graha entered and leaves the sign, in the requested language. Essential for timing predictions, event forecasting, and understanding current planetary influences. Transit analysis API, gochar calculator, vedic transit predictions, Chandra Lagna gochara, graha drishti.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /vedic-astrology/transit (the `CalculateTransit` operationId).
-	CalculateTransitWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CalculateTransitWithBody(ctx context.Context, params *CalculateTransitParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CalculateTransit Transit Analysis - Compare current planets to natal chart (Gochar)
 	//
-	// Analyze planetary transits (Gochar) over natal chart positions. Each transiting graha comes back with TWO whole-sign house numbers, because the two readings answer different questions: houseFromMoon is counted from the natal Moon sign (Janma Rashi), which is the reference classical Gochara uses, and natalHouse is counted from the Lagna. Also returns graha drishti onto the natal grahas (7th for every graha, plus Mars 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th), degree-based angular aspects with orbs, the Gochara Kaksha verdict, and highlighted transits from the slow-moving grahas (Jupiter, Saturn, Rahu, Ketu). Essential for timing predictions, event forecasting, and understanding current planetary influences. Transit analysis API, gochar calculator, vedic transit predictions, Chandra Lagna gochara, graha drishti.
+	// Analyze planetary transits (Gochar) over natal chart positions. Each transiting graha comes back with TWO whole-sign house numbers, because the two readings answer different questions: houseFromMoon is counted from the natal Moon sign (Janma Rashi), which is the reference classical Gochara uses, and natalHouse is counted from the Lagna. Also returns graha drishti onto the natal grahas (7th for every graha, plus Mars 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th), degree-based angular aspects with orbs, the Gochara Kaksha verdict, and highlighted transits from the slow-moving grahas (Jupiter, Saturn, Rahu, Ketu). The interpretation reads the whole gochara from the natal Moon, and each highlighted transit carries its own reading with the months its graha entered and leaves the sign, in the requested language. Essential for timing predictions, event forecasting, and understanding current planetary influences. Transit analysis API, gochar calculator, vedic transit predictions, Chandra Lagna gochara, graha drishti.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /vedic-astrology/transit (the `CalculateTransit` operationId).
-	CalculateTransit(ctx context.Context, body CalculateTransitJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CalculateTransit(ctx context.Context, params *CalculateTransitParams, body CalculateTransitJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMonthlyTransitsWithBody Monthly Transit - Planetary sign changes for an entire month
 	//
@@ -66618,13 +66696,13 @@ func (c *Client) CalculateShadbala(ctx context.Context, params *CalculateShadbal
 
 // CalculateTransitWithBody Transit Analysis - Compare current planets to natal chart (Gochar)
 //
-// Analyze planetary transits (Gochar) over natal chart positions. Each transiting graha comes back with TWO whole-sign house numbers, because the two readings answer different questions: houseFromMoon is counted from the natal Moon sign (Janma Rashi), which is the reference classical Gochara uses, and natalHouse is counted from the Lagna. Also returns graha drishti onto the natal grahas (7th for every graha, plus Mars 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th), degree-based angular aspects with orbs, the Gochara Kaksha verdict, and highlighted transits from the slow-moving grahas (Jupiter, Saturn, Rahu, Ketu). Essential for timing predictions, event forecasting, and understanding current planetary influences. Transit analysis API, gochar calculator, vedic transit predictions, Chandra Lagna gochara, graha drishti.
+// Analyze planetary transits (Gochar) over natal chart positions. Each transiting graha comes back with TWO whole-sign house numbers, because the two readings answer different questions: houseFromMoon is counted from the natal Moon sign (Janma Rashi), which is the reference classical Gochara uses, and natalHouse is counted from the Lagna. Also returns graha drishti onto the natal grahas (7th for every graha, plus Mars 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th), degree-based angular aspects with orbs, the Gochara Kaksha verdict, and highlighted transits from the slow-moving grahas (Jupiter, Saturn, Rahu, Ketu). The interpretation reads the whole gochara from the natal Moon, and each highlighted transit carries its own reading with the months its graha entered and leaves the sign, in the requested language. Essential for timing predictions, event forecasting, and understanding current planetary influences. Transit analysis API, gochar calculator, vedic transit predictions, Chandra Lagna gochara, graha drishti.
 //
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /vedic-astrology/transit (the `CalculateTransit` operationId).
-func (c *Client) CalculateTransitWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCalculateTransitRequestWithBody(c.Server, contentType, body)
+func (c *Client) CalculateTransitWithBody(ctx context.Context, params *CalculateTransitParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCalculateTransitRequestWithBody(c.Server, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -66637,13 +66715,13 @@ func (c *Client) CalculateTransitWithBody(ctx context.Context, contentType strin
 
 // CalculateTransit Transit Analysis - Compare current planets to natal chart (Gochar)
 //
-// Analyze planetary transits (Gochar) over natal chart positions. Each transiting graha comes back with TWO whole-sign house numbers, because the two readings answer different questions: houseFromMoon is counted from the natal Moon sign (Janma Rashi), which is the reference classical Gochara uses, and natalHouse is counted from the Lagna. Also returns graha drishti onto the natal grahas (7th for every graha, plus Mars 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th), degree-based angular aspects with orbs, the Gochara Kaksha verdict, and highlighted transits from the slow-moving grahas (Jupiter, Saturn, Rahu, Ketu). Essential for timing predictions, event forecasting, and understanding current planetary influences. Transit analysis API, gochar calculator, vedic transit predictions, Chandra Lagna gochara, graha drishti.
+// Analyze planetary transits (Gochar) over natal chart positions. Each transiting graha comes back with TWO whole-sign house numbers, because the two readings answer different questions: houseFromMoon is counted from the natal Moon sign (Janma Rashi), which is the reference classical Gochara uses, and natalHouse is counted from the Lagna. Also returns graha drishti onto the natal grahas (7th for every graha, plus Mars 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th), degree-based angular aspects with orbs, the Gochara Kaksha verdict, and highlighted transits from the slow-moving grahas (Jupiter, Saturn, Rahu, Ketu). The interpretation reads the whole gochara from the natal Moon, and each highlighted transit carries its own reading with the months its graha entered and leaves the sign, in the requested language. Essential for timing predictions, event forecasting, and understanding current planetary influences. Transit analysis API, gochar calculator, vedic transit predictions, Chandra Lagna gochara, graha drishti.
 //
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /vedic-astrology/transit (the `CalculateTransit` operationId).
-func (c *Client) CalculateTransit(ctx context.Context, body CalculateTransitJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCalculateTransitRequest(c.Server, body)
+func (c *Client) CalculateTransit(ctx context.Context, params *CalculateTransitParams, body CalculateTransitJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCalculateTransitRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -84724,18 +84802,18 @@ func NewCalculateShadbalaRequestWithBody(server string, params *CalculateShadbal
 }
 
 // NewCalculateTransitRequest calls the generic CalculateTransit builder with application/json body
-func NewCalculateTransitRequest(server string, body CalculateTransitJSONRequestBody) (*http.Request, error) {
+func NewCalculateTransitRequest(server string, params *CalculateTransitParams, body CalculateTransitJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewCalculateTransitRequestWithBody(server, "application/json", bodyReader)
+	return NewCalculateTransitRequestWithBody(server, params, "application/json", bodyReader)
 }
 
 // NewCalculateTransitRequestWithBody constructs an http.Request for the CalculateTransit method, with any body, and a specified content type
-func NewCalculateTransitRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+func NewCalculateTransitRequestWithBody(server string, params *CalculateTransitParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -84751,6 +84829,33 @@ func NewCalculateTransitRequestWithBody(server string, contentType string, body 
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Lang != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "lang", *params.Lang, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
@@ -88953,21 +89058,21 @@ type ClientWithResponsesInterface interface {
 
 	// CalculateTransitWithBodyWithResponse Transit Analysis - Compare current planets to natal chart (Gochar)
 	//
-	// Analyze planetary transits (Gochar) over natal chart positions. Each transiting graha comes back with TWO whole-sign house numbers, because the two readings answer different questions: houseFromMoon is counted from the natal Moon sign (Janma Rashi), which is the reference classical Gochara uses, and natalHouse is counted from the Lagna. Also returns graha drishti onto the natal grahas (7th for every graha, plus Mars 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th), degree-based angular aspects with orbs, the Gochara Kaksha verdict, and highlighted transits from the slow-moving grahas (Jupiter, Saturn, Rahu, Ketu). Essential for timing predictions, event forecasting, and understanding current planetary influences. Transit analysis API, gochar calculator, vedic transit predictions, Chandra Lagna gochara, graha drishti.
+	// Analyze planetary transits (Gochar) over natal chart positions. Each transiting graha comes back with TWO whole-sign house numbers, because the two readings answer different questions: houseFromMoon is counted from the natal Moon sign (Janma Rashi), which is the reference classical Gochara uses, and natalHouse is counted from the Lagna. Also returns graha drishti onto the natal grahas (7th for every graha, plus Mars 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th), degree-based angular aspects with orbs, the Gochara Kaksha verdict, and highlighted transits from the slow-moving grahas (Jupiter, Saturn, Rahu, Ketu). The interpretation reads the whole gochara from the natal Moon, and each highlighted transit carries its own reading with the months its graha entered and leaves the sign, in the requested language. Essential for timing predictions, event forecasting, and understanding current planetary influences. Transit analysis API, gochar calculator, vedic transit predictions, Chandra Lagna gochara, graha drishti.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /vedic-astrology/transit (the `CalculateTransit` operationId).
-	CalculateTransitWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CalculateTransitResponse, error)
+	CalculateTransitWithBodyWithResponse(ctx context.Context, params *CalculateTransitParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CalculateTransitResponse, error)
 
 	// CalculateTransitWithResponse Transit Analysis - Compare current planets to natal chart (Gochar)
 	//
-	// Analyze planetary transits (Gochar) over natal chart positions. Each transiting graha comes back with TWO whole-sign house numbers, because the two readings answer different questions: houseFromMoon is counted from the natal Moon sign (Janma Rashi), which is the reference classical Gochara uses, and natalHouse is counted from the Lagna. Also returns graha drishti onto the natal grahas (7th for every graha, plus Mars 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th), degree-based angular aspects with orbs, the Gochara Kaksha verdict, and highlighted transits from the slow-moving grahas (Jupiter, Saturn, Rahu, Ketu). Essential for timing predictions, event forecasting, and understanding current planetary influences. Transit analysis API, gochar calculator, vedic transit predictions, Chandra Lagna gochara, graha drishti.
+	// Analyze planetary transits (Gochar) over natal chart positions. Each transiting graha comes back with TWO whole-sign house numbers, because the two readings answer different questions: houseFromMoon is counted from the natal Moon sign (Janma Rashi), which is the reference classical Gochara uses, and natalHouse is counted from the Lagna. Also returns graha drishti onto the natal grahas (7th for every graha, plus Mars 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th), degree-based angular aspects with orbs, the Gochara Kaksha verdict, and highlighted transits from the slow-moving grahas (Jupiter, Saturn, Rahu, Ketu). The interpretation reads the whole gochara from the natal Moon, and each highlighted transit carries its own reading with the months its graha entered and leaves the sign, in the requested language. Essential for timing predictions, event forecasting, and understanding current planetary influences. Transit analysis API, gochar calculator, vedic transit predictions, Chandra Lagna gochara, graha drishti.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /vedic-astrology/transit (the `CalculateTransit` operationId).
-	CalculateTransitWithResponse(ctx context.Context, body CalculateTransitJSONRequestBody, reqEditors ...RequestEditorFn) (*CalculateTransitResponse, error)
+	CalculateTransitWithResponse(ctx context.Context, params *CalculateTransitParams, body CalculateTransitJSONRequestBody, reqEditors ...RequestEditorFn) (*CalculateTransitResponse, error)
 
 	// GetMonthlyTransitsWithBodyWithResponse Monthly Transit - Planetary sign changes for an entire month
 	//
@@ -103620,7 +103725,7 @@ type GenerateBaziChartResponse struct {
 			} `json:"tenGod"`
 		} `json:"pillars"`
 
-		// Summary One-paragraph reading composed from the Day Master nature and the seasonal state of its element in the birth month. The narrative entry point for a chart, for a consumer that renders one block before the detail.
+		// Summary The whole-chart reading in the second person, written for this chart: the Day Master and its season, the element balance read through what each strong or missing element is to the Day Master, the Ten God of the month branch that frames the chart, and the pillar interactions that matter most, each named with the life areas it joins. One person reads the same text on every call. The narrative entry point for a chart, for a consumer that renders one block before the detail.
 		Summary string `json:"summary"`
 
 		// ZodiacAnimal Zodiac animal of the year branch, under the year boundary this request applied. Always English, whatever the lang parameter says. Use zodiacAnimalLocalized for anything a reader sees.
@@ -103900,7 +104005,7 @@ func (r GenerateBaziChartResponse) GetJSON200() *struct {
 		} `json:"tenGod"`
 	} `json:"pillars"`
 
-	// Summary One-paragraph reading composed from the Day Master nature and the seasonal state of its element in the birth month. The narrative entry point for a chart, for a consumer that renders one block before the detail.
+	// Summary The whole-chart reading in the second person, written for this chart: the Day Master and its season, the element balance read through what each strong or missing element is to the Day Master, the Ten God of the month branch that frames the chart, and the pillar interactions that matter most, each named with the life areas it joins. One person reads the same text on every call. The narrative entry point for a chart, for a consumer that renders one block before the detail.
 	Summary string `json:"summary"`
 
 	// ZodiacAnimal Zodiac animal of the year branch, under the year boundary this request applied. Always English, whatever the lang parameter says. Use zodiacAnimalLocalized for anything a reader sees.
@@ -108443,7 +108548,7 @@ type CalculateZodiacAnimalResponse struct {
 		// ElementLocalized Five Element phase name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it.
 		ElementLocalized *string `json:"elementLocalized,omitempty"`
 
-		// Interpretation Composed reading of the sign under its year phase. The sign contributes the temperament and the phase contributes the register.
+		// Interpretation The sign reading in the second person: the temperament of the animal, how the year element meets the animal own fixed element in the five-element cycle, and one invitation. Shared by everyone born in that sexagenary year, as a year sign is.
 		Interpretation string `json:"interpretation"`
 
 		// Polarity Yin or yang polarity of the branch. The twelve branches alternate, starting yang at zi, so the six odd-numbered animals are yang and the six even-numbered are yin.
@@ -108525,7 +108630,7 @@ func (r CalculateZodiacAnimalResponse) GetJSON200() *struct {
 	// ElementLocalized Five Element phase name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it.
 	ElementLocalized *string `json:"elementLocalized,omitempty"`
 
-	// Interpretation Composed reading of the sign under its year phase. The sign contributes the temperament and the phase contributes the register.
+	// Interpretation The sign reading in the second person: the temperament of the animal, how the year element meets the animal own fixed element in the five-element cycle, and one invitation. Shared by everyone born in that sexagenary year, as a year sign is.
 	Interpretation string `json:"interpretation"`
 
 	// Polarity Yin or yang polarity of the branch. The twelve branches alternate, starting yang at zi, so the six odd-numbered animals are yang and the six even-numbered are yin.
@@ -131714,6 +131819,9 @@ type GenerateBaziReportResponse struct {
 		// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 		Pdf *string `json:"pdf,omitempty"`
 
+		// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+		SaveToken *string `json:"saveToken,omitempty"`
+
 		// Template The report template rendered.
 		Template string `json:"template"`
 
@@ -131753,6 +131861,9 @@ func (r GenerateBaziReportResponse) GetJSON200() *struct {
 
 	// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 	Pdf *string `json:"pdf,omitempty"`
+
+	// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+	SaveToken *string `json:"saveToken,omitempty"`
 
 	// Template The report template rendered.
 	Template string `json:"template"`
@@ -131850,6 +131961,9 @@ type GenerateHumanDesignReportResponse struct {
 		// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 		Pdf *string `json:"pdf,omitempty"`
 
+		// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+		SaveToken *string `json:"saveToken,omitempty"`
+
 		// Template The report template rendered.
 		Template string `json:"template"`
 
@@ -131889,6 +132003,9 @@ func (r GenerateHumanDesignReportResponse) GetJSON200() *struct {
 
 	// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 	Pdf *string `json:"pdf,omitempty"`
+
+	// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+	SaveToken *string `json:"saveToken,omitempty"`
 
 	// Template The report template rendered.
 	Template string `json:"template"`
@@ -131986,6 +132103,9 @@ type GenerateKundliReportResponse struct {
 		// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 		Pdf *string `json:"pdf,omitempty"`
 
+		// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+		SaveToken *string `json:"saveToken,omitempty"`
+
 		// Template The report template rendered.
 		Template string `json:"template"`
 
@@ -132025,6 +132145,9 @@ func (r GenerateKundliReportResponse) GetJSON200() *struct {
 
 	// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 	Pdf *string `json:"pdf,omitempty"`
+
+	// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+	SaveToken *string `json:"saveToken,omitempty"`
 
 	// Template The report template rendered.
 	Template string `json:"template"`
@@ -132122,6 +132245,9 @@ type GenerateMatchmakingReportResponse struct {
 		// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 		Pdf *string `json:"pdf,omitempty"`
 
+		// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+		SaveToken *string `json:"saveToken,omitempty"`
+
 		// Template The report template rendered.
 		Template string `json:"template"`
 
@@ -132161,6 +132287,9 @@ func (r GenerateMatchmakingReportResponse) GetJSON200() *struct {
 
 	// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 	Pdf *string `json:"pdf,omitempty"`
+
+	// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+	SaveToken *string `json:"saveToken,omitempty"`
 
 	// Template The report template rendered.
 	Template string `json:"template"`
@@ -132258,6 +132387,9 @@ type GenerateNatalReportResponse struct {
 		// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 		Pdf *string `json:"pdf,omitempty"`
 
+		// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+		SaveToken *string `json:"saveToken,omitempty"`
+
 		// Template The report template rendered.
 		Template string `json:"template"`
 
@@ -132297,6 +132429,9 @@ func (r GenerateNatalReportResponse) GetJSON200() *struct {
 
 	// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 	Pdf *string `json:"pdf,omitempty"`
+
+	// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+	SaveToken *string `json:"saveToken,omitempty"`
 
 	// Template The report template rendered.
 	Template string `json:"template"`
@@ -132394,6 +132529,9 @@ type GenerateNumerologyReportResponse struct {
 		// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 		Pdf *string `json:"pdf,omitempty"`
 
+		// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+		SaveToken *string `json:"saveToken,omitempty"`
+
 		// Template The report template rendered.
 		Template string `json:"template"`
 
@@ -132433,6 +132571,9 @@ func (r GenerateNumerologyReportResponse) GetJSON200() *struct {
 
 	// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 	Pdf *string `json:"pdf,omitempty"`
+
+	// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+	SaveToken *string `json:"saveToken,omitempty"`
 
 	// Template The report template rendered.
 	Template string `json:"template"`
@@ -132530,6 +132671,9 @@ type GenerateSynastryReportResponse struct {
 		// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 		Pdf *string `json:"pdf,omitempty"`
 
+		// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+		SaveToken *string `json:"saveToken,omitempty"`
+
 		// Template The report template rendered.
 		Template string `json:"template"`
 
@@ -132569,6 +132713,9 @@ func (r GenerateSynastryReportResponse) GetJSON200() *struct {
 
 	// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 	Pdf *string `json:"pdf,omitempty"`
+
+	// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+	SaveToken *string `json:"saveToken,omitempty"`
 
 	// Template The report template rendered.
 	Template string `json:"template"`
@@ -132666,6 +132813,9 @@ type GenerateTarotReportResponse struct {
 		// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 		Pdf *string `json:"pdf,omitempty"`
 
+		// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+		SaveToken *string `json:"saveToken,omitempty"`
+
 		// Template The report template rendered.
 		Template string `json:"template"`
 
@@ -132705,6 +132855,9 @@ func (r GenerateTarotReportResponse) GetJSON200() *struct {
 
 	// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 	Pdf *string `json:"pdf,omitempty"`
+
+	// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+	SaveToken *string `json:"saveToken,omitempty"`
 
 	// Template The report template rendered.
 	Template string `json:"template"`
@@ -132802,6 +132955,9 @@ type GenerateYearlyForecastReportResponse struct {
 		// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 		Pdf *string `json:"pdf,omitempty"`
 
+		// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+		SaveToken *string `json:"saveToken,omitempty"`
+
 		// Template The report template rendered.
 		Template string `json:"template"`
 
@@ -132841,6 +132997,9 @@ func (r GenerateYearlyForecastReportResponse) GetJSON200() *struct {
 
 	// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 	Pdf *string `json:"pdf,omitempty"`
+
+	// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+	SaveToken *string `json:"saveToken,omitempty"`
 
 	// Template The report template rendered.
 	Template string `json:"template"`
@@ -147520,15 +147679,18 @@ type CalculateTransitResponse struct {
 			AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
 		} `json:"frame"`
 
+		// Interpretation The whole gochara reading for this date, counted from the natal Moon sign (Janma Rashi) as classical transit reading counts it: which slow grahas support and which strain, Saturn named period with its end month when it holds one (the three phases of Sade Sati, Kantaka, Ashtama), the Moon of the day, and one invitation. Written in second person in the requested language; one birth reads one text for one sky.
+		Interpretation string `json:"interpretation"`
+
 		// KeyTransits Highlighted transits from slow-moving planets (Jupiter, Saturn, Rahu, Ketu), most impactful for Gochar analysis.
 		KeyTransits []struct {
-			// Aspects Notable degree-based angular aspects to natal planets from this slow-moving transiting planet, in Western vocabulary.
+			// Aspects Notable degree-based angular aspects to natal planets from this slow-moving transiting planet, in Western vocabulary, labelled in the requested language.
 			Aspects []string `json:"aspects"`
 
-			// Description Human-readable transit summary, naming the rashi being transited and both house readings: from the Lagna, then from the natal Moon.
+			// Description The reading of this transit in the requested language: the rashi and its house from the natal Moon with the months the graha entered and leaves that sign, what the transit invites attention to, the classical verdict it reaches (favourable house, vedha, bindus, dignity) and the house it crosses from the Lagna.
 			Description string `json:"description"`
 
-			// Drishti Graha drishti this slow-moving transiting graha casts on the natal grahas, the Vedic reading. Empty for Rahu and Ketu, which cast none.
+			// Drishti Graha drishti this slow-moving transiting graha casts on the natal grahas, the Vedic reading, labelled in the requested language. Empty for Rahu and Ketu, which cast none.
 			Drishti []string `json:"drishti"`
 
 			// HouseFromMoon House being transited by this slow graha counted from the natal Moon sign (Janma Rashi), the classical Gochara reference. Mirrors houseFromMoon on the matching transitingPlanets entry.
@@ -147659,15 +147821,18 @@ func (r CalculateTransitResponse) GetJSON200() *struct {
 		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
 	} `json:"frame"`
 
+	// Interpretation The whole gochara reading for this date, counted from the natal Moon sign (Janma Rashi) as classical transit reading counts it: which slow grahas support and which strain, Saturn named period with its end month when it holds one (the three phases of Sade Sati, Kantaka, Ashtama), the Moon of the day, and one invitation. Written in second person in the requested language; one birth reads one text for one sky.
+	Interpretation string `json:"interpretation"`
+
 	// KeyTransits Highlighted transits from slow-moving planets (Jupiter, Saturn, Rahu, Ketu), most impactful for Gochar analysis.
 	KeyTransits []struct {
-		// Aspects Notable degree-based angular aspects to natal planets from this slow-moving transiting planet, in Western vocabulary.
+		// Aspects Notable degree-based angular aspects to natal planets from this slow-moving transiting planet, in Western vocabulary, labelled in the requested language.
 		Aspects []string `json:"aspects"`
 
-		// Description Human-readable transit summary, naming the rashi being transited and both house readings: from the Lagna, then from the natal Moon.
+		// Description The reading of this transit in the requested language: the rashi and its house from the natal Moon with the months the graha entered and leaves that sign, what the transit invites attention to, the classical verdict it reaches (favourable house, vedha, bindus, dignity) and the house it crosses from the Lagna.
 		Description string `json:"description"`
 
-		// Drishti Graha drishti this slow-moving transiting graha casts on the natal grahas, the Vedic reading. Empty for Rahu and Ketu, which cast none.
+		// Drishti Graha drishti this slow-moving transiting graha casts on the natal grahas, the Vedic reading, labelled in the requested language. Empty for Rahu and Ketu, which cast none.
 		Drishti []string `json:"drishti"`
 
 		// HouseFromMoon House being transited by this slow graha counted from the natal Moon sign (Janma Rashi), the classical Gochara reference. Mirrors houseFromMoon on the matching transitingPlanets entry.
@@ -154853,13 +155018,13 @@ func (c *ClientWithResponses) CalculateShadbalaWithResponse(ctx context.Context,
 
 // CalculateTransitWithBodyWithResponse Transit Analysis - Compare current planets to natal chart (Gochar)
 //
-// Analyze planetary transits (Gochar) over natal chart positions. Each transiting graha comes back with TWO whole-sign house numbers, because the two readings answer different questions: houseFromMoon is counted from the natal Moon sign (Janma Rashi), which is the reference classical Gochara uses, and natalHouse is counted from the Lagna. Also returns graha drishti onto the natal grahas (7th for every graha, plus Mars 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th), degree-based angular aspects with orbs, the Gochara Kaksha verdict, and highlighted transits from the slow-moving grahas (Jupiter, Saturn, Rahu, Ketu). Essential for timing predictions, event forecasting, and understanding current planetary influences. Transit analysis API, gochar calculator, vedic transit predictions, Chandra Lagna gochara, graha drishti.
+// Analyze planetary transits (Gochar) over natal chart positions. Each transiting graha comes back with TWO whole-sign house numbers, because the two readings answer different questions: houseFromMoon is counted from the natal Moon sign (Janma Rashi), which is the reference classical Gochara uses, and natalHouse is counted from the Lagna. Also returns graha drishti onto the natal grahas (7th for every graha, plus Mars 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th), degree-based angular aspects with orbs, the Gochara Kaksha verdict, and highlighted transits from the slow-moving grahas (Jupiter, Saturn, Rahu, Ketu). The interpretation reads the whole gochara from the natal Moon, and each highlighted transit carries its own reading with the months its graha entered and leaves the sign, in the requested language. Essential for timing predictions, event forecasting, and understanding current planetary influences. Transit analysis API, gochar calculator, vedic transit predictions, Chandra Lagna gochara, graha drishti.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /vedic-astrology/transit (the `CalculateTransit` operationId).
-func (c *ClientWithResponses) CalculateTransitWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CalculateTransitResponse, error) {
-	rsp, err := c.CalculateTransitWithBody(ctx, contentType, body, reqEditors...)
+func (c *ClientWithResponses) CalculateTransitWithBodyWithResponse(ctx context.Context, params *CalculateTransitParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CalculateTransitResponse, error) {
+	rsp, err := c.CalculateTransitWithBody(ctx, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -154868,13 +155033,13 @@ func (c *ClientWithResponses) CalculateTransitWithBodyWithResponse(ctx context.C
 
 // CalculateTransitWithResponse Transit Analysis - Compare current planets to natal chart (Gochar)
 //
-// Analyze planetary transits (Gochar) over natal chart positions. Each transiting graha comes back with TWO whole-sign house numbers, because the two readings answer different questions: houseFromMoon is counted from the natal Moon sign (Janma Rashi), which is the reference classical Gochara uses, and natalHouse is counted from the Lagna. Also returns graha drishti onto the natal grahas (7th for every graha, plus Mars 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th), degree-based angular aspects with orbs, the Gochara Kaksha verdict, and highlighted transits from the slow-moving grahas (Jupiter, Saturn, Rahu, Ketu). Essential for timing predictions, event forecasting, and understanding current planetary influences. Transit analysis API, gochar calculator, vedic transit predictions, Chandra Lagna gochara, graha drishti.
+// Analyze planetary transits (Gochar) over natal chart positions. Each transiting graha comes back with TWO whole-sign house numbers, because the two readings answer different questions: houseFromMoon is counted from the natal Moon sign (Janma Rashi), which is the reference classical Gochara uses, and natalHouse is counted from the Lagna. Also returns graha drishti onto the natal grahas (7th for every graha, plus Mars 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th), degree-based angular aspects with orbs, the Gochara Kaksha verdict, and highlighted transits from the slow-moving grahas (Jupiter, Saturn, Rahu, Ketu). The interpretation reads the whole gochara from the natal Moon, and each highlighted transit carries its own reading with the months its graha entered and leaves the sign, in the requested language. Essential for timing predictions, event forecasting, and understanding current planetary influences. Transit analysis API, gochar calculator, vedic transit predictions, Chandra Lagna gochara, graha drishti.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /vedic-astrology/transit (the `CalculateTransit` operationId).
-func (c *ClientWithResponses) CalculateTransitWithResponse(ctx context.Context, body CalculateTransitJSONRequestBody, reqEditors ...RequestEditorFn) (*CalculateTransitResponse, error) {
-	rsp, err := c.CalculateTransit(ctx, body, reqEditors...)
+func (c *ClientWithResponses) CalculateTransitWithResponse(ctx context.Context, params *CalculateTransitParams, body CalculateTransitJSONRequestBody, reqEditors ...RequestEditorFn) (*CalculateTransitResponse, error) {
+	rsp, err := c.CalculateTransit(ctx, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -164179,7 +164344,7 @@ func ParseGenerateBaziChartResponse(rsp *http.Response) (*GenerateBaziChartRespo
 				} `json:"tenGod"`
 			} `json:"pillars"`
 
-			// Summary One-paragraph reading composed from the Day Master nature and the seasonal state of its element in the birth month. The narrative entry point for a chart, for a consumer that renders one block before the detail.
+			// Summary The whole-chart reading in the second person, written for this chart: the Day Master and its season, the element balance read through what each strong or missing element is to the Day Master, the Ten God of the month branch that frames the chart, and the pillar interactions that matter most, each named with the life areas it joins. One person reads the same text on every call. The narrative entry point for a chart, for a consumer that renders one block before the detail.
 			Summary string `json:"summary"`
 
 			// ZodiacAnimal Zodiac animal of the year branch, under the year boundary this request applied. Always English, whatever the lang parameter says. Use zodiacAnimalLocalized for anything a reader sees.
@@ -166879,7 +167044,7 @@ func ParseCalculateZodiacAnimalResponse(rsp *http.Response) (*CalculateZodiacAni
 			// ElementLocalized Five Element phase name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it.
 			ElementLocalized *string `json:"elementLocalized,omitempty"`
 
-			// Interpretation Composed reading of the sign under its year phase. The sign contributes the temperament and the phase contributes the register.
+			// Interpretation The sign reading in the second person: the temperament of the animal, how the year element meets the animal own fixed element in the five-element cycle, and one invitation. Shared by everyone born in that sexagenary year, as a year sign is.
 			Interpretation string `json:"interpretation"`
 
 			// Polarity Yin or yang polarity of the branch. The twelve branches alternate, starting yang at zi, so the six odd-numbered animals are yang and the six even-numbered are yin.
@@ -181866,6 +182031,9 @@ func ParseGenerateBaziReportResponse(rsp *http.Response) (*GenerateBaziReportRes
 			// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 			Pdf *string `json:"pdf,omitempty"`
 
+			// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+			SaveToken *string `json:"saveToken,omitempty"`
+
 			// Template The report template rendered.
 			Template string `json:"template"`
 
@@ -181963,6 +182131,9 @@ func ParseGenerateHumanDesignReportResponse(rsp *http.Response) (*GenerateHumanD
 
 			// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 			Pdf *string `json:"pdf,omitempty"`
+
+			// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+			SaveToken *string `json:"saveToken,omitempty"`
 
 			// Template The report template rendered.
 			Template string `json:"template"`
@@ -182062,6 +182233,9 @@ func ParseGenerateKundliReportResponse(rsp *http.Response) (*GenerateKundliRepor
 			// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 			Pdf *string `json:"pdf,omitempty"`
 
+			// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+			SaveToken *string `json:"saveToken,omitempty"`
+
 			// Template The report template rendered.
 			Template string `json:"template"`
 
@@ -182159,6 +182333,9 @@ func ParseGenerateMatchmakingReportResponse(rsp *http.Response) (*GenerateMatchm
 
 			// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 			Pdf *string `json:"pdf,omitempty"`
+
+			// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+			SaveToken *string `json:"saveToken,omitempty"`
 
 			// Template The report template rendered.
 			Template string `json:"template"`
@@ -182258,6 +182435,9 @@ func ParseGenerateNatalReportResponse(rsp *http.Response) (*GenerateNatalReportR
 			// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 			Pdf *string `json:"pdf,omitempty"`
 
+			// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+			SaveToken *string `json:"saveToken,omitempty"`
+
 			// Template The report template rendered.
 			Template string `json:"template"`
 
@@ -182355,6 +182535,9 @@ func ParseGenerateNumerologyReportResponse(rsp *http.Response) (*GenerateNumerol
 
 			// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 			Pdf *string `json:"pdf,omitempty"`
+
+			// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+			SaveToken *string `json:"saveToken,omitempty"`
 
 			// Template The report template rendered.
 			Template string `json:"template"`
@@ -182454,6 +182637,9 @@ func ParseGenerateSynastryReportResponse(rsp *http.Response) (*GenerateSynastryR
 			// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 			Pdf *string `json:"pdf,omitempty"`
 
+			// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+			SaveToken *string `json:"saveToken,omitempty"`
+
 			// Template The report template rendered.
 			Template string `json:"template"`
 
@@ -182552,6 +182738,9 @@ func ParseGenerateTarotReportResponse(rsp *http.Response) (*GenerateTarotReportR
 			// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 			Pdf *string `json:"pdf,omitempty"`
 
+			// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+			SaveToken *string `json:"saveToken,omitempty"`
+
 			// Template The report template rendered.
 			Template string `json:"template"`
 
@@ -182649,6 +182838,9 @@ func ParseGenerateYearlyForecastReportResponse(rsp *http.Response) (*GenerateYea
 
 			// Pdf The PDF, base64 encoded. Present when format is pdf: decode it and save it as a .pdf file.
 			Pdf *string `json:"pdf,omitempty"`
+
+			// SaveToken Lets this same request render again in another format within 30 minutes without being billed: send it back as saveToken. Absent when the call itself used one.
+			SaveToken *string `json:"saveToken,omitempty"`
 
 			// Template The report template rendered.
 			Template string `json:"template"`
@@ -192233,15 +192425,18 @@ func ParseCalculateTransitResponse(rsp *http.Response) (*CalculateTransitRespons
 				AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
 			} `json:"frame"`
 
+			// Interpretation The whole gochara reading for this date, counted from the natal Moon sign (Janma Rashi) as classical transit reading counts it: which slow grahas support and which strain, Saturn named period with its end month when it holds one (the three phases of Sade Sati, Kantaka, Ashtama), the Moon of the day, and one invitation. Written in second person in the requested language; one birth reads one text for one sky.
+			Interpretation string `json:"interpretation"`
+
 			// KeyTransits Highlighted transits from slow-moving planets (Jupiter, Saturn, Rahu, Ketu), most impactful for Gochar analysis.
 			KeyTransits []struct {
-				// Aspects Notable degree-based angular aspects to natal planets from this slow-moving transiting planet, in Western vocabulary.
+				// Aspects Notable degree-based angular aspects to natal planets from this slow-moving transiting planet, in Western vocabulary, labelled in the requested language.
 				Aspects []string `json:"aspects"`
 
-				// Description Human-readable transit summary, naming the rashi being transited and both house readings: from the Lagna, then from the natal Moon.
+				// Description The reading of this transit in the requested language: the rashi and its house from the natal Moon with the months the graha entered and leaves that sign, what the transit invites attention to, the classical verdict it reaches (favourable house, vedha, bindus, dignity) and the house it crosses from the Lagna.
 				Description string `json:"description"`
 
-				// Drishti Graha drishti this slow-moving transiting graha casts on the natal grahas, the Vedic reading. Empty for Rahu and Ketu, which cast none.
+				// Drishti Graha drishti this slow-moving transiting graha casts on the natal grahas, the Vedic reading, labelled in the requested language. Empty for Rahu and Ketu, which cast none.
 				Drishti []string `json:"drishti"`
 
 				// HouseFromMoon House being transited by this slow graha counted from the natal Moon sign (Janma Rashi), the classical Gochara reference. Mirrors houseFromMoon on the matching transitingPlanets entry.

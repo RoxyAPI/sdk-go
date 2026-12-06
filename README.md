@@ -891,7 +891,6 @@ Read from the generated facade on every release. Every other method takes `param
 - `roxy.VedicAstrology.CalculateAshtakavarga(ctx, body)`
 - `roxy.VedicAstrology.CalculateDrishti(ctx, body)`
 - `roxy.VedicAstrology.CalculateParallels(ctx, body)`
-- `roxy.VedicAstrology.CalculateTransit(ctx, body)`
 - `roxy.VedicAstrology.GetChoghadiya(ctx, body)`
 - `roxy.VedicAstrology.GetHeliacalVisibility(ctx, body)`
 - `roxy.VedicAstrology.GetHora(ctx, body)`

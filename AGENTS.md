@@ -358,7 +358,6 @@ Use the SDK for typed Go services. Use MCP for AI agents (Claude Desktop, Cursor
 - `roxy.VedicAstrology.CalculateAshtakavarga(ctx, body)`
 - `roxy.VedicAstrology.CalculateDrishti(ctx, body)`
 - `roxy.VedicAstrology.CalculateParallels(ctx, body)`
-- `roxy.VedicAstrology.CalculateTransit(ctx, body)`
 - `roxy.VedicAstrology.GetChoghadiya(ctx, body)`
 - `roxy.VedicAstrology.GetHeliacalVisibility(ctx, body)`
 - `roxy.VedicAstrology.GetHora(ctx, body)`
