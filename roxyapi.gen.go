@@ -32877,7 +32877,7 @@ type BirthChartResponse struct {
 
 	// Interpretation Whole-chart Vedic birth chart reading written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, the kundli at a glance.
 	Interpretation struct {
-		// Detailed The whole-chart reading in three paragraphs separated by a blank line: how the Lagna (ascendant) rashi and the Moon rashi relate, counted from each other, with the paksha (lunar fortnight) of birth, or the dark Moon when the Moon is combust; where the Lagna lord sits, its strength and its distance from the Moon; then the chart signature, such as a Pancha Mahapurusha or Gajakesari yoga, a cluster of grahas in one bhava, or an exalted graha.
+		// Detailed The whole-chart reading in three paragraphs: how the Lagna (ascendant) rashi and the Moon rashi relate, counted from each other, with the paksha (lunar fortnight) of birth, or the dark Moon when the Moon is combust; where the Lagna lord sits, its strength and its distance from the Moon; then the chart signature, such as a Pancha Mahapurusha or Gajakesari yoga, a cluster of grahas in one bhava, or an exalted graha. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 		Detailed string `json:"detailed"`
 
 		// Summary The chart thesis in two sentences: how the Lagna (ascendant) rashi and the Moon rashi relate, the two placements a Vedic reading opens on, then where the Lagna lord sits.
@@ -33558,7 +33558,7 @@ type Card struct {
 		// Career Career and professional interpretation for this orientation. Covers workplace dynamics, job transitions, ambition, and vocational purpose.
 		Career *string `json:"career,omitempty"`
 
-		// Description Full narrative interpretation of the card in this orientation. Covers symbolism, life lessons, and guidance for the querent.
+		// Description Full narrative interpretation of the card in this orientation. Covers symbolism, life lessons, and guidance for the querent. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 		Description string `json:"description"`
 
 		// Finances Financial interpretation for this orientation. Covers money management, investments, material prosperity, and abundance mindset.
@@ -33585,7 +33585,7 @@ type Card struct {
 		// Career Career and professional interpretation for this orientation. Covers workplace dynamics, job transitions, ambition, and vocational purpose.
 		Career *string `json:"career,omitempty"`
 
-		// Description Full narrative interpretation of the card in this orientation. Covers symbolism, life lessons, and guidance for the querent.
+		// Description Full narrative interpretation of the card in this orientation. Covers symbolism, life lessons, and guidance for the querent. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 		Description string `json:"description"`
 
 		// Finances Financial interpretation for this orientation. Covers money management, investments, material prosperity, and abundance mindset.
@@ -34187,7 +34187,7 @@ type DrawnCard struct {
 	// Love Love and relationship interpretation for the drawn orientation. Covers romantic partnerships, dating, emotional connections, and matters of the heart.
 	Love *string `json:"love,omitempty"`
 
-	// Meaning Full interpretation of this card in its current orientation, providing detailed divination guidance.
+	// Meaning Full interpretation of this card in its current orientation, providing detailed divination guidance. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 	Meaning string `json:"meaning"`
 
 	// Name Display name of the tarot card.
@@ -37207,7 +37207,7 @@ type NatalChartResponse struct {
 		// Love Relationships chapter connecting the seventh-house ruler and occupants with the Venus-Mars relationship.
 		Love string `json:"love"`
 
-		// Opening Whole-chart natal reading connecting the Sun, Moon, Ascendant, central signature and the tension that shapes their expression.
+		// Opening Whole-chart natal reading connecting the Sun, Moon, Ascendant, central signature and the tension that shapes their expression. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 		Opening string `json:"opening"`
 	} `json:"interpretation,omitempty"`
 
@@ -39100,7 +39100,7 @@ type TransitsRequest_Timezone struct {
 type TransitsResponse struct {
 	// Interpretation The reading of the whole transit sky against the natal chart (only included when natalChart is provided in the request).
 	Interpretation *struct {
-		// Detailed The whole sky read as one piece in short paragraphs: the long season set by the slow bodies, the transits easing the way, the nearer ones and the Moon of the day, drawn from every aspect found.
+		// Detailed The whole sky read as one piece in short paragraphs: the long season set by the slow bodies, the transits easing the way, the nearer ones and the Moon of the day, drawn from every aspect found. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 		Detailed string `json:"detailed"`
 
 		// Summary The leading transit of the moment in one or two sentences.
@@ -56067,7 +56067,7 @@ type ClientInterface interface {
 
 	// GetDailyZodiacReading Daily Chinese zodiac reading - Day pillar forecast by animal sign
 	//
-	// Get the daily reading for one Chinese zodiac animal, built from the sexagenary day pillar rather than from a rotation of stock text. The day carries its own Earthly Branch, that branch stands in exactly one of six classical relations to the requested sign, and the reading is that relation applied to the sign temperament. Returns the day pillar, the relation, an energy rating, overview, love and career guidance, advice, and the sexagenary year in force with its Ben Ming Nian flag. Content is fixed for a given date and rolls over at midnight, by default UTC.
+	// Get the daily reading for one Chinese zodiac animal, built from the sexagenary day pillar rather than from a rotation of stock text. The day carries its own Earthly Branch, that branch stands in exactly one of six classical relations to the requested sign, and the reading is written for that relation, the day phase against the sign phase, and the sign temperament. Returns the day pillar, the relation, an energy rating, overview, love and career guidance, advice, and the sexagenary year in force with its Ben Ming Nian flag. Content is fixed for a given date and rolls over at midnight, by default UTC.
 	//
 	// Corresponds with GET /chinese-astrology/zodiac/{id}/daily (the `GetDailyZodiacReading` operationId).
 	GetDailyZodiacReading(ctx context.Context, id GetDailyZodiacReadingParamsID, params *GetDailyZodiacReadingParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -60975,7 +60975,7 @@ func (c *Client) CalculateZodiacAnimal(ctx context.Context, params *CalculateZod
 
 // GetDailyZodiacReading Daily Chinese zodiac reading - Day pillar forecast by animal sign
 //
-// Get the daily reading for one Chinese zodiac animal, built from the sexagenary day pillar rather than from a rotation of stock text. The day carries its own Earthly Branch, that branch stands in exactly one of six classical relations to the requested sign, and the reading is that relation applied to the sign temperament. Returns the day pillar, the relation, an energy rating, overview, love and career guidance, advice, and the sexagenary year in force with its Ben Ming Nian flag. Content is fixed for a given date and rolls over at midnight, by default UTC.
+// Get the daily reading for one Chinese zodiac animal, built from the sexagenary day pillar rather than from a rotation of stock text. The day carries its own Earthly Branch, that branch stands in exactly one of six classical relations to the requested sign, and the reading is written for that relation, the day phase against the sign phase, and the sign temperament. Returns the day pillar, the relation, an energy rating, overview, love and career guidance, advice, and the sexagenary year in force with its Ben Ming Nian flag. Content is fixed for a given date and rolls over at midnight, by default UTC.
 //
 // Corresponds with GET /chinese-astrology/zodiac/{id}/daily (the `GetDailyZodiacReading` operationId).
 func (c *Client) GetDailyZodiacReading(ctx context.Context, id GetDailyZodiacReadingParamsID, params *GetDailyZodiacReadingParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -86277,7 +86277,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDailyZodiacReadingWithResponse Daily Chinese zodiac reading - Day pillar forecast by animal sign
 	//
-	// Get the daily reading for one Chinese zodiac animal, built from the sexagenary day pillar rather than from a rotation of stock text. The day carries its own Earthly Branch, that branch stands in exactly one of six classical relations to the requested sign, and the reading is that relation applied to the sign temperament. Returns the day pillar, the relation, an energy rating, overview, love and career guidance, advice, and the sexagenary year in force with its Ben Ming Nian flag. Content is fixed for a given date and rolls over at midnight, by default UTC.
+	// Get the daily reading for one Chinese zodiac animal, built from the sexagenary day pillar rather than from a rotation of stock text. The day carries its own Earthly Branch, that branch stands in exactly one of six classical relations to the requested sign, and the reading is written for that relation, the day phase against the sign phase, and the sign temperament. Returns the day pillar, the relation, an energy rating, overview, love and career guidance, advice, and the sexagenary year in force with its Ben Ming Nian flag. Content is fixed for a given date and rolls over at midnight, by default UTC.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -91937,7 +91937,7 @@ type GetDailyHoroscopeResponse struct {
 		// Career Career and professional outlook, read into the whole-sign houses of this sign. It opens on the event of the day that most reaches career, work and reputation, or on a quiet day a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries career, work and reputation; the aggregate event house remains the leading body house. Typically 80 to 120 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text.
 		Career string `json:"career"`
 
-		// Column The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 80 to 120 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+		// Column The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 80 to 120 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
 		Column string `json:"column"`
 
 		// CompatibleSigns Three zodiac signs most in tune with this sign today, best first. Read from the real sky of the period, so the list moves with the transits instead of repeating a fixed table, and every pick can be traced in positions[]. On a quiet sky it settles on the classic element partners. For the fixed sign-to-sign pairing, read compatibleSigns from the signs endpoint.
@@ -92085,7 +92085,7 @@ func (r GetDailyHoroscopeResponse) GetJSON200() *struct {
 	// Career Career and professional outlook, read into the whole-sign houses of this sign. It opens on the event of the day that most reaches career, work and reputation, or on a quiet day a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries career, work and reputation; the aggregate event house remains the leading body house. Typically 80 to 120 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text.
 	Career string `json:"career"`
 
-	// Column The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 80 to 120 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+	// Column The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 80 to 120 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
 	Column string `json:"column"`
 
 	// CompatibleSigns Three zodiac signs most in tune with this sign today, best first. Read from the real sky of the period, so the list moves with the transits instead of repeating a fixed table, and every pick can be traced in positions[]. On a quiet sky it settles on the classic element partners. For the fixed sign-to-sign pairing, read compatibleSigns from the signs endpoint.
@@ -92286,7 +92286,7 @@ type GetMonthlyHoroscopeResponse struct {
 		// Career Monthly career and professional outlook, read into the whole-sign houses of this sign. It opens on the event of the month that most reaches career, work and reputation, dated, or on a quiet month a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries career, work and reputation; the aggregate event house remains the leading body house. Typically 35 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text.
 		Career string `json:"career"`
 
-		// Column The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 180 to 250 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+		// Column The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 180 to 250 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
 		Column string `json:"column"`
 
 		// CompatibleSigns Three zodiac signs most in tune with this sign this month, best first. Read from the real sky of the period, so the list moves with the transits instead of repeating a fixed table, and every pick can be traced in positions[]. On a quiet sky it settles on the classic element partners. For the fixed sign-to-sign pairing, read compatibleSigns from the signs endpoint.
@@ -92434,7 +92434,7 @@ func (r GetMonthlyHoroscopeResponse) GetJSON200() *struct {
 	// Career Monthly career and professional outlook, read into the whole-sign houses of this sign. It opens on the event of the month that most reaches career, work and reputation, dated, or on a quiet month a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries career, work and reputation; the aggregate event house remains the leading body house. Typically 35 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text.
 	Career string `json:"career"`
 
-	// Column The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 180 to 250 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+	// Column The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 180 to 250 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
 	Column string `json:"column"`
 
 	// CompatibleSigns Three zodiac signs most in tune with this sign this month, best first. Read from the real sky of the period, so the list moves with the transits instead of repeating a fixed table, and every pick can be traced in positions[]. On a quiet sky it settles on the classic element partners. For the fixed sign-to-sign pairing, read compatibleSigns from the signs endpoint.
@@ -92638,7 +92638,7 @@ type GetWeeklyHoroscopeResponse struct {
 		// Career Weekly career and professional outlook, read into the whole-sign houses of this sign. It opens on the event of the week that most reaches career, work and reputation, dated by its day, or on a quiet week a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries career, work and reputation; the aggregate event house remains the leading body house. Typically 120 to 160 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text.
 		Career string `json:"career"`
 
-		// Column The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 120 to 160 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+		// Column The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 120 to 160 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
 		Column string `json:"column"`
 
 		// CompatibleSigns Three zodiac signs most in tune with this sign this week, best first. Read from the real sky of the period, so the list moves with the transits instead of repeating a fixed table, and every pick can be traced in positions[]. On a quiet sky it settles on the classic element partners. For the fixed sign-to-sign pairing, read compatibleSigns from the signs endpoint.
@@ -92765,7 +92765,7 @@ func (r GetWeeklyHoroscopeResponse) GetJSON200() *struct {
 	// Career Weekly career and professional outlook, read into the whole-sign houses of this sign. It opens on the event of the week that most reaches career, work and reputation, dated by its day, or on a quiet week a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries career, work and reputation; the aggregate event house remains the leading body house. Typically 120 to 160 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text.
 	Career string `json:"career"`
 
-	// Column The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 120 to 160 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+	// Column The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 120 to 160 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
 	Column string `json:"column"`
 
 	// CompatibleSigns Three zodiac signs most in tune with this sign this week, best first. Read from the real sky of the period, so the list moves with the transits instead of repeating a fixed table, and every pick can be traced in positions[]. On a quiet sky it settles on the classic element partners. For the fixed sign-to-sign pairing, read compatibleSigns from the signs endpoint.
@@ -92999,7 +92999,7 @@ type GetYearlyHoroscopeResponse struct {
 		// Career Yearly career and professional outlook, read into the whole-sign houses of this sign. It opens on the event of the year that most reaches career, work and reputation, dated, or on a quiet year a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries career, work and reputation; the aggregate event house remains the leading body house. Typically 35 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text.
 		Career string `json:"career"`
 
-		// Column The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 190 to 320 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+		// Column The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 190 to 320 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
 		Column string `json:"column"`
 
 		// CompatibleSigns Three zodiac signs most in tune with this sign this year, best first. Read from the real sky of the period, so the list moves with the transits instead of repeating a fixed table, and every pick can be traced in positions[]. On a quiet sky it settles on the classic element partners. For the fixed sign-to-sign pairing, read compatibleSigns from the signs endpoint.
@@ -93249,7 +93249,7 @@ func (r GetYearlyHoroscopeResponse) GetJSON200() *struct {
 	// Career Yearly career and professional outlook, read into the whole-sign houses of this sign. It opens on the event of the year that most reaches career, work and reputation, dated, or on a quiet year a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries career, work and reputation; the aggregate event house remains the leading body house. Typically 35 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text.
 	Career string `json:"career"`
 
-	// Column The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 190 to 320 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+	// Column The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 190 to 320 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
 	Column string `json:"column"`
 
 	// CompatibleSigns Three zodiac signs most in tune with this sign this year, best first. Read from the real sky of the period, so the list moves with the transits instead of repeating a fixed table, and every pick can be traced in positions[]. On a quiet sky it settles on the classic element partners. For the fixed sign-to-sign pairing, read compatibleSigns from the signs endpoint.
@@ -94339,7 +94339,7 @@ type GetCurrentMoonPhaseResponse struct {
 
 		// Interpretation Moon phase interpretation for the requested date, time and timezone, composed from the phase, the Moon sign and the coming primary phase.
 		Interpretation struct {
-			// Detailed Daily moon phase reading: the gift and strain of the phase in the Moon sign; the primary phase (New Moon, First Quarter Moon, Full Moon or Last Quarter Moon) when it is exact today or tomorrow, otherwise how far the phase has run between two primaries; the next primary phase and its date in the request timezone; and a closing line for the day, written with its reading. Paragraphs are separated by blank lines; the same request inputs read the same text.
+			// Detailed Daily moon phase reading: the gift and strain of the phase in the Moon sign; the primary phase (New Moon, First Quarter Moon, Full Moon or Last Quarter Moon) when it is exact today or tomorrow, otherwise how far the phase has run between two primaries; the next primary phase and its date in the request timezone; and a closing line for the day, written with its reading. Paragraphs are separated by blank lines; the same request inputs read the same text. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 			Detailed string `json:"detailed"`
 
 			// Summary One sentence naming the phase and the Moon sign and what the day favors. On the day a primary phase is exact, it names that primary.
@@ -94406,7 +94406,7 @@ func (r GetCurrentMoonPhaseResponse) GetJSON200() *struct {
 
 	// Interpretation Moon phase interpretation for the requested date, time and timezone, composed from the phase, the Moon sign and the coming primary phase.
 	Interpretation struct {
-		// Detailed Daily moon phase reading: the gift and strain of the phase in the Moon sign; the primary phase (New Moon, First Quarter Moon, Full Moon or Last Quarter Moon) when it is exact today or tomorrow, otherwise how far the phase has run between two primaries; the next primary phase and its date in the request timezone; and a closing line for the day, written with its reading. Paragraphs are separated by blank lines; the same request inputs read the same text.
+		// Detailed Daily moon phase reading: the gift and strain of the phase in the Moon sign; the primary phase (New Moon, First Quarter Moon, Full Moon or Last Quarter Moon) when it is exact today or tomorrow, otherwise how far the phase has run between two primaries; the next primary phase and its date in the request timezone; and a closing line for the day, written with its reading. Paragraphs are separated by blank lines; the same request inputs read the same text. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 		Detailed string `json:"detailed"`
 
 		// Summary One sentence naming the phase and the Moon sign and what the day favors. On the day a primary phase is exact, it names that primary.
@@ -97246,7 +97246,7 @@ type CalculateSynastryResponse struct {
 
 		// Interpretation A pair-specific synastry reading in second person, drawn from both birth charts, their inter-aspects and reciprocal house overlays.
 		Interpretation struct {
-			// Detailed A connected relationship reading through easy contacts, hard contacts and reciprocal house overlays, ending with guidance for the bond.
+			// Detailed A connected relationship reading through easy contacts, hard contacts and reciprocal house overlays, ending with guidance for the bond. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 			Detailed string `json:"detailed"`
 
 			// Summary The strongest personal contact and its counterweight of ease or friction, addressed to person 1 as you and person 2 as they.
@@ -97487,7 +97487,7 @@ func (r CalculateSynastryResponse) GetJSON200() *struct {
 
 	// Interpretation A pair-specific synastry reading in second person, drawn from both birth charts, their inter-aspects and reciprocal house overlays.
 	Interpretation struct {
-		// Detailed A connected relationship reading through easy contacts, hard contacts and reciprocal house overlays, ending with guidance for the bond.
+		// Detailed A connected relationship reading through easy contacts, hard contacts and reciprocal house overlays, ending with guidance for the bond. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 		Detailed string `json:"detailed"`
 
 		// Summary The strongest personal contact and its counterweight of ease or friction, addressed to person 1 as you and person 2 as they.
@@ -97802,7 +97802,7 @@ type CalculateTransitAspectsResponse struct {
 
 		// Interpretation The reading of the whole transit sky against this chart, from every aspect found, so planets, aspectTypes and minStrength never change it.
 		Interpretation struct {
-			// Detailed The whole sky read as one piece in short paragraphs: the long season set by the slow bodies, the transits easing the way, the nearer ones and the Moon of the day, drawn from every aspect before any filter applies.
+			// Detailed The whole sky read as one piece in short paragraphs: the long season set by the slow bodies, the transits easing the way, the nearer ones and the Moon of the day, drawn from every aspect before any filter applies. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 			Detailed string `json:"detailed"`
 
 			// Summary The leading transit of the moment in one or two sentences.
@@ -98058,7 +98058,7 @@ func (r CalculateTransitAspectsResponse) GetJSON200() *struct {
 
 	// Interpretation The reading of the whole transit sky against this chart, from every aspect found, so planets, aspectTypes and minStrength never change it.
 	Interpretation struct {
-		// Detailed The whole sky read as one piece in short paragraphs: the long season set by the slow bodies, the transits easing the way, the nearer ones and the Moon of the day, drawn from every aspect before any filter applies.
+		// Detailed The whole sky read as one piece in short paragraphs: the long season set by the slow bodies, the transits easing the way, the nearer ones and the Moon of the day, drawn from every aspect before any filter applies. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 		Detailed string `json:"detailed"`
 
 		// Summary The leading transit of the moment in one or two sentences.
@@ -103148,7 +103148,7 @@ type CalculateAnnualForecastResponse struct {
 			Variety *string `json:"variety,omitempty"`
 		} `json:"interactions"`
 
-		// Summary One-paragraph reading of what the year asks of this chart.
+		// Summary The year read in the second person against this chart: the Ten God of the annual stem and what it asks, the Ten God of the annual branch, how the annual animal stands to the birth year animal, and the natal pillars the year meets, each named by its life area. One person reads the same text for one year on every call.
 		Summary string `json:"summary"`
 
 		// TenGod Relation the ANNUAL STEM holds to the natal Day Master. This is the single most useful line of an annual reading: it says what the year asks of the chart.
@@ -103178,7 +103178,7 @@ type CalculateAnnualForecastResponse struct {
 		// Year Echo of the year requested, which the annual pillar below was resolved for.
 		Year float32 `json:"year"`
 
-		// YearBranchRelation How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, and none means the two branches form no structural relation at all. Always English, whatever the lang parameter says.
+		// YearBranchRelation How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, six-combination is the binding pair, and none means none of these direct relations holds, though the year branch may still join a wider pattern such as a trine. A pair that is both a punishment and a six combination reads punishment here, and the interactions list carries the bond beside it. Always English, whatever the lang parameter says.
 		YearBranchRelation string `json:"yearBranchRelation"`
 
 		// YearBranchRelationMeaning What this relation between the annual branch and the natal year branch means.
@@ -103362,7 +103362,7 @@ func (r CalculateAnnualForecastResponse) GetJSON200() *struct {
 		Variety *string `json:"variety,omitempty"`
 	} `json:"interactions"`
 
-	// Summary One-paragraph reading of what the year asks of this chart.
+	// Summary The year read in the second person against this chart: the Ten God of the annual stem and what it asks, the Ten God of the annual branch, how the annual animal stands to the birth year animal, and the natal pillars the year meets, each named by its life area. One person reads the same text for one year on every call.
 	Summary string `json:"summary"`
 
 	// TenGod Relation the ANNUAL STEM holds to the natal Day Master. This is the single most useful line of an annual reading: it says what the year asks of the chart.
@@ -103392,7 +103392,7 @@ func (r CalculateAnnualForecastResponse) GetJSON200() *struct {
 	// Year Echo of the year requested, which the annual pillar below was resolved for.
 	Year float32 `json:"year"`
 
-	// YearBranchRelation How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, and none means the two branches form no structural relation at all. Always English, whatever the lang parameter says.
+	// YearBranchRelation How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, six-combination is the binding pair, and none means none of these direct relations holds, though the year branch may still join a wider pattern such as a trine. A pair that is both a punishment and a six combination reads punishment here, and the interactions list carries the bond beside it. Always English, whatever the lang parameter says.
 	YearBranchRelation string `json:"yearBranchRelation"`
 
 	// YearBranchRelationMeaning What this relation between the annual branch and the natal year branch means.
@@ -104512,7 +104512,7 @@ type CalculateBaziCompatibilityResponse struct {
 		// Score Compatibility score from 0 to 100. A RoxyAPI tally over the interactions listed above rather than a figure from any classical text: it starts at a neutral 50, adds for each binding interaction and subtracts for each breaking one. Recompute it yourself from the interactions array if you want a different weighting.
 		Score float32 `json:"score"`
 
-		// Summary One-paragraph reading of the balance between binding and breaking interactions.
+		// Summary The pairing read in the second person to person A: both Day Masters, what the Day Master of person B is to that of person A, and the interactions that matter most, each named with the life areas it joins in each chart. Names never print. The same pair reads the same text on every call.
 		Summary string `json:"summary"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
@@ -104957,7 +104957,7 @@ func (r CalculateBaziCompatibilityResponse) GetJSON200() *struct {
 	// Score Compatibility score from 0 to 100. A RoxyAPI tally over the interactions listed above rather than a figure from any classical text: it starts at a neutral 50, adds for each binding interaction and subtracts for each breaking one. Recompute it yourself from the interactions array if you want a different weighting.
 	Score float32 `json:"score"`
 
-	// Summary One-paragraph reading of the balance between binding and breaking interactions.
+	// Summary The pairing read in the second person to person A: both Day Masters, what the Day Master of person B is to that of person A, and the interactions that matter most, each named with the life areas it joins in each chart. Names never print. The same pair reads the same text on every call.
 	Summary string `json:"summary"`
 } {
 	return r.JSON200
@@ -105094,7 +105094,7 @@ type CalculateDayMasterStrengthResponse struct {
 			// Contribution Points this factor contributed to the composite score, positive for support and negative for drain. The three contributions sum to score, so a caller who weights the factors differently can rebuild its own total from the same findings.
 			Contribution float32 `json:"contribution"`
 
-			// Detail What the factor actually found in this chart, in one clause.
+			// Detail What the factor actually found in this chart, in one clause, with the element names in the requested language.
 			Detail string `json:"detail"`
 
 			// ID Which classical factor this is. month-command is de ling, whether the birth month season backs the Day Master element. rooting is de di, whether any branch stores a stem of that element. party is de shi, whether the other three stems, and the principal stems of the three branches outside the month, help or spend it. Always English, whatever the lang parameter says.
@@ -105102,6 +105102,9 @@ type CalculateDayMasterStrengthResponse struct {
 
 			// Name Display name of the factor. Always English, whatever the lang parameter says. Use nameLocalized for anything a reader sees.
 			Name string `json:"name"`
+
+			// NameLocalized Factor name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it.
+			NameLocalized *string `json:"nameLocalized,omitempty"`
 
 			// Pinyin Tone-marked pinyin for the factor. Identical under every lang.
 			Pinyin string `json:"pinyin"`
@@ -105143,7 +105146,7 @@ type CalculateDayMasterStrengthResponse struct {
 		// SeasonalStateMeaning What this seasonal state means for the chart.
 		SeasonalStateMeaning string `json:"seasonalStateMeaning"`
 
-		// Summary One-paragraph reading composed from the verdict, the seasonal state, and the rooting finding.
+		// Summary The strength reading in the second person, written for this chart: the Day Master and its verdict, what the birth season means for carrying energy, the rooting finding, and the favourable elements read as balance, or the centred chart when the verdict is balanced. One person reads the same text on every call.
 		Summary string `json:"summary"`
 
 		// UnfavorableElements Elements that burden this chart, the complement of favorableElements. Also empty when the verdict is balanced.
@@ -105230,7 +105233,7 @@ func (r CalculateDayMasterStrengthResponse) GetJSON200() *struct {
 		// Contribution Points this factor contributed to the composite score, positive for support and negative for drain. The three contributions sum to score, so a caller who weights the factors differently can rebuild its own total from the same findings.
 		Contribution float32 `json:"contribution"`
 
-		// Detail What the factor actually found in this chart, in one clause.
+		// Detail What the factor actually found in this chart, in one clause, with the element names in the requested language.
 		Detail string `json:"detail"`
 
 		// ID Which classical factor this is. month-command is de ling, whether the birth month season backs the Day Master element. rooting is de di, whether any branch stores a stem of that element. party is de shi, whether the other three stems, and the principal stems of the three branches outside the month, help or spend it. Always English, whatever the lang parameter says.
@@ -105238,6 +105241,9 @@ func (r CalculateDayMasterStrengthResponse) GetJSON200() *struct {
 
 		// Name Display name of the factor. Always English, whatever the lang parameter says. Use nameLocalized for anything a reader sees.
 		Name string `json:"name"`
+
+		// NameLocalized Factor name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it.
+		NameLocalized *string `json:"nameLocalized,omitempty"`
 
 		// Pinyin Tone-marked pinyin for the factor. Identical under every lang.
 		Pinyin string `json:"pinyin"`
@@ -105279,7 +105285,7 @@ func (r CalculateDayMasterStrengthResponse) GetJSON200() *struct {
 	// SeasonalStateMeaning What this seasonal state means for the chart.
 	SeasonalStateMeaning string `json:"seasonalStateMeaning"`
 
-	// Summary One-paragraph reading composed from the verdict, the seasonal state, and the rooting finding.
+	// Summary The strength reading in the second person, written for this chart: the Day Master and its verdict, what the birth season means for carrying energy, the rooting finding, and the favourable elements read as balance, or the centred chart when the verdict is balanced. One person reads the same text on every call.
 	Summary string `json:"summary"`
 
 	// UnfavorableElements Elements that burden this chart, the complement of favorableElements. Also empty when the verdict is balanced.
@@ -105365,7 +105371,7 @@ type CalculateLuckPillarsResponse struct {
 			// ID Annual pillar identifier for that year, under the year boundary applied.
 			ID string `json:"id"`
 
-			// LuckPillarIndex Which returned luck pillar this year falls inside, by its index. The year a period begins in counts as inside it, though the handover falls in a month of that year. 0 means the year falls before the first luck pillar begins, in the stretch still governed by the natal chart alone.
+			// LuckPillarIndex Which luck pillar this year falls inside, by its index. The year a period begins in counts as inside it, though the handover falls in a month of that year. 0 means the year falls before the first luck pillar begins, in the stretch still governed by the natal chart alone. An index above the returned count names a later decade that was not requested.
 			LuckPillarIndex float32 `json:"luckPillarIndex"`
 
 			// Number Position of the annual pillar in the sexagenary cycle, 1 to 60.
@@ -105546,7 +105552,7 @@ type CalculateLuckPillarsResponse struct {
 		// StartAgeMonths Additional months past startAge, 0 to 11, from the remainder of the same count at one day to four months, rounded once to the nearest month. Calculators that round the whole count to the nearest year will differ from this by up to six months.
 		StartAgeMonths float32 `json:"startAgeMonths"`
 
-		// Summary One-paragraph reading of the sequence direction and its start.
+		// Summary The luck reading in the second person, written for this chart: the direction and the age the sequence starts, the decade annualFromYear falls in when it is sent (else the first decade) with its Ten God and family, the next change of family after it, and one invitation. One person reads the same text on every call.
 		Summary string `json:"summary"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
@@ -105570,7 +105576,7 @@ func (r CalculateLuckPillarsResponse) GetJSON200() *struct {
 		// ID Annual pillar identifier for that year, under the year boundary applied.
 		ID string `json:"id"`
 
-		// LuckPillarIndex Which returned luck pillar this year falls inside, by its index. The year a period begins in counts as inside it, though the handover falls in a month of that year. 0 means the year falls before the first luck pillar begins, in the stretch still governed by the natal chart alone.
+		// LuckPillarIndex Which luck pillar this year falls inside, by its index. The year a period begins in counts as inside it, though the handover falls in a month of that year. 0 means the year falls before the first luck pillar begins, in the stretch still governed by the natal chart alone. An index above the returned count names a later decade that was not requested.
 		LuckPillarIndex float32 `json:"luckPillarIndex"`
 
 		// Number Position of the annual pillar in the sexagenary cycle, 1 to 60.
@@ -105751,7 +105757,7 @@ func (r CalculateLuckPillarsResponse) GetJSON200() *struct {
 	// StartAgeMonths Additional months past startAge, 0 to 11, from the remainder of the same count at one day to four months, rounded once to the nearest month. Calculators that round the whole count to the nearest year will differ from this by up to six months.
 	StartAgeMonths float32 `json:"startAgeMonths"`
 
-	// Summary One-paragraph reading of the sequence direction and its start.
+	// Summary The luck reading in the second person, written for this chart: the direction and the age the sequence starts, the decade annualFromYear falls in when it is sent (else the first decade) with its Ten God and family, the next change of family after it, and one invitation. One person reads the same text on every call.
 	Summary string `json:"summary"`
 } {
 	return r.JSON200
@@ -108217,7 +108223,7 @@ type GetZodiacCompatibilityResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		// Advice The one thing worth doing differently, specific to this relation rather than generic relationship guidance.
+		// Advice One invitation for the pair, specific to the branch relation rather than generic relationship guidance.
 		Advice string `json:"advice"`
 
 		// Frictions Where the pair is most likely to grind, drawn from each sign own weaknesses. Difficult relations contribute from both signs; the rest from the first.
@@ -108310,7 +108316,7 @@ type GetZodiacCompatibilityResponse struct {
 		// Strengths What the pair has going for it, drawn from what each sign does well. Favourable relations contribute from both signs; the rest from the first.
 		Strengths []string `json:"strengths"`
 
-		// Summary Composed reading of the pair. The branch relation supplies the shape and the two temperaments supply the substance, so the reading is specific to this pair without being authored for it.
+		// Summary The pair read in the second person to the first sign: the branch relation, the combined phase for a trine, and what each sign brings. Swapping the signs reads another text; the same pair reads the same text on every call.
 		Summary string `json:"summary"`
 
 		// Verdict Coarse band the score falls in: excellent, strong, workable, challenging or difficult. Built for badges and filters that should not hard-code score thresholds.
@@ -108332,7 +108338,7 @@ type GetZodiacCompatibilityResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetZodiacCompatibilityResponse) GetJSON200() *struct {
-	// Advice The one thing worth doing differently, specific to this relation rather than generic relationship guidance.
+	// Advice One invitation for the pair, specific to the branch relation rather than generic relationship guidance.
 	Advice string `json:"advice"`
 
 	// Frictions Where the pair is most likely to grind, drawn from each sign own weaknesses. Difficult relations contribute from both signs; the rest from the first.
@@ -108425,7 +108431,7 @@ func (r GetZodiacCompatibilityResponse) GetJSON200() *struct {
 	// Strengths What the pair has going for it, drawn from what each sign does well. Favourable relations contribute from both signs; the rest from the first.
 	Strengths []string `json:"strengths"`
 
-	// Summary Composed reading of the pair. The branch relation supplies the shape and the two temperaments supply the substance, so the reading is specific to this pair without being authored for it.
+	// Summary The pair read in the second person to the first sign: the branch relation, the combined phase for a trine, and what each sign brings. Swapping the signs reads another text; the same pair reads the same text on every call.
 	Summary string `json:"summary"`
 
 	// Verdict Coarse band the score falls in: excellent, strong, workable, challenging or difficult. Built for badges and filters that should not hard-code score thresholds.
@@ -108723,7 +108729,7 @@ type GetDailyZodiacReadingResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		// Advice The one thing worth doing differently today, drawn from the relation and from this sign own habitual weak point.
+		// Advice One invitation for the day, drawn from the branch relation.
 		Advice string `json:"advice"`
 
 		// Animal The sign this reading was requested for.
@@ -108759,7 +108765,7 @@ type GetDailyZodiacReadingResponse struct {
 		// BenMingNian True when the year animal is the same as the requested sign, the return of your own branch that comes round every twelve years. The tradition treats a Ben Ming Nian as a year to be deliberate in rather than one to fear, because the sign own qualities run at full strength and that cuts both ways.
 		BenMingNian bool `json:"benMingNian"`
 
-		// Career Work guidance for the day. Clash and harm days carry the traditional cautions about signings and launches.
+		// Career Work on the day, from what the day stem is to the sign: its phase and polarity against the phase of the sign, so two days of one phase read differently.
 		Career string `json:"career"`
 
 		// Date Date of this reading in YYYY-MM-DD format. Echoes the date requested, or the current day in the timezone parameter when it was omitted.
@@ -108773,7 +108779,7 @@ type GetDailyZodiacReadingResponse struct {
 			// Branch Earthly Branch of the day, as its pinyin identifier.
 			Branch string `json:"branch"`
 
-			// Element Five Element phase of the day Heavenly Stem. Together with the sign own phase this sets the energy rating, through the classical generating and controlling cycles.
+			// Element Five Element phase of the day Heavenly Stem. Together with the phase of the sign this sets the energy rating, through the classical generating and controlling cycles.
 			Element string `json:"element"`
 
 			// ID Sexagenary day pillar id, Heavenly Stem then Earthly Branch. Always English pinyin.
@@ -108789,10 +108795,10 @@ type GetDailyZodiacReadingResponse struct {
 		// EnergyRating Overall energy for this sign on this day, 1 to 10. Derived from the branch relation plus how the day phase treats the sign phase on the generating and controlling cycles, so a favourable relation in a draining phase lands lower than a favourable relation in a supporting one. Built for content widgets and visual indicators.
 		EnergyRating float32 `json:"energyRating"`
 
-		// Love Relationship guidance for the day, specific to the branch relation.
+		// Love Closeness on a day of this branch relation, written for any reader: no partner assumed.
 		Love string `json:"love"`
 
-		// Overview What the day does to this sign, from the branch relation and the phase of the day stem.
+		// Overview The daily reading in the second person: how the day feels under its branch relation to this sign, the day animal and stem phase with the relation named, how the stem phase and its polarity stand to the phase of the sign, and what that brings forward in you. The same sign reads the same text all day, and no sentence repeats within a week.
 		Overview string `json:"overview"`
 
 		// Relationship How the day branch stands to the sign branch. One of secret-friend, trine, same, neutral, harm or clash. Exactly one applies, because no two of the conditions can hold at once. Always English so it stays safe to switch on, and the same vocabulary /zodiac/compatibility returns.
@@ -108806,7 +108812,7 @@ type GetDailyZodiacReadingResponse struct {
 			// AnimalLocalized Animal name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it.
 			AnimalLocalized *string `json:"animalLocalized,omitempty"`
 
-			// Note One line on the year relationship, or on the Ben Ming Nian year when the year animal matches the sign.
+			// Note One line naming the year animal and how it stands to the sign, or the Ben Ming Nian year when the year animal matches the sign.
 			Note string `json:"note"`
 
 			// Pillar Sexagenary year pillar in force on this date, resolved on the lunar new year rule.
@@ -108832,7 +108838,7 @@ type GetDailyZodiacReadingResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetDailyZodiacReadingResponse) GetJSON200() *struct {
-	// Advice The one thing worth doing differently today, drawn from the relation and from this sign own habitual weak point.
+	// Advice One invitation for the day, drawn from the branch relation.
 	Advice string `json:"advice"`
 
 	// Animal The sign this reading was requested for.
@@ -108868,7 +108874,7 @@ func (r GetDailyZodiacReadingResponse) GetJSON200() *struct {
 	// BenMingNian True when the year animal is the same as the requested sign, the return of your own branch that comes round every twelve years. The tradition treats a Ben Ming Nian as a year to be deliberate in rather than one to fear, because the sign own qualities run at full strength and that cuts both ways.
 	BenMingNian bool `json:"benMingNian"`
 
-	// Career Work guidance for the day. Clash and harm days carry the traditional cautions about signings and launches.
+	// Career Work on the day, from what the day stem is to the sign: its phase and polarity against the phase of the sign, so two days of one phase read differently.
 	Career string `json:"career"`
 
 	// Date Date of this reading in YYYY-MM-DD format. Echoes the date requested, or the current day in the timezone parameter when it was omitted.
@@ -108882,7 +108888,7 @@ func (r GetDailyZodiacReadingResponse) GetJSON200() *struct {
 		// Branch Earthly Branch of the day, as its pinyin identifier.
 		Branch string `json:"branch"`
 
-		// Element Five Element phase of the day Heavenly Stem. Together with the sign own phase this sets the energy rating, through the classical generating and controlling cycles.
+		// Element Five Element phase of the day Heavenly Stem. Together with the phase of the sign this sets the energy rating, through the classical generating and controlling cycles.
 		Element string `json:"element"`
 
 		// ID Sexagenary day pillar id, Heavenly Stem then Earthly Branch. Always English pinyin.
@@ -108898,10 +108904,10 @@ func (r GetDailyZodiacReadingResponse) GetJSON200() *struct {
 	// EnergyRating Overall energy for this sign on this day, 1 to 10. Derived from the branch relation plus how the day phase treats the sign phase on the generating and controlling cycles, so a favourable relation in a draining phase lands lower than a favourable relation in a supporting one. Built for content widgets and visual indicators.
 	EnergyRating float32 `json:"energyRating"`
 
-	// Love Relationship guidance for the day, specific to the branch relation.
+	// Love Closeness on a day of this branch relation, written for any reader: no partner assumed.
 	Love string `json:"love"`
 
-	// Overview What the day does to this sign, from the branch relation and the phase of the day stem.
+	// Overview The daily reading in the second person: how the day feels under its branch relation to this sign, the day animal and stem phase with the relation named, how the stem phase and its polarity stand to the phase of the sign, and what that brings forward in you. The same sign reads the same text all day, and no sentence repeats within a week.
 	Overview string `json:"overview"`
 
 	// Relationship How the day branch stands to the sign branch. One of secret-friend, trine, same, neutral, harm or clash. Exactly one applies, because no two of the conditions can hold at once. Always English so it stays safe to switch on, and the same vocabulary /zodiac/compatibility returns.
@@ -108915,7 +108921,7 @@ func (r GetDailyZodiacReadingResponse) GetJSON200() *struct {
 		// AnimalLocalized Animal name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it.
 		AnimalLocalized *string `json:"animalLocalized,omitempty"`
 
-		// Note One line on the year relationship, or on the Ben Ming Nian year when the year animal matches the sign.
+		// Note One line naming the year animal and how it stands to the sign, or the Ben Ming Nian year when the year animal matches the sign.
 		Note string `json:"note"`
 
 		// Pillar Sexagenary year pillar in force on this date, resolved on the lunar new year rule.
@@ -110679,7 +110685,7 @@ type GetDailyDreamSymbolResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		// DailyMessage Concise daily message summarizing the dream symbol and its key themes for quick reflection.
+		// DailyMessage The daily dream message: the date, the symbol and its full meaning, ready to print as the reflection of the day.
 		DailyMessage string `json:"dailyMessage"`
 
 		// Date Date of the daily dream symbol in YYYY-MM-DD format (UTC). Determines which symbol is selected for seeded readings.
@@ -110717,7 +110723,7 @@ type GetDailyDreamSymbolResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetDailyDreamSymbolResponse) GetJSON200() *struct {
-	// DailyMessage Concise daily message summarizing the dream symbol and its key themes for quick reflection.
+	// DailyMessage The daily dream message: the date, the symbol and its full meaning, ready to print as the reflection of the day.
 	DailyMessage string `json:"dailyMessage"`
 
 	// Date Date of the daily dream symbol in YYYY-MM-DD format (UTC). Determines which symbol is selected for seeded readings.
@@ -115936,7 +115942,7 @@ type GenerateBodygraphResponse struct {
 
 		// Interpretation A reading of the whole bodygraph that connects type, authority, profile, definition and incarnation cross, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
 		Interpretation struct {
-			// Detailed The whole-chart reading in two paragraphs separated by a blank line: the shape of your definition and what drives your Throat, then your two Sun gates and the two Earth gates that complete your incarnation cross.
+			// Detailed The whole-chart reading in two paragraphs: the shape of your definition and what drives your Throat, then your two Sun gates and the two Earth gates that complete your incarnation cross. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 			Detailed string `json:"detailed"`
 
 			// Summary The whole chart in two sentences: your type and inner authority as one decision rule, then the role your profile plays.
@@ -116171,7 +116177,7 @@ func (r GenerateBodygraphResponse) GetJSON200() *struct {
 
 	// Interpretation A reading of the whole bodygraph that connects type, authority, profile, definition and incarnation cross, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
 	Interpretation struct {
-		// Detailed The whole-chart reading in two paragraphs separated by a blank line: the shape of your definition and what drives your Throat, then your two Sun gates and the two Earth gates that complete your incarnation cross.
+		// Detailed The whole-chart reading in two paragraphs: the shape of your definition and what drives your Throat, then your two Sun gates and the two Earth gates that complete your incarnation cross. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 		Detailed string `json:"detailed"`
 
 		// Summary The whole chart in two sentences: your type and inner authority as one decision rule, then the role your profile plays.
@@ -118796,7 +118802,7 @@ type GetDailyHexagramResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		// DailyMessage Concise daily message summarizing the hexagram guidance
+		// DailyMessage The daily I Ching message: the date, the hexagram in English and Chinese, and its full practical advice, ready to print as the guidance of the day.
 		DailyMessage string `json:"dailyMessage"`
 
 		// Date Date this daily hexagram is for (YYYY-MM-DD, UTC).
@@ -118867,7 +118873,7 @@ type GetDailyHexagramResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r GetDailyHexagramResponse) GetJSON200() *struct {
-	// DailyMessage Concise daily message summarizing the hexagram guidance
+	// DailyMessage The daily I Ching message: the date, the hexagram in English and Chinese, and its full practical advice, ready to print as the guidance of the day.
 	DailyMessage string `json:"dailyMessage"`
 
 	// Date Date this daily hexagram is for (YYYY-MM-DD, UTC).
@@ -133288,7 +133294,7 @@ type GetDailyCardResponse struct {
 	JSON200 *struct {
 		Card DrawnCard `json:"card"`
 
-		// DailyMessage Concise daily tarot message summarizing the card, its orientation, key themes, and brief guidance for the day.
+		// DailyMessage The daily tarot message: the date, the card and its orientation, its key themes, and the full card meaning, ready to print as the reading of the day. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 		DailyMessage string `json:"dailyMessage"`
 
 		// Date Date of the daily tarot reading in YYYY-MM-DD format (UTC). Determines which card is drawn for seeded readings.
@@ -133315,7 +133321,7 @@ type GetDailyCardResponse struct {
 func (r GetDailyCardResponse) GetJSON200() *struct {
 	Card DrawnCard `json:"card"`
 
-	// DailyMessage Concise daily tarot message summarizing the card, its orientation, key themes, and brief guidance for the day.
+	// DailyMessage The daily tarot message: the date, the card and its orientation, its key themes, and the full card meaning, ready to print as the reading of the day. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 	DailyMessage string `json:"dailyMessage"`
 
 	// Date Date of the daily tarot reading in YYYY-MM-DD format (UTC). Determines which card is drawn for seeded readings.
@@ -134215,7 +134221,7 @@ type CastYesNoResponse struct {
 			Reversed bool `json:"reversed"`
 		} `json:"card"`
 
-		// Interpretation Contextual narrative explaining why this card answers the question with this result. Connects card meaning, orientation, and arcana strength into actionable guidance.
+		// Interpretation Contextual narrative explaining why this card answers the question with this result, followed by the full card meaning. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 		Interpretation string `json:"interpretation"`
 
 		// Question The querent question that was asked, if one was provided.
@@ -134271,7 +134277,7 @@ func (r CastYesNoResponse) GetJSON200() *struct {
 		Reversed bool `json:"reversed"`
 	} `json:"card"`
 
-	// Interpretation Contextual narrative explaining why this card answers the question with this result. Connects card meaning, orientation, and arcana strength into actionable guidance.
+	// Interpretation Contextual narrative explaining why this card answers the question with this result, followed by the full card meaning. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 	Interpretation string `json:"interpretation"`
 
 	// Question The querent question that was asked, if one was provided.
@@ -140480,7 +140486,7 @@ type GetCurrentDashaResponse struct {
 
 		// Interpretation Composed Vimshottari reading of the current life phase and what comes next, based on the birth chart in the selected ayanamsa.
 		Interpretation struct {
-			// Detailed Chart-based reading of the current Vimshottari period, its progress at the reading instant, the finer timing and the next period. Paragraphs are separated by blank lines.
+			// Detailed Chart-based reading of the current Vimshottari period, its progress at the reading instant, the finer timing and the next period. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 			Detailed string `json:"detailed"`
 
 			// Summary Overview of the running Mahadasha and Antardasha at datetime, or now when omitted, with the approaching major transition when applicable.
@@ -140982,7 +140988,7 @@ func (r GetCurrentDashaResponse) GetJSON200() *struct {
 
 	// Interpretation Composed Vimshottari reading of the current life phase and what comes next, based on the birth chart in the selected ayanamsa.
 	Interpretation struct {
-		// Detailed Chart-based reading of the current Vimshottari period, its progress at the reading instant, the finer timing and the next period. Paragraphs are separated by blank lines.
+		// Detailed Chart-based reading of the current Vimshottari period, its progress at the reading instant, the finer timing and the next period. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 		Detailed string `json:"detailed"`
 
 		// Summary Overview of the running Mahadasha and Antardasha at datetime, or now when omitted, with the approaching major transition when applicable.
@@ -145884,7 +145890,7 @@ type GetDetailedPanchangResponse struct {
 
 		// Interpretation Daily panchang interpretation
 		Interpretation struct {
-			// Detailed The whole-day reading in three paragraphs: tithi, vara and nakshatra; the yoga and karana read beside the tithi, with one invitation; the local Brahma muhurta, Abhijit and Rahu kaal windows and a close.
+			// Detailed The whole-day reading in three paragraphs: tithi, vara and nakshatra; the yoga and karana read beside the tithi, with one invitation; the local Brahma muhurta, Abhijit and Rahu kaal windows and a close. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 			Detailed string `json:"detailed"`
 
 			// Summary The day theme in one line, from the tithi.
@@ -146287,7 +146293,7 @@ func (r GetDetailedPanchangResponse) GetJSON200() *struct {
 
 	// Interpretation Daily panchang interpretation
 	Interpretation struct {
-		// Detailed The whole-day reading in three paragraphs: tithi, vara and nakshatra; the yoga and karana read beside the tithi, with one invitation; the local Brahma muhurta, Abhijit and Rahu kaal windows and a close.
+		// Detailed The whole-day reading in three paragraphs: tithi, vara and nakshatra; the yoga and karana read beside the tithi, with one invitation; the local Brahma muhurta, Abhijit and Rahu kaal windows and a close. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 		Detailed string `json:"detailed"`
 
 		// Summary The day theme in one line, from the tithi.
@@ -150383,7 +150389,7 @@ func (c *ClientWithResponses) CalculateZodiacAnimalWithResponse(ctx context.Cont
 
 // GetDailyZodiacReadingWithResponse Daily Chinese zodiac reading - Day pillar forecast by animal sign
 //
-// Get the daily reading for one Chinese zodiac animal, built from the sexagenary day pillar rather than from a rotation of stock text. The day carries its own Earthly Branch, that branch stands in exactly one of six classical relations to the requested sign, and the reading is that relation applied to the sign temperament. Returns the day pillar, the relation, an energy rating, overview, love and career guidance, advice, and the sexagenary year in force with its Ben Ming Nian flag. Content is fixed for a given date and rolls over at midnight, by default UTC.
+// Get the daily reading for one Chinese zodiac animal, built from the sexagenary day pillar rather than from a rotation of stock text. The day carries its own Earthly Branch, that branch stands in exactly one of six classical relations to the requested sign, and the reading is written for that relation, the day phase against the sign phase, and the sign temperament. Returns the day pillar, the relation, an energy rating, overview, love and career guidance, advice, and the sexagenary year in force with its Ben Ming Nian flag. Content is fixed for a given date and rolls over at midnight, by default UTC.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -157000,7 +157006,7 @@ func ParseGetDailyHoroscopeResponse(rsp *http.Response) (*GetDailyHoroscopeRespo
 			// Career Career and professional outlook, read into the whole-sign houses of this sign. It opens on the event of the day that most reaches career, work and reputation, or on a quiet day a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries career, work and reputation; the aggregate event house remains the leading body house. Typically 80 to 120 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text.
 			Career string `json:"career"`
 
-			// Column The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 80 to 120 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+			// Column The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 80 to 120 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
 			Column string `json:"column"`
 
 			// CompatibleSigns Three zodiac signs most in tune with this sign today, best first. Read from the real sky of the period, so the list moves with the transits instead of repeating a fixed table, and every pick can be traced in positions[]. On a quiet sky it settles on the classic element partners. For the fixed sign-to-sign pairing, read compatibleSigns from the signs endpoint.
@@ -157203,7 +157209,7 @@ func ParseGetMonthlyHoroscopeResponse(rsp *http.Response) (*GetMonthlyHoroscopeR
 			// Career Monthly career and professional outlook, read into the whole-sign houses of this sign. It opens on the event of the month that most reaches career, work and reputation, dated, or on a quiet month a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries career, work and reputation; the aggregate event house remains the leading body house. Typically 35 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text.
 			Career string `json:"career"`
 
-			// Column The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 180 to 250 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+			// Column The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 180 to 250 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
 			Column string `json:"column"`
 
 			// CompatibleSigns Three zodiac signs most in tune with this sign this month, best first. Read from the real sky of the period, so the list moves with the transits instead of repeating a fixed table, and every pick can be traced in positions[]. On a quiet sky it settles on the classic element partners. For the fixed sign-to-sign pairing, read compatibleSigns from the signs endpoint.
@@ -157409,7 +157415,7 @@ func ParseGetWeeklyHoroscopeResponse(rsp *http.Response) (*GetWeeklyHoroscopeRes
 			// Career Weekly career and professional outlook, read into the whole-sign houses of this sign. It opens on the event of the week that most reaches career, work and reputation, dated by its day, or on a quiet week a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries career, work and reputation; the aggregate event house remains the leading body house. Typically 120 to 160 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text.
 			Career string `json:"career"`
 
-			// Column The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 120 to 160 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+			// Column The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 120 to 160 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
 			Column string `json:"column"`
 
 			// CompatibleSigns Three zodiac signs most in tune with this sign this week, best first. Read from the real sky of the period, so the list moves with the transits instead of repeating a fixed table, and every pick can be traced in positions[]. On a quiet sky it settles on the classic element partners. For the fixed sign-to-sign pairing, read compatibleSigns from the signs endpoint.
@@ -157645,7 +157651,7 @@ func ParseGetYearlyHoroscopeResponse(rsp *http.Response) (*GetYearlyHoroscopeRes
 			// Career Yearly career and professional outlook, read into the whole-sign houses of this sign. It opens on the event of the year that most reaches career, work and reputation, dated, or on a quiet year a standing planet, naming the bodies, the aspect and the life area and what it stirs, then a human situation of this topic with a way through it, a conditional with a few options, and a close; the topic named in focus opens on the same event as column. Every named event is in events, with each participant sign and whole-sign house in placements at the event time. This section reads whichever participant house carries career, work and reputation; the aggregate event house remains the leading body house. Typically 35 to 90 words. Render it alone for a single-topic page, or alongside the other five sections for a general reading; column is a separate piece of its own. Deterministic: the same sign and period always returns the same text.
 			Career string `json:"career"`
 
-			// Column The full column for this period, ready to run as one piece, its paragraphs, where it has more than one, separated by a blank line. Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 190 to 320 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
+			// Column The full column for this period, ready to run as one piece. Paragraphs, where there is more than one, are separated by a blank line (\n\n). Names the events driving it and the dates they fall on, read into the whole-sign houses of this sign. Typically 190 to 320 words. The six section fields each open on an event or standing planet of their own read through their life area, the one named in focus on the lead of this column, so render either shape and never both. Deterministic: the same sign and period always returns the same column.
 			Column string `json:"column"`
 
 			// CompatibleSigns Three zodiac signs most in tune with this sign this year, best first. Read from the real sky of the period, so the list moves with the transits instead of repeating a fixed table, and every pick can be traced in positions[]. On a quiet sky it settles on the classic element partners. For the fixed sign-to-sign pairing, read compatibleSigns from the signs endpoint.
@@ -158475,7 +158481,7 @@ func ParseGetCurrentMoonPhaseResponse(rsp *http.Response) (*GetCurrentMoonPhaseR
 
 			// Interpretation Moon phase interpretation for the requested date, time and timezone, composed from the phase, the Moon sign and the coming primary phase.
 			Interpretation struct {
-				// Detailed Daily moon phase reading: the gift and strain of the phase in the Moon sign; the primary phase (New Moon, First Quarter Moon, Full Moon or Last Quarter Moon) when it is exact today or tomorrow, otherwise how far the phase has run between two primaries; the next primary phase and its date in the request timezone; and a closing line for the day, written with its reading. Paragraphs are separated by blank lines; the same request inputs read the same text.
+				// Detailed Daily moon phase reading: the gift and strain of the phase in the Moon sign; the primary phase (New Moon, First Quarter Moon, Full Moon or Last Quarter Moon) when it is exact today or tomorrow, otherwise how far the phase has run between two primaries; the next primary phase and its date in the request timezone; and a closing line for the day, written with its reading. Paragraphs are separated by blank lines; the same request inputs read the same text. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 				Detailed string `json:"detailed"`
 
 				// Summary One sentence naming the phase and the Moon sign and what the day favors. On the day a primary phase is exact, it names that primary.
@@ -160444,7 +160450,7 @@ func ParseCalculateSynastryResponse(rsp *http.Response) (*CalculateSynastryRespo
 
 			// Interpretation A pair-specific synastry reading in second person, drawn from both birth charts, their inter-aspects and reciprocal house overlays.
 			Interpretation struct {
-				// Detailed A connected relationship reading through easy contacts, hard contacts and reciprocal house overlays, ending with guidance for the bond.
+				// Detailed A connected relationship reading through easy contacts, hard contacts and reciprocal house overlays, ending with guidance for the bond. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 				Detailed string `json:"detailed"`
 
 				// Summary The strongest personal contact and its counterweight of ease or friction, addressed to person 1 as you and person 2 as they.
@@ -160761,7 +160767,7 @@ func ParseCalculateTransitAspectsResponse(rsp *http.Response) (*CalculateTransit
 
 			// Interpretation The reading of the whole transit sky against this chart, from every aspect found, so planets, aspectTypes and minStrength never change it.
 			Interpretation struct {
-				// Detailed The whole sky read as one piece in short paragraphs: the long season set by the slow bodies, the transits easing the way, the nearer ones and the Moon of the day, drawn from every aspect before any filter applies.
+				// Detailed The whole sky read as one piece in short paragraphs: the long season set by the slow bodies, the transits easing the way, the nearer ones and the Moon of the day, drawn from every aspect before any filter applies. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 				Detailed string `json:"detailed"`
 
 				// Summary The leading transit of the moment in one or two sentences.
@@ -163979,7 +163985,7 @@ func ParseCalculateAnnualForecastResponse(rsp *http.Response) (*CalculateAnnualF
 				Variety *string `json:"variety,omitempty"`
 			} `json:"interactions"`
 
-			// Summary One-paragraph reading of what the year asks of this chart.
+			// Summary The year read in the second person against this chart: the Ten God of the annual stem and what it asks, the Ten God of the annual branch, how the annual animal stands to the birth year animal, and the natal pillars the year meets, each named by its life area. One person reads the same text for one year on every call.
 			Summary string `json:"summary"`
 
 			// TenGod Relation the ANNUAL STEM holds to the natal Day Master. This is the single most useful line of an annual reading: it says what the year asks of the chart.
@@ -164009,7 +164015,7 @@ func ParseCalculateAnnualForecastResponse(rsp *http.Response) (*CalculateAnnualF
 			// Year Echo of the year requested, which the annual pillar below was resolved for.
 			Year float32 `json:"year"`
 
-			// YearBranchRelation How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, and none means the two branches form no structural relation at all. Always English, whatever the lang parameter says.
+			// YearBranchRelation How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, six-combination is the binding pair, and none means none of these direct relations holds, though the year branch may still join a wider pattern such as a trine. A pair that is both a punishment and a six combination reads punishment here, and the interactions list carries the bond beside it. Always English, whatever the lang parameter says.
 			YearBranchRelation string `json:"yearBranchRelation"`
 
 			// YearBranchRelationMeaning What this relation between the annual branch and the natal year branch means.
@@ -164853,7 +164859,7 @@ func ParseCalculateBaziCompatibilityResponse(rsp *http.Response) (*CalculateBazi
 			// Score Compatibility score from 0 to 100. A RoxyAPI tally over the interactions listed above rather than a figure from any classical text: it starts at a neutral 50, adds for each binding interaction and subtracts for each breaking one. Recompute it yourself from the interactions array if you want a different weighting.
 			Score float32 `json:"score"`
 
-			// Summary One-paragraph reading of the balance between binding and breaking interactions.
+			// Summary The pairing read in the second person to person A: both Day Masters, what the Day Master of person B is to that of person A, and the interactions that matter most, each named with the life areas it joins in each chart. Names never print. The same pair reads the same text on every call.
 			Summary string `json:"summary"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -164992,7 +164998,7 @@ func ParseCalculateDayMasterStrengthResponse(rsp *http.Response) (*CalculateDayM
 				// Contribution Points this factor contributed to the composite score, positive for support and negative for drain. The three contributions sum to score, so a caller who weights the factors differently can rebuild its own total from the same findings.
 				Contribution float32 `json:"contribution"`
 
-				// Detail What the factor actually found in this chart, in one clause.
+				// Detail What the factor actually found in this chart, in one clause, with the element names in the requested language.
 				Detail string `json:"detail"`
 
 				// ID Which classical factor this is. month-command is de ling, whether the birth month season backs the Day Master element. rooting is de di, whether any branch stores a stem of that element. party is de shi, whether the other three stems, and the principal stems of the three branches outside the month, help or spend it. Always English, whatever the lang parameter says.
@@ -165000,6 +165006,9 @@ func ParseCalculateDayMasterStrengthResponse(rsp *http.Response) (*CalculateDayM
 
 				// Name Display name of the factor. Always English, whatever the lang parameter says. Use nameLocalized for anything a reader sees.
 				Name string `json:"name"`
+
+				// NameLocalized Factor name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it.
+				NameLocalized *string `json:"nameLocalized,omitempty"`
 
 				// Pinyin Tone-marked pinyin for the factor. Identical under every lang.
 				Pinyin string `json:"pinyin"`
@@ -165041,7 +165050,7 @@ func ParseCalculateDayMasterStrengthResponse(rsp *http.Response) (*CalculateDayM
 			// SeasonalStateMeaning What this seasonal state means for the chart.
 			SeasonalStateMeaning string `json:"seasonalStateMeaning"`
 
-			// Summary One-paragraph reading composed from the verdict, the seasonal state, and the rooting finding.
+			// Summary The strength reading in the second person, written for this chart: the Day Master and its verdict, what the birth season means for carrying energy, the rooting finding, and the favourable elements read as balance, or the centred chart when the verdict is balanced. One person reads the same text on every call.
 			Summary string `json:"summary"`
 
 			// UnfavorableElements Elements that burden this chart, the complement of favorableElements. Also empty when the verdict is balanced.
@@ -165129,7 +165138,7 @@ func ParseCalculateLuckPillarsResponse(rsp *http.Response) (*CalculateLuckPillar
 				// ID Annual pillar identifier for that year, under the year boundary applied.
 				ID string `json:"id"`
 
-				// LuckPillarIndex Which returned luck pillar this year falls inside, by its index. The year a period begins in counts as inside it, though the handover falls in a month of that year. 0 means the year falls before the first luck pillar begins, in the stretch still governed by the natal chart alone.
+				// LuckPillarIndex Which luck pillar this year falls inside, by its index. The year a period begins in counts as inside it, though the handover falls in a month of that year. 0 means the year falls before the first luck pillar begins, in the stretch still governed by the natal chart alone. An index above the returned count names a later decade that was not requested.
 				LuckPillarIndex float32 `json:"luckPillarIndex"`
 
 				// Number Position of the annual pillar in the sexagenary cycle, 1 to 60.
@@ -165310,7 +165319,7 @@ func ParseCalculateLuckPillarsResponse(rsp *http.Response) (*CalculateLuckPillar
 			// StartAgeMonths Additional months past startAge, 0 to 11, from the remainder of the same count at one day to four months, rounded once to the nearest month. Calculators that round the whole count to the nearest year will differ from this by up to six months.
 			StartAgeMonths float32 `json:"startAgeMonths"`
 
-			// Summary One-paragraph reading of the sequence direction and its start.
+			// Summary The luck reading in the second person, written for this chart: the direction and the age the sequence starts, the decade annualFromYear falls in when it is sent (else the first decade) with its Ten God and family, the next change of family after it, and one invitation. One person reads the same text on every call.
 			Summary string `json:"summary"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -166826,7 +166835,7 @@ func ParseGetZodiacCompatibilityResponse(rsp *http.Response) (*GetZodiacCompatib
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			// Advice The one thing worth doing differently, specific to this relation rather than generic relationship guidance.
+			// Advice One invitation for the pair, specific to the branch relation rather than generic relationship guidance.
 			Advice string `json:"advice"`
 
 			// Frictions Where the pair is most likely to grind, drawn from each sign own weaknesses. Difficult relations contribute from both signs; the rest from the first.
@@ -166919,7 +166928,7 @@ func ParseGetZodiacCompatibilityResponse(rsp *http.Response) (*GetZodiacCompatib
 			// Strengths What the pair has going for it, drawn from what each sign does well. Favourable relations contribute from both signs; the rest from the first.
 			Strengths []string `json:"strengths"`
 
-			// Summary Composed reading of the pair. The branch relation supplies the shape and the two temperaments supply the substance, so the reading is specific to this pair without being authored for it.
+			// Summary The pair read in the second person to the first sign: the branch relation, the combined phase for a trine, and what each sign brings. Swapping the signs reads another text; the same pair reads the same text on every call.
 			Summary string `json:"summary"`
 
 			// Verdict Coarse band the score falls in: excellent, strong, workable, challenging or difficult. Built for badges and filters that should not hard-code score thresholds.
@@ -167139,7 +167148,7 @@ func ParseGetDailyZodiacReadingResponse(rsp *http.Response) (*GetDailyZodiacRead
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			// Advice The one thing worth doing differently today, drawn from the relation and from this sign own habitual weak point.
+			// Advice One invitation for the day, drawn from the branch relation.
 			Advice string `json:"advice"`
 
 			// Animal The sign this reading was requested for.
@@ -167175,7 +167184,7 @@ func ParseGetDailyZodiacReadingResponse(rsp *http.Response) (*GetDailyZodiacRead
 			// BenMingNian True when the year animal is the same as the requested sign, the return of your own branch that comes round every twelve years. The tradition treats a Ben Ming Nian as a year to be deliberate in rather than one to fear, because the sign own qualities run at full strength and that cuts both ways.
 			BenMingNian bool `json:"benMingNian"`
 
-			// Career Work guidance for the day. Clash and harm days carry the traditional cautions about signings and launches.
+			// Career Work on the day, from what the day stem is to the sign: its phase and polarity against the phase of the sign, so two days of one phase read differently.
 			Career string `json:"career"`
 
 			// Date Date of this reading in YYYY-MM-DD format. Echoes the date requested, or the current day in the timezone parameter when it was omitted.
@@ -167189,7 +167198,7 @@ func ParseGetDailyZodiacReadingResponse(rsp *http.Response) (*GetDailyZodiacRead
 				// Branch Earthly Branch of the day, as its pinyin identifier.
 				Branch string `json:"branch"`
 
-				// Element Five Element phase of the day Heavenly Stem. Together with the sign own phase this sets the energy rating, through the classical generating and controlling cycles.
+				// Element Five Element phase of the day Heavenly Stem. Together with the phase of the sign this sets the energy rating, through the classical generating and controlling cycles.
 				Element string `json:"element"`
 
 				// ID Sexagenary day pillar id, Heavenly Stem then Earthly Branch. Always English pinyin.
@@ -167205,10 +167214,10 @@ func ParseGetDailyZodiacReadingResponse(rsp *http.Response) (*GetDailyZodiacRead
 			// EnergyRating Overall energy for this sign on this day, 1 to 10. Derived from the branch relation plus how the day phase treats the sign phase on the generating and controlling cycles, so a favourable relation in a draining phase lands lower than a favourable relation in a supporting one. Built for content widgets and visual indicators.
 			EnergyRating float32 `json:"energyRating"`
 
-			// Love Relationship guidance for the day, specific to the branch relation.
+			// Love Closeness on a day of this branch relation, written for any reader: no partner assumed.
 			Love string `json:"love"`
 
-			// Overview What the day does to this sign, from the branch relation and the phase of the day stem.
+			// Overview The daily reading in the second person: how the day feels under its branch relation to this sign, the day animal and stem phase with the relation named, how the stem phase and its polarity stand to the phase of the sign, and what that brings forward in you. The same sign reads the same text all day, and no sentence repeats within a week.
 			Overview string `json:"overview"`
 
 			// Relationship How the day branch stands to the sign branch. One of secret-friend, trine, same, neutral, harm or clash. Exactly one applies, because no two of the conditions can hold at once. Always English so it stays safe to switch on, and the same vocabulary /zodiac/compatibility returns.
@@ -167222,7 +167231,7 @@ func ParseGetDailyZodiacReadingResponse(rsp *http.Response) (*GetDailyZodiacRead
 				// AnimalLocalized Animal name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it.
 				AnimalLocalized *string `json:"animalLocalized,omitempty"`
 
-				// Note One line on the year relationship, or on the Ben Ming Nian year when the year animal matches the sign.
+				// Note One line naming the year animal and how it stands to the sign, or the Ben Ming Nian year when the year animal matches the sign.
 				Note string `json:"note"`
 
 				// Pillar Sexagenary year pillar in force on this date, resolved on the lunar new year rule.
@@ -168514,7 +168523,7 @@ func ParseGetDailyDreamSymbolResponse(rsp *http.Response) (*GetDailyDreamSymbolR
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			// DailyMessage Concise daily message summarizing the dream symbol and its key themes for quick reflection.
+			// DailyMessage The daily dream message: the date, the symbol and its full meaning, ready to print as the reflection of the day.
 			DailyMessage string `json:"dailyMessage"`
 
 			// Date Date of the daily dream symbol in YYYY-MM-DD format (UTC). Determines which symbol is selected for seeded readings.
@@ -171862,7 +171871,7 @@ func ParseGenerateBodygraphResponse(rsp *http.Response) (*GenerateBodygraphRespo
 
 			// Interpretation A reading of the whole bodygraph that connects type, authority, profile, definition and incarnation cross, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
 			Interpretation struct {
-				// Detailed The whole-chart reading in two paragraphs separated by a blank line: the shape of your definition and what drives your Throat, then your two Sun gates and the two Earth gates that complete your incarnation cross.
+				// Detailed The whole-chart reading in two paragraphs: the shape of your definition and what drives your Throat, then your two Sun gates and the two Earth gates that complete your incarnation cross. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 				Detailed string `json:"detailed"`
 
 				// Summary The whole chart in two sentences: your type and inner authority as one decision rule, then the role your profile plays.
@@ -173603,7 +173612,7 @@ func ParseGetDailyHexagramResponse(rsp *http.Response) (*GetDailyHexagramRespons
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			// DailyMessage Concise daily message summarizing the hexagram guidance
+			// DailyMessage The daily I Ching message: the date, the hexagram in English and Chinese, and its full practical advice, ready to print as the guidance of the day.
 			DailyMessage string `json:"dailyMessage"`
 
 			// Date Date this daily hexagram is for (YYYY-MM-DD, UTC).
@@ -183091,7 +183100,7 @@ func ParseGetDailyCardResponse(rsp *http.Response) (*GetDailyCardResponse, error
 		var dest struct {
 			Card DrawnCard `json:"card"`
 
-			// DailyMessage Concise daily tarot message summarizing the card, its orientation, key themes, and brief guidance for the day.
+			// DailyMessage The daily tarot message: the date, the card and its orientation, its key themes, and the full card meaning, ready to print as the reading of the day. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 			DailyMessage string `json:"dailyMessage"`
 
 			// Date Date of the daily tarot reading in YYYY-MM-DD format (UTC). Determines which card is drawn for seeded readings.
@@ -183776,7 +183785,7 @@ func ParseCastYesNoResponse(rsp *http.Response) (*CastYesNoResponse, error) {
 				Reversed bool `json:"reversed"`
 			} `json:"card"`
 
-			// Interpretation Contextual narrative explaining why this card answers the question with this result. Connects card meaning, orientation, and arcana strength into actionable guidance.
+			// Interpretation Contextual narrative explaining why this card answers the question with this result, followed by the full card meaning. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 			Interpretation string `json:"interpretation"`
 
 			// Question The querent question that was asked, if one was provided.
@@ -187760,7 +187769,7 @@ func ParseGetCurrentDashaResponse(rsp *http.Response) (*GetCurrentDashaResponse,
 
 			// Interpretation Composed Vimshottari reading of the current life phase and what comes next, based on the birth chart in the selected ayanamsa.
 			Interpretation struct {
-				// Detailed Chart-based reading of the current Vimshottari period, its progress at the reading instant, the finer timing and the next period. Paragraphs are separated by blank lines.
+				// Detailed Chart-based reading of the current Vimshottari period, its progress at the reading instant, the finer timing and the next period. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 				Detailed string `json:"detailed"`
 
 				// Summary Overview of the running Mahadasha and Antardasha at datetime, or now when omitted, with the approaching major transition when applicable.
@@ -191299,7 +191308,7 @@ func ParseGetDetailedPanchangResponse(rsp *http.Response) (*GetDetailedPanchangR
 
 			// Interpretation Daily panchang interpretation
 			Interpretation struct {
-				// Detailed The whole-day reading in three paragraphs: tithi, vara and nakshatra; the yoga and karana read beside the tithi, with one invitation; the local Brahma muhurta, Abhijit and Rahu kaal windows and a close.
+				// Detailed The whole-day reading in three paragraphs: tithi, vara and nakshatra; the yoga and karana read beside the tithi, with one invitation; the local Brahma muhurta, Abhijit and Rahu kaal windows and a close. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 				Detailed string `json:"detailed"`
 
 				// Summary The day theme in one line, from the tithi.
