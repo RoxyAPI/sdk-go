@@ -34072,6 +34072,15 @@ type DivisionalChartResponse struct {
 		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
 	} `json:"frame"`
 
+	// Interpretation Reading of this divisional chart written for this birth: the life area of the division read through its own Lagna, Lagna lord, dignities and Vargottama grahas. Every fact it names is in this response.
+	Interpretation struct {
+		// Detailed The varga read in three paragraphs: how the Lagna rashi meets this life area and each graha on the Lagna; the Lagna lord by the element of its rashi, where that rashi and its bhava pull apart, and its dignity and Vargottama standing in one line; the natural significator (karaka) of the division, or in D2 the Sun and Moon halves, then the other grahas exalted, in own rashi, debilitated or Vargottama here and a bhava holding three or more grahas, closed on the strongest of those facts. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+		Detailed string `json:"detailed"`
+
+		// Summary The division at a glance in two sentences: the life area this varga reads and the rashi on its Lagna (ascendant), then where the varga Lagna lord sits, by bhava.
+		Summary string `json:"summary"`
+	} `json:"interpretation"`
+
 	// Vargottama Planets that are Vargottama (same sign in D1 and this divisional chart). Vargottama planets deliver strong, consistent results.
 	Vargottama []string `json:"vargottama"`
 }
@@ -36948,7 +36957,7 @@ type MatchmakingReportRequest_Person2_Timezone struct {
 
 // NakshatraListResponse defines model for NakshatraListResponse.
 type NakshatraListResponse = []struct {
-	// Characteristics Personality traits, behavioral tendencies, and life themes for natives born under this nakshatra.
+	// Characteristics What the nakshatra traditionally signifies: the meaning of its name, its deity and symbol, its themes in classical Jyotish texts and its muhurta class (light, soft, sharp, fierce, fixed, movable or mixed).
 	Characteristics string `json:"characteristics"`
 
 	// Deity Presiding deity of the nakshatra. Influences the spiritual qualities and mythology associated with natives.
@@ -36971,13 +36980,13 @@ type NakshatraListResponse = []struct {
 
 	// Remedies Traditional Vedic remedies including mantras, gemstones, and rituals for this nakshatra.
 	Remedies struct {
-		// Gemstones Recommended gemstones aligned with the ruling planet of this nakshatra.
+		// Gemstones The navaratna gem of the graha that rules this nakshatra.
 		Gemstones string `json:"gemstones"`
 
-		// Mantras Recommended mantras for this nakshatra to enhance positive qualities.
+		// Mantras The presiding deity to whom tradition addresses the mantras of this nakshatra.
 		Mantras string `json:"mantras"`
 
-		// Rituals Spiritual practices and daily rituals beneficial for natives of this nakshatra.
+		// Rituals What muhurta texts favor or set aside on days when the Moon is in this nakshatra, by its muhurta class.
 		Rituals string `json:"rituals"`
 	} `json:"remedies"`
 
@@ -36987,7 +36996,7 @@ type NakshatraListResponse = []struct {
 
 // NakshatraResponse defines model for NakshatraResponse.
 type NakshatraResponse struct {
-	// Characteristics Personality traits, behavioral tendencies, and life themes for natives born under this nakshatra.
+	// Characteristics What the nakshatra traditionally signifies: the meaning of its name, its deity and symbol, its themes in classical Jyotish texts and its muhurta class (light, soft, sharp, fierce, fixed, movable or mixed).
 	Characteristics string `json:"characteristics"`
 
 	// Deity Presiding deity of the nakshatra. Influences the spiritual qualities and mythology associated with natives.
@@ -37010,13 +37019,13 @@ type NakshatraResponse struct {
 
 	// Remedies Traditional Vedic remedies including mantras, gemstones, and rituals for this nakshatra.
 	Remedies struct {
-		// Gemstones Recommended gemstones aligned with the ruling planet of this nakshatra.
+		// Gemstones The navaratna gem of the graha that rules this nakshatra.
 		Gemstones string `json:"gemstones"`
 
-		// Mantras Recommended mantras for this nakshatra to enhance positive qualities.
+		// Mantras The presiding deity to whom tradition addresses the mantras of this nakshatra.
 		Mantras string `json:"mantras"`
 
-		// Rituals Spiritual practices and daily rituals beneficial for natives of this nakshatra.
+		// Rituals What muhurta texts favor or set aside on days when the Moon is in this nakshatra, by its muhurta class.
 		Rituals string `json:"rituals"`
 	} `json:"remedies"`
 
@@ -37947,7 +37956,7 @@ type PlanetaryPositionsResponse map[string]struct {
 
 	// Nakshatra Nakshatra (lunar mansion) data with optional interpretive details from Vedic tradition.
 	Nakshatra struct {
-		// Characteristics Personality traits and behavioral tendencies when a planet occupies this nakshatra. Used for character analysis and prediction.
+		// Characteristics What the nakshatra traditionally signifies: the meaning of its name, its deity and symbol, its themes in classical Jyotish texts and its muhurta class (light, soft, sharp, fierce, fixed, movable or mixed). The same catalogue text for any graha in this nakshatra.
 		Characteristics *string `json:"characteristics,omitempty"`
 
 		// Deity Presiding deity of the nakshatra from Vedic mythology. Influences the spiritual quality and karmic themes of the planet placement.
@@ -37969,12 +37978,12 @@ type PlanetaryPositionsResponse map[string]struct {
 	// Rashi Zodiac sign (rashi) the planet occupies. One of 12 Vedic rashis from Aries to Pisces.
 	Rashi string `json:"rashi"`
 
-	// RashiDetails Vedic zodiac sign (rashi) details including Sanskrit name, symbol, elemental energy, and personality characteristics. Present when interpretation data is available.
+	// RashiDetails Vedic zodiac sign (rashi) details including Sanskrit name, symbol, governing Aditya, and traditional significations. Present when interpretation data is available.
 	RashiDetails *struct {
-		// Characteristics Key personality traits and behavioral tendencies of this zodiac sign in Vedic astrology.
+		// Characteristics What the rashi traditionally signifies: its quality (movable, fixed or dual), element and ruling graha, and its themes in classical Jyotish texts. The same catalogue text for any graha in this rashi.
 		Characteristics *string `json:"characteristics,omitempty"`
 
-		// Energy Elemental and gender classification of the rashi (Masculine/Feminine, Fire/Earth/Air/Water).
+		// Energy Aditya (solar deity) governing this rashi in Vedic tradition.
 		Energy *string `json:"energy,omitempty"`
 
 		// Symbol Traditional symbol representing this zodiac sign.
@@ -38225,7 +38234,7 @@ type ProgressionsResponse struct {
 
 // RashiListResponse defines model for RashiListResponse.
 type RashiListResponse = []struct {
-	// Characteristics Key personality traits and behavioral tendencies of natives born under this rashi.
+	// Characteristics What the rashi traditionally signifies: its quality (movable, fixed or dual), element and ruling graha, and its themes in classical Jyotish texts.
 	Characteristics string `json:"characteristics"`
 
 	// DateRange Approximate sidereal date range when the Sun transits this rashi.
@@ -38249,7 +38258,7 @@ type RashiListResponse = []struct {
 
 // RashiResponse defines model for RashiResponse.
 type RashiResponse struct {
-	// Characteristics Key personality traits and behavioral tendencies of natives born under this rashi.
+	// Characteristics What the rashi traditionally signifies: its quality (movable, fixed or dual), element and ruling graha, and its themes in classical Jyotish texts.
 	Characteristics string `json:"characteristics"`
 
 	// DateRange Approximate sidereal date range when the Sun transits this rashi.
@@ -58195,7 +58204,7 @@ type ClientInterface interface {
 
 	// GenerateDivisionalChartWithBody Get divisional chart (Varga) - D2 to D60 Calculator
 	//
-	// Calculate any Vedic divisional chart (Varga) from D2 Hora to D60 Shashtiamsa. Divisional charts divide each zodiac sign into smaller segments to reveal detailed insights about specific life areas: wealth (D2), siblings (D3), property (D4), children (D7), marriage (D9), career (D10), parents (D12), vehicles (D16), spirituality (D20), education (D24), strength (D27), misfortunes (D30), merit (D40), character (D45), and past life karma (D60). Based on Brihat Parashara Hora Shastra (BPHS) Shodasha Varga system. Detects Vargottama planets (same sign in D1 and selected chart).
+	// Calculate any Vedic divisional chart (Varga) from D2 Hora to D60 Shashtiamsa. Divisional charts divide each zodiac sign into smaller segments to reveal detailed insights about specific life areas: wealth (D2), siblings (D3), property (D4), children (D7), marriage (D9), career (D10), parents (D12), vehicles (D16), spirituality (D20), education (D24), strength (D27), misfortunes (D30), merit (D40), character (D45), and past life karma (D60). Based on Brihat Parashara Hora Shastra (BPHS) Shodasha Varga system. Detects Vargottama planets (same sign in D1 and selected chart). Every chart carries a reading written for this birth: the division read through its own Lagna, Lagna lord, dignities and Vargottama grahas for the life area it serves.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -58204,7 +58213,7 @@ type ClientInterface interface {
 
 	// GenerateDivisionalChart Get divisional chart (Varga) - D2 to D60 Calculator
 	//
-	// Calculate any Vedic divisional chart (Varga) from D2 Hora to D60 Shashtiamsa. Divisional charts divide each zodiac sign into smaller segments to reveal detailed insights about specific life areas: wealth (D2), siblings (D3), property (D4), children (D7), marriage (D9), career (D10), parents (D12), vehicles (D16), spirituality (D20), education (D24), strength (D27), misfortunes (D30), merit (D40), character (D45), and past life karma (D60). Based on Brihat Parashara Hora Shastra (BPHS) Shodasha Varga system. Detects Vargottama planets (same sign in D1 and selected chart).
+	// Calculate any Vedic divisional chart (Varga) from D2 Hora to D60 Shashtiamsa. Divisional charts divide each zodiac sign into smaller segments to reveal detailed insights about specific life areas: wealth (D2), siblings (D3), property (D4), children (D7), marriage (D9), career (D10), parents (D12), vehicles (D16), spirituality (D20), education (D24), strength (D27), misfortunes (D30), merit (D40), character (D45), and past life karma (D60). Based on Brihat Parashara Hora Shastra (BPHS) Shodasha Varga system. Detects Vargottama planets (same sign in D1 and selected chart). Every chart carries a reading written for this birth: the division read through its own Lagna, Lagna lord, dignities and Vargottama grahas for the life area it serves.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -58490,14 +58499,14 @@ type ClientInterface interface {
 
 	// ListNakshatras List all 27 Nakshatras - Lunar Mansions Reference
 	//
-	// Get the complete list of 27 nakshatras (lunar mansions) in Vedic astrology. Returns names, zodiac ranges, ruling planets, presiding deities, symbols, personality characteristics, and traditional remedies (mantras, gemstones, rituals) for each nakshatra from Ashwini to Revati. Essential for nakshatra lookup tables, dasha period calculations, muhurta selection, and astrology app reference data.
+	// Get the complete list of 27 nakshatras (lunar mansions) in Vedic astrology. Returns names, zodiac ranges, ruling planets, presiding deities, symbols, significations, and traditional remedies (mantras, gemstones, rituals) for each nakshatra from Ashwini to Revati. Essential for nakshatra lookup tables, dasha period calculations, muhurta selection, and astrology app reference data.
 	//
 	// Corresponds with GET /vedic-astrology/nakshatras (the `ListNakshatras` operationId).
 	ListNakshatras(ctx context.Context, params *ListNakshatrasParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetNakshatra Get Nakshatra by ID - Lunar Mansion Detail
 	//
-	// Get detailed information for a single nakshatra (lunar mansion) by its ID slug, one of the 27 nakshatras of Vedic astrology. Returns name, zodiac range, ruling planet, presiding deity, symbol, personality characteristics, and traditional remedies including mantras, gemstones, and rituals.
+	// Get detailed information for a single nakshatra (lunar mansion) by its ID slug, one of the 27 nakshatras of Vedic astrology. Returns name, zodiac range, ruling planet, presiding deity, symbol, significations, and traditional remedies including mantras, gemstones, and rituals.
 	//
 	// Corresponds with GET /vedic-astrology/nakshatras/{id} (the `GetNakshatra` operationId).
 	GetNakshatra(ctx context.Context, id GetNakshatraParamsID, params *GetNakshatraParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -58666,14 +58675,14 @@ type ClientInterface interface {
 
 	// ListRashis List all 12 Rashis - Vedic Zodiac Signs Reference
 	//
-	// Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and personality characteristics for each rashi. Reference data for Mesha through Meen. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.
+	// Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations for each rashi. Reference data for Mesha through Meen. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.
 	//
 	// Corresponds with GET /vedic-astrology/rashis (the `ListRashis` operationId).
 	ListRashis(ctx context.Context, params *ListRashisParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetRashi Get Rashi by ID - Vedic Zodiac Sign Detail
 	//
-	// Get detailed information for a single rashi (zodiac sign) by its Vedic ID slug. Returns Sanskrit name, Western equivalent, sidereal date range, symbol, governing Aditya, and personality characteristics.
+	// Get detailed information for a single rashi (zodiac sign) by its Vedic ID slug. Returns Sanskrit name, Western equivalent, sidereal date range, symbol, governing Aditya, and traditional significations.
 	//
 	// Corresponds with GET /vedic-astrology/rashis/{id} (the `GetRashi` operationId).
 	GetRashi(ctx context.Context, id GetRashiParamsID, params *GetRashiParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -65623,7 +65632,7 @@ func (c *Client) GetPranaDashas(ctx context.Context, mahadasha GetPranaDashasPar
 
 // GenerateDivisionalChartWithBody Get divisional chart (Varga) - D2 to D60 Calculator
 //
-// Calculate any Vedic divisional chart (Varga) from D2 Hora to D60 Shashtiamsa. Divisional charts divide each zodiac sign into smaller segments to reveal detailed insights about specific life areas: wealth (D2), siblings (D3), property (D4), children (D7), marriage (D9), career (D10), parents (D12), vehicles (D16), spirituality (D20), education (D24), strength (D27), misfortunes (D30), merit (D40), character (D45), and past life karma (D60). Based on Brihat Parashara Hora Shastra (BPHS) Shodasha Varga system. Detects Vargottama planets (same sign in D1 and selected chart).
+// Calculate any Vedic divisional chart (Varga) from D2 Hora to D60 Shashtiamsa. Divisional charts divide each zodiac sign into smaller segments to reveal detailed insights about specific life areas: wealth (D2), siblings (D3), property (D4), children (D7), marriage (D9), career (D10), parents (D12), vehicles (D16), spirituality (D20), education (D24), strength (D27), misfortunes (D30), merit (D40), character (D45), and past life karma (D60). Based on Brihat Parashara Hora Shastra (BPHS) Shodasha Varga system. Detects Vargottama planets (same sign in D1 and selected chart). Every chart carries a reading written for this birth: the division read through its own Lagna, Lagna lord, dignities and Vargottama grahas for the life area it serves.
 //
 // Takes any type of body and a specified content type.
 //
@@ -65642,7 +65651,7 @@ func (c *Client) GenerateDivisionalChartWithBody(ctx context.Context, params *Ge
 
 // GenerateDivisionalChart Get divisional chart (Varga) - D2 to D60 Calculator
 //
-// Calculate any Vedic divisional chart (Varga) from D2 Hora to D60 Shashtiamsa. Divisional charts divide each zodiac sign into smaller segments to reveal detailed insights about specific life areas: wealth (D2), siblings (D3), property (D4), children (D7), marriage (D9), career (D10), parents (D12), vehicles (D16), spirituality (D20), education (D24), strength (D27), misfortunes (D30), merit (D40), character (D45), and past life karma (D60). Based on Brihat Parashara Hora Shastra (BPHS) Shodasha Varga system. Detects Vargottama planets (same sign in D1 and selected chart).
+// Calculate any Vedic divisional chart (Varga) from D2 Hora to D60 Shashtiamsa. Divisional charts divide each zodiac sign into smaller segments to reveal detailed insights about specific life areas: wealth (D2), siblings (D3), property (D4), children (D7), marriage (D9), career (D10), parents (D12), vehicles (D16), spirituality (D20), education (D24), strength (D27), misfortunes (D30), merit (D40), character (D45), and past life karma (D60). Based on Brihat Parashara Hora Shastra (BPHS) Shodasha Varga system. Detects Vargottama planets (same sign in D1 and selected chart). Every chart carries a reading written for this birth: the division read through its own Lagna, Lagna lord, dignities and Vargottama grahas for the life area it serves.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -66248,7 +66257,7 @@ func (c *Client) GetKpSublordChanges(ctx context.Context, body GetKpSublordChang
 
 // ListNakshatras List all 27 Nakshatras - Lunar Mansions Reference
 //
-// Get the complete list of 27 nakshatras (lunar mansions) in Vedic astrology. Returns names, zodiac ranges, ruling planets, presiding deities, symbols, personality characteristics, and traditional remedies (mantras, gemstones, rituals) for each nakshatra from Ashwini to Revati. Essential for nakshatra lookup tables, dasha period calculations, muhurta selection, and astrology app reference data.
+// Get the complete list of 27 nakshatras (lunar mansions) in Vedic astrology. Returns names, zodiac ranges, ruling planets, presiding deities, symbols, significations, and traditional remedies (mantras, gemstones, rituals) for each nakshatra from Ashwini to Revati. Essential for nakshatra lookup tables, dasha period calculations, muhurta selection, and astrology app reference data.
 //
 // Corresponds with GET /vedic-astrology/nakshatras (the `ListNakshatras` operationId).
 func (c *Client) ListNakshatras(ctx context.Context, params *ListNakshatrasParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -66265,7 +66274,7 @@ func (c *Client) ListNakshatras(ctx context.Context, params *ListNakshatrasParam
 
 // GetNakshatra Get Nakshatra by ID - Lunar Mansion Detail
 //
-// Get detailed information for a single nakshatra (lunar mansion) by its ID slug, one of the 27 nakshatras of Vedic astrology. Returns name, zodiac range, ruling planet, presiding deity, symbol, personality characteristics, and traditional remedies including mantras, gemstones, and rituals.
+// Get detailed information for a single nakshatra (lunar mansion) by its ID slug, one of the 27 nakshatras of Vedic astrology. Returns name, zodiac range, ruling planet, presiding deity, symbol, significations, and traditional remedies including mantras, gemstones, and rituals.
 //
 // Corresponds with GET /vedic-astrology/nakshatras/{id} (the `GetNakshatra` operationId).
 func (c *Client) GetNakshatra(ctx context.Context, id GetNakshatraParamsID, params *GetNakshatraParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -66624,7 +66633,7 @@ func (c *Client) GetMonthlyEphemeris(ctx context.Context, params *GetMonthlyEphe
 
 // ListRashis List all 12 Rashis - Vedic Zodiac Signs Reference
 //
-// Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and personality characteristics for each rashi. Reference data for Mesha through Meen. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.
+// Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations for each rashi. Reference data for Mesha through Meen. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.
 //
 // Corresponds with GET /vedic-astrology/rashis (the `ListRashis` operationId).
 func (c *Client) ListRashis(ctx context.Context, params *ListRashisParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -66641,7 +66650,7 @@ func (c *Client) ListRashis(ctx context.Context, params *ListRashisParams, reqEd
 
 // GetRashi Get Rashi by ID - Vedic Zodiac Sign Detail
 //
-// Get detailed information for a single rashi (zodiac sign) by its Vedic ID slug. Returns Sanskrit name, Western equivalent, sidereal date range, symbol, governing Aditya, and personality characteristics.
+// Get detailed information for a single rashi (zodiac sign) by its Vedic ID slug. Returns Sanskrit name, Western equivalent, sidereal date range, symbol, governing Aditya, and traditional significations.
 //
 // Corresponds with GET /vedic-astrology/rashis/{id} (the `GetRashi` operationId).
 func (c *Client) GetRashi(ctx context.Context, id GetRashiParamsID, params *GetRashiParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -88545,7 +88554,7 @@ type ClientWithResponsesInterface interface {
 
 	// GenerateDivisionalChartWithBodyWithResponse Get divisional chart (Varga) - D2 to D60 Calculator
 	//
-	// Calculate any Vedic divisional chart (Varga) from D2 Hora to D60 Shashtiamsa. Divisional charts divide each zodiac sign into smaller segments to reveal detailed insights about specific life areas: wealth (D2), siblings (D3), property (D4), children (D7), marriage (D9), career (D10), parents (D12), vehicles (D16), spirituality (D20), education (D24), strength (D27), misfortunes (D30), merit (D40), character (D45), and past life karma (D60). Based on Brihat Parashara Hora Shastra (BPHS) Shodasha Varga system. Detects Vargottama planets (same sign in D1 and selected chart).
+	// Calculate any Vedic divisional chart (Varga) from D2 Hora to D60 Shashtiamsa. Divisional charts divide each zodiac sign into smaller segments to reveal detailed insights about specific life areas: wealth (D2), siblings (D3), property (D4), children (D7), marriage (D9), career (D10), parents (D12), vehicles (D16), spirituality (D20), education (D24), strength (D27), misfortunes (D30), merit (D40), character (D45), and past life karma (D60). Based on Brihat Parashara Hora Shastra (BPHS) Shodasha Varga system. Detects Vargottama planets (same sign in D1 and selected chart). Every chart carries a reading written for this birth: the division read through its own Lagna, Lagna lord, dignities and Vargottama grahas for the life area it serves.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -88554,7 +88563,7 @@ type ClientWithResponsesInterface interface {
 
 	// GenerateDivisionalChartWithResponse Get divisional chart (Varga) - D2 to D60 Calculator
 	//
-	// Calculate any Vedic divisional chart (Varga) from D2 Hora to D60 Shashtiamsa. Divisional charts divide each zodiac sign into smaller segments to reveal detailed insights about specific life areas: wealth (D2), siblings (D3), property (D4), children (D7), marriage (D9), career (D10), parents (D12), vehicles (D16), spirituality (D20), education (D24), strength (D27), misfortunes (D30), merit (D40), character (D45), and past life karma (D60). Based on Brihat Parashara Hora Shastra (BPHS) Shodasha Varga system. Detects Vargottama planets (same sign in D1 and selected chart).
+	// Calculate any Vedic divisional chart (Varga) from D2 Hora to D60 Shashtiamsa. Divisional charts divide each zodiac sign into smaller segments to reveal detailed insights about specific life areas: wealth (D2), siblings (D3), property (D4), children (D7), marriage (D9), career (D10), parents (D12), vehicles (D16), spirituality (D20), education (D24), strength (D27), misfortunes (D30), merit (D40), character (D45), and past life karma (D60). Based on Brihat Parashara Hora Shastra (BPHS) Shodasha Varga system. Detects Vargottama planets (same sign in D1 and selected chart). Every chart carries a reading written for this birth: the division read through its own Lagna, Lagna lord, dignities and Vargottama grahas for the life area it serves.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -88842,7 +88851,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListNakshatrasWithResponse List all 27 Nakshatras - Lunar Mansions Reference
 	//
-	// Get the complete list of 27 nakshatras (lunar mansions) in Vedic astrology. Returns names, zodiac ranges, ruling planets, presiding deities, symbols, personality characteristics, and traditional remedies (mantras, gemstones, rituals) for each nakshatra from Ashwini to Revati. Essential for nakshatra lookup tables, dasha period calculations, muhurta selection, and astrology app reference data.
+	// Get the complete list of 27 nakshatras (lunar mansions) in Vedic astrology. Returns names, zodiac ranges, ruling planets, presiding deities, symbols, significations, and traditional remedies (mantras, gemstones, rituals) for each nakshatra from Ashwini to Revati. Essential for nakshatra lookup tables, dasha period calculations, muhurta selection, and astrology app reference data.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -88851,7 +88860,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetNakshatraWithResponse Get Nakshatra by ID - Lunar Mansion Detail
 	//
-	// Get detailed information for a single nakshatra (lunar mansion) by its ID slug, one of the 27 nakshatras of Vedic astrology. Returns name, zodiac range, ruling planet, presiding deity, symbol, personality characteristics, and traditional remedies including mantras, gemstones, and rituals.
+	// Get detailed information for a single nakshatra (lunar mansion) by its ID slug, one of the 27 nakshatras of Vedic astrology. Returns name, zodiac range, ruling planet, presiding deity, symbol, significations, and traditional remedies including mantras, gemstones, and rituals.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -89022,7 +89031,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListRashisWithResponse List all 12 Rashis - Vedic Zodiac Signs Reference
 	//
-	// Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and personality characteristics for each rashi. Reference data for Mesha through Meen. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.
+	// Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations for each rashi. Reference data for Mesha through Meen. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -89031,7 +89040,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetRashiWithResponse Get Rashi by ID - Vedic Zodiac Sign Detail
 	//
-	// Get detailed information for a single rashi (zodiac sign) by its Vedic ID slug. Returns Sanskrit name, Western equivalent, sidereal date range, symbol, governing Aditya, and personality characteristics.
+	// Get detailed information for a single rashi (zodiac sign) by its Vedic ID slug. Returns Sanskrit name, Western equivalent, sidereal date range, symbol, governing Aditya, and traditional significations.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -125012,6 +125021,15 @@ type GenerateMayanChartResponse struct {
 			Reading string `json:"reading"`
 		} `json:"haab"`
 
+		// Interpretation A reading of the whole chart written to the person born on this date, in the voice of the highland daykeeping tradition. Every day sign, number, date and convention it names is one this response returns; one date and one pair of conventions read one text on every call.
+		Interpretation struct {
+			// Detailed The full reading: the gift and the blind spot of the nawal, the trecena and the day that opens it, the four arms of the cross around the birth day, the Haab date, the night lord, the Long Count and the year bearer under the requested school, then a close. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+			Detailed string `json:"detailed"`
+
+			// Summary The birth day in a few sentences: the nawal by its Kʼicheʼ name, what it gives you, how its number sets the pitch, and one possibility to try.
+			Summary string `json:"summary"`
+		} `json:"interpretation"`
+
 		// LongCount The linear day count from the mythological start of the era, written in five positions. Unlike the two round calendars this one never repeats, which is what lets an inscription name an absolute date.
 		LongCount struct {
 			// Baktun Baktun, the highest of the five positions. One baktun is 144,000 days.
@@ -125195,6 +125213,15 @@ func (r GenerateMayanChartResponse) GetJSON200() *struct {
 		// Reading Composed reading of the Haab date, which reads differently on the seating day of a period.
 		Reading string `json:"reading"`
 	} `json:"haab"`
+
+	// Interpretation A reading of the whole chart written to the person born on this date, in the voice of the highland daykeeping tradition. Every day sign, number, date and convention it names is one this response returns; one date and one pair of conventions read one text on every call.
+	Interpretation struct {
+		// Detailed The full reading: the gift and the blind spot of the nawal, the trecena and the day that opens it, the four arms of the cross around the birth day, the Haab date, the night lord, the Long Count and the year bearer under the requested school, then a close. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+		Detailed string `json:"detailed"`
+
+		// Summary The birth day in a few sentences: the nawal by its Kʼicheʼ name, what it gives you, how its number sets the pitch, and one possibility to try.
+		Summary string `json:"summary"`
+	} `json:"interpretation"`
 
 	// LongCount The linear day count from the mythological start of the era, written in five positions. Unlike the two round calendars this one never repeats, which is what lets an inscription name an absolute date.
 	LongCount struct {
@@ -125403,6 +125430,15 @@ type CalculateMayanCompatibilityResponse struct {
 		// DaysApart How far apart the two days sit in the 260 day round, taken the short way round, so the value never exceeds 130. Two people on the same nawal are 0 apart.
 		DaysApart float32 `json:"daysApart"`
 
+		// Interpretation A reading of the two birth days together in the voice of the highland daykeeping tradition. It names only ties this response returns and never reads the score as a verdict; any close bond, with no romance, household or work assumed.
+		Interpretation struct {
+			// Detailed The ties read one by one with what each names (the shared nawal, trecena, number, cross arm or world direction), or the open ground when none holds; then the pitch of the two numbers, the two trecena backdrops and a close. Written to person A as you, with person B as they; one pair reads one take in either order. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+			Detailed string `json:"detailed"`
+
+			// Summary The pair in a few sentences: both birth days by name, what each nawal brings to a close bond, and one line on the structural ties between the days, or on their absence.
+			Summary string `json:"summary"`
+		} `json:"interpretation"`
+
 		// PersonA The Tzolkin day the first person was born on.
 		PersonA struct {
 			// Date Echo of the first birth date.
@@ -125526,6 +125562,15 @@ func (r CalculateMayanCompatibilityResponse) GetJSON200() *struct {
 
 	// DaysApart How far apart the two days sit in the 260 day round, taken the short way round, so the value never exceeds 130. Two people on the same nawal are 0 apart.
 	DaysApart float32 `json:"daysApart"`
+
+	// Interpretation A reading of the two birth days together in the voice of the highland daykeeping tradition. It names only ties this response returns and never reads the score as a verdict; any close bond, with no romance, household or work assumed.
+	Interpretation struct {
+		// Detailed The ties read one by one with what each names (the shared nawal, trecena, number, cross arm or world direction), or the open ground when none holds; then the pitch of the two numbers, the two trecena backdrops and a close. Written to person A as you, with person B as they; one pair reads one take in either order. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+		Detailed string `json:"detailed"`
+
+		// Summary The pair in a few sentences: both birth days by name, what each nawal brings to a close bond, and one line on the structural ties between the days, or on their absence.
+		Summary string `json:"summary"`
+	} `json:"interpretation"`
 
 	// PersonA The Tzolkin day the first person was born on.
 	PersonA struct {
@@ -154241,7 +154286,7 @@ func (c *ClientWithResponses) GetPranaDashasWithResponse(ctx context.Context, ma
 
 // GenerateDivisionalChartWithBodyWithResponse Get divisional chart (Varga) - D2 to D60 Calculator
 //
-// Calculate any Vedic divisional chart (Varga) from D2 Hora to D60 Shashtiamsa. Divisional charts divide each zodiac sign into smaller segments to reveal detailed insights about specific life areas: wealth (D2), siblings (D3), property (D4), children (D7), marriage (D9), career (D10), parents (D12), vehicles (D16), spirituality (D20), education (D24), strength (D27), misfortunes (D30), merit (D40), character (D45), and past life karma (D60). Based on Brihat Parashara Hora Shastra (BPHS) Shodasha Varga system. Detects Vargottama planets (same sign in D1 and selected chart).
+// Calculate any Vedic divisional chart (Varga) from D2 Hora to D60 Shashtiamsa. Divisional charts divide each zodiac sign into smaller segments to reveal detailed insights about specific life areas: wealth (D2), siblings (D3), property (D4), children (D7), marriage (D9), career (D10), parents (D12), vehicles (D16), spirituality (D20), education (D24), strength (D27), misfortunes (D30), merit (D40), character (D45), and past life karma (D60). Based on Brihat Parashara Hora Shastra (BPHS) Shodasha Varga system. Detects Vargottama planets (same sign in D1 and selected chart). Every chart carries a reading written for this birth: the division read through its own Lagna, Lagna lord, dignities and Vargottama grahas for the life area it serves.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -154256,7 +154301,7 @@ func (c *ClientWithResponses) GenerateDivisionalChartWithBodyWithResponse(ctx co
 
 // GenerateDivisionalChartWithResponse Get divisional chart (Varga) - D2 to D60 Calculator
 //
-// Calculate any Vedic divisional chart (Varga) from D2 Hora to D60 Shashtiamsa. Divisional charts divide each zodiac sign into smaller segments to reveal detailed insights about specific life areas: wealth (D2), siblings (D3), property (D4), children (D7), marriage (D9), career (D10), parents (D12), vehicles (D16), spirituality (D20), education (D24), strength (D27), misfortunes (D30), merit (D40), character (D45), and past life karma (D60). Based on Brihat Parashara Hora Shastra (BPHS) Shodasha Varga system. Detects Vargottama planets (same sign in D1 and selected chart).
+// Calculate any Vedic divisional chart (Varga) from D2 Hora to D60 Shashtiamsa. Divisional charts divide each zodiac sign into smaller segments to reveal detailed insights about specific life areas: wealth (D2), siblings (D3), property (D4), children (D7), marriage (D9), career (D10), parents (D12), vehicles (D16), spirituality (D20), education (D24), strength (D27), misfortunes (D30), merit (D40), character (D45), and past life karma (D60). Based on Brihat Parashara Hora Shastra (BPHS) Shodasha Varga system. Detects Vargottama planets (same sign in D1 and selected chart). Every chart carries a reading written for this birth: the division read through its own Lagna, Lagna lord, dignities and Vargottama grahas for the life area it serves.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -154736,7 +154781,7 @@ func (c *ClientWithResponses) GetKpSublordChangesWithResponse(ctx context.Contex
 
 // ListNakshatrasWithResponse List all 27 Nakshatras - Lunar Mansions Reference
 //
-// Get the complete list of 27 nakshatras (lunar mansions) in Vedic astrology. Returns names, zodiac ranges, ruling planets, presiding deities, symbols, personality characteristics, and traditional remedies (mantras, gemstones, rituals) for each nakshatra from Ashwini to Revati. Essential for nakshatra lookup tables, dasha period calculations, muhurta selection, and astrology app reference data.
+// Get the complete list of 27 nakshatras (lunar mansions) in Vedic astrology. Returns names, zodiac ranges, ruling planets, presiding deities, symbols, significations, and traditional remedies (mantras, gemstones, rituals) for each nakshatra from Ashwini to Revati. Essential for nakshatra lookup tables, dasha period calculations, muhurta selection, and astrology app reference data.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -154751,7 +154796,7 @@ func (c *ClientWithResponses) ListNakshatrasWithResponse(ctx context.Context, pa
 
 // GetNakshatraWithResponse Get Nakshatra by ID - Lunar Mansion Detail
 //
-// Get detailed information for a single nakshatra (lunar mansion) by its ID slug, one of the 27 nakshatras of Vedic astrology. Returns name, zodiac range, ruling planet, presiding deity, symbol, personality characteristics, and traditional remedies including mantras, gemstones, and rituals.
+// Get detailed information for a single nakshatra (lunar mansion) by its ID slug, one of the 27 nakshatras of Vedic astrology. Returns name, zodiac range, ruling planet, presiding deity, symbol, significations, and traditional remedies including mantras, gemstones, and rituals.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -155036,7 +155081,7 @@ func (c *ClientWithResponses) GetMonthlyEphemerisWithResponse(ctx context.Contex
 
 // ListRashisWithResponse List all 12 Rashis - Vedic Zodiac Signs Reference
 //
-// Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and personality characteristics for each rashi. Reference data for Mesha through Meen. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.
+// Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations for each rashi. Reference data for Mesha through Meen. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -155051,7 +155096,7 @@ func (c *ClientWithResponses) ListRashisWithResponse(ctx context.Context, params
 
 // GetRashiWithResponse Get Rashi by ID - Vedic Zodiac Sign Detail
 //
-// Get detailed information for a single rashi (zodiac sign) by its Vedic ID slug. Returns Sanskrit name, Western equivalent, sidereal date range, symbol, governing Aditya, and personality characteristics.
+// Get detailed information for a single rashi (zodiac sign) by its Vedic ID slug. Returns Sanskrit name, Western equivalent, sidereal date range, symbol, governing Aditya, and traditional significations.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -177793,6 +177838,15 @@ func ParseGenerateMayanChartResponse(rsp *http.Response) (*GenerateMayanChartRes
 				Reading string `json:"reading"`
 			} `json:"haab"`
 
+			// Interpretation A reading of the whole chart written to the person born on this date, in the voice of the highland daykeeping tradition. Every day sign, number, date and convention it names is one this response returns; one date and one pair of conventions read one text on every call.
+			Interpretation struct {
+				// Detailed The full reading: the gift and the blind spot of the nawal, the trecena and the day that opens it, the four arms of the cross around the birth day, the Haab date, the night lord, the Long Count and the year bearer under the requested school, then a close. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+				Detailed string `json:"detailed"`
+
+				// Summary The birth day in a few sentences: the nawal by its Kʼicheʼ name, what it gives you, how its number sets the pitch, and one possibility to try.
+				Summary string `json:"summary"`
+			} `json:"interpretation"`
+
 			// LongCount The linear day count from the mythological start of the era, written in five positions. Unlike the two round calendars this one never repeats, which is what lets an inscription name an absolute date.
 			LongCount struct {
 				// Baktun Baktun, the highest of the five positions. One baktun is 144,000 days.
@@ -178001,6 +178055,15 @@ func ParseCalculateMayanCompatibilityResponse(rsp *http.Response) (*CalculateMay
 
 			// DaysApart How far apart the two days sit in the 260 day round, taken the short way round, so the value never exceeds 130. Two people on the same nawal are 0 apart.
 			DaysApart float32 `json:"daysApart"`
+
+			// Interpretation A reading of the two birth days together in the voice of the highland daykeeping tradition. It names only ties this response returns and never reads the score as a verdict; any close bond, with no romance, household or work assumed.
+			Interpretation struct {
+				// Detailed The ties read one by one with what each names (the shared nawal, trecena, number, cross arm or world direction), or the open ground when none holds; then the pitch of the two numbers, the two trecena backdrops and a close. Written to person A as you, with person B as they; one pair reads one take in either order. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+				Detailed string `json:"detailed"`
+
+				// Summary The pair in a few sentences: both birth days by name, what each nawal brings to a close bond, and one line on the structural ties between the days, or on their absence.
+				Summary string `json:"summary"`
+			} `json:"interpretation"`
 
 			// PersonA The Tzolkin day the first person was born on.
 			PersonA struct {
