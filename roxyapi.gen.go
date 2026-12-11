@@ -31356,7 +31356,7 @@ type ArabicLotsResponse struct {
 		// ID Stable machine identifier for the lot (fortune, spirit, eros, necessity, courage, victory, nemesis). Use this for lookups.
 		ID string `json:"id"`
 
-		// Interpretation Plain language meaning of this lot in its sign, suitable for chart reports and AI agents. Localized to the requested language.
+		// Interpretation One sentence reading this lot in its own sign and house, written for that birth: the same chart always reads the same text. Localized to the requested language.
 		Interpretation string `json:"interpretation"`
 
 		// Longitude Absolute tropical ecliptic longitude of the lot in degrees (0 to 360).
@@ -31375,7 +31375,7 @@ type ArabicLotsResponse struct {
 	// Sect Chart sect that selected each formula. Day (diurnal) when the Sun is above the horizon, night (nocturnal) when below. Every lot swaps its two non-Ascendant terms between day and night.
 	Sect ArabicLotsResponseSect `json:"sect"`
 
-	// Summary Short overview of the lot set for previews and report intros.
+	// Summary Whole-chart reading of the lot set: the element the lots lean toward, then the lot in the first or tenth house, written for that birth. Localized to the requested language.
 	Summary string `json:"summary"`
 }
 
@@ -31699,6 +31699,12 @@ type AspectsRequest struct {
 	// Date Date in YYYY-MM-DD format
 	Date openapi_types.Date `json:"date"`
 
+	// Latitude Optional birth latitude in decimal degrees (-90 to 90). Positions and aspects do not depend on it; send the latitude and longitude given to POST /astrology/natal-chart and every aspect reads exactly as that chart reads it.
+	Latitude *float32 `json:"latitude,omitempty"`
+
+	// Longitude Optional birth longitude in decimal degrees (-180 to 180), sent with latitude so the aspect readings match the natal chart of the same birth.
+	Longitude *float32 `json:"longitude,omitempty"`
+
 	// Planets Optional: specific bodies to calculate aspects for (defaults to all 14: the 10 classical planets, the lunar nodes, Chiron, and Black Moon Lilith)
 	Planets *[]string `json:"planets,omitempty"`
 
@@ -31727,7 +31733,16 @@ type AspectsResponse struct {
 		// Angle Exact angle defining this aspect type in degrees.
 		Angle float32 `json:"angle"`
 
-		// Interpretation Aspect nature for this pair: harmonious, challenging, or neutral. Always English, whatever the lang parameter says, because it is an identifier to compare and style on. This is the field to branch on; meaning.nature is the reference card characterisation of the aspect type and is translated for display.
+		// AspectInterpretation Narrative interpretation of this aspect for this chart. The reference description of the aspect TYPE is not repeated per row, use GET or POST /astrology/aspects for that card.
+		AspectInterpretation struct {
+			// Keywords Themes this aspect activates between the two bodies. Translated in place, so they arrive in the requested language.
+			Keywords []string `json:"keywords"`
+
+			// Summary Short read of THIS pair of bodies as the aspect joins them in this chart. Type, orb, strength and motion stay in the fields beside it. Translated in place, so it arrives in the requested language.
+			Summary string `json:"summary"`
+		} `json:"aspectInterpretation"`
+
+		// Interpretation Aspect nature for this pair: harmonious, challenging, or neutral. Always English, whatever the lang parameter says, because it is an identifier to compare and style on. This is the field to branch on; meaning.nature is the reference card characterisation of the aspect type and is translated for display. Read aspectInterpretation for the sentence a reader sees.
 		Interpretation string `json:"interpretation"`
 
 		// IsApplying Whether the aspect is applying (growing stronger) or separating (fading).
@@ -31781,6 +31796,12 @@ type AspectsResponse struct {
 
 	// AspectsFound Total number of aspects found after any filters applied.
 	AspectsFound float32 `json:"aspectsFound"`
+
+	// AspectsInterpretation Whole-chart read of the aspect balance, the line POST /astrology/natal-chart prints for the same birth. Reads every aspect in the chart, whatever the planets and aspectTypes filters keep.
+	AspectsInterpretation struct {
+		// Summary Narrative summary of the overall aspect pattern in this chart.
+		Summary string `json:"summary"`
+	} `json:"aspectsInterpretation"`
 
 	// Date Date used for this aspect calculation, on the clock of the request timezone (YYYY-MM-DD).
 	Date string `json:"date"`
@@ -31906,7 +31927,7 @@ type AsteroidsResponse struct {
 		// House Natal house placement (1 to 12) from the selected house system and birth location.
 		House int `json:"house"`
 
-		// Interpretation Plain language meaning of this asteroid in its sign, suitable for chart reports and AI agents. Localized to the requested language.
+		// Interpretation Reading of this asteroid in its sign and natal house, one sentence in the requested language: how its theme works in that sign and where in life it plays out. Two births with the asteroid in the same sign and house rarely read the same words.
 		Interpretation string `json:"interpretation"`
 
 		// IsRetrograde Whether the asteroid appears to move backward from Earth, true when the daily speed is negative.
@@ -31952,7 +31973,7 @@ type AsteroidsResponse struct {
 	// HouseSystem House system actually used to place the asteroids, after any polar fallback to Whole Sign.
 	HouseSystem AsteroidsResponseHouseSystem `json:"houseSystem"`
 
-	// Summary Short overview of the asteroid set for previews and report intros.
+	// Summary The whole asteroid reading in the requested language, ahead of the four: the element two or more of them share, and the asteroid in the first or tenth house when one is.
 	Summary string `json:"summary"`
 }
 
@@ -34330,7 +34351,7 @@ type FixedStarsResponse struct {
 
 	// Conjunctions Flat list of every star to natal point conjunction, sorted tightest first, each with an interpretation. The high-value summary of where fixed stars touch the chart.
 	Conjunctions []struct {
-		// Interpretation Plain language meaning of this star contact, blending the star traditional nature with the chart point. Localized to the requested language.
+		// Interpretation Reading of this star contact, one sentence in the requested language: the star and its planetary nature as Ptolemy or Vivian Robson gives it, what the star brings, and what the touched planet or angle carries. Two births with the same star on the same point rarely read the same words.
 		Interpretation string `json:"interpretation"`
 
 		// Orb Angular separation in degrees between the star and the natal point.
@@ -34391,7 +34412,7 @@ type FixedStarsResponse struct {
 		Sign string `json:"sign"`
 	} `json:"stars"`
 
-	// Summary Short overview of the fixed-star report for previews and report intros: the number of conjunctions inside the orb and the tightest one found, or a plain statement that no star touches the chart. Localized to the requested language.
+	// Summary The whole fixed-star reading in the requested language, ahead of the contacts: how many fall inside the orb and the tightest one, or, when none does, the nearest star and how far it sits.
 	Summary string `json:"summary"`
 }
 
@@ -36641,7 +36662,7 @@ type LilithResponse struct {
 		// House House placement (1 to 12) in the selected house system, the area of life where the Lilith theme plays out.
 		House int `json:"house"`
 
-		// Interpretation Plain language meaning of this Lilith variant in its sign, suitable for chart reports and AI agents. Localized to the requested language.
+		// Interpretation Plain language reading for chart reports and AI agents, localized to the requested language. The mean entry reads Black Moon Lilith by its sign and house: how your independence and refusal to be tamed find a voice, and the area of life where they surface. The true entry reads what the true apogee adds: the same placement confirmed, another house, or another sign beside the mean one. Dealt by the birth, so one chart always reads the same text.
 		Interpretation string `json:"interpretation"`
 
 		// IsRetrograde Whether the apogee is moving backward. Always false for the mean apogee; the true apogee turns retrograde when the osculating ellipse swings the apogee direction backward.
@@ -36669,7 +36690,7 @@ type LilithResponse struct {
 		VariantLocalized *string `json:"variantLocalized,omitempty"`
 	} `json:"lilith"`
 
-	// Summary Short overview of both variants for previews and report intros.
+	// Summary Whole-chart lead for previews and report intros: what Black Moon Lilith stands for and where the mean apogee sits, then, when Lilith sits in the first or tenth house, what that adds.
 	Summary string `json:"summary"`
 }
 
@@ -55105,7 +55126,7 @@ type ClientInterface interface {
 
 	// CalculateArabicLotsWithBody Arabic lots calculator - seven Hermetic parts including Part of Fortune and Spirit
 	//
-	// Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a plain language interpretation per lot, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.
+	// Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a written reading per lot by its sign and house and a whole-chart summary, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -55114,7 +55135,7 @@ type ClientInterface interface {
 
 	// CalculateArabicLots Arabic lots calculator - seven Hermetic parts including Part of Fortune and Spirit
 	//
-	// Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a plain language interpretation per lot, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.
+	// Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a written reading per lot by its sign and house and a whole-chart summary, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -55141,7 +55162,7 @@ type ClientInterface interface {
 
 	// CalculateAspectsWithBody Calculate planetary aspects - Aspect finder for any date and time
 	//
-	// Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0°), oppositions (180°), trines (120°), squares (90°), sextiles (60°), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.
+	// Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0°), oppositions (180°), trines (120°), squares (90°), sextiles (60°), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Each aspect carries a reading of that pair for this birth, and one whole-chart line reads the balance of the aspects. Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -55150,7 +55171,7 @@ type ClientInterface interface {
 
 	// CalculateAspects Calculate planetary aspects - Aspect finder for any date and time
 	//
-	// Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0°), oppositions (180°), trines (120°), squares (90°), sextiles (60°), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.
+	// Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0°), oppositions (180°), trines (120°), squares (90°), sextiles (60°), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Each aspect carries a reading of that pair for this birth, and one whole-chart line reads the balance of the aspects. Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -55331,7 +55352,7 @@ type ClientInterface interface {
 
 	// GenerateLilithWithBody Black Moon Lilith calculator - mean and true lunar apogee in the natal chart
 	//
-	// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed, retrograde flag, and a plain language interpretation for each variant. Built for natal astrology apps and AI agents exploring the wild, suppressed, and reclaimed self that Lilith represents.
+	// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed and retrograde flag for each variant, a Lilith reading by sign and house, a line on what the true apogee adds beside the mean, and a whole-chart summary. Built for natal astrology apps and AI agents exploring the independent, instinctive self that Lilith represents.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -55340,7 +55361,7 @@ type ClientInterface interface {
 
 	// GenerateLilith Black Moon Lilith calculator - mean and true lunar apogee in the natal chart
 	//
-	// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed, retrograde flag, and a plain language interpretation for each variant. Built for natal astrology apps and AI agents exploring the wild, suppressed, and reclaimed self that Lilith represents.
+	// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed and retrograde flag for each variant, a Lilith reading by sign and house, a line on what the true apogee adds beside the mean, and a whole-chart summary. Built for natal astrology apps and AI agents exploring the independent, instinctive self that Lilith represents.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -57119,7 +57140,7 @@ type ClientInterface interface {
 
 	// GenerateNumerologyChartWithBody Generate numerology chart - Complete numerology reading API
 	//
-	// Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, and a written summary, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.
+	// Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, a written summary, and a full written reading that reads the numbers together, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -57128,7 +57149,7 @@ type ClientInterface interface {
 
 	// GenerateNumerologyChart Generate numerology chart - Complete numerology reading API
 	//
-	// Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, and a written summary, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.
+	// Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, a written summary, and a full written reading that reads the numbers together, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -57331,7 +57352,7 @@ type ClientInterface interface {
 
 	// CalculatePersonalYearWithBody Calculate Personal Year - Personal Year number forecast API
 	//
-	// Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast, opportunities, challenges and advice in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.
+	// Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast and advice read against the Birth Day, and the opportunities and challenges of the year, in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -57340,7 +57361,7 @@ type ClientInterface interface {
 
 	// CalculatePersonalYear Calculate Personal Year - Personal Year number forecast API
 	//
-	// Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast, opportunities, challenges and advice in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.
+	// Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast and advice read against the Birth Day, and the opportunities and challenges of the year, in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -58883,7 +58904,7 @@ func (c *Client) GetAngelNumber(ctx context.Context, number string, params *GetA
 
 // CalculateArabicLotsWithBody Arabic lots calculator - seven Hermetic parts including Part of Fortune and Spirit
 //
-// Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a plain language interpretation per lot, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.
+// Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a written reading per lot by its sign and house and a whole-chart summary, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.
 //
 // Takes any type of body and a specified content type.
 //
@@ -58902,7 +58923,7 @@ func (c *Client) CalculateArabicLotsWithBody(ctx context.Context, params *Calcul
 
 // CalculateArabicLots Arabic lots calculator - seven Hermetic parts including Part of Fortune and Spirit
 //
-// Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a plain language interpretation per lot, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.
+// Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a written reading per lot by its sign and house and a whole-chart summary, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -58959,7 +58980,7 @@ func (c *Client) DetectAspectPatterns(ctx context.Context, params *DetectAspectP
 
 // CalculateAspectsWithBody Calculate planetary aspects - Aspect finder for any date and time
 //
-// Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0°), oppositions (180°), trines (120°), squares (90°), sextiles (60°), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.
+// Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0°), oppositions (180°), trines (120°), squares (90°), sextiles (60°), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Each aspect carries a reading of that pair for this birth, and one whole-chart line reads the balance of the aspects. Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.
 //
 // Takes any type of body and a specified content type.
 //
@@ -58978,7 +58999,7 @@ func (c *Client) CalculateAspectsWithBody(ctx context.Context, params *Calculate
 
 // CalculateAspects Calculate planetary aspects - Aspect finder for any date and time
 //
-// Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0°), oppositions (180°), trines (120°), squares (90°), sextiles (60°), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.
+// Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0°), oppositions (180°), trines (120°), squares (90°), sextiles (60°), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Each aspect carries a reading of that pair for this birth, and one whole-chart line reads the balance of the aspects. Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -59369,7 +59390,7 @@ func (c *Client) CalculateHouses(ctx context.Context, params *CalculateHousesPar
 
 // GenerateLilithWithBody Black Moon Lilith calculator - mean and true lunar apogee in the natal chart
 //
-// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed, retrograde flag, and a plain language interpretation for each variant. Built for natal astrology apps and AI agents exploring the wild, suppressed, and reclaimed self that Lilith represents.
+// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed and retrograde flag for each variant, a Lilith reading by sign and house, a line on what the true apogee adds beside the mean, and a whole-chart summary. Built for natal astrology apps and AI agents exploring the independent, instinctive self that Lilith represents.
 //
 // Takes any type of body and a specified content type.
 //
@@ -59388,7 +59409,7 @@ func (c *Client) GenerateLilithWithBody(ctx context.Context, params *GenerateLil
 
 // GenerateLilith Black Moon Lilith calculator - mean and true lunar apogee in the natal chart
 //
-// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed, retrograde flag, and a plain language interpretation for each variant. Built for natal astrology apps and AI agents exploring the wild, suppressed, and reclaimed self that Lilith represents.
+// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed and retrograde flag for each variant, a Lilith reading by sign and house, a line on what the true apogee adds beside the mean, and a whole-chart summary. Built for natal astrology apps and AI agents exploring the independent, instinctive self that Lilith represents.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -63317,7 +63338,7 @@ func (c *Client) CalculateChaldean(ctx context.Context, params *CalculateChaldea
 
 // GenerateNumerologyChartWithBody Generate numerology chart - Complete numerology reading API
 //
-// Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, and a written summary, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.
+// Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, a written summary, and a full written reading that reads the numbers together, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.
 //
 // Takes any type of body and a specified content type.
 //
@@ -63336,7 +63357,7 @@ func (c *Client) GenerateNumerologyChartWithBody(ctx context.Context, params *Ge
 
 // GenerateNumerologyChart Generate numerology chart - Complete numerology reading API
 //
-// Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, and a written summary, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.
+// Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, a written summary, and a full written reading that reads the numbers together, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -63769,7 +63790,7 @@ func (c *Client) CalculatePersonalMonth(ctx context.Context, params *CalculatePe
 
 // CalculatePersonalYearWithBody Calculate Personal Year - Personal Year number forecast API
 //
-// Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast, opportunities, challenges and advice in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.
+// Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast and advice read against the Birth Day, and the opportunities and challenges of the year, in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.
 //
 // Takes any type of body and a specified content type.
 //
@@ -63788,7 +63809,7 @@ func (c *Client) CalculatePersonalYearWithBody(ctx context.Context, params *Calc
 
 // CalculatePersonalYear Calculate Personal Year - Personal Year number forecast API
 //
-// Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast, opportunities, challenges and advice in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.
+// Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast and advice read against the Birth Day, and the opportunities and challenges of the year, in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -85269,7 +85290,7 @@ type ClientWithResponsesInterface interface {
 
 	// CalculateArabicLotsWithBodyWithResponse Arabic lots calculator - seven Hermetic parts including Part of Fortune and Spirit
 	//
-	// Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a plain language interpretation per lot, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.
+	// Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a written reading per lot by its sign and house and a whole-chart summary, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -85278,7 +85299,7 @@ type ClientWithResponsesInterface interface {
 
 	// CalculateArabicLotsWithResponse Arabic lots calculator - seven Hermetic parts including Part of Fortune and Spirit
 	//
-	// Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a plain language interpretation per lot, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.
+	// Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a written reading per lot by its sign and house and a whole-chart summary, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -85305,7 +85326,7 @@ type ClientWithResponsesInterface interface {
 
 	// CalculateAspectsWithBodyWithResponse Calculate planetary aspects - Aspect finder for any date and time
 	//
-	// Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0°), oppositions (180°), trines (120°), squares (90°), sextiles (60°), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.
+	// Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0°), oppositions (180°), trines (120°), squares (90°), sextiles (60°), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Each aspect carries a reading of that pair for this birth, and one whole-chart line reads the balance of the aspects. Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -85314,7 +85335,7 @@ type ClientWithResponsesInterface interface {
 
 	// CalculateAspectsWithResponse Calculate planetary aspects - Aspect finder for any date and time
 	//
-	// Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0°), oppositions (180°), trines (120°), squares (90°), sextiles (60°), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.
+	// Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0°), oppositions (180°), trines (120°), squares (90°), sextiles (60°), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Each aspect carries a reading of that pair for this birth, and one whole-chart line reads the balance of the aspects. Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -85503,7 +85524,7 @@ type ClientWithResponsesInterface interface {
 
 	// GenerateLilithWithBodyWithResponse Black Moon Lilith calculator - mean and true lunar apogee in the natal chart
 	//
-	// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed, retrograde flag, and a plain language interpretation for each variant. Built for natal astrology apps and AI agents exploring the wild, suppressed, and reclaimed self that Lilith represents.
+	// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed and retrograde flag for each variant, a Lilith reading by sign and house, a line on what the true apogee adds beside the mean, and a whole-chart summary. Built for natal astrology apps and AI agents exploring the independent, instinctive self that Lilith represents.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -85512,7 +85533,7 @@ type ClientWithResponsesInterface interface {
 
 	// GenerateLilithWithResponse Black Moon Lilith calculator - mean and true lunar apogee in the natal chart
 	//
-	// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed, retrograde flag, and a plain language interpretation for each variant. Built for natal astrology apps and AI agents exploring the wild, suppressed, and reclaimed self that Lilith represents.
+	// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed and retrograde flag for each variant, a Lilith reading by sign and house, a line on what the true apogee adds beside the mean, and a whole-chart summary. Built for natal astrology apps and AI agents exploring the independent, instinctive self that Lilith represents.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -87447,7 +87468,7 @@ type ClientWithResponsesInterface interface {
 
 	// GenerateNumerologyChartWithBodyWithResponse Generate numerology chart - Complete numerology reading API
 	//
-	// Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, and a written summary, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.
+	// Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, a written summary, and a full written reading that reads the numbers together, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -87456,7 +87477,7 @@ type ClientWithResponsesInterface interface {
 
 	// GenerateNumerologyChartWithResponse Generate numerology chart - Complete numerology reading API
 	//
-	// Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, and a written summary, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.
+	// Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, a written summary, and a full written reading that reads the numbers together, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -87663,7 +87684,7 @@ type ClientWithResponsesInterface interface {
 
 	// CalculatePersonalYearWithBodyWithResponse Calculate Personal Year - Personal Year number forecast API
 	//
-	// Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast, opportunities, challenges and advice in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.
+	// Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast and advice read against the Birth Day, and the opportunities and challenges of the year, in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -87672,7 +87693,7 @@ type ClientWithResponsesInterface interface {
 
 	// CalculatePersonalYearWithResponse Calculate Personal Year - Personal Year number forecast API
 	//
-	// Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast, opportunities, challenges and advice in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.
+	// Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast and advice read against the Birth Day, and the opportunities and challenges of the year, in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -127722,7 +127743,7 @@ type CalculateBusinessNameResponse struct {
 		// FavorableCompound True when the compound number is one of Cheiro fortunate compounds, an extra positive signal layered over the root rating.
 		FavorableCompound bool `json:"favorableCompound"`
 
-		// Guidance Plain-language guidance for using this number as a brand.
+		// Guidance A conditional note on the kind of offer the root suits, read with the compound beside it.
 		Guidance string `json:"guidance"`
 
 		// Industries Industries the business root favors.
@@ -127740,7 +127761,7 @@ type CalculateBusinessNameResponse struct {
 		// Root Single-digit business root (1 to 9), the outward commercial expression.
 		Root float32 `json:"root"`
 
-		// Summary One-line plain-language verdict for the business name.
+		// Summary The Chaldean reading of the name after Cheiro: its compound and root and the impression they leave.
 		Summary string `json:"summary"`
 
 		// Total The sum the compound is read from: for a one-word name, its Chaldean letter total; for a longer name, the sum of each word reduced to its single number, as Cheiro works John Smith (18 to 9, 17 to 8, total 17).
@@ -127789,7 +127810,7 @@ func (r CalculateBusinessNameResponse) GetJSON200() *struct {
 	// FavorableCompound True when the compound number is one of Cheiro fortunate compounds, an extra positive signal layered over the root rating.
 	FavorableCompound bool `json:"favorableCompound"`
 
-	// Guidance Plain-language guidance for using this number as a brand.
+	// Guidance A conditional note on the kind of offer the root suits, read with the compound beside it.
 	Guidance string `json:"guidance"`
 
 	// Industries Industries the business root favors.
@@ -127807,7 +127828,7 @@ func (r CalculateBusinessNameResponse) GetJSON200() *struct {
 	// Root Single-digit business root (1 to 9), the outward commercial expression.
 	Root float32 `json:"root"`
 
-	// Summary One-line plain-language verdict for the business name.
+	// Summary The Chaldean reading of the name after Cheiro: its compound and root and the impression they leave.
 	Summary string `json:"summary"`
 
 	// Total The sum the compound is read from: for a one-word name, its Chaldean letter total; for a longer name, the sum of each word reduced to its single number, as Cheiro works John Smith (18 to 9, 17 to 8, total 17).
@@ -128363,7 +128384,7 @@ type GenerateNumerologyChartResponse struct {
 
 			// PersonalYear Personal Year forecast with nested Personal Month. Yearly and monthly numerology cycles.
 			PersonalYear struct {
-				// Advice Strategic guidance for making the most of this Personal Year. Covers timing decisions, areas to focus on, and the mindset that aligns with the current numerological energy.
+				// Advice An invitation for the Personal Year, offered as a possibility and tied to the Birth Day.
 				Advice string `json:"advice"`
 
 				// Challenges Potential challenges to navigate during this cycle. Each entry identifies a recurring theme or obstacle and how to work with the energy rather than against it.
@@ -128372,7 +128393,7 @@ type GenerateNumerologyChartResponse struct {
 				// Cycle Position in the 9-year numerology cycle (e.g., "Year 5 of 9"). Each position carries distinct energy that shapes the entire year.
 				Cycle string `json:"cycle"`
 
-				// Forecast Detailed yearly forecast covering what to expect across career, relationships, health, and personal development. Provides month-by-month energy shifts and key turning points.
+				// Forecast The Personal Year read against the Birth Day, in the language set by lang. One birthday reads the same text for the same year, here and on the Personal Year endpoint.
 				Forecast string `json:"forecast"`
 
 				// Opportunities Key opportunities available during this Personal Year. Each entry identifies a specific area of life where conditions are favorable for growth and forward momentum.
@@ -128746,6 +128767,15 @@ type GenerateNumerologyChartResponse struct {
 			} `json:"soulUrge"`
 		} `json:"coreNumbers"`
 
+		// Interpretation A written numerology reading of this person: every sentence reads two or more of their numbers together, so two people share a sentence only when they share those numbers. One name and birth date always read the same text.
+		Interpretation struct {
+			// Detailed The full reading: the Life Path and Expression, the Birth Day and Maturity, any master numbers, karmic debts and karmic lessons, the Personal Year, and a close. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+			Detailed string `json:"detailed"`
+
+			// Summary The reading in brief: the Life Path read with the Expression, then the Soul Urge against the Personality, in the language set by lang.
+			Summary string `json:"summary"`
+		} `json:"interpretation"`
+
 		// LuckyAssociations Lucky associations based on Life Path number: colors, gemstones, day, element, planet, and compatibility.
 		LuckyAssociations *struct {
 			// Colors Lucky colors associated with the Life Path number.
@@ -128946,7 +128976,7 @@ func (r GenerateNumerologyChartResponse) GetJSON200() *struct {
 
 		// PersonalYear Personal Year forecast with nested Personal Month. Yearly and monthly numerology cycles.
 		PersonalYear struct {
-			// Advice Strategic guidance for making the most of this Personal Year. Covers timing decisions, areas to focus on, and the mindset that aligns with the current numerological energy.
+			// Advice An invitation for the Personal Year, offered as a possibility and tied to the Birth Day.
 			Advice string `json:"advice"`
 
 			// Challenges Potential challenges to navigate during this cycle. Each entry identifies a recurring theme or obstacle and how to work with the energy rather than against it.
@@ -128955,7 +128985,7 @@ func (r GenerateNumerologyChartResponse) GetJSON200() *struct {
 			// Cycle Position in the 9-year numerology cycle (e.g., "Year 5 of 9"). Each position carries distinct energy that shapes the entire year.
 			Cycle string `json:"cycle"`
 
-			// Forecast Detailed yearly forecast covering what to expect across career, relationships, health, and personal development. Provides month-by-month energy shifts and key turning points.
+			// Forecast The Personal Year read against the Birth Day, in the language set by lang. One birthday reads the same text for the same year, here and on the Personal Year endpoint.
 			Forecast string `json:"forecast"`
 
 			// Opportunities Key opportunities available during this Personal Year. Each entry identifies a specific area of life where conditions are favorable for growth and forward momentum.
@@ -129329,6 +129359,15 @@ func (r GenerateNumerologyChartResponse) GetJSON200() *struct {
 		} `json:"soulUrge"`
 	} `json:"coreNumbers"`
 
+	// Interpretation A written numerology reading of this person: every sentence reads two or more of their numbers together, so two people share a sentence only when they share those numbers. One name and birth date always read the same text.
+	Interpretation struct {
+		// Detailed The full reading: the Life Path and Expression, the Birth Day and Maturity, any master numbers, karmic debts and karmic lessons, the Personal Year, and a close. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+		Detailed string `json:"detailed"`
+
+		// Summary The reading in brief: the Life Path read with the Expression, then the Soul Urge against the Personality, in the language set by lang.
+		Summary string `json:"summary"`
+	} `json:"interpretation"`
+
 	// LuckyAssociations Lucky associations based on Life Path number: colors, gemstones, day, element, planet, and compatibility.
 	LuckyAssociations *struct {
 		// Colors Lucky colors associated with the Life Path number.
@@ -129449,10 +129488,10 @@ type CalculateNumCompatibilityResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		// Advice Practical relationship advice
+		// Advice The pair read from both sets of numbers: the Life Path band, what each Expression and Soul Urge brings, and a conditional close.
 		Advice string `json:"advice"`
 
-		// Challenges Potential relationship challenges
+		// Challenges Where the pair may rub, one item for the Life Path pair and one for the Soul Urge pair.
 		Challenges []string `json:"challenges"`
 		Expression struct {
 			// Compatibility Expression compatibility score (50-100)
@@ -129500,7 +129539,7 @@ type CalculateNumCompatibilityResponse struct {
 			Person2 float32 `json:"person2"`
 		} `json:"soulUrge"`
 
-		// Strengths Key relationship strengths
+		// Strengths What each number brings to the pair, one item per number pair: Life Path, then Expression and Soul Urge.
 		Strengths []string `json:"strengths"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
@@ -129519,10 +129558,10 @@ type CalculateNumCompatibilityResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r CalculateNumCompatibilityResponse) GetJSON200() *struct {
-	// Advice Practical relationship advice
+	// Advice The pair read from both sets of numbers: the Life Path band, what each Expression and Soul Urge brings, and a conditional close.
 	Advice string `json:"advice"`
 
-	// Challenges Potential relationship challenges
+	// Challenges Where the pair may rub, one item for the Life Path pair and one for the Soul Urge pair.
 	Challenges []string `json:"challenges"`
 	Expression struct {
 		// Compatibility Expression compatibility score (50-100)
@@ -129570,7 +129609,7 @@ func (r CalculateNumCompatibilityResponse) GetJSON200() *struct {
 		Person2 float32 `json:"person2"`
 	} `json:"soulUrge"`
 
-	// Strengths Key relationship strengths
+	// Strengths What each number brings to the pair, one item per number pair: Life Path, then Expression and Soul Urge.
 	Strengths []string `json:"strengths"`
 } {
 	return r.JSON200
@@ -129983,7 +130022,7 @@ type CalculateDualResponse struct {
 		// Name The name analyzed.
 		Name string `json:"name"`
 
-		// Note Plain-language comparison of the two systems for this name.
+		// Note What the Pythagorean and Chaldean readings of this name share or where they part, naming both numbers.
 		Note        string `json:"note"`
 		Pythagorean struct {
 			// Calculation Pythagorean letter breakdown and reduction.
@@ -130064,7 +130103,7 @@ func (r CalculateDualResponse) GetJSON200() *struct {
 	// Name The name analyzed.
 	Name string `json:"name"`
 
-	// Note Plain-language comparison of the two systems for this name.
+	// Note What the Pythagorean and Chaldean readings of this name share or where they part, naming both numbers.
 	Note        string `json:"note"`
 	Pythagorean struct {
 		// Calculation Pythagorean letter breakdown and reduction.
@@ -130366,7 +130405,7 @@ type CheckKarmicDebtResponse struct {
 			Resolution string `json:"resolution"`
 		} `json:"meanings"`
 
-		// Message Human-readable summary. Explains what the karmic debt findings mean or provides a positive affirmation when no debt is found.
+		// Message A written reading of the result: each debt found, the positions that carry it and what it asks, or the numbers checked when none is found. One name and birth date read the same text.
 		Message string `json:"message"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
@@ -130404,7 +130443,7 @@ func (r CheckKarmicDebtResponse) GetJSON200() *struct {
 		Resolution string `json:"resolution"`
 	} `json:"meanings"`
 
-	// Message Human-readable summary. Explains what the karmic debt findings mean or provides a positive affirmation when no debt is found.
+	// Message A written reading of the result: each debt found, the positions that carry it and what it asks, or the numbers checked when none is found. One name and birth date read the same text.
 	Message string `json:"message"`
 } {
 	return r.JSON200
@@ -131410,7 +131449,7 @@ type CalculatePersonalYearResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		// Advice Practical guidance for navigating the year
+		// Advice An invitation for the year, offered as a possibility and tied to the Birth Day.
 		Advice string `json:"advice"`
 
 		// Challenges Challenges to navigate
@@ -131419,7 +131458,7 @@ type CalculatePersonalYearResponse struct {
 		// Cycle Position in the 9-year cycle
 		Cycle string `json:"cycle"`
 
-		// Forecast Detailed year forecast (200-300 words)
+		// Forecast The Personal Year read against the Birth Day from the birth date sent, in the language set by lang. One birthday reads the same text for the same year.
 		Forecast string `json:"forecast"`
 
 		// Opportunities Key opportunities in this year
@@ -131447,7 +131486,7 @@ type CalculatePersonalYearResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r CalculatePersonalYearResponse) GetJSON200() *struct {
-	// Advice Practical guidance for navigating the year
+	// Advice An invitation for the year, offered as a possibility and tied to the Birth Day.
 	Advice string `json:"advice"`
 
 	// Challenges Challenges to navigate
@@ -131456,7 +131495,7 @@ func (r CalculatePersonalYearResponse) GetJSON200() *struct {
 	// Cycle Position in the 9-year cycle
 	Cycle string `json:"cycle"`
 
-	// Forecast Detailed year forecast (200-300 words)
+	// Forecast The Personal Year read against the Birth Day from the birth date sent, in the language set by lang. One birthday reads the same text for the same year.
 	Forecast string `json:"forecast"`
 
 	// Opportunities Key opportunities in this year
@@ -148811,7 +148850,7 @@ func (c *ClientWithResponses) GetAngelNumberWithResponse(ctx context.Context, nu
 
 // CalculateArabicLotsWithBodyWithResponse Arabic lots calculator - seven Hermetic parts including Part of Fortune and Spirit
 //
-// Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a plain language interpretation per lot, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.
+// Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a written reading per lot by its sign and house and a whole-chart summary, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -148826,7 +148865,7 @@ func (c *ClientWithResponses) CalculateArabicLotsWithBodyWithResponse(ctx contex
 
 // CalculateArabicLotsWithResponse Arabic lots calculator - seven Hermetic parts including Part of Fortune and Spirit
 //
-// Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a plain language interpretation per lot, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.
+// Calculate the seven Hermetic lots (Arabic parts) for any birth moment. The lots are the Part of Fortune, Part of Spirit, Eros, Necessity, Courage, Victory, and Nemesis. Each lot is a sensitive point projected by arc from the Ascendant, with the day or night formula applied automatically from the chart sect. Returns the zodiac sign, degree, exact longitude, the arc used, and a written reading per lot by its sign and house and a whole-chart summary, for Hellenistic and traditional astrology apps. Built on accurate tropical chart positions, no astronomy expertise needed.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -148871,7 +148910,7 @@ func (c *ClientWithResponses) DetectAspectPatternsWithResponse(ctx context.Conte
 
 // CalculateAspectsWithBodyWithResponse Calculate planetary aspects - Aspect finder for any date and time
 //
-// Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0°), oppositions (180°), trines (120°), squares (90°), sextiles (60°), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.
+// Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0°), oppositions (180°), trines (120°), squares (90°), sextiles (60°), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Each aspect carries a reading of that pair for this birth, and one whole-chart line reads the balance of the aspects. Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -148886,7 +148925,7 @@ func (c *ClientWithResponses) CalculateAspectsWithBodyWithResponse(ctx context.C
 
 // CalculateAspectsWithResponse Calculate planetary aspects - Aspect finder for any date and time
 //
-// Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0°), oppositions (180°), trines (120°), squares (90°), sextiles (60°), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.
+// Calculate all major and minor aspects between planets for any date and time. Finds conjunctions (0°), oppositions (180°), trines (120°), squares (90°), sextiles (60°), and minor aspects. Returns aspect type, exact angle, orb, applying/separating status, and strength (0-100). Each aspect carries a reading of that pair for this birth, and one whole-chart line reads the balance of the aspects. Filter by specific planets or aspect types. Perfect for aspect tables, transit analysis, and aspect pattern detection. Uses standard Western astrology orbs.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -149201,7 +149240,7 @@ func (c *ClientWithResponses) CalculateHousesWithResponse(ctx context.Context, p
 
 // GenerateLilithWithBodyWithResponse Black Moon Lilith calculator - mean and true lunar apogee in the natal chart
 //
-// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed, retrograde flag, and a plain language interpretation for each variant. Built for natal astrology apps and AI agents exploring the wild, suppressed, and reclaimed self that Lilith represents.
+// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed and retrograde flag for each variant, a Lilith reading by sign and house, a line on what the true apogee adds beside the mean, and a whole-chart summary. Built for natal astrology apps and AI agents exploring the independent, instinctive self that Lilith represents.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -149216,7 +149255,7 @@ func (c *ClientWithResponses) GenerateLilithWithBodyWithResponse(ctx context.Con
 
 // GenerateLilithWithResponse Black Moon Lilith calculator - mean and true lunar apogee in the natal chart
 //
-// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed, retrograde flag, and a plain language interpretation for each variant. Built for natal astrology apps and AI agents exploring the wild, suppressed, and reclaimed self that Lilith represents.
+// Calculate Black Moon Lilith for any birth chart, both the mean lunar apogee, the steady and most widely used point, and the true or osculating apogee, the exact position that can shift sign and turn retrograde. Returns the zodiac sign, degree, house, ecliptic longitude and latitude, daily speed and retrograde flag for each variant, a Lilith reading by sign and house, a line on what the true apogee adds beside the mean, and a whole-chart summary. Built for natal astrology apps and AI agents exploring the independent, instinctive self that Lilith represents.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -152441,7 +152480,7 @@ func (c *ClientWithResponses) CalculateChaldeanWithResponse(ctx context.Context,
 
 // GenerateNumerologyChartWithBodyWithResponse Generate numerology chart - Complete numerology reading API
 //
-// Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, and a written summary, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.
+// Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, a written summary, and a full written reading that reads the numbers together, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -152456,7 +152495,7 @@ func (c *ClientWithResponses) GenerateNumerologyChartWithBodyWithResponse(ctx co
 
 // GenerateNumerologyChartWithResponse Generate numerology chart - Complete numerology reading API
 //
-// Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, and a written summary, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.
+// Generate a complete numerology chart from a full birth name and birth date in one call. It returns the six core numbers (Life Path, Expression, Soul Urge, Personality, Birth Day and Maturity) with their calculations and full interpretations, the four Pinnacles and four Challenges with their ages, Karmic Lessons, karmic debt in all five positions, Hidden Passion, Subconscious Self, Cornerstone, Capstone and First Vowel, the Birth Day profile for the exact day, lucky associations, the Maturity activation status, the Personal Year with the current Personal Month, a written summary, and a full written reading that reads the numbers together, in the language set by lang. The age behind the Maturity status, the Personal Month and the Personal Year are read on targetDate, the current UTC date when omitted, and currentYear overrides the Personal Year alone. Built for full numerology readings, PDF reports, onboarding profiles and AI agents.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -152801,7 +152840,7 @@ func (c *ClientWithResponses) CalculatePersonalMonthWithResponse(ctx context.Con
 
 // CalculatePersonalYearWithBodyWithResponse Calculate Personal Year - Personal Year number forecast API
 //
-// Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast, opportunities, challenges and advice in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.
+// Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast and advice read against the Birth Day, and the opportunities and challenges of the year, in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -152816,7 +152855,7 @@ func (c *ClientWithResponses) CalculatePersonalYearWithBodyWithResponse(ctx cont
 
 // CalculatePersonalYearWithResponse Calculate Personal Year - Personal Year number forecast API
 //
-// Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast, opportunities, challenges and advice in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.
+// Calculate the Personal Year number from a birth month and day with Pythagorean numerology, the 1 to 9 cycle that sets the theme of a calendar year. The year is the one sent, or the current UTC year when omitted, and it turns over on 1 January; the birth year is not needed. The response returns the place in the nine-year cycle, the theme, a forecast and advice read against the Birth Day, and the opportunities and challenges of the year, in the language set by lang. Built for yearly planning features, New Year content, coaching tools and AI agents.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -179562,7 +179601,7 @@ func ParseCalculateBusinessNameResponse(rsp *http.Response) (*CalculateBusinessN
 			// FavorableCompound True when the compound number is one of Cheiro fortunate compounds, an extra positive signal layered over the root rating.
 			FavorableCompound bool `json:"favorableCompound"`
 
-			// Guidance Plain-language guidance for using this number as a brand.
+			// Guidance A conditional note on the kind of offer the root suits, read with the compound beside it.
 			Guidance string `json:"guidance"`
 
 			// Industries Industries the business root favors.
@@ -179580,7 +179619,7 @@ func ParseCalculateBusinessNameResponse(rsp *http.Response) (*CalculateBusinessN
 			// Root Single-digit business root (1 to 9), the outward commercial expression.
 			Root float32 `json:"root"`
 
-			// Summary One-line plain-language verdict for the business name.
+			// Summary The Chaldean reading of the name after Cheiro: its compound and root and the impression they leave.
 			Summary string `json:"summary"`
 
 			// Total The sum the compound is read from: for a one-word name, its Chaldean letter total; for a longer name, the sum of each word reduced to its single number, as Cheiro works John Smith (18 to 9, 17 to 8, total 17).
@@ -179997,7 +180036,7 @@ func ParseGenerateNumerologyChartResponse(rsp *http.Response) (*GenerateNumerolo
 
 				// PersonalYear Personal Year forecast with nested Personal Month. Yearly and monthly numerology cycles.
 				PersonalYear struct {
-					// Advice Strategic guidance for making the most of this Personal Year. Covers timing decisions, areas to focus on, and the mindset that aligns with the current numerological energy.
+					// Advice An invitation for the Personal Year, offered as a possibility and tied to the Birth Day.
 					Advice string `json:"advice"`
 
 					// Challenges Potential challenges to navigate during this cycle. Each entry identifies a recurring theme or obstacle and how to work with the energy rather than against it.
@@ -180006,7 +180045,7 @@ func ParseGenerateNumerologyChartResponse(rsp *http.Response) (*GenerateNumerolo
 					// Cycle Position in the 9-year numerology cycle (e.g., "Year 5 of 9"). Each position carries distinct energy that shapes the entire year.
 					Cycle string `json:"cycle"`
 
-					// Forecast Detailed yearly forecast covering what to expect across career, relationships, health, and personal development. Provides month-by-month energy shifts and key turning points.
+					// Forecast The Personal Year read against the Birth Day, in the language set by lang. One birthday reads the same text for the same year, here and on the Personal Year endpoint.
 					Forecast string `json:"forecast"`
 
 					// Opportunities Key opportunities available during this Personal Year. Each entry identifies a specific area of life where conditions are favorable for growth and forward momentum.
@@ -180380,6 +180419,15 @@ func ParseGenerateNumerologyChartResponse(rsp *http.Response) (*GenerateNumerolo
 				} `json:"soulUrge"`
 			} `json:"coreNumbers"`
 
+			// Interpretation A written numerology reading of this person: every sentence reads two or more of their numbers together, so two people share a sentence only when they share those numbers. One name and birth date always read the same text.
+			Interpretation struct {
+				// Detailed The full reading: the Life Path and Expression, the Birth Day and Maturity, any master numbers, karmic debts and karmic lessons, the Personal Year, and a close. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
+				Detailed string `json:"detailed"`
+
+				// Summary The reading in brief: the Life Path read with the Expression, then the Soul Urge against the Personality, in the language set by lang.
+				Summary string `json:"summary"`
+			} `json:"interpretation"`
+
 			// LuckyAssociations Lucky associations based on Life Path number: colors, gemstones, day, element, planet, and compatibility.
 			LuckyAssociations *struct {
 				// Colors Lucky colors associated with the Life Path number.
@@ -180502,10 +180550,10 @@ func ParseCalculateNumCompatibilityResponse(rsp *http.Response) (*CalculateNumCo
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			// Advice Practical relationship advice
+			// Advice The pair read from both sets of numbers: the Life Path band, what each Expression and Soul Urge brings, and a conditional close.
 			Advice string `json:"advice"`
 
-			// Challenges Potential relationship challenges
+			// Challenges Where the pair may rub, one item for the Life Path pair and one for the Soul Urge pair.
 			Challenges []string `json:"challenges"`
 			Expression struct {
 				// Compatibility Expression compatibility score (50-100)
@@ -180553,7 +180601,7 @@ func ParseCalculateNumCompatibilityResponse(rsp *http.Response) (*CalculateNumCo
 				Person2 float32 `json:"person2"`
 			} `json:"soulUrge"`
 
-			// Strengths Key relationship strengths
+			// Strengths What each number brings to the pair, one item per number pair: Life Path, then Expression and Soul Urge.
 			Strengths []string `json:"strengths"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -180882,7 +180930,7 @@ func ParseCalculateDualResponse(rsp *http.Response) (*CalculateDualResponse, err
 			// Name The name analyzed.
 			Name string `json:"name"`
 
-			// Note Plain-language comparison of the two systems for this name.
+			// Note What the Pythagorean and Chaldean readings of this name share or where they part, naming both numbers.
 			Note        string `json:"note"`
 			Pythagorean struct {
 				// Calculation Pythagorean letter breakdown and reduction.
@@ -181120,7 +181168,7 @@ func ParseCheckKarmicDebtResponse(rsp *http.Response) (*CheckKarmicDebtResponse,
 				Resolution string `json:"resolution"`
 			} `json:"meanings"`
 
-			// Message Human-readable summary. Explains what the karmic debt findings mean or provides a positive affirmation when no debt is found.
+			// Message A written reading of the result: each debt found, the positions that carry it and what it asks, or the numbers checked when none is found. One name and birth date read the same text.
 			Message string `json:"message"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
@@ -181846,7 +181894,7 @@ func ParseCalculatePersonalYearResponse(rsp *http.Response) (*CalculatePersonalY
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			// Advice Practical guidance for navigating the year
+			// Advice An invitation for the year, offered as a possibility and tied to the Birth Day.
 			Advice string `json:"advice"`
 
 			// Challenges Challenges to navigate
@@ -181855,7 +181903,7 @@ func ParseCalculatePersonalYearResponse(rsp *http.Response) (*CalculatePersonalY
 			// Cycle Position in the 9-year cycle
 			Cycle string `json:"cycle"`
 
-			// Forecast Detailed year forecast (200-300 words)
+			// Forecast The Personal Year read against the Birth Day from the birth date sent, in the language set by lang. One birthday reads the same text for the same year.
 			Forecast string `json:"forecast"`
 
 			// Opportunities Key opportunities in this year
