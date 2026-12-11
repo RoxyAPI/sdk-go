@@ -1,6 +1,9 @@
 package main
 
 import (
+	"go/ast"
+	"go/parser"
+	"go/token"
 	"strings"
 	"testing"
 )
@@ -80,5 +83,68 @@ func TestRenderLangsStatesTheWidestListWhenOthersAreSubsets(t *testing.T) {
 	}
 	if !strings.Contains(got, "Supported: `roxy.Reports`, `roxy.Astrology`. English-only: `roxy.Location`.") {
 		t.Errorf("accessor lists wrong: %s", got)
+	}
+}
+
+// facadeSignature runs writeWrapper over one generated client method and returns
+// the facade signature line it emits.
+func facadeSignature(t *testing.T, client string) string {
+	t.Helper()
+	fset := token.NewFileSet()
+	file, err := parser.ParseFile(fset, "client.go", "package roxyapi\n"+client, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var fn *ast.FuncDecl
+	for _, decl := range file.Decls {
+		if f, ok := decl.(*ast.FuncDecl); ok {
+			fn = f
+		}
+	}
+	var b strings.Builder
+	writeWrapper(&b, fset, "LanguagesService", fn, declaredTypes(file))
+	for _, line := range strings.Split(b.String(), "\n") {
+		if strings.HasPrefix(line, "func ") {
+			return line
+		}
+	}
+	t.Fatalf("no facade method emitted:\n%s", b.String())
+	return ""
+}
+
+func TestAnAddedQueryParameterKeepsTheFacadeSignature(t *testing.T) {
+	before := facadeSignature(t, `func (c *ClientWithResponses) ListLanguagesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListLanguagesResponse, error)`)
+	after := facadeSignature(t, `type ListLanguagesParams struct{ Lang *string }
+func (c *ClientWithResponses) ListLanguagesWithResponse(ctx context.Context, params *ListLanguagesParams, reqEditors ...RequestEditorFn) (*ListLanguagesResponse, error)`)
+	if before != after {
+		t.Errorf("signature moved when a query parameter was added:\n%s\n%s", before, after)
+	}
+	withBody := facadeSignature(t, `func (c *ClientWithResponses) GetHoraWithResponse(ctx context.Context, id string, body GetHoraJSONRequestBody, reqEditors ...RequestEditorFn) (*GetHoraResponse, error)`)
+	if !strings.Contains(withBody, "id string, params *GetHoraParams, body GetHoraJSONRequestBody") {
+		t.Errorf("params is not between the path parameters and the body: %s", withBody)
+	}
+}
+
+func TestFacadeBreaksListRemovedAndRetypedMethodsOnly(t *testing.T) {
+	base := facadeSignatures([]byte(`package roxyapi
+func (s *UsageService) GetUsageStats(ctx context.Context, reqEditors ...RequestEditorFn) (*GetUsageStatsResponse, error)
+func (s *DreamsService) GetDreamSymbol(ctx context.Context, id string, params *GetDreamSymbolParams, reqEditors ...RequestEditorFn) (*GetDreamSymbolResponse, error)
+func (s *DreamsService) GetRandomSymbols(ctx context.Context, params *GetRandomSymbolsParams, reqEditors ...RequestEditorFn) (*GetRandomSymbolsResponse, error)
+`))
+	current := facadeSignatures([]byte(`package roxyapi
+func (s *UsageService) GetUsageStats(ctx context.Context, params *GetUsageStatsParams, reqEditors ...RequestEditorFn) (*GetUsageStatsResponse, error)
+func (s *DreamsService) GetDreamSymbol(c context.Context, symbol string, p *GetDreamSymbolParams, editors ...RequestEditorFn) (*GetDreamSymbolResponse, error)
+func (s *DreamsService) SearchDreamSymbols(ctx context.Context, params *SearchDreamSymbolsParams, reqEditors ...RequestEditorFn) (*SearchDreamSymbolsResponse, error)
+`))
+	got := facadeBreaks(base, current)
+	want := []string{
+		"DreamsService.GetRandomSymbols: removed",
+		"UsageService.GetUsageStats: (context.Context, ...RequestEditorFn) (*GetUsageStatsResponse, error) -> (context.Context, *GetUsageStatsParams, ...RequestEditorFn) (*GetUsageStatsResponse, error)",
+	}
+	if strings.Join(got, "\n") != strings.Join(want, "\n") {
+		t.Errorf("breaks:\n%s\nwant:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
+	}
+	if breaks := facadeBreaks(current, current); len(breaks) != 0 {
+		t.Errorf("an unchanged facade reported breaks: %v", breaks)
 	}
 }

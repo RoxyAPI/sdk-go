@@ -389,7 +389,10 @@ func (s *VedicAstrologyService) CalculateArudhaPadas(ctx context.Context, params
 	return resp, asRoxyError(resp, resp.HTTPResponse)
 }
 
-func (s *VedicAstrologyService) CalculateAshtakavarga(ctx context.Context, body CalculateAshtakavargaJSONRequestBody, reqEditors ...RequestEditorFn) (*CalculateAshtakavargaResponse, error) {
+// CalculateAshtakavargaParams holds the query parameters of CalculateAshtakavarga. It has none yet; pass nil.
+type CalculateAshtakavargaParams struct{}
+
+func (s *VedicAstrologyService) CalculateAshtakavarga(ctx context.Context, params *CalculateAshtakavargaParams, body CalculateAshtakavargaJSONRequestBody, reqEditors ...RequestEditorFn) (*CalculateAshtakavargaResponse, error) {
 	resp, err := s.client.CalculateAshtakavargaWithResponse(ctx, body, reqEditors...)
 	if err != nil {
 		return resp, err
@@ -429,7 +432,10 @@ func (s *VedicAstrologyService) CalculateDashakoot(ctx context.Context, params *
 	return resp, asRoxyError(resp, resp.HTTPResponse)
 }
 
-func (s *VedicAstrologyService) CalculateDrishti(ctx context.Context, body CalculateDrishtiJSONRequestBody, reqEditors ...RequestEditorFn) (*CalculateDrishtiResponse, error) {
+// CalculateDrishtiParams holds the query parameters of CalculateDrishti. It has none yet; pass nil.
+type CalculateDrishtiParams struct{}
+
+func (s *VedicAstrologyService) CalculateDrishti(ctx context.Context, params *CalculateDrishtiParams, body CalculateDrishtiJSONRequestBody, reqEditors ...RequestEditorFn) (*CalculateDrishtiResponse, error) {
 	resp, err := s.client.CalculateDrishtiWithResponse(ctx, body, reqEditors...)
 	if err != nil {
 		return resp, err
@@ -453,7 +459,10 @@ func (s *VedicAstrologyService) CalculatePapasamyam(ctx context.Context, params 
 	return resp, asRoxyError(resp, resp.HTTPResponse)
 }
 
-func (s *VedicAstrologyService) CalculateParallels(ctx context.Context, body CalculateParallelsJSONRequestBody, reqEditors ...RequestEditorFn) (*CalculateParallelsResponse, error) {
+// CalculateParallelsParams holds the query parameters of CalculateParallels. It has none yet; pass nil.
+type CalculateParallelsParams struct{}
+
+func (s *VedicAstrologyService) CalculateParallels(ctx context.Context, params *CalculateParallelsParams, body CalculateParallelsJSONRequestBody, reqEditors ...RequestEditorFn) (*CalculateParallelsResponse, error) {
 	resp, err := s.client.CalculateParallelsWithResponse(ctx, body, reqEditors...)
 	if err != nil {
 		return resp, err
@@ -565,7 +574,10 @@ func (s *VedicAstrologyService) GetBasicPanchang(ctx context.Context, params *Ge
 	return resp, asRoxyError(resp, resp.HTTPResponse)
 }
 
-func (s *VedicAstrologyService) GetChoghadiya(ctx context.Context, body GetChoghadiyaJSONRequestBody, reqEditors ...RequestEditorFn) (*GetChoghadiyaResponse, error) {
+// GetChoghadiyaParams holds the query parameters of GetChoghadiya. It has none yet; pass nil.
+type GetChoghadiyaParams struct{}
+
+func (s *VedicAstrologyService) GetChoghadiya(ctx context.Context, params *GetChoghadiyaParams, body GetChoghadiyaJSONRequestBody, reqEditors ...RequestEditorFn) (*GetChoghadiyaResponse, error) {
 	resp, err := s.client.GetChoghadiyaWithResponse(ctx, body, reqEditors...)
 	if err != nil {
 		return resp, err
@@ -597,7 +609,10 @@ func (s *VedicAstrologyService) GetEclipticCrossings(ctx context.Context, params
 	return resp, asRoxyError(resp, resp.HTTPResponse)
 }
 
-func (s *VedicAstrologyService) GetHeliacalVisibility(ctx context.Context, body GetHeliacalVisibilityJSONRequestBody, reqEditors ...RequestEditorFn) (*GetHeliacalVisibilityResponse, error) {
+// GetHeliacalVisibilityParams holds the query parameters of GetHeliacalVisibility. It has none yet; pass nil.
+type GetHeliacalVisibilityParams struct{}
+
+func (s *VedicAstrologyService) GetHeliacalVisibility(ctx context.Context, params *GetHeliacalVisibilityParams, body GetHeliacalVisibilityJSONRequestBody, reqEditors ...RequestEditorFn) (*GetHeliacalVisibilityResponse, error) {
 	resp, err := s.client.GetHeliacalVisibilityWithResponse(ctx, body, reqEditors...)
 	if err != nil {
 		return resp, err
@@ -605,7 +620,10 @@ func (s *VedicAstrologyService) GetHeliacalVisibility(ctx context.Context, body 
 	return resp, asRoxyError(resp, resp.HTTPResponse)
 }
 
-func (s *VedicAstrologyService) GetHora(ctx context.Context, body GetHoraJSONRequestBody, reqEditors ...RequestEditorFn) (*GetHoraResponse, error) {
+// GetHoraParams holds the query parameters of GetHora. It has none yet; pass nil.
+type GetHoraParams struct{}
+
+func (s *VedicAstrologyService) GetHora(ctx context.Context, params *GetHoraParams, body GetHoraJSONRequestBody, reqEditors ...RequestEditorFn) (*GetHoraResponse, error) {
 	resp, err := s.client.GetHoraWithResponse(ctx, body, reqEditors...)
 	if err != nil {
 		return resp, err
@@ -629,7 +647,10 @@ func (s *VedicAstrologyService) GetKpCusps(ctx context.Context, params *GetKpCus
 	return resp, asRoxyError(resp, resp.HTTPResponse)
 }
 
-func (s *VedicAstrologyService) GetKpDailyFinance(ctx context.Context, body GetKpDailyFinanceJSONRequestBody, reqEditors ...RequestEditorFn) (*GetKpDailyFinanceResponse, error) {
+// GetKpDailyFinanceParams holds the query parameters of GetKpDailyFinance. It has none yet; pass nil.
+type GetKpDailyFinanceParams struct{}
+
+func (s *VedicAstrologyService) GetKpDailyFinance(ctx context.Context, params *GetKpDailyFinanceParams, body GetKpDailyFinanceJSONRequestBody, reqEditors ...RequestEditorFn) (*GetKpDailyFinanceResponse, error) {
 	resp, err := s.client.GetKpDailyFinanceWithResponse(ctx, body, reqEditors...)
 	if err != nil {
 		return resp, err
@@ -637,7 +658,10 @@ func (s *VedicAstrologyService) GetKpDailyFinance(ctx context.Context, body GetK
 	return resp, asRoxyError(resp, resp.HTTPResponse)
 }
 
-func (s *VedicAstrologyService) GetKpPlanetsInterval(ctx context.Context, body GetKpPlanetsIntervalJSONRequestBody, reqEditors ...RequestEditorFn) (*GetKpPlanetsIntervalResponse, error) {
+// GetKpPlanetsIntervalParams holds the query parameters of GetKpPlanetsInterval. It has none yet; pass nil.
+type GetKpPlanetsIntervalParams struct{}
+
+func (s *VedicAstrologyService) GetKpPlanetsInterval(ctx context.Context, params *GetKpPlanetsIntervalParams, body GetKpPlanetsIntervalJSONRequestBody, reqEditors ...RequestEditorFn) (*GetKpPlanetsIntervalResponse, error) {
 	resp, err := s.client.GetKpPlanetsIntervalWithResponse(ctx, body, reqEditors...)
 	if err != nil {
 		return resp, err
@@ -645,7 +669,10 @@ func (s *VedicAstrologyService) GetKpPlanetsInterval(ctx context.Context, body G
 	return resp, asRoxyError(resp, resp.HTTPResponse)
 }
 
-func (s *VedicAstrologyService) GetKpPlanets(ctx context.Context, body GetKpPlanetsJSONRequestBody, reqEditors ...RequestEditorFn) (*GetKpPlanetsResponse, error) {
+// GetKpPlanetsParams holds the query parameters of GetKpPlanets. It has none yet; pass nil.
+type GetKpPlanetsParams struct{}
+
+func (s *VedicAstrologyService) GetKpPlanets(ctx context.Context, params *GetKpPlanetsParams, body GetKpPlanetsJSONRequestBody, reqEditors ...RequestEditorFn) (*GetKpPlanetsResponse, error) {
 	resp, err := s.client.GetKpPlanetsWithResponse(ctx, body, reqEditors...)
 	if err != nil {
 		return resp, err
@@ -653,7 +680,10 @@ func (s *VedicAstrologyService) GetKpPlanets(ctx context.Context, body GetKpPlan
 	return resp, asRoxyError(resp, resp.HTTPResponse)
 }
 
-func (s *VedicAstrologyService) GetKpRasiChanges(ctx context.Context, body GetKpRasiChangesJSONRequestBody, reqEditors ...RequestEditorFn) (*GetKpRasiChangesResponse, error) {
+// GetKpRasiChangesParams holds the query parameters of GetKpRasiChanges. It has none yet; pass nil.
+type GetKpRasiChangesParams struct{}
+
+func (s *VedicAstrologyService) GetKpRasiChanges(ctx context.Context, params *GetKpRasiChangesParams, body GetKpRasiChangesJSONRequestBody, reqEditors ...RequestEditorFn) (*GetKpRasiChangesResponse, error) {
 	resp, err := s.client.GetKpRasiChangesWithResponse(ctx, body, reqEditors...)
 	if err != nil {
 		return resp, err
@@ -677,7 +707,10 @@ func (s *VedicAstrologyService) GetKpRulingPlanets(ctx context.Context, params *
 	return resp, asRoxyError(resp, resp.HTTPResponse)
 }
 
-func (s *VedicAstrologyService) GetKpSublordChanges(ctx context.Context, body GetKpSublordChangesJSONRequestBody, reqEditors ...RequestEditorFn) (*GetKpSublordChangesResponse, error) {
+// GetKpSublordChangesParams holds the query parameters of GetKpSublordChanges. It has none yet; pass nil.
+type GetKpSublordChangesParams struct{}
+
+func (s *VedicAstrologyService) GetKpSublordChanges(ctx context.Context, params *GetKpSublordChangesParams, body GetKpSublordChangesJSONRequestBody, reqEditors ...RequestEditorFn) (*GetKpSublordChangesResponse, error) {
 	resp, err := s.client.GetKpSublordChangesWithResponse(ctx, body, reqEditors...)
 	if err != nil {
 		return resp, err
@@ -789,7 +822,10 @@ func (s *VedicAstrologyService) GetSubDashas(ctx context.Context, mahadasha GetS
 	return resp, asRoxyError(resp, resp.HTTPResponse)
 }
 
-func (s *VedicAstrologyService) GetUpagrahaPositions(ctx context.Context, body GetUpagrahaPositionsJSONRequestBody, reqEditors ...RequestEditorFn) (*GetUpagrahaPositionsResponse, error) {
+// GetUpagrahaPositionsParams holds the query parameters of GetUpagrahaPositions. It has none yet; pass nil.
+type GetUpagrahaPositionsParams struct{}
+
+func (s *VedicAstrologyService) GetUpagrahaPositions(ctx context.Context, params *GetUpagrahaPositionsParams, body GetUpagrahaPositionsJSONRequestBody, reqEditors ...RequestEditorFn) (*GetUpagrahaPositionsResponse, error) {
 	resp, err := s.client.GetUpagrahaPositionsWithResponse(ctx, body, reqEditors...)
 	if err != nil {
 		return resp, err
@@ -2079,7 +2115,10 @@ func (s *CrystalsService) SearchCrystals(ctx context.Context, params *SearchCrys
 // DreamsService groups the dreams endpoints.
 type DreamsService struct{ client *ClientWithResponses }
 
-func (s *DreamsService) GetDailyDreamSymbol(ctx context.Context, body GetDailyDreamSymbolJSONRequestBody, reqEditors ...RequestEditorFn) (*GetDailyDreamSymbolResponse, error) {
+// GetDailyDreamSymbolParams holds the query parameters of GetDailyDreamSymbol. It has none yet; pass nil.
+type GetDailyDreamSymbolParams struct{}
+
+func (s *DreamsService) GetDailyDreamSymbol(ctx context.Context, params *GetDailyDreamSymbolParams, body GetDailyDreamSymbolJSONRequestBody, reqEditors ...RequestEditorFn) (*GetDailyDreamSymbolResponse, error) {
 	resp, err := s.client.GetDailyDreamSymbolWithResponse(ctx, body, reqEditors...)
 	if err != nil {
 		return resp, err
@@ -2087,7 +2126,10 @@ func (s *DreamsService) GetDailyDreamSymbol(ctx context.Context, body GetDailyDr
 	return resp, asRoxyError(resp, resp.HTTPResponse)
 }
 
-func (s *DreamsService) GetDreamSymbol(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetDreamSymbolResponse, error) {
+// GetDreamSymbolParams holds the query parameters of GetDreamSymbol. It has none yet; pass nil.
+type GetDreamSymbolParams struct{}
+
+func (s *DreamsService) GetDreamSymbol(ctx context.Context, id string, params *GetDreamSymbolParams, reqEditors ...RequestEditorFn) (*GetDreamSymbolResponse, error) {
 	resp, err := s.client.GetDreamSymbolWithResponse(ctx, id, reqEditors...)
 	if err != nil {
 		return resp, err
@@ -2103,7 +2145,10 @@ func (s *DreamsService) GetRandomSymbols(ctx context.Context, params *GetRandomS
 	return resp, asRoxyError(resp, resp.HTTPResponse)
 }
 
-func (s *DreamsService) GetSymbolLetterCounts(ctx context.Context, reqEditors ...RequestEditorFn) (*GetSymbolLetterCountsResponse, error) {
+// GetSymbolLetterCountsParams holds the query parameters of GetSymbolLetterCounts. It has none yet; pass nil.
+type GetSymbolLetterCountsParams struct{}
+
+func (s *DreamsService) GetSymbolLetterCounts(ctx context.Context, params *GetSymbolLetterCountsParams, reqEditors ...RequestEditorFn) (*GetSymbolLetterCountsResponse, error) {
 	resp, err := s.client.GetSymbolLetterCountsWithResponse(ctx, reqEditors...)
 	if err != nil {
 		return resp, err
@@ -2184,7 +2229,10 @@ func (s *LocationService) SearchCities(ctx context.Context, params *SearchCities
 // UsageService groups the usage endpoints.
 type UsageService struct{ client *ClientWithResponses }
 
-func (s *UsageService) GetUsageStats(ctx context.Context, reqEditors ...RequestEditorFn) (*GetUsageStatsResponse, error) {
+// GetUsageStatsParams holds the query parameters of GetUsageStats. It has none yet; pass nil.
+type GetUsageStatsParams struct{}
+
+func (s *UsageService) GetUsageStats(ctx context.Context, params *GetUsageStatsParams, reqEditors ...RequestEditorFn) (*GetUsageStatsResponse, error) {
 	resp, err := s.client.GetUsageStatsWithResponse(ctx, reqEditors...)
 	if err != nil {
 		return resp, err
@@ -2278,7 +2326,10 @@ func (s *LanguagesService) GetFieldLabels(ctx context.Context, params *GetFieldL
 	return resp, asRoxyError(resp, resp.HTTPResponse)
 }
 
-func (s *LanguagesService) ListLanguages(ctx context.Context, reqEditors ...RequestEditorFn) (*ListLanguagesResponse, error) {
+// ListLanguagesParams holds the query parameters of ListLanguages. It has none yet; pass nil.
+type ListLanguagesParams struct{}
+
+func (s *LanguagesService) ListLanguages(ctx context.Context, params *ListLanguagesParams, reqEditors ...RequestEditorFn) (*ListLanguagesResponse, error) {
 	resp, err := s.client.ListLanguagesWithResponse(ctx, reqEditors...)
 	if err != nil {
 		return resp, err

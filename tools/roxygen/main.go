@@ -6,8 +6,11 @@
 //	                    facade (roxy.gen.go), then sync the spec-derived docs.
 //	roxygen sync-docs   Regenerate only the generated regions of README.md, AGENTS.md
 //	                    and docs/llms-full.txt (between BEGIN/END markers): DOMAINS,
-//	                    LANGS and METHODS from the spec, NOPARAMS from the facade.
+//	                    LANGS and METHODS from the spec.
 //	                    Run by CI and the pre-push hook to fail on drift.
+//	roxygen check-facade BASE
+//	                    Fail when a facade method of BASE (a released roxy.gen.go)
+//	                    is gone or takes other argument types: a source break.
 //
 // Run from the repository root: `go run ./tools/roxygen <generate|sync-docs>`.
 package main
@@ -45,16 +48,28 @@ const (
 var httpVerbs = map[string]int{"get": 0, "post": 1, "put": 2, "patch": 3, "delete": 4}
 
 func main() {
+	const usage = "usage: roxygen <generate|sync-docs|check-facade BASE>"
 	if len(os.Args) < 2 {
-		fail("usage: roxygen <generate|sync-docs>")
+		fail(usage)
 	}
 	switch os.Args[1] {
 	case "generate":
 		generate()
 	case "sync-docs":
 		syncDocs()
+	case "check-facade":
+		if len(os.Args) != 3 {
+			fail(usage)
+		}
+		base, err := os.ReadFile(os.Args[2])
+		check(err, "read base facade")
+		current, err := os.ReadFile(facadePath)
+		check(err, "read facade")
+		if breaks := facadeBreaks(facadeSignatures(base), facadeSignatures(current)); len(breaks) > 0 {
+			fail("facade: %d released methods are gone or take other arguments, a source break for callers:\n%s", len(breaks), strings.Join(breaks, "\n"))
+		}
 	default:
-		fail("usage: roxygen <generate|sync-docs>")
+		fail(usage)
 	}
 }
 
@@ -585,6 +600,7 @@ func buildFacade(spec map[string]any) {
 
 	imports := importMap(file)
 	used := map[string]bool{}
+	declared := declaredTypes(file)
 	methodsBySeg := map[string][]*ast.FuncDecl{}
 
 	for _, decl := range file.Decls {
@@ -648,7 +664,7 @@ func buildFacade(spec map[string]any) {
 		b.WriteString(fmt.Sprintf("// %s groups the %s endpoints.\n", svc, seg))
 		b.WriteString(fmt.Sprintf("type %s struct{ client *ClientWithResponses }\n\n", svc))
 		for _, fn := range methods {
-			writeWrapper(&b, fset, svc, fn)
+			writeWrapper(&b, fset, svc, fn, declared)
 		}
 	}
 
@@ -670,18 +686,31 @@ func countMethods(methodsBySeg map[string][]*ast.FuncDecl) int {
 	return total
 }
 
-func writeWrapper(b *strings.Builder, fset *token.FileSet, svc string, fn *ast.FuncDecl) {
+// writeWrapper emits one facade method. Every method takes `params` right after the
+// path parameters: when the operation has no query parameter yet, the facade
+// declares an empty <Op>Params and does not forward it, so the first query
+// parameter the API adds becomes a field of that type instead of a new argument.
+func writeWrapper(b *strings.Builder, fset *token.FileSet, svc string, fn *ast.FuncDecl, declared map[string]bool) {
 	opName := strings.TrimSuffix(fn.Name.Name, "WithResponse")
-	params := fn.Type.Params
-	results := fn.Type.Results
+	paramsType := opName + "Params"
 
 	var paramParts, args []string
-	for _, f := range params.List {
+	hasParams := false
+	for _, f := range fn.Type.Params.List {
+		for _, n := range f.Names {
+			hasParams = hasParams || n.Name == "params"
+		}
+	}
+	reserve := !hasParams
+	if reserve && declared[paramsType] {
+		fail("facade: %s has no params argument but %s is declared, so the reserved type would collide", fn.Name.Name, paramsType)
+	}
+	for _, f := range fn.Type.Params.List {
 		ts := exprString(fset, f.Type)
 		_, variadic := f.Type.(*ast.Ellipsis)
-		if len(f.Names) == 0 {
-			paramParts = append(paramParts, ts)
-			continue
+		if reserve && (variadic || slices.ContainsFunc(f.Names, func(n *ast.Ident) bool { return n.Name == "body" })) {
+			paramParts = append(paramParts, "params *"+paramsType)
+			reserve = false
 		}
 		var names []string
 		for _, n := range f.Names {
@@ -694,9 +723,13 @@ func writeWrapper(b *strings.Builder, fset *token.FileSet, svc string, fn *ast.F
 		}
 		paramParts = append(paramParts, strings.Join(names, ", ")+" "+ts)
 	}
+	if !hasParams {
+		b.WriteString(fmt.Sprintf("// %s holds the query parameters of %s. It has none yet; pass nil.\n", paramsType, opName))
+		b.WriteString(fmt.Sprintf("type %s struct{}\n\n", paramsType))
+	}
 
 	var resultParts []string
-	for _, f := range results.List {
+	for _, f := range fn.Type.Results.List {
 		resultParts = append(resultParts, exprString(fset, f.Type))
 	}
 
@@ -704,6 +737,65 @@ func writeWrapper(b *strings.Builder, fset *token.FileSet, svc string, fn *ast.F
 	b.WriteString(fmt.Sprintf("\tresp, err := s.client.%s(%s)\n", fn.Name.Name, strings.Join(args, ", ")))
 	b.WriteString("\tif err != nil {\n\t\treturn resp, err\n\t}\n")
 	b.WriteString("\treturn resp, asRoxyError(resp, resp.HTTPResponse)\n}\n\n")
+}
+
+// declaredTypes returns the name of every type the generated client declares.
+func declaredTypes(file *ast.File) map[string]bool {
+	out := map[string]bool{}
+	for _, decl := range file.Decls {
+		gen, ok := decl.(*ast.GenDecl)
+		if !ok || gen.Tok != token.TYPE {
+			continue
+		}
+		for _, spec := range gen.Specs {
+			if ts, ok := spec.(*ast.TypeSpec); ok {
+				out[ts.Name.Name] = true
+			}
+		}
+	}
+	return out
+}
+
+// facadeSignatures maps every facade method (`AstrologyService.GetNatalChart`) to its
+// argument and result types; argument names are not part of the contract.
+func facadeSignatures(src []byte) map[string]string {
+	fset := token.NewFileSet()
+	file, err := parser.ParseFile(fset, facadePath, src, 0)
+	check(err, "parse facade")
+	types := func(fl *ast.FieldList) string {
+		var out []string
+		for _, f := range fl.List {
+			for range max(len(f.Names), 1) {
+				out = append(out, exprString(fset, f.Type))
+			}
+		}
+		return "(" + strings.Join(out, ", ") + ")"
+	}
+	out := map[string]string{}
+	for _, decl := range file.Decls {
+		fn, ok := decl.(*ast.FuncDecl)
+		if !ok || fn.Recv == nil || !strings.HasSuffix(receiverType(fn.Recv), "Service") {
+			continue
+		}
+		out[receiverType(fn.Recv)+"."+fn.Name.Name] = types(fn.Type.Params) + " " + types(fn.Type.Results)
+	}
+	return out
+}
+
+// facadeBreaks lists every method of base that current removed or retyped, sorted.
+// Added methods are compatible and never listed.
+func facadeBreaks(base, current map[string]string) []string {
+	var out []string
+	for name, was := range base {
+		switch now, ok := current[name]; {
+		case !ok:
+			out = append(out, name+": removed")
+		case now != was:
+			out = append(out, name+": "+was+" -> "+now)
+		}
+	}
+	sort.Strings(out)
+	return out
 }
 
 // receiverType returns the type name of a pointer receiver (`*Foo` -> "Foo"), or "".
@@ -805,19 +897,15 @@ func syncDocs() {
 	domains := domainsInOrder(spec)
 	table := renderDomainsTable(domains)
 	langs := renderLangs(domains)
-	noParams := renderNoParams(facadeMethods())
 	errorsTable := renderErrors(spec)
 	changed := false
 	changed = swap("README.md", "DOMAINS", table) || changed
-	changed = swap("README.md", "NOPARAMS", noParams) || changed
 	changed = swap("README.md", "ERRORS", errorsTable) || changed
 	changed = swap("AGENTS.md", "ERRORS", errorsTable) || changed
 	changed = swap("AGENTS.md", "DOMAINS", table) || changed
 	changed = swap("AGENTS.md", "LANGS", langs) || changed
-	changed = swap("AGENTS.md", "NOPARAMS", noParams) || changed
 	changed = swap("docs/llms-full.txt", "LANGS", langs) || changed
 	changed = swap("docs/llms-full.txt", "METHODS", renderMethods(domains)) || changed
-	changed = swap("docs/llms-full.txt", "NOPARAMS", noParams) || changed
 
 	total := 0
 	for _, d := range domains {
@@ -828,60 +916,6 @@ func syncDocs() {
 		state = "updated"
 	}
 	fmt.Printf("sync-docs: %d domains, %d endpoints. Docs %s.\n", len(domains), total, state)
-}
-
-// facadeMethod is one method of roxy.gen.go as it will be called: the accessor
-// (`Astrology`), the method name and the argument names except the request editors.
-type facadeMethod struct {
-	accessor, name string
-	args           []string
-}
-
-// facadeMethods reads the generated facade back, so every doc line that names a
-// method or its arity comes from the code that ships and not from a second rule.
-func facadeMethods() []facadeMethod {
-	fset := token.NewFileSet()
-	file, err := parser.ParseFile(fset, facadePath, nil, 0)
-	if err != nil {
-		fail("sync-docs: %s not readable, run `generate` first: %v", facadePath, err)
-	}
-	var out []facadeMethod
-	for _, decl := range file.Decls {
-		fn, ok := decl.(*ast.FuncDecl)
-		if !ok || fn.Recv == nil || !strings.HasSuffix(receiverType(fn.Recv), "Service") {
-			continue
-		}
-		m := facadeMethod{accessor: strings.TrimSuffix(receiverType(fn.Recv), "Service"), name: fn.Name.Name}
-		for _, f := range fn.Type.Params.List {
-			if _, variadic := f.Type.(*ast.Ellipsis); variadic {
-				continue
-			}
-			for _, n := range f.Names {
-				m.args = append(m.args, n.Name)
-			}
-		}
-		out = append(out, m)
-	}
-	if len(out) == 0 {
-		fail("sync-docs: %s declares no service methods", facadePath)
-	}
-	return out
-}
-
-// renderNoParams lists every facade method that takes no `params` argument, in
-// facade order (canonical domain order, then method name). Passing nil to one of
-// these compiles and panics at runtime, so the docs carry the exact list.
-func renderNoParams(methods []facadeMethod) string {
-	var b strings.Builder
-	b.WriteString("<!-- BEGIN:NOPARAMS -->\n")
-	for _, m := range methods {
-		if slices.Contains(m.args, "params") {
-			continue
-		}
-		b.WriteString(fmt.Sprintf("- `roxy.%s.%s(%s)`\n", m.accessor, m.name, strings.Join(m.args, ", ")))
-	}
-	b.WriteString("<!-- END:NOPARAMS -->")
-	return b.String()
 }
 
 // renderErrors renders the error contract from info["x-error-codes"] in spec order,

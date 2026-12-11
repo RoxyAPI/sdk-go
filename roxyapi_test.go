@@ -153,7 +153,9 @@ func facadeMethod(t *testing.T, roxy *roxyapi.Roxy, path, verb string, op specOp
 
 // TestFacadeCoversSpec walks every operation of the committed spec and asserts the
 // facade exposes it on the service of its first path segment, that every service is
-// wired by NewRoxy, and that the facade carries nothing the spec does not.
+// wired by NewRoxy, and that the facade carries nothing the spec does not. Every
+// method takes its *<Op>Params, with or without query parameters, so the first one
+// the API adds to an operation is a new field and never a new argument.
 func TestFacadeCoversSpec(t *testing.T) {
 	doc := loadSpec(t)
 	roxy, err := roxyapi.NewRoxy("sk_test_key")
@@ -167,6 +169,9 @@ func TestFacadeCoversSpec(t *testing.T) {
 			ops++
 			if m, ok := facadeMethod(t, roxy, path, verb, op); ok {
 				seen[m.Type.In(0).String()+"."+m.Name] = true
+				if !takesParams(m) {
+					t.Errorf("%s takes no *roxyapi.%sParams argument", m.Name, m.Name)
+				}
 			}
 		}
 	}
@@ -190,6 +195,15 @@ func TestFacadeCoversSpec(t *testing.T) {
 	if ops == 0 || methods != ops {
 		t.Errorf("%d facade methods for %d spec operations", methods, ops)
 	}
+}
+
+func takesParams(m reflect.Method) bool {
+	for i := 1; i < m.Type.NumIn(); i++ {
+		if m.Type.In(i).String() == "*roxyapi."+m.Name+"Params" {
+			return true
+		}
+	}
+	return false
 }
 
 // TestNullableFieldsArePointers pairs every request body and 200 response of the

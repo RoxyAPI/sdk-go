@@ -710,7 +710,7 @@ A 2,000+ symbol dream dictionary for journal apps, AI companions and self-discov
 
 ```go
 // Symbol detail. Every "what does it mean to dream about X" page lands here.
-symbol, err := roxy.Dreams.GetDreamSymbol(ctx, "flying") // no params argument on this endpoint
+symbol, err := roxy.Dreams.GetDreamSymbol(ctx, "flying", nil)
 if err != nil {
 	return err
 }
@@ -779,7 +779,7 @@ resp, err := roxy.Astrology.GetDailyHoroscope(ctx, "aries",
 	&roxyapi.GetDailyHoroscopeParams{Lang: roxyapi.Ptr(roxyapi.GetDailyHoroscopeParamsLang("es"))})
 ```
 
-Each endpoint has its own `Lang` type. Supported: astrology, Vedic astrology, forecast, human design, Chinese astrology, feng shui, Mesoamerican astrology, vastu, numerology, kabbalah, tarot, biorhythm, ayurveda, I Ching, crystals, angel numbers. English-only: dreams, location, usage. The two Chinese scripts (`zh-Hans`, `zh-Hant`) currently ship on Chinese astrology and feng shui; every other domain answers those codes in English per field. Untranslated fields fall back to English. Call `roxy.Languages.ListLanguages(ctx)` for the live list.
+Each endpoint has its own `Lang` type. Supported: astrology, Vedic astrology, forecast, human design, Chinese astrology, feng shui, Mesoamerican astrology, vastu, numerology, kabbalah, tarot, biorhythm, ayurveda, I Ching, crystals, angel numbers. English-only: dreams, location, usage. The two Chinese scripts (`zh-Hans`, `zh-Hant`) currently ship on Chinese astrology and feng shui; every other domain answers those codes in English per field. Untranslated fields fall back to English. Call `roxy.Languages.ListLanguages(ctx, nil)` for the live list.
 
 ## Error handling
 
@@ -871,9 +871,6 @@ roxy, err := roxyapi.NewRoxy(key, roxyapi.WithHTTPClient(&http.Client{Timeout: 1
 **Q: `SearchCities` returned 200 but `Cities[0]` panics, or my city is not found.**
 A: A successful search can still return an empty `Cities` slice, so check `len(search.JSON200.Cities) == 0` before indexing. Add the state or country whenever the name is common (`"Springfield, Illinois"`, `"London, United Kingdom"`); `Total` above 1 means the name is ambiguous, so show `Province` and `Country` and let the user confirm.
 
-**Q: I got `nil pointer dereference` in `applyEditors`. What did I do?**
-A: You passed `nil` to an endpoint that has no query-parameters argument. That is every method whose endpoint takes no query parameters, not even `lang`; the list is under Methods with no params argument below. The `nil` is read as a request editor: the call compiles, then panics at runtime. Drop the argument and let autocomplete show the signature.
-
 **Q: `NewRoxy` returned no error but every call is `401 api_key_required`.**
 A: Make sure `ROXY_API_KEY` is exported. `NewRoxy` returns an error for an empty key; a non-empty but wrong key only fails on the first request.
 
@@ -883,29 +880,6 @@ A: The union type is `<Request>_Timezone` for a named request body (`NatalChartR
 **Q: What type does `NewRoxy` return, so I can store it or pass it to a function?**
 A: `*roxyapi.Roxy`.
 
-### Methods with no params argument
-
-Read from the generated facade on every release. Every other method takes `params` right after the path parameters.
-
-<!-- BEGIN:NOPARAMS -->
-- `roxy.VedicAstrology.CalculateAshtakavarga(ctx, body)`
-- `roxy.VedicAstrology.CalculateDrishti(ctx, body)`
-- `roxy.VedicAstrology.CalculateParallels(ctx, body)`
-- `roxy.VedicAstrology.GetChoghadiya(ctx, body)`
-- `roxy.VedicAstrology.GetHeliacalVisibility(ctx, body)`
-- `roxy.VedicAstrology.GetHora(ctx, body)`
-- `roxy.VedicAstrology.GetKpDailyFinance(ctx, body)`
-- `roxy.VedicAstrology.GetKpPlanetsInterval(ctx, body)`
-- `roxy.VedicAstrology.GetKpPlanets(ctx, body)`
-- `roxy.VedicAstrology.GetKpRasiChanges(ctx, body)`
-- `roxy.VedicAstrology.GetKpSublordChanges(ctx, body)`
-- `roxy.VedicAstrology.GetUpagrahaPositions(ctx, body)`
-- `roxy.Dreams.GetDailyDreamSymbol(ctx, body)`
-- `roxy.Dreams.GetDreamSymbol(ctx, id)`
-- `roxy.Dreams.GetSymbolLetterCounts(ctx)`
-- `roxy.Usage.GetUsageStats(ctx)`
-- `roxy.Languages.ListLanguages(ctx)`
-<!-- END:NOPARAMS -->
 
 ## Links
 

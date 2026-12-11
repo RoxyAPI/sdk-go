@@ -96,6 +96,19 @@ jobs:
         env:
           ROXY_API_KEY: ${{ secrets.ROXY_API_KEY }}
 
+      # A released facade method that is gone or takes other arguments breaks every
+      # caller's build, so it never ships unattended. A reviewed break ships through
+      # workflow_dispatch with an exact version.
+      - name: Refuse a source break
+        if: (steps.diff.outputs.changed == 'true' || github.event_name == 'workflow_dispatch') && inputs.version == ''
+        run: |
+          LAST=$(git describe --tags --abbrev=0 --match 'v*')
+          git show "$LAST:roxy.gen.go" > "$RUNNER_TEMP/released-facade.go"
+          go run ./tools/roxygen check-facade "$RUNNER_TEMP/released-facade.go" || {
+            echo "::error::A released method changed signature since $LAST. Review it, then dispatch the release with an exact version."
+            exit 1
+          }
+
       - name: Compute next version
         id: bump
         if: steps.diff.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'

@@ -80,7 +80,7 @@ latitude, longitude, timezone := city.Latitude, city.Longitude, city.Timezone
 The rules to follow when writing any call with this SDK. Get these right and the generated types do the rest.
 
 - **Methods are grouped by domain and named for the spec operation id in PascalCase.** `roxy.Astrology.GenerateNatalChart(...)`, `roxy.VedicAstrology.GenerateBirthChart(...)`. Never invent a name from the URL path or a guess; the full list is in `docs/llms-full.txt`, and every signature of a domain is one command away: `go doc github.com/RoxyAPI/sdk-go.AstrologyService`.
-- **Argument order is `(ctx, pathParams..., params, body)`, but the arity varies.** `params` is a nilable `*XxxParams` of query parameters (it carries `Lang` on i18n endpoints); pass `nil` for none. POST endpoints add a typed `body` last. **An endpoint with no query parameters has NO `params` argument at all** (the exact list is under Gotchas). Do not pass a stray `nil` to those: it COMPILES (the last arg is variadic) then PANICS at runtime in applyEditors. Drop the argument. When unsure, let autocomplete show the signature.
+- **Argument order is `(ctx, pathParams..., params, body)` on every method.** `params` is a nilable `*XxxParams` of query parameters (it carries `Lang` on i18n endpoints); pass `nil` for none. POST endpoints add a typed `body` last.
 - **The request body type is always `roxyapi.<MethodName>JSONRequestBody`** (some are aliases of a named request like `NatalChartRequest`; both names work). Build it as a struct literal. A body whose nested person, birth data or plot struct has no named type (`Person1`, `PersonA`, `BirthData`, `Plot`) is declared with `var` and filled field by field.
 - **Read the success body from `JSON200`** (a typed struct, nil unless the call was a 2xx): `resp.JSON200.Cities[0].Latitude`. Response field names come from the generated structs, in Go casing (`LuckyNumber`, `ImageURL`, `IncarnationCross.Name`); `go build` fails on any invented field, so if it does not compile, the field does not exist. `resp.StatusCode()` and `resp.Bytes()` give the raw response.
 - **Handle errors with `errors.As` on `*RoxyError`.** Every method returns `(resp, err)`; check `err` before touching `JSON200`. Switch on `Code` (stable), not `Message`. On a 400, range over `Issues`.
@@ -162,7 +162,7 @@ Western charts require `Timezone`; Vedic charts make it an optional pointer (`Ti
 **Multi-language responses.** Interpretations are available in 10 languages: `en`, `tr`, `de`, `es`, `hi`, `pt`, `fr`, `ru`, `zh-Hans`, `zh-Hant`. Set `Lang` on the params struct of any supported endpoint with `roxyapi.Ptr(...)`; it defaults to `en`. Supported: `roxy.Astrology`, `roxy.VedicAstrology`, `roxy.Forecast`, `roxy.HumanDesign`, `roxy.ChineseAstrology`, `roxy.FengShui`, `roxy.MesoamericanAstrology`, `roxy.Vastu`, `roxy.Numerology`, `roxy.Kabbalah`, `roxy.Tarot`, `roxy.Biorhythm`, `roxy.Ayurveda`, `roxy.Iching`, `roxy.Crystals`, `roxy.AngelNumbers`, `roxy.Reports`, `roxy.Languages`. English-only: `roxy.Dreams`, `roxy.Location`, `roxy.Usage`.
 <!-- END:LANGS -->
 
-Each endpoint has its own `Lang` type (`roxyapi.GetDailyHoroscopeParamsLang("es")`). The two Chinese scripts currently ship on Chinese astrology and feng shui; every other domain answers those codes in English per field. Call `roxy.Languages.ListLanguages(ctx)` for the live list with display names.
+Each endpoint has its own `Lang` type (`roxyapi.GetDailyHoroscopeParamsLang("es")`). The two Chinese scripts currently ship on Chinese astrology and feng shui; every other domain answers those codes in English per field. Call `roxy.Languages.ListLanguages(ctx, nil)` for the live list with display names.
 
 ## Common tasks
 
@@ -179,7 +179,7 @@ In the catalog order (Western astrology, Vedic astrology, forecast, Human Design
 | Transits | `var b roxyapi.TransitsRequest`, fill `b.NatalChart` (a pointer, `new(...)` first), then `roxy.Astrology.CalculateTransits(ctx, nil, b)` |
 | Kundli (Vedic birth chart) | `roxy.VedicAstrology.GenerateBirthChart(ctx, nil, roxyapi.BirthChartRequest{Date, Time, Latitude, Longitude, Timezone: &tz})` |
 | Panchang (detailed) | `roxy.VedicAstrology.GetDetailedPanchang(ctx, nil, roxyapi.GetDetailedPanchangJSONRequestBody{Date, Latitude, Longitude, Timezone: &tz})` |
-| Choghadiya | `roxy.VedicAstrology.GetChoghadiya(ctx, roxyapi.GetChoghadiyaJSONRequestBody{Date, Latitude, Longitude, Timezone: &tz})` (no `params` argument) |
+| Choghadiya | `roxy.VedicAstrology.GetChoghadiya(ctx, nil, roxyapi.GetChoghadiyaJSONRequestBody{Date, Latitude, Longitude, Timezone: &tz})` |
 | Current dasha | `roxy.VedicAstrology.GetCurrentDasha(ctx, nil, roxyapi.GetCurrentDashaJSONRequestBody{Date, Time, Latitude, Longitude, Timezone: &tz})` |
 | Mangal Dosha | `roxy.VedicAstrology.CheckManglikDosha(ctx, nil, roxyapi.ManglikRequest{Date, Time, Latitude, Longitude, Timezone: &tz})` |
 | Guna Milan (matching) | `var b roxyapi.CompatibilityRequest`, fill `b.Person1` and `b.Person2`, then `roxy.VedicAstrology.CalculateGunMilan(ctx, nil, b)` |
@@ -220,11 +220,11 @@ In the catalog order (Western astrology, Vedic astrology, forecast, Human Design
 | Hexagram detail | `roxy.Iching.GetHexagram(ctx, 1, nil)` |
 | Crystal by zodiac | `roxy.Crystals.GetCrystalsByZodiac(ctx, "leo", nil)` |
 | Crystal by chakra | `roxy.Crystals.GetCrystalsByChakra(ctx, "Heart", nil)` |
-| Dream symbol lookup | `roxy.Dreams.GetDreamSymbol(ctx, "flying")` (no `params` argument) |
+| Dream symbol lookup | `roxy.Dreams.GetDreamSymbol(ctx, "flying", nil)` |
 | Angel number meaning | `roxy.AngelNumbers.GetAngelNumber(ctx, "1111", nil)` |
 | Universal number lookup | `roxy.AngelNumbers.AnalyzeNumberSequence(ctx, &roxyapi.AnalyzeNumberSequenceParams{Number: "1234"})` |
-| Check API usage | `roxy.Usage.GetUsageStats(ctx)` (no `params` argument) |
-| List supported languages | `roxy.Languages.ListLanguages(ctx)` (no `params` argument) |
+| Check API usage | `roxy.Usage.GetUsageStats(ctx, nil)` |
+| List supported languages | `roxy.Languages.ListLanguages(ctx, nil)` |
 
 ## Field formats that trip agents
 
@@ -352,27 +352,6 @@ Use the SDK for typed Go services. Use MCP for AI agents (Claude Desktop, Cursor
 - **Geocode first.** Any chart, panchang, synastry, compatibility, or natal endpoint needs coordinates. Call `roxy.Location.SearchCities` before the chart method.
 - **Do not expose API keys client-side.** Call Roxy from server code only.
 - **Switch on `rerr.Code`, not `rerr.Message`.** The message may change; the code is stable.
-- **Some methods have no `params` argument** (see Quality guidelines). Passing `nil` to those compiles but PANICS at runtime (the trailing arg is a variadic request editor). Affected: every endpoint with no query parameters, not even `lang`. The list below is read from the generated facade on every release; the signature is the source of truth.
-
-<!-- BEGIN:NOPARAMS -->
-- `roxy.VedicAstrology.CalculateAshtakavarga(ctx, body)`
-- `roxy.VedicAstrology.CalculateDrishti(ctx, body)`
-- `roxy.VedicAstrology.CalculateParallels(ctx, body)`
-- `roxy.VedicAstrology.GetChoghadiya(ctx, body)`
-- `roxy.VedicAstrology.GetHeliacalVisibility(ctx, body)`
-- `roxy.VedicAstrology.GetHora(ctx, body)`
-- `roxy.VedicAstrology.GetKpDailyFinance(ctx, body)`
-- `roxy.VedicAstrology.GetKpPlanetsInterval(ctx, body)`
-- `roxy.VedicAstrology.GetKpPlanets(ctx, body)`
-- `roxy.VedicAstrology.GetKpRasiChanges(ctx, body)`
-- `roxy.VedicAstrology.GetKpSublordChanges(ctx, body)`
-- `roxy.VedicAstrology.GetUpagrahaPositions(ctx, body)`
-- `roxy.Dreams.GetDailyDreamSymbol(ctx, body)`
-- `roxy.Dreams.GetDreamSymbol(ctx, id)`
-- `roxy.Dreams.GetSymbolLetterCounts(ctx)`
-- `roxy.Usage.GetUsageStats(ctx)`
-- `roxy.Languages.ListLanguages(ctx)`
-<!-- END:NOPARAMS -->
 
 - **`Timezone` union type names vary:** `<Request>_Timezone` for a named body, `<Operation>JSONBody_Timezone` for an inline body (most POST endpoints). Cannot guess it? Write the field with any value and read the expected type from the compiler error, or use autocomplete.
 - **Dates are the typed `roxyapi.Date`, so a malformed date cannot be built.** A `validation_error` from Go comes from a `Time` string that is not `HH:MM:SS`, a coordinate out of range, or an enum-like string such as `Lang` that the server does not know.
