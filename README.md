@@ -11,17 +11,13 @@
 [![CI](https://github.com/RoxyAPI/sdk-go/actions/workflows/ci.yml/badge.svg)](https://github.com/RoxyAPI/sdk-go/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-The official **Go SDK for [RoxyAPI](https://roxyapi.com)**, the typed astrology API for Go: 18+ insight domains and 258+ endpoints behind one API key, with ephemeris output [verified against NASA JPL Horizons](https://roxyapi.com/methodology) across 210 reference points. Western and Vedic astrology, forecast, human design, Chinese astrology, feng shui, Mesoamerican astrology, Vastu, numerology, Kabbalah, tarot, biorhythm, Ayurveda, I Ching, crystals, dreams, angel numbers, and location geocoding, all from one `go get`. **Build anything, fast.**
+Astrology API SDK for Go: natal charts, horoscopes, Vedic kundli, tarot, numerology, human design and 18+ domains on one key. Typed, MCP ready.
 
-A fully typed, idiomatic golang client generated from the live OpenAPI spec: one direct runtime dependency, the standard library `net/http` underneath, autocomplete on every endpoint and field, and bundled docs for AI coding agents.
+[RoxyAPI](https://roxyapi.com) is the data layer for insight, belief and prediction products, built for Go services, backends and AI agents: 261+ endpoints across 18+ domains on one key, interpretations in 10+ languages.
 
-- **One key, every domain.** Eighteen plus insight domains under a single subscription, with flat all-inclusive pricing.
-- **Typed end to end.** Domain grouped methods, typed request bodies, typed responses, and one catchable error type. Your editor walks the whole API.
-- **Lean.** Standard `net/http` and one direct dependency. No vendor cloud, no heavy framework.
-- **Agent ready.** Bundled `AGENTS.md` and `docs/llms-full.txt`, plus a remote MCP server per domain.
-- **Proof before pay.** The playground at https://roxyapi.com/api-reference returns real production responses.
+231 of 231 planet positions verified against NASA JPL Horizons in the [open benchmark](https://roxyapi.github.io/astrology-api-benchmark/).
 
-Build horoscope apps and daily push readings, natal and Vedic birth chart generators, compatibility and synastry matchers, numerology and tarot experiences, human design bodygraphs, transit and forecast timelines, biorhythm trackers, dream and angel number lookups, and AI agents that reason over any of it through MCP.
+A free daily allowance, no account needed; plans from $39 a month for every domain. [Pricing](https://roxyapi.com/pricing).
 
 ## Install
 
@@ -706,7 +702,7 @@ if err != nil {
 
 ### 16. Dream interpretation API (symbol dictionary, search)
 
-A 2,000+ symbol dream dictionary for journal apps, AI companions and self-discovery products.
+A 2,200+ symbol dream dictionary for journal apps, AI companions and self-discovery products.
 
 ```go
 // Symbol detail. Every "what does it mean to dream about X" page lands here.
@@ -772,7 +768,7 @@ Never expose your API key client-side. Call Roxy from server code only. `NewRoxy
 
 ## Multi-language responses
 
-Interpretations and editorial text are available in 10 languages: English (`en`), Turkish (`tr`), German (`de`), Spanish (`es`), French (`fr`), Hindi (`hi`), Portuguese (`pt`), Russian (`ru`), Chinese Simplified (`zh-Hans`), Chinese Traditional (`zh-Hant`). Set `Lang` on the params struct of any supported endpoint with `roxyapi.Ptr(...)`:
+Interpretations and editorial text are available in 10+ languages: English (`en`), Turkish (`tr`), German (`de`), Spanish (`es`), French (`fr`), Hindi (`hi`), Portuguese (`pt`), Russian (`ru`), Chinese Simplified (`zh-Hans`), Chinese Traditional (`zh-Hant`). Set `Lang` on the params struct of any supported endpoint with `roxyapi.Ptr(...)`:
 
 ```go
 resp, err := roxy.Astrology.GetDailyHoroscope(ctx, "aries",

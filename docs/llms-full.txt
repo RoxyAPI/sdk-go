@@ -1,6 +1,6 @@
 # RoxyAPI Go SDK - Full Method Reference
 
-The official Go SDK for RoxyAPI. Astrology, Vedic astrology, forecast, human design, Chinese astrology, feng shui, numerology, tarot and more, one API key, fully typed, generated from the OpenAPI spec.
+Astrology API SDK for Go: 18+ insight domains on one key, planet positions verified against NASA JPL Horizons. Fully typed, generated from the OpenAPI spec.
 
 ## How to call
 
@@ -16,7 +16,7 @@ Methods are grouped by domain on the value returned by `NewRoxy` and named for t
 
 
 <!-- BEGIN:LANGS -->
-**Multi-language responses.** Interpretations are available in 10 languages: `en`, `tr`, `de`, `es`, `hi`, `pt`, `fr`, `ru`, `zh-Hans`, `zh-Hant`. Set `Lang` on the params struct of any supported endpoint with `roxyapi.Ptr(...)`; it defaults to `en`. Supported: `roxy.Astrology`, `roxy.VedicAstrology`, `roxy.Forecast`, `roxy.HumanDesign`, `roxy.ChineseAstrology`, `roxy.FengShui`, `roxy.MesoamericanAstrology`, `roxy.Vastu`, `roxy.Numerology`, `roxy.Kabbalah`, `roxy.Tarot`, `roxy.Biorhythm`, `roxy.Ayurveda`, `roxy.Iching`, `roxy.Crystals`, `roxy.AngelNumbers`, `roxy.Reports`, `roxy.Languages`. English-only: `roxy.Dreams`, `roxy.Location`, `roxy.Usage`.
+**Multi-language responses.** Interpretations are available in 10+ languages: `en`, `tr`, `de`, `es`, `hi`, `pt`, `fr`, `ru`, `zh-Hans`, `zh-Hant`. Set `Lang` on the params struct of any supported endpoint with `roxyapi.Ptr(...)`; it defaults to `en`. Supported: `roxy.Astrology`, `roxy.VedicAstrology`, `roxy.Forecast`, `roxy.HumanDesign`, `roxy.ChineseAstrology`, `roxy.FengShui`, `roxy.MesoamericanAstrology`, `roxy.Vastu`, `roxy.Numerology`, `roxy.Kabbalah`, `roxy.Tarot`, `roxy.Biorhythm`, `roxy.Ayurveda`, `roxy.Iching`, `roxy.Crystals`, `roxy.AngelNumbers`, `roxy.Reports`, `roxy.Languages`. English-only: `roxy.Dreams`, `roxy.Location`, `roxy.Usage`.
 <!-- END:LANGS -->
 
 This file is the method INDEX (operation id, HTTP method, path, summary). For request and response FIELD names, use the typed Go structs: editor autocomplete, https://pkg.go.dev/github.com/RoxyAPI/sdk-go, or the JSON shapes at https://roxyapi.com/api-reference.

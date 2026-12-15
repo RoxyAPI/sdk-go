@@ -78,7 +78,7 @@ func TestRenderLangsStatesTheWidestListWhenOthersAreSubsets(t *testing.T) {
 		{segment: "astrology", ops: []operation{langOp("en", "hi", "zh-Hans")}},
 		{segment: "location", ops: []operation{{path: "/y", verb: "get"}}},
 	})
-	if !strings.Contains(got, "3 languages: `en`, `hi`, `zh-Hans`") {
+	if !strings.Contains(got, "3+ languages: `en`, `hi`, `zh-Hans`") {
 		t.Errorf("note does not state the widest list: %s", got)
 	}
 	if !strings.Contains(got, "Supported: `roxy.Reports`, `roxy.Astrology`. English-only: `roxy.Location`.") {

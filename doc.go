@@ -1,6 +1,6 @@
-// Package roxyapi is the official Go SDK for RoxyAPI, the typed API for spiritual
-// wellness insight: astrology, numerology, tarot, human design, forecasting and more,
-// all under one key, verified against NASA JPL Horizons.
+// Package roxyapi is the Astrology API SDK for Go: natal charts, horoscopes, Vedic
+// kundli, tarot, numerology, human design and 18+ insight domains on one key, 261+
+// endpoints, planet positions verified against NASA JPL Horizons.
 //
 // # Install
 //

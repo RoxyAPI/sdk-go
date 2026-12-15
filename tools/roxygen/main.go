@@ -985,7 +985,7 @@ func renderLangs(domains []domainInfo) string {
 	for i, c := range codes {
 		quoted[i] = "`" + c + "`"
 	}
-	return fmt.Sprintf("<!-- BEGIN:LANGS -->\n**Multi-language responses.** Interpretations are available in %d languages: %s. Set `Lang` on the params struct of any supported endpoint with `roxyapi.Ptr(...)`; it defaults to `%s`. Supported: %s. English-only: %s.\n<!-- END:LANGS -->",
+	return fmt.Sprintf("<!-- BEGIN:LANGS -->\n**Multi-language responses.** Interpretations are available in %d+ languages: %s. Set `Lang` on the params struct of any supported endpoint with `roxyapi.Ptr(...)`; it defaults to `%s`. Supported: %s. English-only: %s.\n<!-- END:LANGS -->",
 		len(codes), strings.Join(quoted, ", "), def, strings.Join(supported, ", "), strings.Join(englishOnly, ", "))
 }
 
