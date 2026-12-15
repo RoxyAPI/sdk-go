@@ -35210,7 +35210,7 @@ type KPDailyFinanceRequest struct {
 	// Date Civil date to read, YYYY-MM-DD in the request timezone. Defaults to today (UTC). The Moon windows cover this date from midnight to midnight.
 	Date *openapi_types.Date `json:"date,omitempty"`
 
-	// GainHouses Houses whose significators count as gain, 1 to 12. Defaults to the convention, 2 and 11. Override it to run your own school: the two lists may not share a house.
+	// GainHouses Houses whose significators count as gain, 1 to 12. Defaults to the convention, 2 and 11. Pass gainHouses [2,6,11] and lossHouses [5,8,12] to read the money groups of K.S. Krishnamurti, KP Reader VI (Horary Astrology), the loss group being the gain group counted from the 7th. Override it to run your own school: the two lists may not share a house.
 	GainHouses *[]int `json:"gainHouses,omitempty"`
 
 	// Latitude Birth latitude in decimal degrees. Sets the Placidus cusps; also the place the ruling planets and the Moon windows are read at. The latitude must lie below 66.56 degrees north or south, inside the polar circles: KP cusps are Placidus, which has no solution beyond them, so a polar latitude returns 400.
@@ -35219,7 +35219,7 @@ type KPDailyFinanceRequest struct {
 	// Longitude Birth longitude in decimal degrees, east positive.
 	Longitude float32 `json:"longitude"`
 
-	// LossHouses Houses whose significators count as loss, 1 to 12. Defaults to the convention, 6 and 8 and 12. Override it to run your own school: the two lists may not share a house.
+	// LossHouses Houses whose significators count as loss, 1 to 12. Defaults to the convention, 6, 8, and 12. Pass gainHouses [2,6,11] and lossHouses [5,8,12] to read the money groups of K.S. Krishnamurti, KP Reader VI (Horary Astrology), the loss group being the gain group counted from the 7th. Override it to run your own school: the two lists may not share a house.
 	LossHouses *[]int `json:"lossHouses,omitempty"`
 
 	// NodeType Lunar node convention. "mean" is the smoothed average node, which always moves retrograde; "true" is the osculating node, which tracks the real perturbed node, oscillates up to about 1.5 degrees either side of the mean on a 173-day cycle, and can briefly turn direct. Neither is more correct and they almost always fall in the same sign. Applies to the Rahu and Ketu positions. Mean is the traditional Vedic default and what printed panchangs use; the choice can move a KP sub-lord in narrow boundary cases, where a span can be as small as 0.5 degrees. Defaults to "mean".
@@ -55940,7 +55940,7 @@ type ClientInterface interface {
 
 	// CalculateBaziCompatibilityWithBody Calculate BaZi compatibility - Four Pillars matchmaking API
 	//
-	// Compare two BaZi charts pillar by pillar, the Chinese astrology reading of how two people match. Returns both resolved charts, how the two Day Masters stand to each other on the five-phase cycle, and every combination, clash, harm and punishment that crosses between them, each naming the two positions it joins. A tallied score summarises the balance and the interaction list behind it is returned in full, so a caller that disagrees with the weighting can recompute its own. Built for matchmaking products, relationship features, and agents that need a defensible two-chart reading.
+	// Compare two BaZi charts pillar by pillar, the Chinese astrology reading of how two people match. Returns both resolved charts, how the two Day Masters stand to each other on the five-phase cycle, and every combination, clash, harm and punishment that crosses between them, each naming the two positions it joins. A score that weighs the day pillars (spouse palace and Day Master) first summarises the balance, and the interaction list behind it is returned in full, so a caller that disagrees with the weighting can recompute its own. Built for matchmaking products, relationship features, and agents that need a defensible two-chart reading.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -55949,7 +55949,7 @@ type ClientInterface interface {
 
 	// CalculateBaziCompatibility Calculate BaZi compatibility - Four Pillars matchmaking API
 	//
-	// Compare two BaZi charts pillar by pillar, the Chinese astrology reading of how two people match. Returns both resolved charts, how the two Day Masters stand to each other on the five-phase cycle, and every combination, clash, harm and punishment that crosses between them, each naming the two positions it joins. A tallied score summarises the balance and the interaction list behind it is returned in full, so a caller that disagrees with the weighting can recompute its own. Built for matchmaking products, relationship features, and agents that need a defensible two-chart reading.
+	// Compare two BaZi charts pillar by pillar, the Chinese astrology reading of how two people match. Returns both resolved charts, how the two Day Masters stand to each other on the five-phase cycle, and every combination, clash, harm and punishment that crosses between them, each naming the two positions it joins. A score that weighs the day pillars (spouse palace and Day Master) first summarises the balance, and the interaction list behind it is returned in full, so a caller that disagrees with the weighting can recompute its own. Built for matchmaking products, relationship features, and agents that need a defensible two-chart reading.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -56749,7 +56749,7 @@ type ClientInterface interface {
 
 	// CalculateNameCompatibilityWithBody Compare two names - gematria name compatibility API with every component published
 	//
-	// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
+	// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite, read from the sephirah each value points at and the pillars of the Tree of Life, is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -56758,7 +56758,7 @@ type ClientInterface interface {
 
 	// CalculateNameCompatibility Compare two names - gematria name compatibility API with every component published
 	//
-	// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
+	// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite, read from the sephirah each value points at and the pillars of the Tree of Life, is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -56965,7 +56965,7 @@ type ClientInterface interface {
 
 	// CalculateMayanCompatibilityWithBody Mayan nawal compatibility - Tzolkin pair analysis API
 	//
-	// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties the pair either has or does not, the weight each tie carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
+	// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties and the one contrast the pair either has or does not, the weight each carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -56974,7 +56974,7 @@ type ClientInterface interface {
 
 	// CalculateMayanCompatibility Mayan nawal compatibility - Tzolkin pair analysis API
 	//
-	// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties the pair either has or does not, the weight each tie carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
+	// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties and the one contrast the pair either has or does not, the weight each carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -60658,7 +60658,7 @@ func (c *Client) GenerateBaziChart(ctx context.Context, params *GenerateBaziChar
 
 // CalculateBaziCompatibilityWithBody Calculate BaZi compatibility - Four Pillars matchmaking API
 //
-// Compare two BaZi charts pillar by pillar, the Chinese astrology reading of how two people match. Returns both resolved charts, how the two Day Masters stand to each other on the five-phase cycle, and every combination, clash, harm and punishment that crosses between them, each naming the two positions it joins. A tallied score summarises the balance and the interaction list behind it is returned in full, so a caller that disagrees with the weighting can recompute its own. Built for matchmaking products, relationship features, and agents that need a defensible two-chart reading.
+// Compare two BaZi charts pillar by pillar, the Chinese astrology reading of how two people match. Returns both resolved charts, how the two Day Masters stand to each other on the five-phase cycle, and every combination, clash, harm and punishment that crosses between them, each naming the two positions it joins. A score that weighs the day pillars (spouse palace and Day Master) first summarises the balance, and the interaction list behind it is returned in full, so a caller that disagrees with the weighting can recompute its own. Built for matchmaking products, relationship features, and agents that need a defensible two-chart reading.
 //
 // Takes any type of body and a specified content type.
 //
@@ -60677,7 +60677,7 @@ func (c *Client) CalculateBaziCompatibilityWithBody(ctx context.Context, params 
 
 // CalculateBaziCompatibility Calculate BaZi compatibility - Four Pillars matchmaking API
 //
-// Compare two BaZi charts pillar by pillar, the Chinese astrology reading of how two people match. Returns both resolved charts, how the two Day Masters stand to each other on the five-phase cycle, and every combination, clash, harm and punishment that crosses between them, each naming the two positions it joins. A tallied score summarises the balance and the interaction list behind it is returned in full, so a caller that disagrees with the weighting can recompute its own. Built for matchmaking products, relationship features, and agents that need a defensible two-chart reading.
+// Compare two BaZi charts pillar by pillar, the Chinese astrology reading of how two people match. Returns both resolved charts, how the two Day Masters stand to each other on the five-phase cycle, and every combination, clash, harm and punishment that crosses between them, each naming the two positions it joins. A score that weighs the day pillars (spouse palace and Day Master) first summarises the balance, and the interaction list behind it is returned in full, so a caller that disagrees with the weighting can recompute its own. Built for matchmaking products, relationship features, and agents that need a defensible two-chart reading.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -62457,7 +62457,7 @@ func (c *Client) ListGematriaCiphers(ctx context.Context, params *ListGematriaCi
 
 // CalculateNameCompatibilityWithBody Compare two names - gematria name compatibility API with every component published
 //
-// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
+// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite, read from the sephirah each value points at and the pillars of the Tree of Life, is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
 //
 // Takes any type of body and a specified content type.
 //
@@ -62476,7 +62476,7 @@ func (c *Client) CalculateNameCompatibilityWithBody(ctx context.Context, params 
 
 // CalculateNameCompatibility Compare two names - gematria name compatibility API with every component published
 //
-// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
+// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite, read from the sephirah each value points at and the pillars of the Tree of Life, is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -62953,7 +62953,7 @@ func (c *Client) GenerateMayanChart(ctx context.Context, params *GenerateMayanCh
 
 // CalculateMayanCompatibilityWithBody Mayan nawal compatibility - Tzolkin pair analysis API
 //
-// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties the pair either has or does not, the weight each tie carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
+// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties and the one contrast the pair either has or does not, the weight each carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
 //
 // Takes any type of body and a specified content type.
 //
@@ -62972,7 +62972,7 @@ func (c *Client) CalculateMayanCompatibilityWithBody(ctx context.Context, params
 
 // CalculateMayanCompatibility Mayan nawal compatibility - Tzolkin pair analysis API
 //
-// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties the pair either has or does not, the weight each tie carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
+// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties and the one contrast the pair either has or does not, the weight each carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -86136,7 +86136,7 @@ type ClientWithResponsesInterface interface {
 
 	// CalculateBaziCompatibilityWithBodyWithResponse Calculate BaZi compatibility - Four Pillars matchmaking API
 	//
-	// Compare two BaZi charts pillar by pillar, the Chinese astrology reading of how two people match. Returns both resolved charts, how the two Day Masters stand to each other on the five-phase cycle, and every combination, clash, harm and punishment that crosses between them, each naming the two positions it joins. A tallied score summarises the balance and the interaction list behind it is returned in full, so a caller that disagrees with the weighting can recompute its own. Built for matchmaking products, relationship features, and agents that need a defensible two-chart reading.
+	// Compare two BaZi charts pillar by pillar, the Chinese astrology reading of how two people match. Returns both resolved charts, how the two Day Masters stand to each other on the five-phase cycle, and every combination, clash, harm and punishment that crosses between them, each naming the two positions it joins. A score that weighs the day pillars (spouse palace and Day Master) first summarises the balance, and the interaction list behind it is returned in full, so a caller that disagrees with the weighting can recompute its own. Built for matchmaking products, relationship features, and agents that need a defensible two-chart reading.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -86145,7 +86145,7 @@ type ClientWithResponsesInterface interface {
 
 	// CalculateBaziCompatibilityWithResponse Calculate BaZi compatibility - Four Pillars matchmaking API
 	//
-	// Compare two BaZi charts pillar by pillar, the Chinese astrology reading of how two people match. Returns both resolved charts, how the two Day Masters stand to each other on the five-phase cycle, and every combination, clash, harm and punishment that crosses between them, each naming the two positions it joins. A tallied score summarises the balance and the interaction list behind it is returned in full, so a caller that disagrees with the weighting can recompute its own. Built for matchmaking products, relationship features, and agents that need a defensible two-chart reading.
+	// Compare two BaZi charts pillar by pillar, the Chinese astrology reading of how two people match. Returns both resolved charts, how the two Day Masters stand to each other on the five-phase cycle, and every combination, clash, harm and punishment that crosses between them, each naming the two positions it joins. A score that weighs the day pillars (spouse palace and Day Master) first summarises the balance, and the interaction list behind it is returned in full, so a caller that disagrees with the weighting can recompute its own. Built for matchmaking products, relationship features, and agents that need a defensible two-chart reading.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -87027,7 +87027,7 @@ type ClientWithResponsesInterface interface {
 
 	// CalculateNameCompatibilityWithBodyWithResponse Compare two names - gematria name compatibility API with every component published
 	//
-	// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
+	// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite, read from the sephirah each value points at and the pillars of the Tree of Life, is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -87036,7 +87036,7 @@ type ClientWithResponsesInterface interface {
 
 	// CalculateNameCompatibilityWithResponse Compare two names - gematria name compatibility API with every component published
 	//
-	// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
+	// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite, read from the sephirah each value points at and the pillars of the Tree of Life, is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -87279,7 +87279,7 @@ type ClientWithResponsesInterface interface {
 
 	// CalculateMayanCompatibilityWithBodyWithResponse Mayan nawal compatibility - Tzolkin pair analysis API
 	//
-	// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties the pair either has or does not, the weight each tie carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
+	// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties and the one contrast the pair either has or does not, the weight each carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -87288,7 +87288,7 @@ type ClientWithResponsesInterface interface {
 
 	// CalculateMayanCompatibilityWithResponse Mayan nawal compatibility - Tzolkin pair analysis API
 	//
-	// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties the pair either has or does not, the weight each tie carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
+	// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties and the one contrast the pair either has or does not, the weight each carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -90700,7 +90700,7 @@ type CalculateCompatibilityResponse struct {
 			Total float32 `json:"total"`
 		} `json:"aspectBreakdown"`
 
-		// Categories Compatibility breakdown by life area. Each category evaluates specific planetary pair interactions that govern that domain.
+		// Categories Compatibility breakdown by life area. Each category weighs the major inter-aspects between the planets that govern it, tighter contacts counting more; a category with no such contact reads the overall balance of the two charts.
 		Categories struct {
 			// Emotional Emotional compatibility score based on Moon-Moon and Moon-Venus inter-aspects.
 			Emotional float32 `json:"emotional"`
@@ -90726,33 +90726,33 @@ type CalculateCompatibilityResponse struct {
 			// Description How the elemental balance between charts shapes the relationship dynamic.
 			Description string `json:"description"`
 
-			// Person1 Element distribution across person 1 natal planets.
+			// Person1 Element distribution of person 1, the same counts as elementDistribution on natal-chart.
 			Person1 struct {
-				// Air Count of planets in air signs (Gemini, Libra, Aquarius).
+				// Air Count of the ten planets, Sun through Pluto, in air signs (Gemini, Libra, Aquarius).
 				Air float32 `json:"air"`
 
-				// Earth Count of planets in earth signs (Taurus, Virgo, Capricorn).
+				// Earth Count of the ten planets, Sun through Pluto, in earth signs (Taurus, Virgo, Capricorn).
 				Earth float32 `json:"earth"`
 
-				// Fire Count of planets in fire signs (Aries, Leo, Sagittarius).
+				// Fire Count of the ten planets, Sun through Pluto, in fire signs (Aries, Leo, Sagittarius).
 				Fire float32 `json:"fire"`
 
-				// Water Count of planets in water signs (Cancer, Scorpio, Pisces).
+				// Water Count of the ten planets, Sun through Pluto, in water signs (Cancer, Scorpio, Pisces).
 				Water float32 `json:"water"`
 			} `json:"person1"`
 
-			// Person2 Element distribution across person 2 natal planets.
+			// Person2 Element distribution of person 2, the same counts as elementDistribution on natal-chart.
 			Person2 struct {
-				// Air Count of planets in air signs (Gemini, Libra, Aquarius).
+				// Air Count of the ten planets, Sun through Pluto, in air signs (Gemini, Libra, Aquarius).
 				Air float32 `json:"air"`
 
-				// Earth Count of planets in earth signs (Taurus, Virgo, Capricorn).
+				// Earth Count of the ten planets, Sun through Pluto, in earth signs (Taurus, Virgo, Capricorn).
 				Earth float32 `json:"earth"`
 
-				// Fire Count of planets in fire signs (Aries, Leo, Sagittarius).
+				// Fire Count of the ten planets, Sun through Pluto, in fire signs (Aries, Leo, Sagittarius).
 				Fire float32 `json:"fire"`
 
-				// Water Count of planets in water signs (Cancer, Scorpio, Pisces).
+				// Water Count of the ten planets, Sun through Pluto, in water signs (Cancer, Scorpio, Pisces).
 				Water float32 `json:"water"`
 			} `json:"person2"`
 
@@ -90784,7 +90784,7 @@ type CalculateCompatibilityResponse struct {
 			Type string `json:"type"`
 		} `json:"keyAspects"`
 
-		// OverallScore Overall compatibility score (0-100). Weighted average across romantic, emotional, intellectual, physical, and spiritual categories.
+		// OverallScore Overall compatibility score (0-100, integer): the mean of the romantic, emotional, intellectual, physical and spiritual category scores. The same value as compatibilityScore on synastry for the same pair.
 		OverallScore float32 `json:"overallScore"`
 
 		// Persons Summary of key planetary positions for both people. Includes the four planets most relevant to relationship compatibility.
@@ -90965,7 +90965,7 @@ func (r CalculateCompatibilityResponse) GetJSON200() *struct {
 		Total float32 `json:"total"`
 	} `json:"aspectBreakdown"`
 
-	// Categories Compatibility breakdown by life area. Each category evaluates specific planetary pair interactions that govern that domain.
+	// Categories Compatibility breakdown by life area. Each category weighs the major inter-aspects between the planets that govern it, tighter contacts counting more; a category with no such contact reads the overall balance of the two charts.
 	Categories struct {
 		// Emotional Emotional compatibility score based on Moon-Moon and Moon-Venus inter-aspects.
 		Emotional float32 `json:"emotional"`
@@ -90991,33 +90991,33 @@ func (r CalculateCompatibilityResponse) GetJSON200() *struct {
 		// Description How the elemental balance between charts shapes the relationship dynamic.
 		Description string `json:"description"`
 
-		// Person1 Element distribution across person 1 natal planets.
+		// Person1 Element distribution of person 1, the same counts as elementDistribution on natal-chart.
 		Person1 struct {
-			// Air Count of planets in air signs (Gemini, Libra, Aquarius).
+			// Air Count of the ten planets, Sun through Pluto, in air signs (Gemini, Libra, Aquarius).
 			Air float32 `json:"air"`
 
-			// Earth Count of planets in earth signs (Taurus, Virgo, Capricorn).
+			// Earth Count of the ten planets, Sun through Pluto, in earth signs (Taurus, Virgo, Capricorn).
 			Earth float32 `json:"earth"`
 
-			// Fire Count of planets in fire signs (Aries, Leo, Sagittarius).
+			// Fire Count of the ten planets, Sun through Pluto, in fire signs (Aries, Leo, Sagittarius).
 			Fire float32 `json:"fire"`
 
-			// Water Count of planets in water signs (Cancer, Scorpio, Pisces).
+			// Water Count of the ten planets, Sun through Pluto, in water signs (Cancer, Scorpio, Pisces).
 			Water float32 `json:"water"`
 		} `json:"person1"`
 
-		// Person2 Element distribution across person 2 natal planets.
+		// Person2 Element distribution of person 2, the same counts as elementDistribution on natal-chart.
 		Person2 struct {
-			// Air Count of planets in air signs (Gemini, Libra, Aquarius).
+			// Air Count of the ten planets, Sun through Pluto, in air signs (Gemini, Libra, Aquarius).
 			Air float32 `json:"air"`
 
-			// Earth Count of planets in earth signs (Taurus, Virgo, Capricorn).
+			// Earth Count of the ten planets, Sun through Pluto, in earth signs (Taurus, Virgo, Capricorn).
 			Earth float32 `json:"earth"`
 
-			// Fire Count of planets in fire signs (Aries, Leo, Sagittarius).
+			// Fire Count of the ten planets, Sun through Pluto, in fire signs (Aries, Leo, Sagittarius).
 			Fire float32 `json:"fire"`
 
-			// Water Count of planets in water signs (Cancer, Scorpio, Pisces).
+			// Water Count of the ten planets, Sun through Pluto, in water signs (Cancer, Scorpio, Pisces).
 			Water float32 `json:"water"`
 		} `json:"person2"`
 
@@ -91049,7 +91049,7 @@ func (r CalculateCompatibilityResponse) GetJSON200() *struct {
 		Type string `json:"type"`
 	} `json:"keyAspects"`
 
-	// OverallScore Overall compatibility score (0-100). Weighted average across romantic, emotional, intellectual, physical, and spiritual categories.
+	// OverallScore Overall compatibility score (0-100, integer): the mean of the romantic, emotional, intellectual, physical and spiritual category scores. The same value as compatibilityScore on synastry for the same pair.
 	OverallScore float32 `json:"overallScore"`
 
 	// Persons Summary of key planetary positions for both people. Includes the four planets most relevant to relationship compatibility.
@@ -97214,7 +97214,7 @@ type CalculateSynastryResponse struct {
 			Strengths []string `json:"strengths"`
 		} `json:"analysis"`
 
-		// CompatibilityScore Overall compatibility score (0-100). Calculated from the balance of harmonious vs challenging inter-chart aspects weighted by planet importance.
+		// CompatibilityScore Overall compatibility score (0-100, integer): the mean of the romantic, emotional, intellectual, physical and spiritual life-area scores. The same value as overallScore on compatibility-score for the same pair.
 		CompatibilityScore float32 `json:"compatibilityScore"`
 
 		// InterAspects All inter-chart (synastry) aspects between person 1 and person 2 planets. Each aspect reveals a specific dynamic in the relationship.
@@ -97455,7 +97455,7 @@ func (r CalculateSynastryResponse) GetJSON200() *struct {
 		Strengths []string `json:"strengths"`
 	} `json:"analysis"`
 
-	// CompatibilityScore Overall compatibility score (0-100). Calculated from the balance of harmonious vs challenging inter-chart aspects weighted by planet importance.
+	// CompatibilityScore Overall compatibility score (0-100, integer): the mean of the romantic, emotional, intellectual, physical and spiritual life-area scores. The same value as overallScore on compatibility-score for the same pair.
 	CompatibilityScore float32 `json:"compatibilityScore"`
 
 	// InterAspects All inter-chart (synastry) aspects between person 1 and person 2 planets. Each aspect reveals a specific dynamic in the relationship.
@@ -103168,10 +103168,10 @@ type CalculateAnnualForecastResponse struct {
 			// Quality Whether the interaction binds or breaks. harmonious for combinations and trines, challenging for clashes, harms and punishments. Always English, whatever the lang parameter says.
 			Quality string `json:"quality"`
 
-			// TransformsTo Element the formation resolves to. Present on stem combinations and on complete trines, absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
+			// TransformsTo Element the formation resolves to. Present on stem combinations, complete trines and half combinations (the element of their trine), absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
 			TransformsTo *string `json:"transformsTo,omitempty"`
 
-			// Type Kind of interaction. stem-combination and six-combination bind two positions, trine binds three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
+			// Type Kind of interaction. stem-combination and six-combination bind two positions, half-combination binds two branches of one trine (one of them zi, wu, mao or you, or, inside one chart, a stem of the trine element standing in for it), trine binds all three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
 			Type string `json:"type"`
 
 			// Variety Class of a punishment, present on punishments only. ungrateful is the tiger, snake and monkey group, bullying the ox, dog and goat group, discourteous the rat and rabbit pair, and self a branch doubled against itself.
@@ -103208,7 +103208,7 @@ type CalculateAnnualForecastResponse struct {
 		// Year Echo of the year requested, which the annual pillar below was resolved for.
 		Year float32 `json:"year"`
 
-		// YearBranchRelation How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, six-combination is the binding pair, and none means none of these direct relations holds, though the year branch may still join a wider pattern such as a trine. A pair that is both a punishment and a six combination reads punishment here, and the interactions list carries the bond beside it. Always English, whatever the lang parameter says.
+		// YearBranchRelation How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, six-combination is the binding pair, and none means none of these direct relations holds, though the year branch may still form a half combination with it, listed in interactions. A pair that is both a punishment and a six combination reads punishment here, and the interactions list carries the bond beside it. Always English, whatever the lang parameter says.
 		YearBranchRelation string `json:"yearBranchRelation"`
 
 		// YearBranchRelationMeaning What this relation between the annual branch and the natal year branch means.
@@ -103382,10 +103382,10 @@ func (r CalculateAnnualForecastResponse) GetJSON200() *struct {
 		// Quality Whether the interaction binds or breaks. harmonious for combinations and trines, challenging for clashes, harms and punishments. Always English, whatever the lang parameter says.
 		Quality string `json:"quality"`
 
-		// TransformsTo Element the formation resolves to. Present on stem combinations and on complete trines, absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
+		// TransformsTo Element the formation resolves to. Present on stem combinations, complete trines and half combinations (the element of their trine), absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
 		TransformsTo *string `json:"transformsTo,omitempty"`
 
-		// Type Kind of interaction. stem-combination and six-combination bind two positions, trine binds three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
+		// Type Kind of interaction. stem-combination and six-combination bind two positions, half-combination binds two branches of one trine (one of them zi, wu, mao or you, or, inside one chart, a stem of the trine element standing in for it), trine binds all three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
 		Type string `json:"type"`
 
 		// Variety Class of a punishment, present on punishments only. ungrateful is the tiger, snake and monkey group, bullying the ox, dog and goat group, discourteous the rat and rabbit pair, and self a branch doubled against itself.
@@ -103422,7 +103422,7 @@ func (r CalculateAnnualForecastResponse) GetJSON200() *struct {
 	// Year Echo of the year requested, which the annual pillar below was resolved for.
 	Year float32 `json:"year"`
 
-	// YearBranchRelation How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, six-combination is the binding pair, and none means none of these direct relations holds, though the year branch may still join a wider pattern such as a trine. A pair that is both a punishment and a six combination reads punishment here, and the interactions list carries the bond beside it. Always English, whatever the lang parameter says.
+	// YearBranchRelation How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, six-combination is the binding pair, and none means none of these direct relations holds, though the year branch may still form a half combination with it, listed in interactions. A pair that is both a punishment and a six combination reads punishment here, and the interactions list carries the bond beside it. Always English, whatever the lang parameter says.
 	YearBranchRelation string `json:"yearBranchRelation"`
 
 	// YearBranchRelationMeaning What this relation between the annual branch and the natal year branch means.
@@ -103598,10 +103598,10 @@ type GenerateBaziChartResponse struct {
 			// Quality Whether the interaction binds or breaks. harmonious for combinations and trines, challenging for clashes, harms and punishments. Always English, whatever the lang parameter says.
 			Quality string `json:"quality"`
 
-			// TransformsTo Element the formation resolves to. Present on stem combinations and on complete trines, absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
+			// TransformsTo Element the formation resolves to. Present on stem combinations, complete trines and half combinations (the element of their trine), absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
 			TransformsTo *string `json:"transformsTo,omitempty"`
 
-			// Type Kind of interaction. stem-combination and six-combination bind two positions, trine binds three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
+			// Type Kind of interaction. stem-combination and six-combination bind two positions, half-combination binds two branches of one trine (one of them zi, wu, mao or you, or, inside one chart, a stem of the trine element standing in for it), trine binds all three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
 			Type string `json:"type"`
 
 			// Variety Class of a punishment, present on punishments only. ungrateful is the tiger, snake and monkey group, bullying the ox, dog and goat group, discourteous the rat and rabbit pair, and self a branch doubled against itself.
@@ -103878,10 +103878,10 @@ func (r GenerateBaziChartResponse) GetJSON200() *struct {
 		// Quality Whether the interaction binds or breaks. harmonious for combinations and trines, challenging for clashes, harms and punishments. Always English, whatever the lang parameter says.
 		Quality string `json:"quality"`
 
-		// TransformsTo Element the formation resolves to. Present on stem combinations and on complete trines, absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
+		// TransformsTo Element the formation resolves to. Present on stem combinations, complete trines and half combinations (the element of their trine), absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
 		TransformsTo *string `json:"transformsTo,omitempty"`
 
-		// Type Kind of interaction. stem-combination and six-combination bind two positions, trine binds three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
+		// Type Kind of interaction. stem-combination and six-combination bind two positions, half-combination binds two branches of one trine (one of them zi, wu, mao or you, or, inside one chart, a stem of the trine element standing in for it), trine binds all three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
 		Type string `json:"type"`
 
 		// Variety Class of a punishment, present on punishments only. ungrateful is the tiger, snake and monkey group, bullying the ox, dog and goat group, discourteous the rat and rabbit pair, and self a branch doubled against itself.
@@ -104125,7 +104125,7 @@ type CalculateBaziCompatibilityResponse struct {
 		// HarmoniousCount How many of the interactions bind the two charts together.
 		HarmoniousCount float32 `json:"harmoniousCount"`
 
-		// Interactions Every combination, clash, harm and punishment that crosses between the two charts, with each position prefixed by its subject. Only cross-chart pairs are searched: a three-branch formation assembled from two different people is not a formation either chart holds, so trines are not reported here.
+		// Interactions Every combination, clash, harm and punishment that crosses between the two charts, with each position prefixed by its subject. Only cross-chart pairs are searched: a three-branch formation assembled from two different people is not a formation either chart holds, so trines are not reported here. A half combination, two branches of one trine, is a pair and is reported.
 		Interactions []struct {
 			// Chinese The interaction named in hanzi. Identical under every lang.
 			Chinese string `json:"chinese"`
@@ -104151,10 +104151,10 @@ type CalculateBaziCompatibilityResponse struct {
 			// Quality Whether the interaction binds or breaks. harmonious for combinations and trines, challenging for clashes, harms and punishments. Always English, whatever the lang parameter says.
 			Quality string `json:"quality"`
 
-			// TransformsTo Element the formation resolves to. Present on stem combinations and on complete trines, absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
+			// TransformsTo Element the formation resolves to. Present on stem combinations, complete trines and half combinations (the element of their trine), absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
 			TransformsTo *string `json:"transformsTo,omitempty"`
 
-			// Type Kind of interaction. stem-combination and six-combination bind two positions, trine binds three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
+			// Type Kind of interaction. stem-combination and six-combination bind two positions, half-combination binds two branches of one trine (one of them zi, wu, mao or you, or, inside one chart, a stem of the trine element standing in for it), trine binds all three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
 			Type string `json:"type"`
 
 			// Variety Class of a punishment, present on punishments only. ungrateful is the tiger, snake and monkey group, bullying the ox, dog and goat group, discourteous the rat and rabbit pair, and self a branch doubled against itself.
@@ -104539,7 +104539,7 @@ type CalculateBaziCompatibilityResponse struct {
 			Strength string `json:"strength"`
 		} `json:"personB"`
 
-		// Score Compatibility score from 0 to 100. A RoxyAPI tally over the interactions listed above rather than a figure from any classical text: it starts at a neutral 50, adds for each binding interaction and subtracts for each breaking one. Recompute it yourself from the interactions array if you want a different weighting.
+		// Score Compatibility score from 0 to 100, integer, a RoxyAPI tally over the interactions listed above. It starts at a neutral 50 and each interaction adds (harmonious) or subtracts (challenging) 2 points, times 2 for a stem combination, six combination or clash and 1 for a half combination, stem clash, harm or punishment, times 3 when it joins the two day pillars (the Day Masters and the spouse palaces), 2 when it touches one day pillar and 1 otherwise. Recompute it from the interactions array for a different weighting.
 		Score float32 `json:"score"`
 
 		// Summary The pairing read in the second person to person A: both Day Masters, what the Day Master of person B is to that of person A, and the interactions that matter most, each named with the life areas it joins in each chart. Names never print. The same pair reads the same text on every call.
@@ -104570,7 +104570,7 @@ func (r CalculateBaziCompatibilityResponse) GetJSON200() *struct {
 	// HarmoniousCount How many of the interactions bind the two charts together.
 	HarmoniousCount float32 `json:"harmoniousCount"`
 
-	// Interactions Every combination, clash, harm and punishment that crosses between the two charts, with each position prefixed by its subject. Only cross-chart pairs are searched: a three-branch formation assembled from two different people is not a formation either chart holds, so trines are not reported here.
+	// Interactions Every combination, clash, harm and punishment that crosses between the two charts, with each position prefixed by its subject. Only cross-chart pairs are searched: a three-branch formation assembled from two different people is not a formation either chart holds, so trines are not reported here. A half combination, two branches of one trine, is a pair and is reported.
 	Interactions []struct {
 		// Chinese The interaction named in hanzi. Identical under every lang.
 		Chinese string `json:"chinese"`
@@ -104596,10 +104596,10 @@ func (r CalculateBaziCompatibilityResponse) GetJSON200() *struct {
 		// Quality Whether the interaction binds or breaks. harmonious for combinations and trines, challenging for clashes, harms and punishments. Always English, whatever the lang parameter says.
 		Quality string `json:"quality"`
 
-		// TransformsTo Element the formation resolves to. Present on stem combinations and on complete trines, absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
+		// TransformsTo Element the formation resolves to. Present on stem combinations, complete trines and half combinations (the element of their trine), absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
 		TransformsTo *string `json:"transformsTo,omitempty"`
 
-		// Type Kind of interaction. stem-combination and six-combination bind two positions, trine binds three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
+		// Type Kind of interaction. stem-combination and six-combination bind two positions, half-combination binds two branches of one trine (one of them zi, wu, mao or you, or, inside one chart, a stem of the trine element standing in for it), trine binds all three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
 		Type string `json:"type"`
 
 		// Variety Class of a punishment, present on punishments only. ungrateful is the tiger, snake and monkey group, bullying the ox, dog and goat group, discourteous the rat and rabbit pair, and self a branch doubled against itself.
@@ -104984,7 +104984,7 @@ func (r CalculateBaziCompatibilityResponse) GetJSON200() *struct {
 		Strength string `json:"strength"`
 	} `json:"personB"`
 
-	// Score Compatibility score from 0 to 100. A RoxyAPI tally over the interactions listed above rather than a figure from any classical text: it starts at a neutral 50, adds for each binding interaction and subtracts for each breaking one. Recompute it yourself from the interactions array if you want a different weighting.
+	// Score Compatibility score from 0 to 100, integer, a RoxyAPI tally over the interactions listed above. It starts at a neutral 50 and each interaction adds (harmonious) or subtracts (challenging) 2 points, times 2 for a stem combination, six combination or clash and 1 for a half combination, stem clash, harm or punishment, times 3 when it joins the two day pillars (the Day Masters and the spouse palaces), 2 when it touches one day pillar and 1 otherwise. Recompute it from the interactions array for a different weighting.
 	Score float32 `json:"score"`
 
 	// Summary The pairing read in the second person to person A: both Day Masters, what the Day Master of person B is to that of person A, and the interactions that matter most, each named with the life areas it joins in each chart. Names never print. The same pair reads the same text on every call.
@@ -120578,21 +120578,21 @@ type CalculateNameCompatibilityResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		// Band Which band the composite falls in: high, moderate or low. Derived from the score, always English.
+		// Band Which band the composite falls in: high (60 and up), moderate (50 and up) or low (below 50, reached only when the two sephirot face each other across the side pillars with no path between them). Derived from the score, always English.
 		Band string `json:"band"`
 
 		// Components Every component of the composite with its own maximum, so a caller who disagrees with the weighting can recompute rather than argue.
 		Components []struct {
-			// ID Machine identifier of the component.
+			// ID Machine identifier of the component: equalStandardValue, sameSephirah, pillarRelation or sharedLetters.
 			ID string `json:"id"`
 
-			// Matched Whether the component found anything at all.
+			// Matched Whether the component found a tie. False for a pillarRelation contrast, whose points are below zero.
 			Matched bool `json:"matched"`
 
-			// Maximum The most it can contribute. The four maxima sum to 100, so the weighting is visible rather than implied.
+			// Maximum The most it can contribute. The base of 50 plus the four maxima is 100, so the weighting is visible rather than implied.
 			Maximum float32 `json:"maximum"`
 
-			// Points What this component contributed.
+			// Points What this component contributed. Below zero only for pillarRelation, when the two sephirot sit on the facing side pillars, Mercy and Severity, with no path between them.
 			Points float32 `json:"points"`
 		} `json:"components"`
 		Conventions struct {
@@ -120631,7 +120631,7 @@ type CalculateNameCompatibilityResponse struct {
 		// Reading The composed reading, in the requested language. It states that the score is ours.
 		Reading string `json:"reading"`
 
-		// Score The composite, 0 to 100. A RoxyAPI composite, not a classical measure: no source scores two names against each other, so the components below are published and the number is derivable from them.
+		// Score The composite, 0 to 100. A RoxyAPI composite, not a classical measure: no source scores two names against each other, so the components below are published and the number is 50 plus their points. Two names with nothing in common read 50, the ordinary case.
 		Score  float32 `json:"score"`
 		Second struct {
 			// Hebrew The Hebrew spelling this side was scored from.
@@ -120687,21 +120687,21 @@ type CalculateNameCompatibilityResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r CalculateNameCompatibilityResponse) GetJSON200() *struct {
-	// Band Which band the composite falls in: high, moderate or low. Derived from the score, always English.
+	// Band Which band the composite falls in: high (60 and up), moderate (50 and up) or low (below 50, reached only when the two sephirot face each other across the side pillars with no path between them). Derived from the score, always English.
 	Band string `json:"band"`
 
 	// Components Every component of the composite with its own maximum, so a caller who disagrees with the weighting can recompute rather than argue.
 	Components []struct {
-		// ID Machine identifier of the component.
+		// ID Machine identifier of the component: equalStandardValue, sameSephirah, pillarRelation or sharedLetters.
 		ID string `json:"id"`
 
-		// Matched Whether the component found anything at all.
+		// Matched Whether the component found a tie. False for a pillarRelation contrast, whose points are below zero.
 		Matched bool `json:"matched"`
 
-		// Maximum The most it can contribute. The four maxima sum to 100, so the weighting is visible rather than implied.
+		// Maximum The most it can contribute. The base of 50 plus the four maxima is 100, so the weighting is visible rather than implied.
 		Maximum float32 `json:"maximum"`
 
-		// Points What this component contributed.
+		// Points What this component contributed. Below zero only for pillarRelation, when the two sephirot sit on the facing side pillars, Mercy and Severity, with no path between them.
 		Points float32 `json:"points"`
 	} `json:"components"`
 	Conventions struct {
@@ -120740,7 +120740,7 @@ func (r CalculateNameCompatibilityResponse) GetJSON200() *struct {
 	// Reading The composed reading, in the requested language. It states that the score is ours.
 	Reading string `json:"reading"`
 
-	// Score The composite, 0 to 100. A RoxyAPI composite, not a classical measure: no source scores two names against each other, so the components below are published and the number is derivable from them.
+	// Score The composite, 0 to 100. A RoxyAPI composite, not a classical measure: no source scores two names against each other, so the components below are published and the number is 50 plus their points. Two names with nothing in common read 50, the ordinary case.
 	Score  float32 `json:"score"`
 	Second struct {
 		// Hebrew The Hebrew spelling this side was scored from.
@@ -125424,22 +125424,22 @@ type CalculateMayanCompatibilityResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *struct {
-		// Components The five structural ties, in a fixed order, each either holding or not. Every one of them is a property of the count itself or of the measured daykeeper cross convention; what is ours is only the decision to weigh them together.
+		// Components The five structural ties and the one contrast, in a fixed order, each either holding or not. Every one of them is a property of the count itself, of the four world quarters or of the measured daykeeper cross convention; what is ours is only the decision to weigh them together.
 		Components []struct {
-			// Holds Whether this tie holds for the pair. Every component is returned whether it holds or not, so a caller can render the misses as well as the hits.
+			// Holds Whether this component holds for the pair. Every component is returned whether it holds or not, so a caller can render the misses as well as the hits.
 			Holds bool `json:"holds"`
 
-			// ID Which tie this row reports: same-sign, same-trecena, same-number, cross-partner or shared-direction. Always English so it stays safe to switch on.
+			// ID Which component this row reports: the ties same-sign, same-trecena, same-number, cross-partner and shared-direction, or the contrast facing-direction (the two signs in opposite world quarters). Always English so it stays safe to switch on.
 			ID string `json:"id"`
 
-			// Reading One line on what this tie means. Present ONLY when the tie holds, so a caller can render the hits without filtering and a miss carries no sentence to explain away.
+			// Reading One line on what this component means. Present ONLY when it holds, so a caller can render the hits without filtering and a miss carries no sentence to explain away.
 			Reading *string `json:"reading,omitempty"`
 
-			// Weight Points this tie contributes to the score when it holds, and nothing when it does not. The weights are published rather than hidden precisely because the weighting is ours rather than traditional.
+			// Weight Points this component adds to the score when it holds, and nothing when it does not; negative for the facing-direction contrast. The weights are published rather than hidden precisely because the weighting is ours rather than traditional.
 			Weight float32 `json:"weight"`
 		} `json:"components"`
 
-		// Conventions The conventions this comparison was computed under. The direction scheme is echoed because one of the five ties is read off the world directions, which the two schemes assign differently.
+		// Conventions The conventions this comparison was computed under. The direction scheme is echoed because two components are read off the world directions, which the two schemes assign differently.
 		Conventions struct {
 			// Correlation The correlation constant actually applied, whether it was requested or defaulted. Store this beside any Maya date you persist: the same civil date resolves to a different Long Count under each constant, and a date with no correlation recorded cannot be reproduced.
 			Correlation string `json:"correlation"`
@@ -125532,13 +125532,13 @@ type CalculateMayanCompatibilityResponse struct {
 			} `json:"trecena"`
 		} `json:"personB"`
 
-		// Score A RoxyAPI COMPOSITE, not a traditional rating. No classical source rates a pair of Tzolkin days, so this number is a floor of 45 plus the weight of every tie that holds, capped at 100. The components above are what is sourced; this is what we built out of them, and it is labelled so that nobody cites it as tradition.
+		// Score A RoxyAPI COMPOSITE, not a traditional rating. No classical source rates a pair of Tzolkin days, so this number is a neutral 50 plus the weight of every component that holds, capped at 100: a pair with no tie reads 50, and only facing quarters take it below. The components above are what is sourced; this is what we built out of them, and it is labelled so that nobody cites it as tradition.
 		Score float32 `json:"score"`
 
 		// Summary One composed sentence naming both nawals and the distance between them, for a headline above the component list. When no tie holds at all it says so, because that is the common case and a blank component list is not self explanatory.
 		Summary string `json:"summary"`
 
-		// Verdict Coarse band the composite score falls in: excellent, strong, workable or reserved. Built for badges and filters that should not hard code a threshold against a number whose weighting may be tuned.
+		// Verdict Coarse band the composite score falls in: excellent (80 and up, the structure of a shared nawal), strong (60 and up, at least one tie net of any contrast), workable (50 and up, the neutral pair) or reserved (below 50, facing quarters with no tie). Built for badges and filters that should not hard code a threshold against a number whose weighting may be tuned.
 		Verdict string `json:"verdict"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
@@ -125557,22 +125557,22 @@ type CalculateMayanCompatibilityResponse struct {
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r CalculateMayanCompatibilityResponse) GetJSON200() *struct {
-	// Components The five structural ties, in a fixed order, each either holding or not. Every one of them is a property of the count itself or of the measured daykeeper cross convention; what is ours is only the decision to weigh them together.
+	// Components The five structural ties and the one contrast, in a fixed order, each either holding or not. Every one of them is a property of the count itself, of the four world quarters or of the measured daykeeper cross convention; what is ours is only the decision to weigh them together.
 	Components []struct {
-		// Holds Whether this tie holds for the pair. Every component is returned whether it holds or not, so a caller can render the misses as well as the hits.
+		// Holds Whether this component holds for the pair. Every component is returned whether it holds or not, so a caller can render the misses as well as the hits.
 		Holds bool `json:"holds"`
 
-		// ID Which tie this row reports: same-sign, same-trecena, same-number, cross-partner or shared-direction. Always English so it stays safe to switch on.
+		// ID Which component this row reports: the ties same-sign, same-trecena, same-number, cross-partner and shared-direction, or the contrast facing-direction (the two signs in opposite world quarters). Always English so it stays safe to switch on.
 		ID string `json:"id"`
 
-		// Reading One line on what this tie means. Present ONLY when the tie holds, so a caller can render the hits without filtering and a miss carries no sentence to explain away.
+		// Reading One line on what this component means. Present ONLY when it holds, so a caller can render the hits without filtering and a miss carries no sentence to explain away.
 		Reading *string `json:"reading,omitempty"`
 
-		// Weight Points this tie contributes to the score when it holds, and nothing when it does not. The weights are published rather than hidden precisely because the weighting is ours rather than traditional.
+		// Weight Points this component adds to the score when it holds, and nothing when it does not; negative for the facing-direction contrast. The weights are published rather than hidden precisely because the weighting is ours rather than traditional.
 		Weight float32 `json:"weight"`
 	} `json:"components"`
 
-	// Conventions The conventions this comparison was computed under. The direction scheme is echoed because one of the five ties is read off the world directions, which the two schemes assign differently.
+	// Conventions The conventions this comparison was computed under. The direction scheme is echoed because two components are read off the world directions, which the two schemes assign differently.
 	Conventions struct {
 		// Correlation The correlation constant actually applied, whether it was requested or defaulted. Store this beside any Maya date you persist: the same civil date resolves to a different Long Count under each constant, and a date with no correlation recorded cannot be reproduced.
 		Correlation string `json:"correlation"`
@@ -125665,13 +125665,13 @@ func (r CalculateMayanCompatibilityResponse) GetJSON200() *struct {
 		} `json:"trecena"`
 	} `json:"personB"`
 
-	// Score A RoxyAPI COMPOSITE, not a traditional rating. No classical source rates a pair of Tzolkin days, so this number is a floor of 45 plus the weight of every tie that holds, capped at 100. The components above are what is sourced; this is what we built out of them, and it is labelled so that nobody cites it as tradition.
+	// Score A RoxyAPI COMPOSITE, not a traditional rating. No classical source rates a pair of Tzolkin days, so this number is a neutral 50 plus the weight of every component that holds, capped at 100: a pair with no tie reads 50, and only facing quarters take it below. The components above are what is sourced; this is what we built out of them, and it is labelled so that nobody cites it as tradition.
 	Score float32 `json:"score"`
 
 	// Summary One composed sentence naming both nawals and the distance between them, for a headline above the component list. When no tie holds at all it says so, because that is the common case and a blank component list is not self explanatory.
 	Summary string `json:"summary"`
 
-	// Verdict Coarse band the composite score falls in: excellent, strong, workable or reserved. Built for badges and filters that should not hard code a threshold against a number whose weighting may be tuned.
+	// Verdict Coarse band the composite score falls in: excellent (80 and up, the structure of a shared nawal), strong (60 and up, at least one tie net of any contrast), workable (50 and up, the neutral pair) or reserved (below 50, facing quarters with no tie). Built for badges and filters that should not hard code a threshold against a number whose weighting may be tuned.
 	Verdict string `json:"verdict"`
 } {
 	return r.JSON200
@@ -150260,7 +150260,7 @@ func (c *ClientWithResponses) GenerateBaziChartWithResponse(ctx context.Context,
 
 // CalculateBaziCompatibilityWithBodyWithResponse Calculate BaZi compatibility - Four Pillars matchmaking API
 //
-// Compare two BaZi charts pillar by pillar, the Chinese astrology reading of how two people match. Returns both resolved charts, how the two Day Masters stand to each other on the five-phase cycle, and every combination, clash, harm and punishment that crosses between them, each naming the two positions it joins. A tallied score summarises the balance and the interaction list behind it is returned in full, so a caller that disagrees with the weighting can recompute its own. Built for matchmaking products, relationship features, and agents that need a defensible two-chart reading.
+// Compare two BaZi charts pillar by pillar, the Chinese astrology reading of how two people match. Returns both resolved charts, how the two Day Masters stand to each other on the five-phase cycle, and every combination, clash, harm and punishment that crosses between them, each naming the two positions it joins. A score that weighs the day pillars (spouse palace and Day Master) first summarises the balance, and the interaction list behind it is returned in full, so a caller that disagrees with the weighting can recompute its own. Built for matchmaking products, relationship features, and agents that need a defensible two-chart reading.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -150275,7 +150275,7 @@ func (c *ClientWithResponses) CalculateBaziCompatibilityWithBodyWithResponse(ctx
 
 // CalculateBaziCompatibilityWithResponse Calculate BaZi compatibility - Four Pillars matchmaking API
 //
-// Compare two BaZi charts pillar by pillar, the Chinese astrology reading of how two people match. Returns both resolved charts, how the two Day Masters stand to each other on the five-phase cycle, and every combination, clash, harm and punishment that crosses between them, each naming the two positions it joins. A tallied score summarises the balance and the interaction list behind it is returned in full, so a caller that disagrees with the weighting can recompute its own. Built for matchmaking products, relationship features, and agents that need a defensible two-chart reading.
+// Compare two BaZi charts pillar by pillar, the Chinese astrology reading of how two people match. Returns both resolved charts, how the two Day Masters stand to each other on the five-phase cycle, and every combination, clash, harm and punishment that crosses between them, each naming the two positions it joins. A score that weighs the day pillars (spouse palace and Day Master) first summarises the balance, and the interaction list behind it is returned in full, so a caller that disagrees with the weighting can recompute its own. Built for matchmaking products, relationship features, and agents that need a defensible two-chart reading.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -151745,7 +151745,7 @@ func (c *ClientWithResponses) ListGematriaCiphersWithResponse(ctx context.Contex
 
 // CalculateNameCompatibilityWithBodyWithResponse Compare two names - gematria name compatibility API with every component published
 //
-// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
+// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite, read from the sephirah each value points at and the pillars of the Tree of Life, is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -151760,7 +151760,7 @@ func (c *ClientWithResponses) CalculateNameCompatibilityWithBodyWithResponse(ctx
 
 // CalculateNameCompatibilityWithResponse Compare two names - gematria name compatibility API with every component published
 //
-// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
+// Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite, read from the sephirah each value points at and the pillars of the Tree of Life, is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -152165,7 +152165,7 @@ func (c *ClientWithResponses) GenerateMayanChartWithResponse(ctx context.Context
 
 // CalculateMayanCompatibilityWithBodyWithResponse Mayan nawal compatibility - Tzolkin pair analysis API
 //
-// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties the pair either has or does not, the weight each tie carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
+// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties and the one contrast the pair either has or does not, the weight each carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -152180,7 +152180,7 @@ func (c *ClientWithResponses) CalculateMayanCompatibilityWithBodyWithResponse(ct
 
 // CalculateMayanCompatibilityWithResponse Mayan nawal compatibility - Tzolkin pair analysis API
 //
-// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties the pair either has or does not, the weight each tie carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
+// Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties and the one contrast the pair either has or does not, the weight each carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -156416,7 +156416,7 @@ func ParseCalculateCompatibilityResponse(rsp *http.Response) (*CalculateCompatib
 				Total float32 `json:"total"`
 			} `json:"aspectBreakdown"`
 
-			// Categories Compatibility breakdown by life area. Each category evaluates specific planetary pair interactions that govern that domain.
+			// Categories Compatibility breakdown by life area. Each category weighs the major inter-aspects between the planets that govern it, tighter contacts counting more; a category with no such contact reads the overall balance of the two charts.
 			Categories struct {
 				// Emotional Emotional compatibility score based on Moon-Moon and Moon-Venus inter-aspects.
 				Emotional float32 `json:"emotional"`
@@ -156442,33 +156442,33 @@ func ParseCalculateCompatibilityResponse(rsp *http.Response) (*CalculateCompatib
 				// Description How the elemental balance between charts shapes the relationship dynamic.
 				Description string `json:"description"`
 
-				// Person1 Element distribution across person 1 natal planets.
+				// Person1 Element distribution of person 1, the same counts as elementDistribution on natal-chart.
 				Person1 struct {
-					// Air Count of planets in air signs (Gemini, Libra, Aquarius).
+					// Air Count of the ten planets, Sun through Pluto, in air signs (Gemini, Libra, Aquarius).
 					Air float32 `json:"air"`
 
-					// Earth Count of planets in earth signs (Taurus, Virgo, Capricorn).
+					// Earth Count of the ten planets, Sun through Pluto, in earth signs (Taurus, Virgo, Capricorn).
 					Earth float32 `json:"earth"`
 
-					// Fire Count of planets in fire signs (Aries, Leo, Sagittarius).
+					// Fire Count of the ten planets, Sun through Pluto, in fire signs (Aries, Leo, Sagittarius).
 					Fire float32 `json:"fire"`
 
-					// Water Count of planets in water signs (Cancer, Scorpio, Pisces).
+					// Water Count of the ten planets, Sun through Pluto, in water signs (Cancer, Scorpio, Pisces).
 					Water float32 `json:"water"`
 				} `json:"person1"`
 
-				// Person2 Element distribution across person 2 natal planets.
+				// Person2 Element distribution of person 2, the same counts as elementDistribution on natal-chart.
 				Person2 struct {
-					// Air Count of planets in air signs (Gemini, Libra, Aquarius).
+					// Air Count of the ten planets, Sun through Pluto, in air signs (Gemini, Libra, Aquarius).
 					Air float32 `json:"air"`
 
-					// Earth Count of planets in earth signs (Taurus, Virgo, Capricorn).
+					// Earth Count of the ten planets, Sun through Pluto, in earth signs (Taurus, Virgo, Capricorn).
 					Earth float32 `json:"earth"`
 
-					// Fire Count of planets in fire signs (Aries, Leo, Sagittarius).
+					// Fire Count of the ten planets, Sun through Pluto, in fire signs (Aries, Leo, Sagittarius).
 					Fire float32 `json:"fire"`
 
-					// Water Count of planets in water signs (Cancer, Scorpio, Pisces).
+					// Water Count of the ten planets, Sun through Pluto, in water signs (Cancer, Scorpio, Pisces).
 					Water float32 `json:"water"`
 				} `json:"person2"`
 
@@ -156500,7 +156500,7 @@ func ParseCalculateCompatibilityResponse(rsp *http.Response) (*CalculateCompatib
 				Type string `json:"type"`
 			} `json:"keyAspects"`
 
-			// OverallScore Overall compatibility score (0-100). Weighted average across romantic, emotional, intellectual, physical, and spiritual categories.
+			// OverallScore Overall compatibility score (0-100, integer): the mean of the romantic, emotional, intellectual, physical and spiritual category scores. The same value as compatibilityScore on synastry for the same pair.
 			OverallScore float32 `json:"overallScore"`
 
 			// Persons Summary of key planetary positions for both people. Includes the four planets most relevant to relationship compatibility.
@@ -160544,7 +160544,7 @@ func ParseCalculateSynastryResponse(rsp *http.Response) (*CalculateSynastryRespo
 				Strengths []string `json:"strengths"`
 			} `json:"analysis"`
 
-			// CompatibilityScore Overall compatibility score (0-100). Calculated from the balance of harmonious vs challenging inter-chart aspects weighted by planet importance.
+			// CompatibilityScore Overall compatibility score (0-100, integer): the mean of the romantic, emotional, intellectual, physical and spiritual life-area scores. The same value as overallScore on compatibility-score for the same pair.
 			CompatibilityScore float32 `json:"compatibilityScore"`
 
 			// InterAspects All inter-chart (synastry) aspects between person 1 and person 2 planets. Each aspect reveals a specific dynamic in the relationship.
@@ -164131,10 +164131,10 @@ func ParseCalculateAnnualForecastResponse(rsp *http.Response) (*CalculateAnnualF
 				// Quality Whether the interaction binds or breaks. harmonious for combinations and trines, challenging for clashes, harms and punishments. Always English, whatever the lang parameter says.
 				Quality string `json:"quality"`
 
-				// TransformsTo Element the formation resolves to. Present on stem combinations and on complete trines, absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
+				// TransformsTo Element the formation resolves to. Present on stem combinations, complete trines and half combinations (the element of their trine), absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
 				TransformsTo *string `json:"transformsTo,omitempty"`
 
-				// Type Kind of interaction. stem-combination and six-combination bind two positions, trine binds three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
+				// Type Kind of interaction. stem-combination and six-combination bind two positions, half-combination binds two branches of one trine (one of them zi, wu, mao or you, or, inside one chart, a stem of the trine element standing in for it), trine binds all three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
 				Type string `json:"type"`
 
 				// Variety Class of a punishment, present on punishments only. ungrateful is the tiger, snake and monkey group, bullying the ox, dog and goat group, discourteous the rat and rabbit pair, and self a branch doubled against itself.
@@ -164171,7 +164171,7 @@ func ParseCalculateAnnualForecastResponse(rsp *http.Response) (*CalculateAnnualF
 			// Year Echo of the year requested, which the annual pillar below was resolved for.
 			Year float32 `json:"year"`
 
-			// YearBranchRelation How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, six-combination is the binding pair, and none means none of these direct relations holds, though the year branch may still join a wider pattern such as a trine. A pair that is both a punishment and a six combination reads punishment here, and the interactions list carries the bond beside it. Always English, whatever the lang parameter says.
+			// YearBranchRelation How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, six-combination is the binding pair, and none means none of these direct relations holds, though the year branch may still form a half combination with it, listed in interactions. A pair that is both a punishment and a six combination reads punishment here, and the interactions list carries the bond beside it. Always English, whatever the lang parameter says.
 			YearBranchRelation string `json:"yearBranchRelation"`
 
 			// YearBranchRelationMeaning What this relation between the annual branch and the natal year branch means.
@@ -164349,10 +164349,10 @@ func ParseGenerateBaziChartResponse(rsp *http.Response) (*GenerateBaziChartRespo
 				// Quality Whether the interaction binds or breaks. harmonious for combinations and trines, challenging for clashes, harms and punishments. Always English, whatever the lang parameter says.
 				Quality string `json:"quality"`
 
-				// TransformsTo Element the formation resolves to. Present on stem combinations and on complete trines, absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
+				// TransformsTo Element the formation resolves to. Present on stem combinations, complete trines and half combinations (the element of their trine), absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
 				TransformsTo *string `json:"transformsTo,omitempty"`
 
-				// Type Kind of interaction. stem-combination and six-combination bind two positions, trine binds three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
+				// Type Kind of interaction. stem-combination and six-combination bind two positions, half-combination binds two branches of one trine (one of them zi, wu, mao or you, or, inside one chart, a stem of the trine element standing in for it), trine binds all three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
 				Type string `json:"type"`
 
 				// Variety Class of a punishment, present on punishments only. ungrateful is the tiger, snake and monkey group, bullying the ox, dog and goat group, discourteous the rat and rabbit pair, and self a branch doubled against itself.
@@ -164598,7 +164598,7 @@ func ParseCalculateBaziCompatibilityResponse(rsp *http.Response) (*CalculateBazi
 			// HarmoniousCount How many of the interactions bind the two charts together.
 			HarmoniousCount float32 `json:"harmoniousCount"`
 
-			// Interactions Every combination, clash, harm and punishment that crosses between the two charts, with each position prefixed by its subject. Only cross-chart pairs are searched: a three-branch formation assembled from two different people is not a formation either chart holds, so trines are not reported here.
+			// Interactions Every combination, clash, harm and punishment that crosses between the two charts, with each position prefixed by its subject. Only cross-chart pairs are searched: a three-branch formation assembled from two different people is not a formation either chart holds, so trines are not reported here. A half combination, two branches of one trine, is a pair and is reported.
 			Interactions []struct {
 				// Chinese The interaction named in hanzi. Identical under every lang.
 				Chinese string `json:"chinese"`
@@ -164624,10 +164624,10 @@ func ParseCalculateBaziCompatibilityResponse(rsp *http.Response) (*CalculateBazi
 				// Quality Whether the interaction binds or breaks. harmonious for combinations and trines, challenging for clashes, harms and punishments. Always English, whatever the lang parameter says.
 				Quality string `json:"quality"`
 
-				// TransformsTo Element the formation resolves to. Present on stem combinations and on complete trines, absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
+				// TransformsTo Element the formation resolves to. Present on stem combinations, complete trines and half combinations (the element of their trine), absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.
 				TransformsTo *string `json:"transformsTo,omitempty"`
 
-				// Type Kind of interaction. stem-combination and six-combination bind two positions, trine binds three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
+				// Type Kind of interaction. stem-combination and six-combination bind two positions, half-combination binds two branches of one trine (one of them zi, wu, mao or you, or, inside one chart, a stem of the trine element standing in for it), trine binds all three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.
 				Type string `json:"type"`
 
 				// Variety Class of a punishment, present on punishments only. ungrateful is the tiger, snake and monkey group, bullying the ox, dog and goat group, discourteous the rat and rabbit pair, and self a branch doubled against itself.
@@ -165012,7 +165012,7 @@ func ParseCalculateBaziCompatibilityResponse(rsp *http.Response) (*CalculateBazi
 				Strength string `json:"strength"`
 			} `json:"personB"`
 
-			// Score Compatibility score from 0 to 100. A RoxyAPI tally over the interactions listed above rather than a figure from any classical text: it starts at a neutral 50, adds for each binding interaction and subtracts for each breaking one. Recompute it yourself from the interactions array if you want a different weighting.
+			// Score Compatibility score from 0 to 100, integer, a RoxyAPI tally over the interactions listed above. It starts at a neutral 50 and each interaction adds (harmonious) or subtracts (challenging) 2 points, times 2 for a stem combination, six combination or clash and 1 for a half combination, stem clash, harm or punishment, times 3 when it joins the two day pillars (the Day Masters and the spouse palaces), 2 when it touches one day pillar and 1 otherwise. Recompute it from the interactions array for a different weighting.
 			Score float32 `json:"score"`
 
 			// Summary The pairing read in the second person to person A: both Day Masters, what the Day Master of person B is to that of person A, and the interactions that matter most, each named with the life areas it joins in each chart. Names never print. The same pair reads the same text on every call.
@@ -174955,21 +174955,21 @@ func ParseCalculateNameCompatibilityResponse(rsp *http.Response) (*CalculateName
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			// Band Which band the composite falls in: high, moderate or low. Derived from the score, always English.
+			// Band Which band the composite falls in: high (60 and up), moderate (50 and up) or low (below 50, reached only when the two sephirot face each other across the side pillars with no path between them). Derived from the score, always English.
 			Band string `json:"band"`
 
 			// Components Every component of the composite with its own maximum, so a caller who disagrees with the weighting can recompute rather than argue.
 			Components []struct {
-				// ID Machine identifier of the component.
+				// ID Machine identifier of the component: equalStandardValue, sameSephirah, pillarRelation or sharedLetters.
 				ID string `json:"id"`
 
-				// Matched Whether the component found anything at all.
+				// Matched Whether the component found a tie. False for a pillarRelation contrast, whose points are below zero.
 				Matched bool `json:"matched"`
 
-				// Maximum The most it can contribute. The four maxima sum to 100, so the weighting is visible rather than implied.
+				// Maximum The most it can contribute. The base of 50 plus the four maxima is 100, so the weighting is visible rather than implied.
 				Maximum float32 `json:"maximum"`
 
-				// Points What this component contributed.
+				// Points What this component contributed. Below zero only for pillarRelation, when the two sephirot sit on the facing side pillars, Mercy and Severity, with no path between them.
 				Points float32 `json:"points"`
 			} `json:"components"`
 			Conventions struct {
@@ -175008,7 +175008,7 @@ func ParseCalculateNameCompatibilityResponse(rsp *http.Response) (*CalculateName
 			// Reading The composed reading, in the requested language. It states that the score is ours.
 			Reading string `json:"reading"`
 
-			// Score The composite, 0 to 100. A RoxyAPI composite, not a classical measure: no source scores two names against each other, so the components below are published and the number is derivable from them.
+			// Score The composite, 0 to 100. A RoxyAPI composite, not a classical measure: no source scores two names against each other, so the components below are published and the number is 50 plus their points. Two names with nothing in common read 50, the ordinary case.
 			Score  float32 `json:"score"`
 			Second struct {
 				// Hebrew The Hebrew spelling this side was scored from.
@@ -178068,22 +178068,22 @@ func ParseCalculateMayanCompatibilityResponse(rsp *http.Response) (*CalculateMay
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest struct {
-			// Components The five structural ties, in a fixed order, each either holding or not. Every one of them is a property of the count itself or of the measured daykeeper cross convention; what is ours is only the decision to weigh them together.
+			// Components The five structural ties and the one contrast, in a fixed order, each either holding or not. Every one of them is a property of the count itself, of the four world quarters or of the measured daykeeper cross convention; what is ours is only the decision to weigh them together.
 			Components []struct {
-				// Holds Whether this tie holds for the pair. Every component is returned whether it holds or not, so a caller can render the misses as well as the hits.
+				// Holds Whether this component holds for the pair. Every component is returned whether it holds or not, so a caller can render the misses as well as the hits.
 				Holds bool `json:"holds"`
 
-				// ID Which tie this row reports: same-sign, same-trecena, same-number, cross-partner or shared-direction. Always English so it stays safe to switch on.
+				// ID Which component this row reports: the ties same-sign, same-trecena, same-number, cross-partner and shared-direction, or the contrast facing-direction (the two signs in opposite world quarters). Always English so it stays safe to switch on.
 				ID string `json:"id"`
 
-				// Reading One line on what this tie means. Present ONLY when the tie holds, so a caller can render the hits without filtering and a miss carries no sentence to explain away.
+				// Reading One line on what this component means. Present ONLY when it holds, so a caller can render the hits without filtering and a miss carries no sentence to explain away.
 				Reading *string `json:"reading,omitempty"`
 
-				// Weight Points this tie contributes to the score when it holds, and nothing when it does not. The weights are published rather than hidden precisely because the weighting is ours rather than traditional.
+				// Weight Points this component adds to the score when it holds, and nothing when it does not; negative for the facing-direction contrast. The weights are published rather than hidden precisely because the weighting is ours rather than traditional.
 				Weight float32 `json:"weight"`
 			} `json:"components"`
 
-			// Conventions The conventions this comparison was computed under. The direction scheme is echoed because one of the five ties is read off the world directions, which the two schemes assign differently.
+			// Conventions The conventions this comparison was computed under. The direction scheme is echoed because two components are read off the world directions, which the two schemes assign differently.
 			Conventions struct {
 				// Correlation The correlation constant actually applied, whether it was requested or defaulted. Store this beside any Maya date you persist: the same civil date resolves to a different Long Count under each constant, and a date with no correlation recorded cannot be reproduced.
 				Correlation string `json:"correlation"`
@@ -178176,13 +178176,13 @@ func ParseCalculateMayanCompatibilityResponse(rsp *http.Response) (*CalculateMay
 				} `json:"trecena"`
 			} `json:"personB"`
 
-			// Score A RoxyAPI COMPOSITE, not a traditional rating. No classical source rates a pair of Tzolkin days, so this number is a floor of 45 plus the weight of every tie that holds, capped at 100. The components above are what is sourced; this is what we built out of them, and it is labelled so that nobody cites it as tradition.
+			// Score A RoxyAPI COMPOSITE, not a traditional rating. No classical source rates a pair of Tzolkin days, so this number is a neutral 50 plus the weight of every component that holds, capped at 100: a pair with no tie reads 50, and only facing quarters take it below. The components above are what is sourced; this is what we built out of them, and it is labelled so that nobody cites it as tradition.
 			Score float32 `json:"score"`
 
 			// Summary One composed sentence naming both nawals and the distance between them, for a headline above the component list. When no tie holds at all it says so, because that is the common case and a blank component list is not self explanatory.
 			Summary string `json:"summary"`
 
-			// Verdict Coarse band the composite score falls in: excellent, strong, workable or reserved. Built for badges and filters that should not hard code a threshold against a number whose weighting may be tuned.
+			// Verdict Coarse band the composite score falls in: excellent (80 and up, the structure of a shared nawal), strong (60 and up, at least one tie net of any contrast), workable (50 and up, the neutral pair) or reserved (below 50, facing quarters with no tie). Built for badges and filters that should not hard code a threshold against a number whose weighting may be tuned.
 			Verdict string `json:"verdict"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {

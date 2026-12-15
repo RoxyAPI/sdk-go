@@ -9189,7 +9189,7 @@
               2,
               11
             ],
-            "description": "Houses whose significators count as gain, 1 to 12. Defaults to the convention, 2 and 11. Override it to run your own school: the two lists may not share a house.",
+            "description": "Houses whose significators count as gain, 1 to 12. Defaults to the convention, 2 and 11. Pass gainHouses [2,6,11] and lossHouses [5,8,12] to read the money groups of K.S. Krishnamurti, KP Reader VI (Horary Astrology), the loss group being the gain group counted from the 7th. Override it to run your own school: the two lists may not share a house.",
             "example": [
               2,
               11
@@ -9223,7 +9223,7 @@
               8,
               12
             ],
-            "description": "Houses whose significators count as loss, 1 to 12. Defaults to the convention, 6 and 8 and 12. Override it to run your own school: the two lists may not share a house.",
+            "description": "Houses whose significators count as loss, 1 to 12. Defaults to the convention, 6, 8, and 12. Pass gainHouses [2,6,11] and lossHouses [5,8,12] to read the money groups of K.S. Krishnamurti, KP Reader VI (Horary Astrology), the loss group being the gain group counted from the 7th. Override it to run your own school: the two lists may not share a house.",
             "example": [
               6,
               8,
@@ -19176,7 +19176,7 @@
       "name": "RoxyAPI Support",
       "url": "https://roxyapi.com/contact"
     },
-    "description": "# RoxyAPI: the Spiritual OS layer for agentic AI\n\n\u003e **Base URL:** `https://roxyapi.com/api/v2`. Every path below is relative to it.\n\nOne API key for 18+ insight domains (Western Astrology, Vedic Astrology, Forecast, Human Design, Chinese Astrology, Feng Shui, Mesoamerican Astrology, Vastu Shastra, Numerology, Kabbalah, Tarot Reading, Biorhythm, Ayurveda, I-Ching Oracle, Crystals and Healing Stones, Dream Interpretation, Angel Numbers, Location and Timezone), 261+ endpoints, planetary positions read directly from the NASA JPL DE440 ephemeris and verified against NASA JPL Horizons, and every calculation held by 3,692 gold standard tests. Readings come back as structured data with editorial interpretation text, translated into 10+ languages via `?lang=` on translated endpoints. Remote MCP servers, typed SDKs for TypeScript, Python, PHP, C#, Go, Rust, and Dart, drop-in UI components and copy-paste widgets, and open source Templates all run on this one document.\n\n## Who builds on RoxyAPI\n\n- **Developers** shipping astrology, tarot, numerology and wellness apps without learning each system first\n- **AI agent builders** giving Claude, GPT or Gemini real calculations instead of guesses, over Remote MCP\n- **Vibe coders** building with Cursor, Claude Code, Bolt or Replit from the spec and AGENTS.md\n- **Founders and brands** launching insight products for their audience on one key\n\n## Quick start\n\n**1. Get a key** at [roxyapi.com/pricing](https://roxyapi.com/pricing). It is ready the moment payment clears.\n\n**2. Make your first call:**\n```bash\ncurl -H \"X-API-Key: YOUR_KEY\" https://roxyapi.com/api/v2/astrology/horoscope/aries/daily\n```\n\n**3. Check your usage:**\n```bash\ncurl -H \"X-API-Key: YOUR_KEY\" https://roxyapi.com/api/v2/usage\n```\n\n## AI agents: Remote MCP\n\nEvery domain has its own Remote MCP server over Streamable HTTP at `https://roxyapi.com/mcp/{domain}` (for example `/mcp/astrology`), 258+ tools in all, with nothing to install or host. Add the URL to Claude, Cursor, VS Code, ChatGPT or any MCP client, or connect from the OpenAI Agents SDK and Gemini ADK. Coding agents that build against this API use the documentation server at `/mcp/docs`. Setup for every client: [roxyapi.com/docs/mcp](https://roxyapi.com/docs/mcp).\n\n## Authentication\n\nSend your key as `X-API-Key: YOUR_KEY` (recommended), as `Authorization: Bearer YOUR_KEY`, or as the `?api_key=` query parameter for quick tests. Keep secret keys on a server; publishable keys are for the browser.\n\n## Responses and limits\n\nClean JSON with no wrapper. An error returns `{ \"error\", \"code\", \"doc_url\" }`: `error` is readable and may change wording, `code` is stable and the one to switch on, and `doc_url` links to the fix for that exact code.\n\nEvery response carries `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Used` and `X-RateLimit-Reset` for your monthly allowance, which resets on the 1st of each month at 00:00 UTC. Each plan also has a per-minute limit for bursts, from 600 requests per minute on Starter; going over it answers `429` with a `Retry-After` and never counts against the month.\n\n## Errors\n\nEvery code the API returns, also published machine-readably as `x-error-codes` on the `info` object of this document:\n\n| Status | Code | When |\n|--------|------|------|\n| 400 | [`validation_error`](https://roxyapi.com/docs/errors#validation_error) | A field is missing or invalid. The body lists every failing field at once in issues, each with its path and the expected shape. |\n| 400 | [`bad_request`](https://roxyapi.com/docs/errors#bad_request) | The request was rejected as a whole, for example a body that is not valid JSON or a date range that ends before it starts. |\n| 400 | [`date_out_of_range`](https://roxyapi.com/docs/errors#date_out_of_range) | A date lies outside the span the planetary positions are served for. The error names the supported dates. |\n| 400 | [`invalid_branding`](https://roxyapi.com/docs/errors#invalid_branding) | The report branding cannot be used, for example a logo that is not a PNG, JPEG, WebP or SVG image. |\n| 400 | [`logo_fetch_failed`](https://roxyapi.com/docs/errors#logo_fetch_failed) | The report logo could not be fetched: it must be an HTTPS URL on a public host that answers within the size limit. |\n| 400 | [`unsupported_character`](https://roxyapi.com/docs/errors#unsupported_character) | The report text holds a character no report font draws. The error names it: remove or replace it. |\n| 401 | [`api_key_required`](https://roxyapi.com/docs/errors#api_key_required) | No API key was sent. |\n| 401 | [`invalid_api_key`](https://roxyapi.com/docs/errors#invalid_api_key) | The key sent is malformed or cannot be verified. |\n| 401 | [`api_key_revoked`](https://roxyapi.com/docs/errors#api_key_revoked) | The key was valid once and has since been revoked from the account page. |\n| 401 | [`subscription_not_found`](https://roxyapi.com/docs/errors#subscription_not_found) | The key verifies, but the subscription behind it no longer exists. |\n| 401 | [`subscription_inactive`](https://roxyapi.com/docs/errors#subscription_inactive) | The subscription behind the key is cancelled, expired or suspended, or a trial is past its end date. |\n| 401 | [`publishable_key_not_allowed_on_mcp`](https://roxyapi.com/docs/errors#publishable_key_not_allowed_on_mcp) | A publishable key was used on a Remote MCP server, which takes a secret key. |\n| 401 | [`invalid_client_ip`](https://roxyapi.com/docs/errors#invalid_client_ip) | A keyless request could not be attributed to a caller. |\n| 401 | [`unauthorized`](https://roxyapi.com/docs/errors#unauthorized) | Authentication failed with no more specific reason to give. |\n| 403 | [`forbidden`](https://roxyapi.com/docs/errors#forbidden) | The key is valid, but this request is not permitted. |\n| 403 | [`origin_required`](https://roxyapi.com/docs/errors#origin_required) | A publishable key with an origin allowlist was used with no Origin header, as from a server or a native app. |\n| 403 | [`origin_not_allowed`](https://roxyapi.com/docs/errors#origin_not_allowed) | The calling site is not on the origin allowlist of this publishable key. |\n| 404 | [`not_found`](https://roxyapi.com/docs/errors#not_found) | Nothing is served at this path, or the identifier in it does not exist. A path miss adds suggestions, the closest real endpoints. |\n| 405 | [`method_not_allowed`](https://roxyapi.com/docs/errors#method_not_allowed) | The path exists for a different HTTP method. The body lists the accepted methods in allow, as does the Allow header. |\n| 409 | [`conflict`](https://roxyapi.com/docs/errors#conflict) | The request cannot be applied in the current state. |\n| 410 | [`gone`](https://roxyapi.com/docs/errors#gone) | The path was removed permanently. |\n| 413 | [`payload_too_large`](https://roxyapi.com/docs/errors#payload_too_large) | The request body is larger than the API accepts. A body far over the cap is refused before it reaches the API and returns a bare 413 with no JSON body. |\n| 415 | [`unsupported_media_type`](https://roxyapi.com/docs/errors#unsupported_media_type) | A request with a body was sent without Content-Type: application/json. |\n| 422 | [`unprocessable_entity`](https://roxyapi.com/docs/errors#unprocessable_entity) | Every field is valid, but the combination cannot be computed. |\n| 429 | [`rate_limit_exceeded`](https://roxyapi.com/docs/errors#rate_limit_exceeded) | The monthly request allowance is used up. Retry-After gives the seconds to the reset. |\n| 429 | [`rate_limit_per_minute`](https://roxyapi.com/docs/errors#rate_limit_per_minute) | The per-minute limit of the plan was reached. Retry-After gives the seconds to the next minute, and the monthly allowance is not charged. |\n| 429 | [`rate_limited`](https://roxyapi.com/docs/errors#rate_limited) | A rate limit was reached, reported without the plan detail. |\n| 429 | [`free_tier_exhausted`](https://roxyapi.com/docs/errors#free_tier_exhausted) | A keyless request has used up its trial allowance. |\n| 429 | [`reports_rate_limited`](https://roxyapi.com/docs/errors#reports_rate_limited) | Too many reports were requested this minute. Retry-After gives the seconds to the next minute. |\n| 500 | [`internal_error`](https://roxyapi.com/docs/errors#internal_error) | The request failed inside our service. Retry with exponential backoff. |\n| 503 | [`compute_saturated`](https://roxyapi.com/docs/errors#compute_saturated) | Heavy calculations are briefly at capacity. Send the same request again after Retry-After seconds. |\n| 503 | [`reports_busy`](https://roxyapi.com/docs/errors#reports_busy) | Report rendering is briefly at capacity. Send the same request again after Retry-After seconds. |\n| 503 | [`report_render_timeout`](https://roxyapi.com/docs/errors#report_render_timeout) | The report took too long to render. Send the same request again. |\n| Any | [`error`](https://roxyapi.com/docs/errors#error) | A fallback for a status with no more specific code. The status and the error field carry the signal. |\n\n## Pricing\n\nOne flat subscription covers every domain, every endpoint, Remote MCP, the SDKs, UI components, widgets and every language. Every data endpoint is one request, a planet position or a full birth chart, with no credits and no per-product fees. From $39 per month for 50K requests, up to 3M requests, with custom volume above that: [roxyapi.com/pricing](https://roxyapi.com/pricing).\n\n## Resources\n\n- [Quickstart](https://roxyapi.com/docs/quickstart): the first call in three steps\n- [Documentation](https://roxyapi.com/docs): guides, tutorials and a reference per domain\n- [Remote MCP](https://roxyapi.com/docs/mcp): connect an AI agent\n- [SDKs](https://roxyapi.com/docs/sdk) and [UI components](https://roxyapi.com/ui)\n- [Templates](https://roxyapi.com/templates): open source apps to clone and deploy\n- [Methodology](https://roxyapi.com/methodology): how accuracy is verified\n- [Contact](https://roxyapi.com/contact): support and key recovery\n",
+    "description": "# RoxyAPI: the Spiritual OS layer for agentic AI\n\n\u003e **Base URL:** `https://roxyapi.com/api/v2`. Every path below is relative to it.\n\nOne API key for 18+ insight domains (Western Astrology, Vedic Astrology, Astrology Forecast, Human Design, Chinese Zodiac, Feng Shui, Mayan Astrology, Vastu Shastra, Numerology, Kabbalah, Tarot, Biorhythm, Ayurveda, I Ching, Crystal Healing, Dream Interpretation, Angel Numbers, Timezone and Location), 261+ endpoints, planetary positions read directly from the NASA JPL DE440 ephemeris and verified against NASA JPL Horizons, and every calculation held by 3,692 gold standard tests. Readings come back as structured data with editorial interpretation text, translated into 10+ languages via `?lang=` on translated endpoints. Remote MCP servers, typed SDKs for TypeScript, Python, PHP, C#, Go, Rust, and Dart, drop-in UI components and copy-paste widgets, and open source Templates all run on this one document.\n\nFor the Sun, Moon, planets and Chiron, RoxyAPI returned 231 of 231 positions within 0.32 arcseconds (0.00009 degrees) of NASA JPL Horizons, at a median deviation of 0.05 arcseconds (0.00001 degrees).\n\n## Who builds on RoxyAPI\n\n- **Developers** ship chart, horoscope, tarot and compatibility apps without learning each system first\n- **AI agent builders** ground companions and chatbots in real calculations instead of guesses\n- **No-code and AI-assisted builders** start a whole app from one prompt\n- **Practitioners and readers** sell readings and reports under their own name\n- **Publishers and media** run daily, weekly, monthly and yearly horoscope columns\n- **App founders** launch consumer, wellness and dating apps\n- **Site owners** add readings to WordPress, Wix, Squarespace or Shopify, or automate them in n8n\n- **Enterprises** integrate under procurement review\n\n## Quick start\n\n**1. Get a key** at [roxyapi.com/pricing](https://roxyapi.com/pricing). It is ready the moment payment clears. A free daily allowance, no account needed; plans from $39 a month for every domain.\n\n**2. Make your first call:**\n```bash\ncurl -H \"X-API-Key: YOUR_KEY\" https://roxyapi.com/api/v2/astrology/horoscope/aries/daily\n```\n\n**3. Check your usage:**\n```bash\ncurl -H \"X-API-Key: YOUR_KEY\" https://roxyapi.com/api/v2/usage\n```\n\n## AI agents: Remote MCP\n\nEvery domain has its own Remote MCP server over Streamable HTTP at `https://roxyapi.com/mcp/{domain}` (for example `/mcp/astrology`), 258+ tools in all, with nothing to install or host. Add the URL to Claude, Cursor, VS Code, ChatGPT or any MCP client, or connect from the OpenAI Agents SDK and Gemini ADK. Coding agents that build against this API use the documentation server at `/mcp/docs`. Setup for every client: [roxyapi.com/docs/mcp](https://roxyapi.com/docs/mcp).\n\n## Authentication\n\nSend your key as `X-API-Key: YOUR_KEY` (recommended), as `Authorization: Bearer YOUR_KEY`, or as the `?api_key=` query parameter for quick tests. Keep secret keys on a server; publishable keys are for the browser.\n\n## Responses and limits\n\nClean JSON with no wrapper. An error returns `{ \"error\", \"code\", \"doc_url\" }`: `error` is readable and may change wording, `code` is stable and the one to switch on, and `doc_url` links to the fix for that exact code.\n\nEvery response carries `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Used` and `X-RateLimit-Reset` for your monthly allowance, which resets on the 1st of each month at 00:00 UTC. Each plan also has a per-minute limit for bursts, from 600 requests per minute on Starter; going over it answers `429` with a `Retry-After` and never counts against the month.\n\n## Errors\n\nEvery code the API returns, also published machine-readably as `x-error-codes` on the `info` object of this document:\n\n| Status | Code | When |\n|--------|------|------|\n| 400 | [`validation_error`](https://roxyapi.com/docs/errors#validation_error) | A field is missing or invalid. The body lists every failing field at once in issues, each with its path and the expected shape. |\n| 400 | [`bad_request`](https://roxyapi.com/docs/errors#bad_request) | The request was rejected as a whole, for example a body that is not valid JSON or a date range that ends before it starts. |\n| 400 | [`date_out_of_range`](https://roxyapi.com/docs/errors#date_out_of_range) | A date lies outside the span the planetary positions are served for. The error names the supported dates. |\n| 400 | [`invalid_branding`](https://roxyapi.com/docs/errors#invalid_branding) | The report branding cannot be used, for example a logo that is not a PNG, JPEG, WebP or SVG image. |\n| 400 | [`logo_fetch_failed`](https://roxyapi.com/docs/errors#logo_fetch_failed) | The report logo could not be fetched: it must be an HTTPS URL on a public host that answers within the size limit. |\n| 400 | [`unsupported_character`](https://roxyapi.com/docs/errors#unsupported_character) | The report text holds a character no report font draws. The error names it: remove or replace it. |\n| 401 | [`api_key_required`](https://roxyapi.com/docs/errors#api_key_required) | No API key was sent. |\n| 401 | [`invalid_api_key`](https://roxyapi.com/docs/errors#invalid_api_key) | The key sent is malformed or cannot be verified. |\n| 401 | [`api_key_revoked`](https://roxyapi.com/docs/errors#api_key_revoked) | The key was valid once and has since been revoked from the account page. |\n| 401 | [`subscription_not_found`](https://roxyapi.com/docs/errors#subscription_not_found) | The key verifies, but the subscription behind it no longer exists. |\n| 401 | [`subscription_inactive`](https://roxyapi.com/docs/errors#subscription_inactive) | The subscription behind the key is cancelled, expired or suspended, or a trial is past its end date. |\n| 401 | [`publishable_key_not_allowed_on_mcp`](https://roxyapi.com/docs/errors#publishable_key_not_allowed_on_mcp) | A publishable key was used on a Remote MCP server, which takes a secret key. |\n| 401 | [`invalid_client_ip`](https://roxyapi.com/docs/errors#invalid_client_ip) | A keyless request could not be attributed to a caller. |\n| 401 | [`unauthorized`](https://roxyapi.com/docs/errors#unauthorized) | Authentication failed with no more specific reason to give. |\n| 403 | [`forbidden`](https://roxyapi.com/docs/errors#forbidden) | The key is valid, but this request is not permitted. |\n| 403 | [`origin_required`](https://roxyapi.com/docs/errors#origin_required) | A publishable key with an origin allowlist was used with no Origin header, as from a server or a native app. |\n| 403 | [`origin_not_allowed`](https://roxyapi.com/docs/errors#origin_not_allowed) | The calling site is not on the origin allowlist of this publishable key. |\n| 404 | [`not_found`](https://roxyapi.com/docs/errors#not_found) | Nothing is served at this path, or the identifier in it does not exist. A path miss adds suggestions, the closest real endpoints. |\n| 405 | [`method_not_allowed`](https://roxyapi.com/docs/errors#method_not_allowed) | The path exists for a different HTTP method. The body lists the accepted methods in allow, as does the Allow header. |\n| 409 | [`conflict`](https://roxyapi.com/docs/errors#conflict) | The request cannot be applied in the current state. |\n| 410 | [`gone`](https://roxyapi.com/docs/errors#gone) | The path was removed permanently. |\n| 413 | [`payload_too_large`](https://roxyapi.com/docs/errors#payload_too_large) | The request body is larger than the API accepts. A body far over the cap is refused before it reaches the API and returns a bare 413 with no JSON body. |\n| 415 | [`unsupported_media_type`](https://roxyapi.com/docs/errors#unsupported_media_type) | A request with a body was sent without Content-Type: application/json. |\n| 422 | [`unprocessable_entity`](https://roxyapi.com/docs/errors#unprocessable_entity) | Every field is valid, but the combination cannot be computed. |\n| 429 | [`rate_limit_exceeded`](https://roxyapi.com/docs/errors#rate_limit_exceeded) | The monthly request allowance is used up. Retry-After gives the seconds to the reset. |\n| 429 | [`rate_limit_per_minute`](https://roxyapi.com/docs/errors#rate_limit_per_minute) | The per-minute limit of the plan was reached. Retry-After gives the seconds to the next minute, and the monthly allowance is not charged. |\n| 429 | [`rate_limited`](https://roxyapi.com/docs/errors#rate_limited) | A rate limit was reached, reported without the plan detail. |\n| 429 | [`free_tier_exhausted`](https://roxyapi.com/docs/errors#free_tier_exhausted) | A keyless request has used up its trial allowance. |\n| 429 | [`reports_rate_limited`](https://roxyapi.com/docs/errors#reports_rate_limited) | Too many reports were requested this minute. Retry-After gives the seconds to the next minute. |\n| 500 | [`internal_error`](https://roxyapi.com/docs/errors#internal_error) | The request failed inside our service. Retry with exponential backoff. |\n| 503 | [`compute_saturated`](https://roxyapi.com/docs/errors#compute_saturated) | Heavy calculations are briefly at capacity. Send the same request again after Retry-After seconds. |\n| 503 | [`reports_busy`](https://roxyapi.com/docs/errors#reports_busy) | Report rendering is briefly at capacity. Send the same request again after Retry-After seconds. |\n| 503 | [`report_render_timeout`](https://roxyapi.com/docs/errors#report_render_timeout) | The report took too long to render. Send the same request again. |\n| Any | [`error`](https://roxyapi.com/docs/errors#error) | A fallback for a status with no more specific code. The status and the error field carry the signal. |\n\n## Pricing\n\nOne flat subscription covers every domain, every endpoint, Remote MCP, the SDKs, UI components, widgets and every language. Every data endpoint is one request, a planet position or a full birth chart, with no credits and no per-product fees. From $39 per month for 50K requests, up to 3M requests, with custom volume above that: [roxyapi.com/pricing](https://roxyapi.com/pricing).\n\n## Resources\n\n- [Quickstart](https://roxyapi.com/docs/quickstart): the first call in three steps\n- [Documentation](https://roxyapi.com/docs): guides, tutorials and a reference per domain\n- [Remote MCP](https://roxyapi.com/docs/mcp): connect an AI agent\n- [SDKs](https://roxyapi.com/docs/sdk) and [UI components](https://roxyapi.com/ui)\n- [Templates](https://roxyapi.com/templates): open source apps to clone and deploy\n- [Methodology](https://roxyapi.com/methodology): how accuracy is verified\n- [Contact](https://roxyapi.com/contact): support and key recovery\n",
     "license": {
       "name": "Proprietary",
       "url": "https://roxyapi.com/policy/terms"
@@ -21721,22 +21721,22 @@
                       "properties": {
                         "challenging": {
                           "description": "Count of challenging aspects (square, opposition). These create dynamic tension and growth.",
-                          "example": 6,
+                          "example": 44,
                           "type": "number"
                         },
                         "harmonious": {
                           "description": "Count of harmonious aspects (trine, sextile). These indicate natural ease and flow.",
-                          "example": 8,
+                          "example": 26,
                           "type": "number"
                         },
                         "neutral": {
                           "description": "Count of neutral aspects (conjunction). Outcome depends on the planets involved.",
-                          "example": 4,
+                          "example": 23,
                           "type": "number"
                         },
                         "total": {
                           "description": "Total number of inter-chart aspects found between the two natal charts.",
-                          "example": 18,
+                          "example": 93,
                           "type": "number"
                         }
                       },
@@ -21749,39 +21749,39 @@
                       "type": "object"
                     },
                     "categories": {
-                      "description": "Compatibility breakdown by life area. Each category evaluates specific planetary pair interactions that govern that domain.",
+                      "description": "Compatibility breakdown by life area. Each category weighs the major inter-aspects between the planets that govern it, tighter contacts counting more; a category with no such contact reads the overall balance of the two charts.",
                       "properties": {
                         "emotional": {
                           "description": "Emotional compatibility score based on Moon-Moon and Moon-Venus inter-aspects.",
-                          "example": 65,
+                          "example": 54,
                           "maximum": 100,
                           "minimum": 0,
                           "type": "number"
                         },
                         "intellectual": {
                           "description": "Intellectual compatibility score based on Mercury-Mercury and Sun-Mercury inter-aspects.",
-                          "example": 70,
+                          "example": 76,
                           "maximum": 100,
                           "minimum": 0,
                           "type": "number"
                         },
                         "physical": {
                           "description": "Physical compatibility score based on Mars-Mars and Mars-Sun inter-aspects.",
-                          "example": 80,
+                          "example": 56,
                           "maximum": 100,
                           "minimum": 0,
                           "type": "number"
                         },
                         "romantic": {
                           "description": "Romantic compatibility score based on Sun-Moon, Venus-Mars, and Sun-Venus inter-aspects.",
-                          "example": 78,
+                          "example": 49,
                           "maximum": 100,
                           "minimum": 0,
                           "type": "number"
                         },
                         "spiritual": {
                           "description": "Spiritual compatibility score based on Jupiter-Sun and Jupiter-Jupiter inter-aspects.",
-                          "example": 60,
+                          "example": 58,
                           "maximum": 100,
                           "minimum": 0,
                           "type": "number"
@@ -21818,26 +21818,26 @@
                           "type": "string"
                         },
                         "person1": {
-                          "description": "Element distribution across person 1 natal planets.",
+                          "description": "Element distribution of person 1, the same counts as elementDistribution on natal-chart.",
                           "properties": {
                             "air": {
-                              "description": "Count of planets in air signs (Gemini, Libra, Aquarius).",
-                              "example": 4,
+                              "description": "Count of the ten planets, Sun through Pluto, in air signs (Gemini, Libra, Aquarius).",
+                              "example": 3,
                               "type": "number"
                             },
                             "earth": {
-                              "description": "Count of planets in earth signs (Taurus, Virgo, Capricorn).",
+                              "description": "Count of the ten planets, Sun through Pluto, in earth signs (Taurus, Virgo, Capricorn).",
                               "example": 2,
                               "type": "number"
                             },
                             "fire": {
-                              "description": "Count of planets in fire signs (Aries, Leo, Sagittarius).",
+                              "description": "Count of the ten planets, Sun through Pluto, in fire signs (Aries, Leo, Sagittarius).",
                               "example": 3,
                               "type": "number"
                             },
                             "water": {
-                              "description": "Count of planets in water signs (Cancer, Scorpio, Pisces).",
-                              "example": 3,
+                              "description": "Count of the ten planets, Sun through Pluto, in water signs (Cancer, Scorpio, Pisces).",
+                              "example": 2,
                               "type": "number"
                             }
                           },
@@ -21850,26 +21850,26 @@
                           "type": "object"
                         },
                         "person2": {
-                          "description": "Element distribution across person 2 natal planets.",
+                          "description": "Element distribution of person 2, the same counts as elementDistribution on natal-chart.",
                           "properties": {
                             "air": {
-                              "description": "Count of planets in air signs (Gemini, Libra, Aquarius).",
-                              "example": 4,
+                              "description": "Count of the ten planets, Sun through Pluto, in air signs (Gemini, Libra, Aquarius).",
+                              "example": 3,
                               "type": "number"
                             },
                             "earth": {
-                              "description": "Count of planets in earth signs (Taurus, Virgo, Capricorn).",
+                              "description": "Count of the ten planets, Sun through Pluto, in earth signs (Taurus, Virgo, Capricorn).",
                               "example": 2,
                               "type": "number"
                             },
                             "fire": {
-                              "description": "Count of planets in fire signs (Aries, Leo, Sagittarius).",
+                              "description": "Count of the ten planets, Sun through Pluto, in fire signs (Aries, Leo, Sagittarius).",
                               "example": 3,
                               "type": "number"
                             },
                             "water": {
-                              "description": "Count of planets in water signs (Cancer, Scorpio, Pisces).",
-                              "example": 3,
+                              "description": "Count of the ten planets, Sun through Pluto, in water signs (Cancer, Scorpio, Pisces).",
+                              "example": 2,
                               "type": "number"
                             }
                           },
@@ -21900,7 +21900,7 @@
                     },
                     "interpretation": {
                       "description": "Detailed compatibility interpretation analyzing the synastry aspect patterns between both charts.",
-                      "example": "This relationship shows strong compatibility with genuine potential for lasting partnership. Most interactions feel natural and supportive, with a healthy mix of comfort and growth. Where challenges arise, both partners have the tools to work through them constructively. The overall energy favors building something meaningful together.",
+                      "example": "This pairing has solid compatibility with a productive balance of harmony and creative tension. The relationship requires active effort in some areas but rewards that investment generously. Strengths in certain categories compensate for friction in others, creating a dynamic that keeps both partners engaged and growing.",
                       "type": "string"
                     },
                     "keyAspects": {
@@ -21956,8 +21956,8 @@
                       "type": "array"
                     },
                     "overallScore": {
-                      "description": "Overall compatibility score (0-100). Weighted average across romantic, emotional, intellectual, physical, and spiritual categories.",
-                      "example": 72,
+                      "description": "Overall compatibility score (0-100, integer): the mean of the romantic, emotional, intellectual, physical and spiritual category scores. The same value as compatibilityScore on synastry for the same pair.",
+                      "example": 59,
                       "maximum": 100,
                       "minimum": 0,
                       "type": "number"
@@ -22287,7 +22287,7 @@
                     },
                     "summary": {
                       "description": "Narrative overview of the relationship compatibility, highlighting the dominant themes.",
-                      "example": "Compatibility score: 72/100 (very good). The 18 aspects between your charts reveal 8 harmonious connections and 6 challenging dynamics.",
+                      "example": "Compatibility score: 59/100 (good). The 93 aspects between your charts reveal 26 harmonious connections and 44 challenging dynamics.",
                       "type": "string"
                     }
                   },
@@ -32191,8 +32191,8 @@
                       "type": "object"
                     },
                     "compatibilityScore": {
-                      "description": "Overall compatibility score (0-100). Calculated from the balance of harmonious vs challenging inter-chart aspects weighted by planet importance.",
-                      "example": 78,
+                      "description": "Overall compatibility score (0-100, integer): the mean of the romantic, emotional, intellectual, physical and spiritual life-area scores. The same value as overallScore on compatibility-score for the same pair.",
+                      "example": 59,
                       "type": "number"
                     },
                     "interAspects": {
@@ -40588,12 +40588,12 @@
                             "type": "string"
                           },
                           "transformsTo": {
-                            "description": "Element the formation resolves to. Present on stem combinations and on complete trines, absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.",
+                            "description": "Element the formation resolves to. Present on stem combinations, complete trines and half combinations (the element of their trine), absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.",
                             "example": "Water",
                             "type": "string"
                           },
                           "type": {
-                            "description": "Kind of interaction. stem-combination and six-combination bind two positions, trine binds three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.",
+                            "description": "Kind of interaction. stem-combination and six-combination bind two positions, half-combination binds two branches of one trine (one of them zi, wu, mao or you, or, inside one chart, a stem of the trine element standing in for it), trine binds all three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.",
                             "example": "clash",
                             "type": "string"
                           },
@@ -40677,7 +40677,7 @@
                       "type": "number"
                     },
                     "yearBranchRelation": {
-                      "description": "How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, six-combination is the binding pair, and none means none of these direct relations holds, though the year branch may still join a wider pattern such as a trine. A pair that is both a punishment and a six combination reads punishment here, and the interactions list carries the bond beside it. Always English, whatever the lang parameter says.",
+                      "description": "How the annual branch stands to the NATAL YEAR branch. same is the twelve-yearly return of the birth animal, the year commonly called ben ming nian. clash, harm and punishment are the three breaking relations, six-combination is the binding pair, and none means none of these direct relations holds, though the year branch may still form a half combination with it, listed in interactions. A pair that is both a punishment and a six combination reads punishment here, and the interactions list carries the bond beside it. Always English, whatever the lang parameter says.",
                       "example": "same",
                       "type": "string"
                     },
@@ -41131,12 +41131,12 @@
                             "type": "string"
                           },
                           "transformsTo": {
-                            "description": "Element the formation resolves to. Present on stem combinations and on complete trines, absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.",
+                            "description": "Element the formation resolves to. Present on stem combinations, complete trines and half combinations (the element of their trine), absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.",
                             "example": "Water",
                             "type": "string"
                           },
                           "type": {
-                            "description": "Kind of interaction. stem-combination and six-combination bind two positions, trine binds three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.",
+                            "description": "Kind of interaction. stem-combination and six-combination bind two positions, half-combination binds two branches of one trine (one of them zi, wu, mao or you, or, inside one chart, a stem of the trine element standing in for it), trine binds all three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.",
                             "example": "clash",
                             "type": "string"
                           },
@@ -41577,7 +41577,7 @@
     },
     "/chinese-astrology/bazi/compatibility": {
       "post": {
-        "description": "Compare two BaZi charts pillar by pillar, the Chinese astrology reading of how two people match. Returns both resolved charts, how the two Day Masters stand to each other on the five-phase cycle, and every combination, clash, harm and punishment that crosses between them, each naming the two positions it joins. A tallied score summarises the balance and the interaction list behind it is returned in full, so a caller that disagrees with the weighting can recompute its own. Built for matchmaking products, relationship features, and agents that need a defensible two-chart reading.",
+        "description": "Compare two BaZi charts pillar by pillar, the Chinese astrology reading of how two people match. Returns both resolved charts, how the two Day Masters stand to each other on the five-phase cycle, and every combination, clash, harm and punishment that crosses between them, each naming the two positions it joins. A score that weighs the day pillars (spouse palace and Day Master) first summarises the balance, and the interaction list behind it is returned in full, so a caller that disagrees with the weighting can recompute its own. Built for matchmaking products, relationship features, and agents that need a defensible two-chart reading.",
         "operationId": "calculateBaziCompatibility",
         "parameters": [
           {
@@ -41810,7 +41810,7 @@
                       "type": "number"
                     },
                     "interactions": {
-                      "description": "Every combination, clash, harm and punishment that crosses between the two charts, with each position prefixed by its subject. Only cross-chart pairs are searched: a three-branch formation assembled from two different people is not a formation either chart holds, so trines are not reported here.",
+                      "description": "Every combination, clash, harm and punishment that crosses between the two charts, with each position prefixed by its subject. Only cross-chart pairs are searched: a three-branch formation assembled from two different people is not a formation either chart holds, so trines are not reported here. A half combination, two branches of one trine, is a pair and is reported.",
                       "items": {
                         "properties": {
                           "chinese": {
@@ -41866,12 +41866,12 @@
                             "type": "string"
                           },
                           "transformsTo": {
-                            "description": "Element the formation resolves to. Present on stem combinations and on complete trines, absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.",
+                            "description": "Element the formation resolves to. Present on stem combinations, complete trines and half combinations (the element of their trine), absent on everything else. Branch six combinations deliberately carry none: the classical sources assign transformed elements to the stem pairs and not to these, and one of the six is contested between schools.",
                             "example": "Water",
                             "type": "string"
                           },
                           "type": {
-                            "description": "Kind of interaction. stem-combination and six-combination bind two positions, trine binds three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.",
+                            "description": "Kind of interaction. stem-combination and six-combination bind two positions, half-combination binds two branches of one trine (one of them zi, wu, mao or you, or, inside one chart, a stem of the trine element standing in for it), trine binds all three, and clash, harm, punishment and stem-clash break them. Always English, whatever the lang parameter says.",
                             "example": "clash",
                             "type": "string"
                           },
@@ -42734,7 +42734,7 @@
                       "type": "object"
                     },
                     "score": {
-                      "description": "Compatibility score from 0 to 100. A RoxyAPI tally over the interactions listed above rather than a figure from any classical text: it starts at a neutral 50, adds for each binding interaction and subtracts for each breaking one. Recompute it yourself from the interactions array if you want a different weighting.",
+                      "description": "Compatibility score from 0 to 100, integer, a RoxyAPI tally over the interactions listed above. It starts at a neutral 50 and each interaction adds (harmonious) or subtracts (challenging) 2 points, times 2 for a stem combination, six combination or clash and 1 for a half combination, stem clash, harm or punishment, times 3 when it joins the two day pillars (the Day Masters and the spouse palaces), 2 when it touches one day pillar and 1 otherwise. Recompute it from the interactions array for a different weighting.",
                       "example": 50,
                       "type": "number"
                     },
@@ -64430,7 +64430,7 @@
     },
     "/kabbalah/compatibility": {
       "post": {
-        "description": "Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.",
+        "description": "Score two names against each other in gematria and return both profiles, the ciphers they agree on, and a composite with every component and its maximum published beside it. Equal value under the standard reading is the one relation the classical method actually works with and it carries the largest weight; the rest of the composite, read from the sephirah each value points at and the pillars of the Tree of Life, is ours and the response says so, so a caller can recompute or ignore it. Built for name compatibility features, relationship content and any product that wants a number it can show the arithmetic for.",
         "operationId": "calculateNameCompatibility",
         "parameters": [
           {
@@ -64548,7 +64548,7 @@
                 "schema": {
                   "properties": {
                     "band": {
-                      "description": "Which band the composite falls in: high, moderate or low. Derived from the score, always English.",
+                      "description": "Which band the composite falls in: high (60 and up), moderate (50 and up) or low (below 50, reached only when the two sephirot face each other across the side pillars with no path between them). Derived from the score, always English.",
                       "example": "moderate",
                       "type": "string"
                     },
@@ -64557,23 +64557,23 @@
                       "items": {
                         "properties": {
                           "id": {
-                            "description": "Machine identifier of the component.",
+                            "description": "Machine identifier of the component: equalStandardValue, sameSephirah, pillarRelation or sharedLetters.",
                             "example": "equalStandardValue",
                             "type": "string"
                           },
                           "matched": {
-                            "description": "Whether the component found anything at all.",
+                            "description": "Whether the component found a tie. False for a pillarRelation contrast, whose points are below zero.",
                             "example": true,
                             "type": "boolean"
                           },
                           "maximum": {
-                            "description": "The most it can contribute. The four maxima sum to 100, so the weighting is visible rather than implied.",
-                            "example": 35,
+                            "description": "The most it can contribute. The base of 50 plus the four maxima is 100, so the weighting is visible rather than implied.",
+                            "example": 20,
                             "type": "number"
                           },
                           "points": {
-                            "description": "What this component contributed.",
-                            "example": 35,
+                            "description": "What this component contributed. Below zero only for pillarRelation, when the two sephirot sit on the facing side pillars, Mercy and Severity, with no path between them.",
+                            "example": 20,
                             "type": "number"
                           }
                         },
@@ -64666,8 +64666,8 @@
                       "type": "string"
                     },
                     "score": {
-                      "description": "The composite, 0 to 100. A RoxyAPI composite, not a classical measure: no source scores two names against each other, so the components below are published and the number is derivable from them.",
-                      "example": 45,
+                      "description": "The composite, 0 to 100. A RoxyAPI composite, not a classical measure: no source scores two names against each other, so the components below are published and the number is 50 plus their points. Two names with nothing in common read 50, the ordinary case.",
+                      "example": 51,
                       "type": "number"
                     },
                     "second": {
@@ -71078,7 +71078,7 @@
     },
     "/mesoamerican-astrology/mayan/compatibility": {
       "post": {
-        "description": "Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties the pair either has or does not, the weight each tie carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.",
+        "description": "Mayan compatibility between two birth dates, published as its parts rather than as a verdict: both nawals with their coefficients and trecenas, the five structural ties and the one contrast the pair either has or does not, the weight each carries, and a composite score built from them. Built for matchmaking features, relationship reports and compatibility widgets that need to show their working. The scoring weights are stated on every response so a caller can re-derive the number or replace it.",
         "operationId": "calculateMayanCompatibility",
         "parameters": [
           {
@@ -71181,26 +71181,26 @@
                 "schema": {
                   "properties": {
                     "components": {
-                      "description": "The five structural ties, in a fixed order, each either holding or not. Every one of them is a property of the count itself or of the measured daykeeper cross convention; what is ours is only the decision to weigh them together.",
+                      "description": "The five structural ties and the one contrast, in a fixed order, each either holding or not. Every one of them is a property of the count itself, of the four world quarters or of the measured daykeeper cross convention; what is ours is only the decision to weigh them together.",
                       "items": {
                         "properties": {
                           "holds": {
-                            "description": "Whether this tie holds for the pair. Every component is returned whether it holds or not, so a caller can render the misses as well as the hits.",
+                            "description": "Whether this component holds for the pair. Every component is returned whether it holds or not, so a caller can render the misses as well as the hits.",
                             "example": true,
                             "type": "boolean"
                           },
                           "id": {
-                            "description": "Which tie this row reports: same-sign, same-trecena, same-number, cross-partner or shared-direction. Always English so it stays safe to switch on.",
+                            "description": "Which component this row reports: the ties same-sign, same-trecena, same-number, cross-partner and shared-direction, or the contrast facing-direction (the two signs in opposite world quarters). Always English so it stays safe to switch on.",
                             "example": "same-trecena",
                             "type": "string"
                           },
                           "reading": {
-                            "description": "One line on what this tie means. Present ONLY when the tie holds, so a caller can render the hits without filtering and a miss carries no sentence to explain away.",
+                            "description": "One line on what this component means. Present ONLY when it holds, so a caller can render the hits without filtering and a miss carries no sentence to explain away.",
                             "example": "Both days fall in one trecena, so a single opening day colors both lives.",
                             "type": "string"
                           },
                           "weight": {
-                            "description": "Points this tie contributes to the score when it holds, and nothing when it does not. The weights are published rather than hidden precisely because the weighting is ours rather than traditional.",
+                            "description": "Points this component adds to the score when it holds, and nothing when it does not; negative for the facing-direction contrast. The weights are published rather than hidden precisely because the weighting is ours rather than traditional.",
                             "example": 20,
                             "type": "number"
                           }
@@ -71215,7 +71215,7 @@
                       "type": "array"
                     },
                     "conventions": {
-                      "description": "The conventions this comparison was computed under. The direction scheme is echoed because one of the five ties is read off the world directions, which the two schemes assign differently.",
+                      "description": "The conventions this comparison was computed under. The direction scheme is echoed because two components are read off the world directions, which the two schemes assign differently.",
                       "properties": {
                         "correlation": {
                           "description": "The correlation constant actually applied, whether it was requested or defaulted. Store this beside any Maya date you persist: the same civil date resolves to a different Long Count under each constant, and a date with no correlation recorded cannot be reproduced.",
@@ -71414,8 +71414,8 @@
                       "type": "object"
                     },
                     "score": {
-                      "description": "A RoxyAPI COMPOSITE, not a traditional rating. No classical source rates a pair of Tzolkin days, so this number is a floor of 45 plus the weight of every tie that holds, capped at 100. The components above are what is sourced; this is what we built out of them, and it is labelled so that nobody cites it as tradition.",
-                      "example": 45,
+                      "description": "A RoxyAPI COMPOSITE, not a traditional rating. No classical source rates a pair of Tzolkin days, so this number is a neutral 50 plus the weight of every component that holds, capped at 100: a pair with no tie reads 50, and only facing quarters take it below. The components above are what is sourced; this is what we built out of them, and it is labelled so that nobody cites it as tradition.",
+                      "example": 50,
                       "type": "number"
                     },
                     "summary": {
@@ -71424,8 +71424,8 @@
                       "type": "string"
                     },
                     "verdict": {
-                      "description": "Coarse band the composite score falls in: excellent, strong, workable or reserved. Built for badges and filters that should not hard code a threshold against a number whose weighting may be tuned.",
-                      "example": "reserved",
+                      "description": "Coarse band the composite score falls in: excellent (80 and up, the structure of a shared nawal), strong (60 and up, at least one tie net of any contrast), workable (50 and up, the neutral pair) or reserved (below 50, facing quarters with no tie). Built for badges and filters that should not hard code a threshold against a number whose weighting may be tuned.",
+                      "example": "workable",
                       "type": "string"
                     }
                   },
