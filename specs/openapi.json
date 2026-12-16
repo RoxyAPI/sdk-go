@@ -15779,7 +15779,7 @@
         "properties": {
           "age": {
             "description": "Completed whole years from birth to the target date. Age 0 is the birth year and profects the first house.",
-            "example": 30,
+            "example": 35,
             "minimum": 0,
             "type": "integer"
           },
@@ -15830,8 +15830,8 @@
             "type": "object"
           },
           "interpretation": {
-            "description": "Plain language reading of the profection year, combining the profected house theme, the profected sign, and the lord of the year. Localized to the requested language.",
-            "example": "This profection year activates The Seventh House in Leo, making Sun your lord of the year. The year takes its tone from partnerships and relationships and from how Sun sits in your birth chart.",
+            "description": "A reading of the profection year written to you: the house the year falls on and its sign, what that house and the lord of the year bring, the natal house the lord sits in, and its dignity there or the manner of its sign. Every sign, house and planet it names is one this response returns; one birth reads one text through the whole profection year.",
+            "example": "Rest, reflection and inner work close the cycle at 35, a year astrologers give to Libra and your twelfth house, the domain of your private world. Venus is lord of the year, so getting along with others feels lighter and more natural. The natal chart puts Venus in your eighth house, the zone of trust and sharing, so inner change marks the story. In Gemini, a sign where it is neither strong nor weak, Venus takes its cue from the sign, and talk, ideas and variety move things along. How might rest and reflection gain over the year from what Venus gathers through matters of trust?",
             "type": "string"
           },
           "lordNatalPosition": {
@@ -15839,14 +15839,14 @@
             "properties": {
               "house": {
                 "description": "Natal house the lord of the year occupies (1 to 12), in the requested house system.",
-                "example": 6,
+                "example": 8,
                 "maximum": 12,
                 "minimum": 1,
                 "type": "integer"
               },
               "sign": {
                 "description": "Zodiac sign the lord of the year occupies in the natal chart.",
-                "example": "Leo",
+                "example": "Gemini",
                 "type": "string"
               }
             },
@@ -15858,24 +15858,24 @@
           },
           "lordOfYear": {
             "description": "Lord of the year (annual time lord): the traditional ruling planet of the profected sign whose natal condition and transits color the themes of the year.",
-            "example": "Sun",
+            "example": "Venus",
             "type": "string"
           },
           "profectedHouse": {
             "description": "Profected whole sign house activated for the year (1 to 12), computed as age modulo 12 plus 1. House 1 is the rising sign and the cycle repeats every twelve years.",
-            "example": 7,
+            "example": 12,
             "maximum": 12,
             "minimum": 1,
             "type": "integer"
           },
           "profectedSign": {
             "description": "Tropical zodiac sign on the profected house: the rising sign advanced by one whole sign for each completed year.",
-            "example": "Leo",
+            "example": "Libra",
             "type": "string"
           },
           "summary": {
             "description": "Short overview of the profection year for previews and report intros.",
-            "example": "At age 30, the annual profection activates house 7 in Leo, making Sun the lord of the year for 2025-08-04.",
+            "example": "At age 35, the annual profection activates house 12 in Libra, making Venus the lord of the year for 2025-08-04.",
             "type": "string"
           },
           "targetDate": {
@@ -27400,6 +27400,11 @@
                     "interpretation": {
                       "description": "Lunar return interpretation with monthly forecast. Lunar returns reveal emotional patterns, domestic focus, and intuitive themes for the upcoming ~27-day cycle.",
                       "properties": {
+                        "detailed": {
+                          "description": "The full reading of the month: the house of the Moon, read first, with its weight when that house is an angle, then the rising sign as the manner you meet the weeks with. Every sign and house it names is one this response returns; one birth and one return read one text on every call. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n).",
+                          "example": "Hard to miss, an angular Moon sits in your fourth house, the domain of your home life, so private matters move faster than usual and ask for care.\n\nSagittarius is rising, and you meet people with candor and good humor.\n\nGathered on an angle in your seventh house, the zone of close bonds, Mars and Jupiter set the month humming, so courage shows up when something needs defending, and a sense of plenty replaces worry about falling short.\n\nFeelings settle around your roots, with your Sagittarius manner leading and Mars turning you toward the people beside you.",
+                          "type": "string"
+                        },
                         "keyThemes": {
                           "description": "Key emotional patterns, domestic themes, and self-care priorities for this lunar month.",
                           "example": [
@@ -27420,13 +27425,14 @@
                           "type": "string"
                         },
                         "summary": {
-                          "description": "Narrative overview of the monthly emotional themes and lunar cycle focus areas.",
-                          "example": "Lunar Return chart for this month. This chart is cast for the exact moment the Moon returns to its natal position, occurring approximately every 27-28 days.",
+                          "description": "The month in two sentences: the return date, the house of the Moon and the rising sign, then what each brings to the weeks until the next lunar return.",
+                          "example": "Rest among your own people recharges you for what comes next after August 23, 2024: tradition has the Moon in your fourth house, the realm of your home life. Sagittarius rising shapes your approach to the weeks: a hunger to learn keeps you moving.",
                           "type": "string"
                         }
                       },
                       "required": [
                         "summary",
+                        "detailed",
                         "purpose",
                         "keyThemes"
                       ],
@@ -29113,7 +29119,7 @@
                     "type": "number"
                   },
                   "planet": {
-                    "description": "Planet for the return calculation. Supports Mercury (~88 days), Venus (~225 days), Mars (~687 days), Jupiter (~12 years), and Saturn (~29 years). Saturn return is a major life milestone in Western astrology.",
+                    "description": "Planet for the return calculation. Time between returns as seen from Earth: Mercury ~1 year, Venus ~1 year, Mars ~687 days (~1.9 years), Jupiter ~12 years, Saturn ~29 years. Saturn return is a major life milestone in Western astrology.",
                     "enum": [
                       "Mercury",
                       "Venus",
@@ -29160,7 +29166,7 @@
                 "schema": {
                   "properties": {
                     "approximateCycle": {
-                      "description": "Approximate orbital period for this planet. Mercury ~88 days, Venus ~225 days, Mars ~687 days (~1.9 years), Jupiter ~12 years, Saturn ~29 years.",
+                      "description": "Approximate time between two returns of this planet as seen from Earth: Mercury ~1 year, Venus ~1 year, Mars ~687 days (~1.9 years), Jupiter ~12 years, Saturn ~29 years. Around a retrograde the planet can cross its natal degree up to three times within weeks, and those crossings count as one return.",
                       "example": "~12 years",
                       "type": "string"
                     },
@@ -29561,6 +29567,11 @@
                     "interpretation": {
                       "description": "Planetary return interpretation. Saturn returns (~29 years) mark major life milestones. Jupiter returns (~12 years) signal growth cycles. Inner planet returns offer shorter-term insights.",
                       "properties": {
+                        "detailed": {
+                          "description": "The full reading of the cycle: what the planet renews and where its house in the return chart focuses it, an inward turn when it is retrograde at the return, and for Jupiter and Saturn which return this is, counted from the dates, and the life stage it opens. Every sign, house and planet it names is one this response returns; one birth and one return read one text on every call. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n).",
+                          "example": "Back in Cancer, Jupiter completes a lap of the zodiac, and kindness given freely becomes part of how you grow. Jupiter returns in your twelfth house, the domain of your private world, so inner growth and quiet retreat matter most.\n\nJupiter is exalted in Cancer, and its qualities are lifted up and shown at their finest. At 35, you meet your third Jupiter return, and consolidation lets steady efforts settle into something solid.\n\nGive solitude the attention this return asks for, and the Cancer manner of Jupiter can carry the round from there.",
+                          "type": "string"
+                        },
                         "keyThemes": {
                           "description": "Key life themes activated during this return cycle. Focus areas vary by planet: Jupiter brings expansion, Saturn brings structure and responsibility.",
                           "example": [
@@ -29575,13 +29586,14 @@
                           "type": "array"
                         },
                         "summary": {
-                          "description": "Narrative overview of this planetary return cycle and its significance for personal development.",
-                          "example": "This Jupiter return marks a new cycle in the themes governed by Jupiter. The chart shows how this cycle will unfold in your life.",
+                          "description": "The cycle in two sentences: the return date, the sign the planet comes back to and its house in the return chart, then what the new cycle renews there.",
+                          "example": "Hope and a wish to know more shape the years to come from October 2, 2025, when Jupiter reaches its natal degree again in Cancer by tradition. Watch your twelfth house, the realm of your private world, since faith grows in silence and reflection.",
                           "type": "string"
                         }
                       },
                       "required": [
                         "summary",
+                        "detailed",
                         "keyThemes"
                       ],
                       "type": "object"
@@ -29639,7 +29651,7 @@
                       "type": "object"
                     },
                     "planet": {
-                      "description": "Planet whose return was calculated. Each planet has a different orbital period and return significance.",
+                      "description": "Planet whose return was calculated. Each planet returns on its own cycle and carries its own significance.",
                       "example": "Jupiter",
                       "type": "string"
                     },
@@ -31757,6 +31769,11 @@
                     "interpretation": {
                       "description": "Solar return interpretation with annual forecast themes. Solar returns are the primary technique in Western astrology for year-ahead predictions.",
                       "properties": {
+                        "detailed": {
+                          "description": "The full reading of the year: the rising sign and its traditional ruler with the house it sits in, the house of the Sun, the sign and house of the Moon, and the planets on the angles. Every sign, house and planet it names is one this response returns; one birth and one return year read one text on every call. Paragraphs, where there is more than one, are separated by a blank line (\\n\\n).",
+                          "example": "The return chart rises in Capricorn, a sign Saturn rules, so you set long goals and work toward them with quiet determination. From your second house, the zone of values and belongings, Saturn shows where the year leans, and what you build, keep and hold dear asks for steady care.\n\nSitting angular in your seventh house, the house of close bonds, the Sun moves to the front, so purpose and visibility rise together, lending you a quiet confidence, and meeting others halfway becomes the skill that defines these months.\n\nIn Scorpio, the Moon brings its own mood, so privacy matters while honest feelings ask for time and trust. For the year the Moon rests in your ninth house, the realm of ideas and travel, so learning about other ways of life feeds your mood.\n\nWith Mercury and Venus side by side on an angle in the domain of your one-to-one bonds, conversations, plans and choices multiply while your voice carries further, while gentle charm wins cooperation more easily than force. Mars and Uranus meet on an angle in your fourth house, the domain of your home life, and there you start things with vigor, pressing past hesitation while a spark of independence prompts you to rewrite familiar arrangements. Strong on an angle in your first house, the zone of outlook and style, Pluto adds its pull, and you face what has outgrown its use and find fresh resolve.\n\nWith Capricorn rising, the year centers on your one-to-one bonds, and Mars keeps home within reach.",
+                          "type": "string"
+                        },
                         "keyThemes": {
                           "description": "Life areas this solar return emphasizes, most important first: the house of the return Sun, the house of the return Moon, then houses holding two or more bodies (at most four).",
                           "example": [
@@ -31775,13 +31792,14 @@
                           "type": "string"
                         },
                         "summary": {
-                          "description": "Narrative overview of the solar return year themes and energy.",
-                          "example": "Solar Return chart for your 2026 birthday year. This chart is cast for the exact moment the Sun returns to its natal position, symbolizing a new solar year.",
+                          "description": "The year in two sentences: the return date, the rising sign and the house of the Sun, then what each brings to the months until the next birthday.",
+                          "example": "Allies in a common effort show you what you want as July 14, 2024 begins your year: tradition puts the Sun in your seventh house, the domain of close bonds. How you meet the months ahead draws on Capricorn rising, so you take charge with a wish to build something sturdy over time.",
                           "type": "string"
                         }
                       },
                       "required": [
                         "summary",
+                        "detailed",
                         "purpose",
                         "keyThemes"
                       ],
