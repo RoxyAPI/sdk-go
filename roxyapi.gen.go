@@ -32072,7 +32072,7 @@ type AstrocartographyResponse struct {
 		Symbol *string `json:"symbol,omitempty"`
 	} `json:"lines"`
 
-	// Summary Short overview of the astrocartography map for previews and report intros.
+	// Summary Overview of the astrocartography map for previews and report intros: the Midheaven lines that run together (else the Sun and the Moon on their own meridians) with what each of those bodies brings, any extra bodies, and one line to try first.
 	Summary string `json:"summary"`
 }
 
@@ -33817,12 +33817,12 @@ type CompatibilityRequest_Person2_Timezone struct {
 
 // CompatibilityResponse defines model for CompatibilityResponse.
 type CompatibilityResponse struct {
-	// Breakdown Detailed breakdown of compatibility scores across all 8 Ashtakoot kootas. Each category evaluates a different aspect of marital compatibility: temperament, physical, mental, financial, and health.
+	// Breakdown Breakdown of all 8 Ashtakoot kootas in sheet order, each scored and read for the couple. Each koota weighs a different side of the match: shared purpose, mutual influence, daily rhythm, instinct, outlook, temperament, the shared home, and the nadi channel.
 	Breakdown []struct {
 		// Category One of 8 Ashtakoot matching categories: Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi.
 		Category string `json:"category"`
 
-		// Description Human-readable explanation of what this koota category evaluates.
+		// Description Reading of this koota for the couple: both classes (person1 and person2) named, how the tradition relates them, and what the points they earn mean in daily life. Directional kootas count from the first or second birth star.
 		Description string `json:"description"`
 
 		// MaxScore Maximum possible points for this koota category.
@@ -33859,6 +33859,9 @@ type CompatibilityResponse struct {
 		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
 	} `json:"frame"`
 
+	// Interpretation Whole-match Gun Milan reading in one paragraph, addressed to the couple: the score band, the kootas at full marks and what the heaviest of them carries, each Nadi or Bhakoot dosha with the classical rule that cancels it, the koota furthest from full, and a closing note that follows the verdict. Deterministic: the same two births always read the same text.
+	Interpretation string `json:"interpretation"`
+
 	// IsCompatible True when percentage >= 50% (18/36 minimum). Based on the traditional Ashtakoot Gun Milan threshold used by Vedic astrologers for kundli matching.
 	IsCompatible bool `json:"isCompatible"`
 
@@ -33868,7 +33871,7 @@ type CompatibilityResponse struct {
 	// Percentage Compatibility percentage derived from total/maxScore. Above 50% (18/36) is the traditional minimum threshold for marriage compatibility.
 	Percentage float32 `json:"percentage"`
 
-	// Recommendation Human-readable marriage recommendation based on overall score and dosha analysis. Indicates whether the union is recommended, and if not, specifies the reason (e.g. Nadi Dosha, Bhakoot Dosha, low overall score).
+	// Recommendation Short marriage verdict based on overall score and dosha analysis, sized for a badge. Indicates whether the union is recommended, and if not, specifies the reason (e.g. Nadi Dosha, Bhakoot Dosha, low overall score).
 	Recommendation string `json:"recommendation"`
 
 	// Total Total Ashtakoot Gun Milan score out of 36. Scores above 18 are considered compatible for marriage. Higher scores indicate stronger marital harmony.
@@ -36734,7 +36737,7 @@ type LocalSpaceResponse struct {
 		// CompassDirection Nearest 16-point compass abbreviation for the azimuth (N, NNE, NE, ENE, E, ESE, SE, SSE, S, SSW, SW, WSW, W, WNW, NW, NNW).
 		CompassDirection string `json:"compassDirection"`
 
-		// Interpretation Plain-language reading of what travelling or facing along this body line tends to emphasize. Localized when a translation exists.
+		// Interpretation Plain-language reading of this body line: what the body carries along its compass point and one thing to try that way, with its height at birth when notable. Localized when a translation exists.
 		Interpretation string `json:"interpretation"`
 
 		// Line The great-circle directional line for this body, ready to plot on a map.
@@ -36759,7 +36762,7 @@ type LocalSpaceResponse struct {
 		Symbol *string `json:"symbol,omitempty"`
 	} `json:"bodies"`
 
-	// Summary One-line overview of the local space map.
+	// Summary Overview of the local space map: the busiest bearing with every body on it, the body nearest the horizon at birth, and one bearing to try.
 	Summary string `json:"summary"`
 }
 
@@ -39805,7 +39808,7 @@ type GenerateAstrocartographyParams struct {
 	// Lang Response language (BCP 47). Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en. Coverage varies by domain, and a field with no translation in the requested language returns English.
 	Lang *GenerateAstrocartographyParamsLang `form:"lang,omitempty" json:"lang,omitempty"`
 
-	// Include Optional comma separated list of extra bodies to plot beyond the ten classical planets. Allowed values: north-node, chiron, lilith. north-node is the mean lunar node. Unknown values are ignored. Defaults to none.
+	// Include Optional comma separated list of extra bodies to plot beyond the ten planets (Sun through Pluto). Allowed values: north-node, chiron, lilith. north-node is the mean lunar node. Unknown values are ignored. Defaults to none.
 	Include *string `form:"include,omitempty" json:"include,omitempty"`
 }
 
@@ -40321,7 +40324,7 @@ type GenerateLocalSpaceParams struct {
 	// Lang Response language (BCP 47). Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en. Coverage varies by domain, and a field with no translation in the requested language returns English.
 	Lang *GenerateLocalSpaceParamsLang `form:"lang,omitempty" json:"lang,omitempty"`
 
-	// Include Optional comma-separated extra bodies to add beyond the 10 classical planets. Allowed values: north-node, chiron, lilith. north-node is the mean lunar node. Omit to return the 10 classical planets only.
+	// Include Optional comma-separated extra bodies to add beyond the 10 planets (Sun through Pluto). Allowed values: north-node, chiron, lilith. north-node is the mean lunar node. Omit to return the 10 planets only.
 	Include *string `form:"include,omitempty" json:"include,omitempty"`
 }
 
@@ -58045,7 +58048,7 @@ type ClientInterface interface {
 
 	// CalculateGunMilanWithBody Calculate compatibility score - Gun Milan API (Ashtakoot Matching)
 	//
-	// Calculate detailed Ashtakoot compatibility (Gun Milan) for kundli matching between two people. Returns accurate 36-point Guna Milan scale with breakdown across all 8 kootas (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi), Nadi and Bhakoot dosha detection with classical cancellation analysis per Muhurta Martanda and BPHS rules, and marriage recommendation. Perfect for kundli matching for marriage, matrimonial platforms, horoscope compatibility, and Vedic matchmaking services.
+	// Calculate detailed Ashtakoot compatibility (Gun Milan) for kundli matching between two people. Returns accurate 36-point Guna Milan scale with breakdown across all 8 kootas (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi), each read for the couple, a whole-match interpretation, Nadi and Bhakoot dosha detection with classical cancellation analysis per Muhurta Martanda and BPHS rules, and marriage recommendation. Perfect for kundli matching for marriage, matrimonial platforms, horoscope compatibility, and Vedic matchmaking services.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -58054,7 +58057,7 @@ type ClientInterface interface {
 
 	// CalculateGunMilan Calculate compatibility score - Gun Milan API (Ashtakoot Matching)
 	//
-	// Calculate detailed Ashtakoot compatibility (Gun Milan) for kundli matching between two people. Returns accurate 36-point Guna Milan scale with breakdown across all 8 kootas (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi), Nadi and Bhakoot dosha detection with classical cancellation analysis per Muhurta Martanda and BPHS rules, and marriage recommendation. Perfect for kundli matching for marriage, matrimonial platforms, horoscope compatibility, and Vedic matchmaking services.
+	// Calculate detailed Ashtakoot compatibility (Gun Milan) for kundli matching between two people. Returns accurate 36-point Guna Milan scale with breakdown across all 8 kootas (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi), each read for the couple, a whole-match interpretation, Nadi and Bhakoot dosha detection with classical cancellation analysis per Muhurta Martanda and BPHS rules, and marriage recommendation. Perfect for kundli matching for marriage, matrimonial platforms, horoscope compatibility, and Vedic matchmaking services.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -65273,7 +65276,7 @@ func (c *Client) CalculateCharaKarakas(ctx context.Context, params *CalculateCha
 
 // CalculateGunMilanWithBody Calculate compatibility score - Gun Milan API (Ashtakoot Matching)
 //
-// Calculate detailed Ashtakoot compatibility (Gun Milan) for kundli matching between two people. Returns accurate 36-point Guna Milan scale with breakdown across all 8 kootas (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi), Nadi and Bhakoot dosha detection with classical cancellation analysis per Muhurta Martanda and BPHS rules, and marriage recommendation. Perfect for kundli matching for marriage, matrimonial platforms, horoscope compatibility, and Vedic matchmaking services.
+// Calculate detailed Ashtakoot compatibility (Gun Milan) for kundli matching between two people. Returns accurate 36-point Guna Milan scale with breakdown across all 8 kootas (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi), each read for the couple, a whole-match interpretation, Nadi and Bhakoot dosha detection with classical cancellation analysis per Muhurta Martanda and BPHS rules, and marriage recommendation. Perfect for kundli matching for marriage, matrimonial platforms, horoscope compatibility, and Vedic matchmaking services.
 //
 // Takes any type of body and a specified content type.
 //
@@ -65292,7 +65295,7 @@ func (c *Client) CalculateGunMilanWithBody(ctx context.Context, params *Calculat
 
 // CalculateGunMilan Calculate compatibility score - Gun Milan API (Ashtakoot Matching)
 //
-// Calculate detailed Ashtakoot compatibility (Gun Milan) for kundli matching between two people. Returns accurate 36-point Guna Milan scale with breakdown across all 8 kootas (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi), Nadi and Bhakoot dosha detection with classical cancellation analysis per Muhurta Martanda and BPHS rules, and marriage recommendation. Perfect for kundli matching for marriage, matrimonial platforms, horoscope compatibility, and Vedic matchmaking services.
+// Calculate detailed Ashtakoot compatibility (Gun Milan) for kundli matching between two people. Returns accurate 36-point Guna Milan scale with breakdown across all 8 kootas (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi), each read for the couple, a whole-match interpretation, Nadi and Bhakoot dosha detection with classical cancellation analysis per Muhurta Martanda and BPHS rules, and marriage recommendation. Perfect for kundli matching for marriage, matrimonial platforms, horoscope compatibility, and Vedic matchmaking services.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -88395,7 +88398,7 @@ type ClientWithResponsesInterface interface {
 
 	// CalculateGunMilanWithBodyWithResponse Calculate compatibility score - Gun Milan API (Ashtakoot Matching)
 	//
-	// Calculate detailed Ashtakoot compatibility (Gun Milan) for kundli matching between two people. Returns accurate 36-point Guna Milan scale with breakdown across all 8 kootas (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi), Nadi and Bhakoot dosha detection with classical cancellation analysis per Muhurta Martanda and BPHS rules, and marriage recommendation. Perfect for kundli matching for marriage, matrimonial platforms, horoscope compatibility, and Vedic matchmaking services.
+	// Calculate detailed Ashtakoot compatibility (Gun Milan) for kundli matching between two people. Returns accurate 36-point Guna Milan scale with breakdown across all 8 kootas (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi), each read for the couple, a whole-match interpretation, Nadi and Bhakoot dosha detection with classical cancellation analysis per Muhurta Martanda and BPHS rules, and marriage recommendation. Perfect for kundli matching for marriage, matrimonial platforms, horoscope compatibility, and Vedic matchmaking services.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -88404,7 +88407,7 @@ type ClientWithResponsesInterface interface {
 
 	// CalculateGunMilanWithResponse Calculate compatibility score - Gun Milan API (Ashtakoot Matching)
 	//
-	// Calculate detailed Ashtakoot compatibility (Gun Milan) for kundli matching between two people. Returns accurate 36-point Guna Milan scale with breakdown across all 8 kootas (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi), Nadi and Bhakoot dosha detection with classical cancellation analysis per Muhurta Martanda and BPHS rules, and marriage recommendation. Perfect for kundli matching for marriage, matrimonial platforms, horoscope compatibility, and Vedic matchmaking services.
+	// Calculate detailed Ashtakoot compatibility (Gun Milan) for kundli matching between two people. Returns accurate 36-point Guna Milan scale with breakdown across all 8 kootas (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi), each read for the couple, a whole-match interpretation, Nadi and Bhakoot dosha detection with classical cancellation analysis per Muhurta Martanda and BPHS rules, and marriage recommendation. Perfect for kundli matching for marriage, matrimonial platforms, horoscope compatibility, and Vedic matchmaking services.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -90678,7 +90681,7 @@ type CalculateCompatibilityResponse struct {
 	JSON200 *struct {
 		// Archetype Relationship archetype based on score pattern, category strengths, and elemental balance. One of eight archetypes: Kindred Spirits, Opposites Attract, The Power Couple, The Nurturers, The Adventurers, Growth Partners, The Balancers, The Mystics.
 		Archetype struct {
-			// Description Narrative description of the relationship archetype and what it means.
+			// Description The archetype read for this couple: what its shape means, then the life area that comes easiest and the one that asks the most, when the scores differ.
 			Description string `json:"description"`
 
 			// Label Relationship archetype label. A headline-friendly label for the dynamic.
@@ -90723,7 +90726,7 @@ type CalculateCompatibilityResponse struct {
 
 		// ElementBalance Elemental balance comparison. Shows how fire, earth, air, and water energy is distributed across both charts.
 		ElementBalance struct {
-			// Description How the elemental balance between charts shapes the relationship dynamic.
+			// Description How the leading element of each chart meets the other, addressed to person 1 as you and person 2 as they.
 			Description string `json:"description"`
 
 			// Person1 Element distribution of person 1, the same counts as elementDistribution on natal-chart.
@@ -90760,7 +90763,7 @@ type CalculateCompatibilityResponse struct {
 			SharedElement *string `json:"sharedElement"`
 		} `json:"elementBalance"`
 
-		// Interpretation Detailed compatibility interpretation analyzing the synastry aspect patterns between both charts.
+		// Interpretation The reading of the match: the heaviest inter-chart contact and its counterweight, the same sentences as interpretation.summary on synastry for the same ordered pair, then what the score band asks of the couple.
 		Interpretation string `json:"interpretation"`
 
 		// KeyAspects The most significant inter-chart aspects involving personal planets (Sun through Saturn), sorted by strength. Each includes a relationship-specific interpretation.
@@ -90872,7 +90875,7 @@ type CalculateCompatibilityResponse struct {
 		SignCompatibility struct {
 			// Mars Mars sign compatibility. Reveals how you handle passion, conflict, and desire.
 			Mars struct {
-				// Description Narrative analysis of how these two signs interact through this planet.
+				// Description How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets.
 				Description string `json:"description"`
 
 				// Person1Sign Person 1 sign for this planet.
@@ -90884,7 +90887,7 @@ type CalculateCompatibilityResponse struct {
 
 			// Moon Moon sign compatibility. Reveals how you process emotions and nurture each other.
 			Moon struct {
-				// Description Narrative analysis of how these two signs interact through this planet.
+				// Description How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets.
 				Description string `json:"description"`
 
 				// Person1Sign Person 1 sign for this planet.
@@ -90896,7 +90899,7 @@ type CalculateCompatibilityResponse struct {
 
 			// Sun Sun sign compatibility. Reveals core personality dynamic as a couple.
 			Sun struct {
-				// Description Narrative analysis of how these two signs interact through this planet.
+				// Description How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets.
 				Description string `json:"description"`
 
 				// Person1Sign Person 1 sign for this planet.
@@ -90908,7 +90911,7 @@ type CalculateCompatibilityResponse struct {
 
 			// Venus Venus sign compatibility. Reveals love languages and what you find beautiful together.
 			Venus struct {
-				// Description Narrative analysis of how these two signs interact through this planet.
+				// Description How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets.
 				Description string `json:"description"`
 
 				// Person1Sign Person 1 sign for this planet.
@@ -90922,7 +90925,7 @@ type CalculateCompatibilityResponse struct {
 		// Strengths Relationship strengths from the leading harmonious major contacts, prioritizing those not covered in the synastry interpretation. Matches analysis.strengths on synastry for the same ordered pair.
 		Strengths []string `json:"strengths"`
 
-		// Summary Narrative overview of the relationship compatibility, highlighting the dominant themes.
+		// Summary Overview of the match: the score band in words, then the life areas scoring highest and lowest when they differ.
 		Summary string `json:"summary"`
 	}
 	// JSON400 the response for an HTTP 400 `application/json` response
@@ -90943,7 +90946,7 @@ type CalculateCompatibilityResponse struct {
 func (r CalculateCompatibilityResponse) GetJSON200() *struct {
 	// Archetype Relationship archetype based on score pattern, category strengths, and elemental balance. One of eight archetypes: Kindred Spirits, Opposites Attract, The Power Couple, The Nurturers, The Adventurers, Growth Partners, The Balancers, The Mystics.
 	Archetype struct {
-		// Description Narrative description of the relationship archetype and what it means.
+		// Description The archetype read for this couple: what its shape means, then the life area that comes easiest and the one that asks the most, when the scores differ.
 		Description string `json:"description"`
 
 		// Label Relationship archetype label. A headline-friendly label for the dynamic.
@@ -90988,7 +90991,7 @@ func (r CalculateCompatibilityResponse) GetJSON200() *struct {
 
 	// ElementBalance Elemental balance comparison. Shows how fire, earth, air, and water energy is distributed across both charts.
 	ElementBalance struct {
-		// Description How the elemental balance between charts shapes the relationship dynamic.
+		// Description How the leading element of each chart meets the other, addressed to person 1 as you and person 2 as they.
 		Description string `json:"description"`
 
 		// Person1 Element distribution of person 1, the same counts as elementDistribution on natal-chart.
@@ -91025,7 +91028,7 @@ func (r CalculateCompatibilityResponse) GetJSON200() *struct {
 		SharedElement *string `json:"sharedElement"`
 	} `json:"elementBalance"`
 
-	// Interpretation Detailed compatibility interpretation analyzing the synastry aspect patterns between both charts.
+	// Interpretation The reading of the match: the heaviest inter-chart contact and its counterweight, the same sentences as interpretation.summary on synastry for the same ordered pair, then what the score band asks of the couple.
 	Interpretation string `json:"interpretation"`
 
 	// KeyAspects The most significant inter-chart aspects involving personal planets (Sun through Saturn), sorted by strength. Each includes a relationship-specific interpretation.
@@ -91137,7 +91140,7 @@ func (r CalculateCompatibilityResponse) GetJSON200() *struct {
 	SignCompatibility struct {
 		// Mars Mars sign compatibility. Reveals how you handle passion, conflict, and desire.
 		Mars struct {
-			// Description Narrative analysis of how these two signs interact through this planet.
+			// Description How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets.
 			Description string `json:"description"`
 
 			// Person1Sign Person 1 sign for this planet.
@@ -91149,7 +91152,7 @@ func (r CalculateCompatibilityResponse) GetJSON200() *struct {
 
 		// Moon Moon sign compatibility. Reveals how you process emotions and nurture each other.
 		Moon struct {
-			// Description Narrative analysis of how these two signs interact through this planet.
+			// Description How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets.
 			Description string `json:"description"`
 
 			// Person1Sign Person 1 sign for this planet.
@@ -91161,7 +91164,7 @@ func (r CalculateCompatibilityResponse) GetJSON200() *struct {
 
 		// Sun Sun sign compatibility. Reveals core personality dynamic as a couple.
 		Sun struct {
-			// Description Narrative analysis of how these two signs interact through this planet.
+			// Description How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets.
 			Description string `json:"description"`
 
 			// Person1Sign Person 1 sign for this planet.
@@ -91173,7 +91176,7 @@ func (r CalculateCompatibilityResponse) GetJSON200() *struct {
 
 		// Venus Venus sign compatibility. Reveals love languages and what you find beautiful together.
 		Venus struct {
-			// Description Narrative analysis of how these two signs interact through this planet.
+			// Description How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets.
 			Description string `json:"description"`
 
 			// Person1Sign Person 1 sign for this planet.
@@ -91187,7 +91190,7 @@ func (r CalculateCompatibilityResponse) GetJSON200() *struct {
 	// Strengths Relationship strengths from the leading harmonious major contacts, prioritizing those not covered in the synastry interpretation. Matches analysis.strengths on synastry for the same ordered pair.
 	Strengths []string `json:"strengths"`
 
-	// Summary Narrative overview of the relationship compatibility, highlighting the dominant themes.
+	// Summary Overview of the match: the score band in words, then the life areas scoring highest and lowest when they differ.
 	Summary string `json:"summary"`
 } {
 	return r.JSON200
@@ -154043,7 +154046,7 @@ func (c *ClientWithResponses) CalculateCharaKarakasWithResponse(ctx context.Cont
 
 // CalculateGunMilanWithBodyWithResponse Calculate compatibility score - Gun Milan API (Ashtakoot Matching)
 //
-// Calculate detailed Ashtakoot compatibility (Gun Milan) for kundli matching between two people. Returns accurate 36-point Guna Milan scale with breakdown across all 8 kootas (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi), Nadi and Bhakoot dosha detection with classical cancellation analysis per Muhurta Martanda and BPHS rules, and marriage recommendation. Perfect for kundli matching for marriage, matrimonial platforms, horoscope compatibility, and Vedic matchmaking services.
+// Calculate detailed Ashtakoot compatibility (Gun Milan) for kundli matching between two people. Returns accurate 36-point Guna Milan scale with breakdown across all 8 kootas (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi), each read for the couple, a whole-match interpretation, Nadi and Bhakoot dosha detection with classical cancellation analysis per Muhurta Martanda and BPHS rules, and marriage recommendation. Perfect for kundli matching for marriage, matrimonial platforms, horoscope compatibility, and Vedic matchmaking services.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -154058,7 +154061,7 @@ func (c *ClientWithResponses) CalculateGunMilanWithBodyWithResponse(ctx context.
 
 // CalculateGunMilanWithResponse Calculate compatibility score - Gun Milan API (Ashtakoot Matching)
 //
-// Calculate detailed Ashtakoot compatibility (Gun Milan) for kundli matching between two people. Returns accurate 36-point Guna Milan scale with breakdown across all 8 kootas (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi), Nadi and Bhakoot dosha detection with classical cancellation analysis per Muhurta Martanda and BPHS rules, and marriage recommendation. Perfect for kundli matching for marriage, matrimonial platforms, horoscope compatibility, and Vedic matchmaking services.
+// Calculate detailed Ashtakoot compatibility (Gun Milan) for kundli matching between two people. Returns accurate 36-point Guna Milan scale with breakdown across all 8 kootas (Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot, Nadi), each read for the couple, a whole-match interpretation, Nadi and Bhakoot dosha detection with classical cancellation analysis per Muhurta Martanda and BPHS rules, and marriage recommendation. Perfect for kundli matching for marriage, matrimonial platforms, horoscope compatibility, and Vedic matchmaking services.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -156412,7 +156415,7 @@ func ParseCalculateCompatibilityResponse(rsp *http.Response) (*CalculateCompatib
 		var dest struct {
 			// Archetype Relationship archetype based on score pattern, category strengths, and elemental balance. One of eight archetypes: Kindred Spirits, Opposites Attract, The Power Couple, The Nurturers, The Adventurers, Growth Partners, The Balancers, The Mystics.
 			Archetype struct {
-				// Description Narrative description of the relationship archetype and what it means.
+				// Description The archetype read for this couple: what its shape means, then the life area that comes easiest and the one that asks the most, when the scores differ.
 				Description string `json:"description"`
 
 				// Label Relationship archetype label. A headline-friendly label for the dynamic.
@@ -156457,7 +156460,7 @@ func ParseCalculateCompatibilityResponse(rsp *http.Response) (*CalculateCompatib
 
 			// ElementBalance Elemental balance comparison. Shows how fire, earth, air, and water energy is distributed across both charts.
 			ElementBalance struct {
-				// Description How the elemental balance between charts shapes the relationship dynamic.
+				// Description How the leading element of each chart meets the other, addressed to person 1 as you and person 2 as they.
 				Description string `json:"description"`
 
 				// Person1 Element distribution of person 1, the same counts as elementDistribution on natal-chart.
@@ -156494,7 +156497,7 @@ func ParseCalculateCompatibilityResponse(rsp *http.Response) (*CalculateCompatib
 				SharedElement *string `json:"sharedElement"`
 			} `json:"elementBalance"`
 
-			// Interpretation Detailed compatibility interpretation analyzing the synastry aspect patterns between both charts.
+			// Interpretation The reading of the match: the heaviest inter-chart contact and its counterweight, the same sentences as interpretation.summary on synastry for the same ordered pair, then what the score band asks of the couple.
 			Interpretation string `json:"interpretation"`
 
 			// KeyAspects The most significant inter-chart aspects involving personal planets (Sun through Saturn), sorted by strength. Each includes a relationship-specific interpretation.
@@ -156606,7 +156609,7 @@ func ParseCalculateCompatibilityResponse(rsp *http.Response) (*CalculateCompatib
 			SignCompatibility struct {
 				// Mars Mars sign compatibility. Reveals how you handle passion, conflict, and desire.
 				Mars struct {
-					// Description Narrative analysis of how these two signs interact through this planet.
+					// Description How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets.
 					Description string `json:"description"`
 
 					// Person1Sign Person 1 sign for this planet.
@@ -156618,7 +156621,7 @@ func ParseCalculateCompatibilityResponse(rsp *http.Response) (*CalculateCompatib
 
 				// Moon Moon sign compatibility. Reveals how you process emotions and nurture each other.
 				Moon struct {
-					// Description Narrative analysis of how these two signs interact through this planet.
+					// Description How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets.
 					Description string `json:"description"`
 
 					// Person1Sign Person 1 sign for this planet.
@@ -156630,7 +156633,7 @@ func ParseCalculateCompatibilityResponse(rsp *http.Response) (*CalculateCompatib
 
 				// Sun Sun sign compatibility. Reveals core personality dynamic as a couple.
 				Sun struct {
-					// Description Narrative analysis of how these two signs interact through this planet.
+					// Description How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets.
 					Description string `json:"description"`
 
 					// Person1Sign Person 1 sign for this planet.
@@ -156642,7 +156645,7 @@ func ParseCalculateCompatibilityResponse(rsp *http.Response) (*CalculateCompatib
 
 				// Venus Venus sign compatibility. Reveals love languages and what you find beautiful together.
 				Venus struct {
-					// Description Narrative analysis of how these two signs interact through this planet.
+					// Description How the two signs meet through this planet, addressed to person 1 as you and person 2 as they: the temperament of each sign and the pace each sets.
 					Description string `json:"description"`
 
 					// Person1Sign Person 1 sign for this planet.
@@ -156656,7 +156659,7 @@ func ParseCalculateCompatibilityResponse(rsp *http.Response) (*CalculateCompatib
 			// Strengths Relationship strengths from the leading harmonious major contacts, prioritizing those not covered in the synastry interpretation. Matches analysis.strengths on synastry for the same ordered pair.
 			Strengths []string `json:"strengths"`
 
-			// Summary Narrative overview of the relationship compatibility, highlighting the dominant themes.
+			// Summary Overview of the match: the score band in words, then the life areas scoring highest and lowest when they differ.
 			Summary string `json:"summary"`
 		}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
