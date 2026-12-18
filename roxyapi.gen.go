@@ -36824,7 +36824,7 @@ type ManglikResponse struct {
 		Timing string `json:"timing"`
 	} `json:"effects,omitempty"`
 
-	// Exceptions Classical mitigating factors present in the chart (Mars in own sign or exalted); severity keeps its house grade
+	// Exceptions Traditional mitigating factors present in the chart (Mars in own sign or exalted); severity keeps its house grade
 	Exceptions *[]string `json:"exceptions,omitempty"`
 
 	// Frame The sidereal frame this response was computed in, so a cached or forwarded payload is self describing.
