@@ -36479,7 +36479,7 @@ type KalsarpaResponse struct {
 		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
 	} `json:"frame"`
 
-	// Present Whether Kalsarpa dosha (Kalsarpa yoga) is present, all planets hemmed between Rahu-Ketu axis
+	// Present Whether Kalsarpa dosha (Kalsarpa yoga) is present: all seven planets on one side of the Rahu-Ketu axis, either arc
 	Present bool `json:"present"`
 
 	// Remedies Eight practices tradition names for Kalsarpa dosha, one sentence each: mantras, Shiva worship, Nag Panchami, temple puja and giving
@@ -38595,7 +38595,7 @@ type SadhesatiResponse struct {
 		AyanamsaDegrees float32 `json:"ayanamsaDegrees"`
 	} `json:"frame"`
 
-	// Present Whether Sade Sati is currently active, Saturn transiting 12th, 1st, or 2nd house from natal Moon
+	// Present Whether Sade Sati is currently active, Saturn transiting the 12th, 1st, or 2nd sign from the natal Moon
 	Present bool `json:"present"`
 
 	// Remedies Eight practices tradition names for Shani Sade Sati, one sentence each: Shani mantras and hymns, giving, service and steady routine
@@ -38604,7 +38604,7 @@ type SadhesatiResponse struct {
 	// Severity Sadhesati intensity: Moderate for Rising/Setting phases, Severe for Peak phase (Saturn over natal Moon)
 	Severity *SadhesatiResponseSeverity `json:"severity,omitempty"`
 
-	// Type Current Sadhesati phase: Rising (12th house), Peak (1st house), or Setting (2nd house)
+	// Type Current Sadhesati phase as a localized label, also its key under effects.phases. Phases count signs from the natal Moon: Rising (12th sign), Peak (Moon sign), or Setting (2nd sign)
 	Type *string `json:"type,omitempty"`
 }
 
