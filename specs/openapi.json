@@ -18090,7 +18090,7 @@
               }
             ],
             "default": 0,
-            "description": "Transit timezone: decimal hours from UTC OR IANA name (e.g. \"America/New_York\"). IANA resolved to the DST-correct offset for the transit date. When `date` or `time` is omitted, the current moment is read in this zone, so `transitDate` and `transitTime` come back as its local clock. Defaults to 0 (UTC).",
+            "description": "Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. Transit timezone: decimal hours from UTC OR IANA name (e.g. \"America/New_York\"). IANA resolved to the DST-correct offset for the transit date. When `date` or `time` is omitted, the current moment is read in this zone, so `transitDate` and `transitTime` come back as its local clock. Defaults to 0 (UTC).",
             "example": 0
           }
         },
@@ -22285,9 +22285,9 @@
                       "description": "Relationship strengths from the leading harmonious major contacts, prioritizing those not covered in the synastry interpretation. Matches analysis.strengths on synastry for the same ordered pair.",
                       "example": [
                         "Your Mercury is trine their Mercury. Planning anything with them is quick, because you each fill in what the other forgets.",
-                        "Your Sun is trine their Pluto. You bring them the serious conversations, and both of you come out of each one quieter and more sure.",
                         "Your Mars forms a trine with their Jupiter: they see their vision made real by your follow-through, and they say so.",
-                        "Your Uranus sextiles their Venus. You share unusual tastes, with their affection making room for your freedom."
+                        "Your Uranus sextiles their Venus. You share unusual tastes, with their affection making room for your freedom.",
+                        "Your Sun trines their Sun: your good days tend to arrive when theirs do, each lifting the other a notch."
                       ],
                       "items": {
                         "type": "string"
@@ -23665,12 +23665,12 @@
             }
           },
           {
-            "description": "The clock the day is read on: it decides which events fall on the date, so a transit the evening before in the timezone of the end user is never called today, and which date is current when date is omitted. Defaults to UTC. Accepts an IANA name (e.g. \"America/New_York\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
+            "description": "Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. The clock the day is read on: it decides which events fall on the date, so a transit the evening before in the timezone of the end user is never called today, and which date is current when date is omitted. Defaults to UTC. Accepts an IANA name (e.g. \"America/New_York\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
             "in": "query",
             "name": "timezone",
             "required": false,
             "schema": {
-              "description": "The clock the day is read on: it decides which events fall on the date, so a transit the evening before in the timezone of the end user is never called today, and which date is current when date is omitted. Defaults to UTC. Accepts an IANA name (e.g. \"America/New_York\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
+              "description": "Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. The clock the day is read on: it decides which events fall on the date, so a transit the evening before in the timezone of the end user is never called today, and which date is current when date is omitted. Defaults to UTC. Accepts an IANA name (e.g. \"America/New_York\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
               "example": "America/New_York",
               "type": "string"
             }
@@ -24281,12 +24281,12 @@
             }
           },
           {
-            "description": "The clock the month is read on: it decides which events fall inside the calendar month, the date each is dated by, and which month is current when date is omitted. Defaults to UTC. Accepts an IANA name (e.g. \"America/New_York\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
+            "description": "Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. The clock the month is read on: it decides which events fall inside the calendar month, the date each is dated by, and which month is current when date is omitted. Defaults to UTC. Accepts an IANA name (e.g. \"America/New_York\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
             "in": "query",
             "name": "timezone",
             "required": false,
             "schema": {
-              "description": "The clock the month is read on: it decides which events fall inside the calendar month, the date each is dated by, and which month is current when date is omitted. Defaults to UTC. Accepts an IANA name (e.g. \"America/New_York\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
+              "description": "Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. The clock the month is read on: it decides which events fall inside the calendar month, the date each is dated by, and which month is current when date is omitted. Defaults to UTC. Accepts an IANA name (e.g. \"America/New_York\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
               "example": "America/New_York",
               "type": "string"
             }
@@ -24945,12 +24945,12 @@
             }
           },
           {
-            "description": "The clock the week is read on: it decides which events fall inside the Monday to Sunday week, the day each is dated by, and which week is current when date is omitted. Defaults to UTC. Accepts an IANA name (e.g. \"America/New_York\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
+            "description": "Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. The clock the week is read on: it decides which events fall inside the Monday to Sunday week, the day each is dated by, and which week is current when date is omitted. Defaults to UTC. Accepts an IANA name (e.g. \"America/New_York\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
             "in": "query",
             "name": "timezone",
             "required": false,
             "schema": {
-              "description": "The clock the week is read on: it decides which events fall inside the Monday to Sunday week, the day each is dated by, and which week is current when date is omitted. Defaults to UTC. Accepts an IANA name (e.g. \"America/New_York\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
+              "description": "Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. The clock the week is read on: it decides which events fall inside the Monday to Sunday week, the day each is dated by, and which week is current when date is omitted. Defaults to UTC. Accepts an IANA name (e.g. \"America/New_York\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
               "example": "America/New_York",
               "type": "string"
             }
@@ -25559,12 +25559,12 @@
             }
           },
           {
-            "description": "Selects which year counts as current when year is omitted. Defaults to UTC, so the forecast rolls over at 00:00 UTC on January 1. Pass the timezone of the end user to roll over on their local clock instead. Ignored when year is set. Accepts an IANA name (e.g. \"America/New_York\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
+            "description": "Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. Selects which year counts as current when year is omitted. Defaults to UTC, so the forecast rolls over at 00:00 UTC on January 1. Ignored when year is set. Accepts an IANA name (e.g. \"America/New_York\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
             "in": "query",
             "name": "timezone",
             "required": false,
             "schema": {
-              "description": "Selects which year counts as current when year is omitted. Defaults to UTC, so the forecast rolls over at 00:00 UTC on January 1. Pass the timezone of the end user to roll over on their local clock instead. Ignored when year is set. Accepts an IANA name (e.g. \"America/New_York\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
+              "description": "Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. Selects which year counts as current when year is omitted. Defaults to UTC, so the forecast rolls over at 00:00 UTC on January 1. Ignored when year is set. Accepts an IANA name (e.g. \"America/New_York\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
               "example": "America/New_York",
               "type": "string"
             }
@@ -27838,12 +27838,12 @@
             }
           },
           {
-            "description": "IANA name (e.g. \"America/New_York\", \"Europe/London\"), decimal hours (e.g. -5 for EST, 1 for CET), or a fixed UTC offset (e.g. \"-05:00\"). IANA resolved to the DST-correct offset for the given date. With `date` omitted, today is the date in this zone. Defaults to 0 (UTC).",
+            "description": "Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. IANA name (e.g. \"America/New_York\", \"Europe/London\"), decimal hours (e.g. -5 for EST, 1 for CET), or a fixed UTC offset (e.g. \"-05:00\"). IANA resolved to the DST-correct offset for the given date. With `date` omitted, today is the date in this zone. Defaults to 0 (UTC).",
             "in": "query",
             "name": "timezone",
             "required": false,
             "schema": {
-              "description": "IANA name (e.g. \"America/New_York\", \"Europe/London\"), decimal hours (e.g. -5 for EST, 1 for CET), or a fixed UTC offset (e.g. \"-05:00\"). IANA resolved to the DST-correct offset for the given date. With `date` omitted, today is the date in this zone. Defaults to 0 (UTC).",
+              "description": "Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. IANA name (e.g. \"America/New_York\", \"Europe/London\"), decimal hours (e.g. -5 for EST, 1 for CET), or a fixed UTC offset (e.g. \"-05:00\"). IANA resolved to the DST-correct offset for the given date. With `date` omitted, today is the date in this zone. Defaults to 0 (UTC).",
               "example": "America/New_York",
               "type": "string"
             }
@@ -32200,9 +32200,9 @@
                           "description": "Relationship strengths from the leading harmonious major contacts, prioritizing those not covered in interpretation, each read for this planet pair.",
                           "example": [
                             "Your Mercury is trine their Mercury. Planning anything with them is quick, because you each fill in what the other forgets.",
-                            "Your Sun is trine their Pluto. You bring them the serious conversations, and both of you come out of each one quieter and more sure.",
                             "Your Mars forms a trine with their Jupiter: they see their vision made real by your follow-through, and they say so.",
-                            "Your Uranus sextiles their Venus. You share unusual tastes, with their affection making room for your freedom."
+                            "Your Uranus sextiles their Venus. You share unusual tastes, with their affection making room for your freedom.",
+                            "Your Sun trines their Sun: your good days tend to arrive when theirs do, each lifting the other a notch."
                           ],
                           "items": {
                             "type": "string"
@@ -34817,12 +34817,12 @@
             }
           },
           {
-            "description": "Selects which day counts as current when date is omitted, and which local day sunrise is computed for. Defaults to UTC, so the reading rolls over at 00:00 UTC. Accepts an IANA name (e.g. \"Europe/London\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
+            "description": "Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. Selects which day counts as current when date is omitted, and which local day sunrise is computed for. Defaults to UTC, so the reading rolls over at 00:00 UTC. Accepts an IANA name (e.g. \"Europe/London\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
             "in": "query",
             "name": "timezone",
             "required": false,
             "schema": {
-              "description": "Selects which day counts as current when date is omitted, and which local day sunrise is computed for. Defaults to UTC, so the reading rolls over at 00:00 UTC. Accepts an IANA name (e.g. \"Europe/London\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
+              "description": "Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. Selects which day counts as current when date is omitted, and which local day sunrise is computed for. Defaults to UTC, so the reading rolls over at 00:00 UTC. Accepts an IANA name (e.g. \"Europe/London\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
               "example": "Europe/London",
               "type": "string"
             }
@@ -47841,12 +47841,12 @@
             }
           },
           {
-            "description": "Selects which day counts as current when date is omitted. Defaults to UTC, so the reading rolls over at 00:00 UTC each day. Pass the timezone of the end user to roll over on their local clock instead. Ignored when date is set. Accepts an IANA name (e.g. \"America/New_York\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
+            "description": "Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. Selects which day counts as current when date is omitted. Defaults to UTC, so the reading rolls over at 00:00 UTC each day. Ignored when date is set. Accepts an IANA name (e.g. \"America/New_York\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
             "in": "query",
             "name": "timezone",
             "required": false,
             "schema": {
-              "description": "Selects which day counts as current when date is omitted. Defaults to UTC, so the reading rolls over at 00:00 UTC each day. Pass the timezone of the end user to roll over on their local clock instead. Ignored when date is set. Accepts an IANA name (e.g. \"America/New_York\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
+              "description": "Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. Selects which day counts as current when date is omitted. Defaults to UTC, so the reading rolls over at 00:00 UTC each day. Ignored when date is set. Accepts an IANA name (e.g. \"America/New_York\"), decimal hours (e.g. 5.5 for IST), or a fixed UTC offset (e.g. \"-05:00\").",
               "example": "America/New_York",
               "type": "string"
             }
@@ -64910,12 +64910,12 @@
             }
           },
           {
-            "description": "IANA name or decimal offset, used only to decide which calendar date it is where the caller is when date is omitted. It does not move the count, which is a calendar count rather than a clock one.",
+            "description": "Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. IANA name or decimal offset, used only to decide which calendar date it is where the caller is when date is omitted. It does not move the count, which is a calendar count rather than a clock one.",
             "in": "query",
             "name": "timezone",
             "required": false,
             "schema": {
-              "description": "IANA name or decimal offset, used only to decide which calendar date it is where the caller is when date is omitted. It does not move the count, which is a calendar count rather than a clock one.",
+              "description": "Send the IANA timezone of the end user (from their device, or `cities[0].timezone` from /location/search): it decides which local date is today. IANA name or decimal offset, used only to decide which calendar date it is where the caller is when date is omitted. It does not move the count, which is a calendar count rather than a clock one.",
               "example": "Asia/Jerusalem",
               "type": "string"
             }
@@ -75630,7 +75630,7 @@
                                     "example": [
                                       "Feeling confined or depleted by the demands of sustained routine over an extended period",
                                       "Rigidity in method and resistance to modifying approaches even when circumstances shift",
-                                      "Physical or mental exhaustion from maintaining effort without adequate rest or recovery"
+                                      "Wearing down from maintaining effort without adequate pause or recovery"
                                     ],
                                     "items": {
                                       "type": "string"
@@ -75645,7 +75645,7 @@
                                   "opportunities": {
                                     "description": "Key opportunities during this phase.",
                                     "example": [
-                                      "Establishing stable career foundations, acquiring property, or building financial structures with long-term durability",
+                                      "Laying stable foundations in work, practical affairs, or resources, built for long-term durability",
                                       "Developing sophisticated organizational habits and planning systems that improve across the entire phase",
                                       "Earning the sustained respect of colleagues and institutions through demonstrated reliability and competence"
                                     ],
@@ -75700,7 +75700,7 @@
                           "properties": {
                             "description": {
                               "description": "How you handle emergencies and unexpected challenges based on the breadth of numbers in your name.",
-                              "example": "With 8 of 9 number values present, almost no situation triggers the feeling of being unprepared. A vast experiential base is available to draw on in difficulty, and the single missing vibration represents a targeted rather than systemic gap. This person handles emergencies with natural authority and is rarely without a constructive response.",
+                              "example": "With 8 of 9 number values present, almost no situation triggers the feeling of being unprepared. A vast experiential base is available to draw on in difficulty, and the single missing vibration represents a targeted rather than systemic gap. Unexpected situations rarely find this person without a constructive response.",
                               "type": "string"
                             },
                             "number": {
@@ -75780,7 +75780,7 @@
                         },
                         "description": {
                           "description": "Detailed personality profile unique to this calendar day, not just the reduced digit.",
-                          "example": "The 15th combines the forward drive of 1, the versatility and appetite for experience of 5, and the care-centered orientation of the reduced 6. The result is one of the more immediately compelling birth day numbers: individuals whose personal presence draws attention without effort and whose genuine concern for others gives that magnetism a constructive direction. A notable specific gift is facility with language. Those born on the 15th tend to acquire and use language with unusual ease, whether in speaking, writing, or working across linguistic and cultural lines. Their love of the arts runs equally deep, particularly the visual arts. They approach creative work with both emotional investment and aesthetic discipline, a combination that allows them to produce rather than merely appreciate. Their determination, once engaged, is formidable. The instinct is to build their own enterprise rather than inherit an existing one. The shadow of this strength is stubbornness: they persist in a chosen direction even when changing course would serve them better.",
+                          "example": "The 15th combines the forward drive of 1, the versatility and appetite for experience of 5, and the care-centered orientation of the reduced 6. The result is one of the more immediately compelling birth day numbers: individuals whose personal presence draws attention without effort and whose genuine concern for others gives that magnetism a constructive direction. A notable specific gift is facility with language. Those born on the 15th tend to acquire and use language with unusual ease, whether in speaking, writing, or working across linguistic and cultural lines. Their love of the arts runs equally deep, particularly the visual arts. They approach creative work with both emotional investment and aesthetic discipline, a combination that allows them to produce rather than merely appreciate. Their determination, once engaged, is formidable. The instinct is to build something of their own rather than continue what others began. The shadow of this strength is stubbornness: they persist in a chosen direction even when changing course would serve them better.",
                           "type": "string"
                         },
                         "keywords": {
@@ -76721,7 +76721,7 @@
                     },
                     "summary": {
                       "description": "AI-ready holistic summary weaving all core numbers, karmic insights, and yearly forecast into a cohesive narrative. Ideal for generating personalized reports, chatbot responses, or one-page numerology overviews.",
-                      "example": "The numerology chart shows a Life Path 5 (The Adventurer), oriented toward freedom, adventure, change energy. Expression 6 (The Nurturer) describes outward capacities, Soul Urge 7 (The Seeker) the inner drives, and Personality 8 (The Powerhouse) the impression made on others. Birth Day 6 contributes a particular love quality. Maturity 11 (The Master Intuitive) indicates the orientation of later life. Karmic lessons carried by the name: 1. Each points to an area of underdeveloped experience that holds growth potential in this lifetime. Karmic debt 14, 16 is present in the chart and warrants deliberate engagement. The current Personal Year is 4, a period oriented toward Work and Foundation.",
+                      "example": "The numerology chart shows a Life Path 5 (The Adventurer), oriented toward freedom, adventure, change energy. Expression 6 (The Nurturer) describes outward capacities, Soul Urge 7 (The Seeker) the inner drives, and Personality 8 (The Powerhouse) the impression made on others. Birth Day 6 contributes a particular love quality. Maturity 11 (The Master Intuitive) indicates the orientation of later life. The name carries one karmic lesson, the number 7. It points to an area of underdeveloped experience that holds growth potential in this lifetime. Karmic debt 14, 16 is present in the chart and warrants deliberate engagement. The current Personal Year is 4, a period oriented toward Work and Foundation.",
                       "type": "string"
                     }
                   },
