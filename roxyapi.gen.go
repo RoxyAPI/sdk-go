@@ -32307,7 +32307,7 @@ type BaziReportRequest struct {
 	// Format Output format: pdf (a print-ready PDF, base64 in the pdf field), html (one self-contained HTML document in the html field) or markdown (CommonMark in the markdown field).
 	Format *BaziReportRequestFormat `json:"format,omitempty"`
 
-	// Gender Subject sex, used only to pick the luck-pillar direction: a male born in a yang-stem year and a female born in a yin-stem year run forward through the sexagenary cycle, and the other two combinations run backward. It affects nothing else in the response.
+	// Gender Subject sex, used only to pick the luck-pillar direction. A male born in a yang-stem year and a female born in a yin-stem year run forward through the sexagenary cycle, and the other two combinations run backward. It affects nothing else in the response.
 	Gender BaziReportRequestGender `json:"gender"`
 
 	// HourClock Which clock the day boundary and the hour branch are read from, so a correction that carries a birth across midnight moves the day pillar with the hour. "clock" is civil time exactly as a birth certificate records it, which is what most calculators use and the default here. "local-mean" shifts to the mean sun over the birth longitude, a correction of up to 59 minutes at the edge of a wide time zone. "solar" adds the equation of time on top of that, up to a further 16 minutes. Both non-civil options need "longitude" in the request and return 400 without it.
@@ -32356,7 +32356,7 @@ type BaziReportRequestDayBoundary string
 // BaziReportRequestFormat Output format: pdf (a print-ready PDF, base64 in the pdf field), html (one self-contained HTML document in the html field) or markdown (CommonMark in the markdown field).
 type BaziReportRequestFormat string
 
-// BaziReportRequestGender Subject sex, used only to pick the luck-pillar direction: a male born in a yang-stem year and a female born in a yin-stem year run forward through the sexagenary cycle, and the other two combinations run backward. It affects nothing else in the response.
+// BaziReportRequestGender Subject sex, used only to pick the luck-pillar direction. A male born in a yang-stem year and a female born in a yin-stem year run forward through the sexagenary cycle, and the other two combinations run backward. It affects nothing else in the response.
 type BaziReportRequestGender string
 
 // BaziReportRequestHourClock Which clock the day boundary and the hour branch are read from, so a correction that carries a birth across midnight moves the day pillar with the hour. "clock" is civil time exactly as a birth certificate records it, which is what most calculators use and the default here. "local-mean" shifts to the mean sun over the birth longitude, a correction of up to 59 minutes at the edge of a wide time zone. "solar" adds the equation of time on top of that, up to a further 16 minutes. Both non-civil options need "longitude" in the request and return 400 without it.
@@ -37723,7 +37723,7 @@ type NumerologyReportRequest struct {
 	// Format Output format: pdf (a print-ready PDF, base64 in the pdf field), html (one self-contained HTML document in the html field) or markdown (CommonMark in the markdown field).
 	Format *NumerologyReportRequestFormat `json:"format,omitempty"`
 
-	// FullName Full birth name as it appears on the birth certificate. Used for every letter-based number in the chart: Expression, Soul Urge, Personality, Karmic Lessons, Hidden Passion, Subconscious Self and the special letters. A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+	// FullName Full birth name as it appears on the birth certificate. Used for every letter-based number in the chart: Expression, Soul Urge, Personality, Karmic Lessons, Hidden Passion, Subconscious Self and the special letters. Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
 	FullName string `json:"fullName"`
 
 	// Month Birth month (1-12)
@@ -39641,7 +39641,7 @@ type GetDailyAngelNumberJSONBody struct {
 	// Date Date for the reading in YYYY-MM-DD format. Defaults to today (UTC). Useful for viewing past daily readings or pre-generating future ones.
 	Date *openapi_types.Date `json:"date,omitempty"`
 
-	// Seed Optional seed for reproducible readings. Same seed + same date = same angel number every time. Pass any unique identifier (userId, email hash, session token) to give each user their own angel number for the day. Without a seed every caller receives the same shared angel number of the day.
+	// Seed Pass a per-user id (userId, email hash, session token) so each user gets their own angel number of the day; without one every caller shares the same angel number. Same seed + same date = same angel number every time.
 	Seed *string `json:"seed,omitempty"`
 }
 
@@ -41204,7 +41204,7 @@ type GetDailyBiorhythmJSONBody struct {
 	// Date Date for the reading in YYYY-MM-DD format. Defaults to today (UTC). Useful for viewing past daily readings or pre-generating future ones.
 	Date *openapi_types.Date `json:"date,omitempty"`
 
-	// Seed Optional seed for reproducible readings. Same seed + same date = same reading every time. Pass any unique identifier (userId, email hash, session token) to give each user their own reading for the day. Without a seed every caller receives the same shared reading of the day.
+	// Seed Pass a per-user id (userId, email hash, session token) so each user gets their own reading of the day; without one every caller shares the same reading. Same seed + same date = same reading every time.
 	Seed *string `json:"seed,omitempty"`
 }
 
@@ -41646,7 +41646,7 @@ type CalculateLuckPillarsJSONBody struct {
 	// DayBoundary Which instant starts the sexagenary DAY, which only matters for a birth between 23:00 and 23:59. "midnight" is the classical position of the Ming compendium San Ming Tong Hui: the day turns at 00:00 and 23:00 to 23:59 is the late zi hour of the day that is ending, so the hour stem is taken from that day. "early-zi" turns the whole day at 23:00, the practice in Hong Kong, Taiwan and much of South East Asia. "split-zi" is the compromise most software implements and the default here: the day still turns at 00:00, but the hour stem is taken from the next day. The three give three different answers for a late-evening birth and identical answers for every other birth.
 	DayBoundary *CalculateLuckPillarsJSONBodyDayBoundary `json:"dayBoundary,omitempty"`
 
-	// Gender Subject sex, used only to pick the luck-pillar direction: a male born in a yang-stem year and a female born in a yin-stem year run forward through the sexagenary cycle, and the other two combinations run backward. It affects nothing else in the response.
+	// Gender Subject sex, used only to pick the luck-pillar direction. A male born in a yang-stem year and a female born in a yin-stem year run forward through the sexagenary cycle, and the other two combinations run backward. It affects nothing else in the response.
 	Gender CalculateLuckPillarsJSONBodyGender `json:"gender"`
 
 	// HourClock Which clock the day boundary and the hour branch are read from, so a correction that carries a birth across midnight moves the day pillar with the hour. "clock" is civil time exactly as a birth certificate records it, which is what most calculators use and the default here. "local-mean" shifts to the mean sun over the birth longitude, a correction of up to 59 minutes at the edge of a wide time zone. "solar" adds the equation of time on top of that, up to a further 16 minutes. Both non-civil options need "longitude" in the request and return 400 without it.
@@ -41975,7 +41975,7 @@ type GetDailyCrystalJSONBody struct {
 	// Date Date for the reading in YYYY-MM-DD format. Defaults to today (UTC). Useful for viewing past daily readings or pre-generating future ones.
 	Date *openapi_types.Date `json:"date,omitempty"`
 
-	// Seed Optional seed for reproducible readings. Same seed + same date = same crystal every time. Pass any unique identifier (userId, email hash, session token) to give each user their own crystal for the day. Without a seed every caller receives the same shared crystal of the day.
+	// Seed Pass a per-user id (userId, email hash, session token) so each user gets their own crystal of the day; without one every caller shares the same crystal. Same seed + same date = same crystal every time.
 	Seed *string `json:"seed,omitempty"`
 }
 
@@ -42038,7 +42038,7 @@ type SearchCrystalsParams struct {
 	// Lang Response language (BCP 47). Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en. Coverage varies by domain, and a field with no translation in the requested language returns English.
 	Lang *SearchCrystalsParamsLang `form:"lang,omitempty" json:"lang,omitempty"`
 
-	// Q Search query (2-50 characters). Matches words and word beginnings in crystal names, keywords, descriptions, and meaning fields, case and accent insensitive, with typos forgiven. Name matches rank first.
+	// Q Search query (2-50 characters). Matches words and word beginnings, in English or in the request `lang`, in crystal names, keywords, descriptions, and meaning fields, case and accent insensitive, with typos forgiven. Name matches rank first.
 	Q string `form:"q" json:"q"`
 
 	// Limit Maximum items to return per page. Range: 1-50, default 20.
@@ -42083,7 +42083,7 @@ type GetDailyDreamSymbolJSONBody struct {
 	// Date Date for the reading in YYYY-MM-DD format. Defaults to today (UTC). Useful for viewing past daily readings or pre-generating future ones.
 	Date *openapi_types.Date `json:"date,omitempty"`
 
-	// Seed Optional seed for reproducible readings. Same seed + same date = same symbol every time. Pass any unique identifier (userId, email hash, session token) to give each user their own symbol for the day. Without a seed every caller receives the same shared symbol of the day.
+	// Seed Pass a per-user id (userId, email hash, session token) so each user gets their own symbol of the day; without one every caller shares the same symbol. Same seed + same date = same symbol every time.
 	Seed *string `json:"seed,omitempty"`
 }
 
@@ -43201,7 +43201,7 @@ type GetDailyHexagramJSONBody struct {
 	// Date Date for the reading in YYYY-MM-DD format. Defaults to today (UTC). Useful for viewing past daily readings or pre-generating future ones.
 	Date *openapi_types.Date `json:"date,omitempty"`
 
-	// Seed Optional seed for reproducible readings. Same seed + same date = same hexagram every time. Pass any unique identifier (userId, email hash, session token) to give each user their own hexagram for the day. Without a seed every caller receives the same shared hexagram of the day.
+	// Seed Pass a per-user id (userId, email hash, session token) so each user gets their own hexagram of the day; without one every caller shares the same hexagram. Same seed + same date = same hexagram every time.
 	Seed *string `json:"seed,omitempty"`
 }
 
@@ -43219,7 +43219,7 @@ type CastDailyReadingJSONBody struct {
 	// Date Date for the reading in YYYY-MM-DD format. Defaults to today (UTC). Useful for viewing past daily readings or pre-generating future ones.
 	Date *openapi_types.Date `json:"date,omitempty"`
 
-	// Seed Optional seed for reproducible readings. Same seed + same date = same hexagram every time. Pass any unique identifier (userId, email hash, session token) to give each user their own hexagram for the day. Without a seed every caller receives the same shared hexagram of the day.
+	// Seed Pass a per-user id (userId, email hash, session token) so each user gets their own hexagram of the day; without one every caller shares the same hexagram. Same seed + same date = same hexagram every time.
 	Seed *string `json:"seed,omitempty"`
 }
 
@@ -43986,7 +43986,7 @@ type CalculateBridgeNumbersJSONBody struct {
 	// Day Birth day (1 to 31)
 	Day int `json:"day"`
 
-	// FullName Full birth name as it appears on the birth certificate, first, middle and last names separated by spaces. Used to calculate the Expression, Soul Urge and Personality numbers. A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+	// FullName Full birth name as it appears on the birth certificate, first, middle and last names separated by spaces. Used to calculate the Expression, Soul Urge and Personality numbers. Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
 	FullName string `json:"fullName"`
 
 	// Month Birth month (1 to 12)
@@ -44007,7 +44007,7 @@ type CalculateBridgeNumbersParamsLang string
 
 // CalculateBusinessNameJSONBody defines parameters for CalculateBusinessName.
 type CalculateBusinessNameJSONBody struct {
-	// Name The business or brand name to evaluate. A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+	// Name The business or brand name to evaluate. Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
 	Name string `json:"name"`
 }
 
@@ -44028,7 +44028,7 @@ type CalculateBusinessName200JSONResponseBodyRating string
 
 // CalculateChaldeanJSONBody defines parameters for CalculateChaldean.
 type CalculateChaldeanJSONBody struct {
-	// Name The name to analyze. Chaldean tradition uses the name a person is most known by, not necessarily the full legal birth name. It needs at least one vowel (A, E, I, O, U) and one consonant, since the Soul Urge is read from the vowels and the Personality from the consonants; Y counts as a consonant. A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+	// Name The name to analyze. Chaldean tradition uses the name a person is most known by, not necessarily the full legal birth name. It needs at least one vowel (A, E, I, O, U) and one consonant, since the Soul Urge is read from the vowels and the Personality from the consonants; Y counts as a consonant. Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
 	Name string `json:"name"`
 }
 
@@ -44058,7 +44058,7 @@ type GenerateNumerologyChartJSONBody struct {
 	// Day Birth day (1-31)
 	Day int `json:"day"`
 
-	// FullName Full birth name as it appears on the birth certificate. Used for every letter-based number in the chart: Expression, Soul Urge, Personality, Karmic Lessons, Hidden Passion, Subconscious Self and the special letters. A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+	// FullName Full birth name as it appears on the birth certificate. Used for every letter-based number in the chart: Expression, Soul Urge, Personality, Karmic Lessons, Hidden Passion, Subconscious Self and the special letters. Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
 	FullName string `json:"fullName"`
 
 	// Month Birth month (1-12)
@@ -44172,7 +44172,7 @@ type GetDailyNumberJSONBody struct {
 	// Date Date for the reading in YYYY-MM-DD format. Defaults to today (UTC). Useful for viewing past daily readings or pre-generating future ones.
 	Date *openapi_types.Date `json:"date,omitempty"`
 
-	// Seed Optional seed for reproducible readings. Same seed + same date = same number every time. Pass any unique identifier (userId, email hash, session token) to give each user their own number for the day. Without a seed every caller receives the same shared number of the day.
+	// Seed Pass a per-user id (userId, email hash, session token) so each user gets their own number of the day; without one every caller shares the same number. Same seed + same date = same number every time.
 	Seed *string `json:"seed,omitempty"`
 }
 
@@ -44190,7 +44190,7 @@ type GetDailyNumber200JSONResponseBodyType string
 
 // CalculateDualJSONBody defines parameters for CalculateDual.
 type CalculateDualJSONBody struct {
-	// Name The name to analyze in both systems. A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+	// Name The name to analyze in both systems. Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
 	Name string `json:"name"`
 }
 
@@ -44211,7 +44211,7 @@ type CalculateDual200JSONResponseBodyPythagoreanType string
 
 // CalculateExpressionJSONBody defines parameters for CalculateExpression.
 type CalculateExpressionJSONBody struct {
-	// FullName Full birth name (first, middle, last). A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+	// FullName Full birth name (first, middle, last). Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
 	FullName string `json:"fullName"`
 }
 
@@ -44232,7 +44232,7 @@ type CheckKarmicDebtJSONBody struct {
 	// Day Birth day (checks Birth Day on its own, and Life Path with year and month)
 	Day *int `json:"day,omitempty"`
 
-	// FullName Full birth name (checks Expression, Soul Urge, Personality). A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+	// FullName Full birth name (checks Expression, Soul Urge, Personality). Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
 	FullName *string `json:"fullName,omitempty"`
 
 	// Month Birth month (checks Life Path)
@@ -44253,7 +44253,7 @@ type CheckKarmicDebtParamsLang string
 
 // AnalyzeKarmicLessonsJSONBody defines parameters for AnalyzeKarmicLessons.
 type AnalyzeKarmicLessonsJSONBody struct {
-	// FullName Full birth name to analyze for missing numbers. A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+	// FullName Full birth name to analyze for missing numbers. Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
 	FullName string `json:"fullName"`
 }
 
@@ -44298,7 +44298,7 @@ type CalculateMaturityJSONBody struct {
 	// Expression Your Expression number (1-9, 11, 22, 33). Optional if fullName is provided.
 	Expression *int `json:"expression,omitempty"`
 
-	// FullName Full birth name to calculate the Expression number automatically. Use instead of passing expression directly. A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+	// FullName Full birth name to calculate the Expression number automatically. Use instead of passing expression directly. Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
 	FullName *string `json:"fullName,omitempty"`
 
 	// LifePath Your Life Path number (1-9, 11, 22, 33). Optional if year, month, day are provided.
@@ -44403,7 +44403,7 @@ type CalculatePersonalYearParamsLang string
 
 // CalculatePersonalityJSONBody defines parameters for CalculatePersonality.
 type CalculatePersonalityJSONBody struct {
-	// FullName Full birth name. Its consonants give the Personality number, so a name with none is refused. A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+	// FullName Full birth name. Its consonants give the Personality number, so a name with none is refused. Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
 	FullName string `json:"fullName"`
 }
 
@@ -44421,7 +44421,7 @@ type CalculatePersonality200JSONResponseBodyType string
 
 // CalculateSoulUrgeJSONBody defines parameters for CalculateSoulUrge.
 type CalculateSoulUrgeJSONBody struct {
-	// FullName Full birth name. Its vowels A, E, I, O and U give the Soul Urge, so a name with none is refused. A name in any script is converted to Latin letters before it is counted, Cyrillic and Greek as the passport spelling and accents folded to the base letter, and the calculation lists the letters counted. For a script that does not write its vowels, send the Latin spelling the person uses.
+	// FullName Full birth name. Its vowels A, E, I, O and U give the Soul Urge, so a name with none is refused. Any script is read; for one that does not write its vowels, send the Latin spelling the person uses. Cyrillic and Greek are converted as the passport spelling, accents fold to the base letter, and the calculation lists the letters counted.
 	FullName string `json:"fullName"`
 }
 
@@ -44589,7 +44589,7 @@ type GetDailyCardJSONBody struct {
 	// Date Date for the reading in YYYY-MM-DD format. Defaults to today (UTC). Useful for viewing past daily readings or pre-generating future ones.
 	Date *openapi_types.Date `json:"date,omitempty"`
 
-	// Seed Optional seed for reproducible readings. Same seed + same date = same card every time. Pass any unique identifier (userId, email hash, session token) to give each user their own card for the day. Without a seed every caller receives the same shared card of the day.
+	// Seed Pass a per-user id (userId, email hash, session token) so each user gets their own card of the day; without one every caller shares the same card. Same seed + same date = same card every time.
 	Seed *string `json:"seed,omitempty"`
 }
 
@@ -44733,7 +44733,7 @@ type CastYesNoJSONBody struct {
 	// Question Your specific yes/no question. Be clear and focused. Good: "Should I move to a new city?" Bad: "What should I do about my life?" The more specific the question, the more useful the tarot guidance.
 	Question *string `json:"question,omitempty"`
 
-	// Seed Optional seed for reproducible results. The same seed always draws the same card, whatever the question, so build it from your user and the question (for example `user-42:` plus a hash of the question) to give each question one answer. Useful for testing, sharing readings, or ensuring consistency. Omit for random draws each time.
+	// Seed Optional seed. One seed draws the same card whatever the question, so build it from the user and the question (`user-42:` plus a hash of the question) to give each question one answer. Omit for a random draw.
 	Seed *string `json:"seed,omitempty"`
 }
 
@@ -44871,7 +44871,7 @@ type CalculateEntrancePadaJSONBody struct {
 		Y float32 `json:"y"`
 	} `json:"door,omitempty"`
 
-	// DoorPosition Where the main door sits along the facing side, as a fraction from 0 to 1 measured from the corner the chapter starts that side at: the north-east for an east facing, the south-east for a south facing, the south-west for a west facing and the north-west for a north facing. The side carries 8 padas, so to aim at pada n of 8 send its midpoint, (n - 0.5) / 8: 0.0625 for the first pada, 0.4375 for the fourth, 0.9375 for the eighth. The response names the pada the fraction resolved to in ordinalOnSide. Requires a cardinal facing, since an intercardinal facing names no single side. Send this or door, never both.
+	// DoorPosition Where the main door sits along the facing side, as a fraction from 0 to 1 running clockwise round the plot, so from the north-east corner on an east facing. The side starts at the south-east for a south facing, the south-west for a west facing and the north-west for a north facing, the corners the chapter starts each side at. The side carries 8 padas, so to aim at pada n of 8 send its midpoint, (n - 0.5) / 8: 0.0625 for the first pada, 0.4375 for the fourth, 0.9375 for the eighth. The response names the pada the fraction resolved to in ordinalOnSide. Requires a cardinal facing, since an intercardinal facing names no single side. Send this or door, never both.
 	DoorPosition *float32 `json:"doorPosition,omitempty"`
 
 	// Facing Direction the front of the house looks out toward, one of the eight compass sectors. Case and punctuation are folded, so north-east, northeast and NorthEast all resolve. Send this or facingDegrees, never both.
@@ -44880,7 +44880,7 @@ type CalculateEntrancePadaJSONBody struct {
 	// FacingDegrees Direction the front of the house looks out toward, as a compass bearing in degrees clockwise from true north, measured looking OUT from the building. The same convention the feng shui facing endpoints use, so a bearing works unchanged across the two domains. Send this or facing, never both.
 	FacingDegrees *float32 `json:"facingDegrees,omitempty"`
 
-	// Grid Which division of the ground to read: 81-pada is the Paramasayika of Brihat Samhita 53.42, the grid the chapter numbers and names every devata on, and 64-pada is the Manduka of 53.55, for which the chapter gives structure only and no devata names. Defaults to 81-pada.
+	// Grid Which division of the ground to read. 81-pada is the Paramasayika of Brihat Samhita 53.42, the grid the chapter numbers and names every devata on, and 64-pada is the Manduka of 53.55, for which the chapter gives structure only and no devata names. Defaults to 81-pada.
 	Grid *CalculateEntrancePadaJSONBodyGrid `json:"grid,omitempty"`
 
 	// Plot The ground the mandala is projected over. Send width and depth for a compass-aligned rectangle, or polygon for anything else. The x axis runs east and the y axis north, and the mandala is aligned to the compass rather than to the building.
@@ -44928,7 +44928,7 @@ type CalculateEntrancePada200JSONResponseBodyConventionsUnit string
 
 // GenerateMandalaJSONBody defines parameters for GenerateMandala.
 type GenerateMandalaJSONBody struct {
-	// Grid Which division of the ground to read: 81-pada is the Paramasayika of Brihat Samhita 53.42, the grid the chapter numbers and names every devata on, and 64-pada is the Manduka of 53.55, for which the chapter gives structure only and no devata names. Defaults to 81-pada.
+	// Grid Which division of the ground to read. 81-pada is the Paramasayika of Brihat Samhita 53.42, the grid the chapter numbers and names every devata on, and 64-pada is the Manduka of 53.55, for which the chapter gives structure only and no devata names. Defaults to 81-pada.
 	Grid *GenerateMandalaJSONBodyGrid `json:"grid,omitempty"`
 
 	// Plot The ground the mandala is projected over. Send width and depth for a compass-aligned rectangle, or polygon for anything else. The x axis runs east and the y axis north, and the mandala is aligned to the compass rather than to the building.
