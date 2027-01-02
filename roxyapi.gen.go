@@ -20693,14 +20693,16 @@ func (e CalculateSoulUrge200JSONResponseBodyType) Valid() bool {
 
 // Defines values for GenerateBaziReportParamsLang.
 const (
-	GenerateBaziReportParamsLangDe GenerateBaziReportParamsLang = "de"
-	GenerateBaziReportParamsLangEn GenerateBaziReportParamsLang = "en"
-	GenerateBaziReportParamsLangEs GenerateBaziReportParamsLang = "es"
-	GenerateBaziReportParamsLangFr GenerateBaziReportParamsLang = "fr"
-	GenerateBaziReportParamsLangHi GenerateBaziReportParamsLang = "hi"
-	GenerateBaziReportParamsLangPt GenerateBaziReportParamsLang = "pt"
-	GenerateBaziReportParamsLangRu GenerateBaziReportParamsLang = "ru"
-	GenerateBaziReportParamsLangTr GenerateBaziReportParamsLang = "tr"
+	GenerateBaziReportParamsLangDe     GenerateBaziReportParamsLang = "de"
+	GenerateBaziReportParamsLangEn     GenerateBaziReportParamsLang = "en"
+	GenerateBaziReportParamsLangEs     GenerateBaziReportParamsLang = "es"
+	GenerateBaziReportParamsLangFr     GenerateBaziReportParamsLang = "fr"
+	GenerateBaziReportParamsLangHi     GenerateBaziReportParamsLang = "hi"
+	GenerateBaziReportParamsLangPt     GenerateBaziReportParamsLang = "pt"
+	GenerateBaziReportParamsLangRu     GenerateBaziReportParamsLang = "ru"
+	GenerateBaziReportParamsLangTr     GenerateBaziReportParamsLang = "tr"
+	GenerateBaziReportParamsLangZhHans GenerateBaziReportParamsLang = "zh-Hans"
+	GenerateBaziReportParamsLangZhHant GenerateBaziReportParamsLang = "zh-Hant"
 )
 
 // Valid indicates whether the value is a known member of the GenerateBaziReportParamsLang enum.
@@ -20721,6 +20723,10 @@ func (e GenerateBaziReportParamsLang) Valid() bool {
 	case GenerateBaziReportParamsLangRu:
 		return true
 	case GenerateBaziReportParamsLangTr:
+		return true
+	case GenerateBaziReportParamsLangZhHans:
+		return true
+	case GenerateBaziReportParamsLangZhHant:
 		return true
 	default:
 		return false
@@ -20750,14 +20756,16 @@ func (e GenerateBaziReport200JSONResponseBodyFormat) Valid() bool {
 
 // Defines values for GenerateHumanDesignReportParamsLang.
 const (
-	GenerateHumanDesignReportParamsLangDe GenerateHumanDesignReportParamsLang = "de"
-	GenerateHumanDesignReportParamsLangEn GenerateHumanDesignReportParamsLang = "en"
-	GenerateHumanDesignReportParamsLangEs GenerateHumanDesignReportParamsLang = "es"
-	GenerateHumanDesignReportParamsLangFr GenerateHumanDesignReportParamsLang = "fr"
-	GenerateHumanDesignReportParamsLangHi GenerateHumanDesignReportParamsLang = "hi"
-	GenerateHumanDesignReportParamsLangPt GenerateHumanDesignReportParamsLang = "pt"
-	GenerateHumanDesignReportParamsLangRu GenerateHumanDesignReportParamsLang = "ru"
-	GenerateHumanDesignReportParamsLangTr GenerateHumanDesignReportParamsLang = "tr"
+	GenerateHumanDesignReportParamsLangDe     GenerateHumanDesignReportParamsLang = "de"
+	GenerateHumanDesignReportParamsLangEn     GenerateHumanDesignReportParamsLang = "en"
+	GenerateHumanDesignReportParamsLangEs     GenerateHumanDesignReportParamsLang = "es"
+	GenerateHumanDesignReportParamsLangFr     GenerateHumanDesignReportParamsLang = "fr"
+	GenerateHumanDesignReportParamsLangHi     GenerateHumanDesignReportParamsLang = "hi"
+	GenerateHumanDesignReportParamsLangPt     GenerateHumanDesignReportParamsLang = "pt"
+	GenerateHumanDesignReportParamsLangRu     GenerateHumanDesignReportParamsLang = "ru"
+	GenerateHumanDesignReportParamsLangTr     GenerateHumanDesignReportParamsLang = "tr"
+	GenerateHumanDesignReportParamsLangZhHans GenerateHumanDesignReportParamsLang = "zh-Hans"
+	GenerateHumanDesignReportParamsLangZhHant GenerateHumanDesignReportParamsLang = "zh-Hant"
 )
 
 // Valid indicates whether the value is a known member of the GenerateHumanDesignReportParamsLang enum.
@@ -20778,6 +20786,10 @@ func (e GenerateHumanDesignReportParamsLang) Valid() bool {
 	case GenerateHumanDesignReportParamsLangRu:
 		return true
 	case GenerateHumanDesignReportParamsLangTr:
+		return true
+	case GenerateHumanDesignReportParamsLangZhHans:
+		return true
+	case GenerateHumanDesignReportParamsLangZhHant:
 		return true
 	default:
 		return false
@@ -20807,14 +20819,16 @@ func (e GenerateHumanDesignReport200JSONResponseBodyFormat) Valid() bool {
 
 // Defines values for GenerateKundliReportParamsLang.
 const (
-	GenerateKundliReportParamsLangDe GenerateKundliReportParamsLang = "de"
-	GenerateKundliReportParamsLangEn GenerateKundliReportParamsLang = "en"
-	GenerateKundliReportParamsLangEs GenerateKundliReportParamsLang = "es"
-	GenerateKundliReportParamsLangFr GenerateKundliReportParamsLang = "fr"
-	GenerateKundliReportParamsLangHi GenerateKundliReportParamsLang = "hi"
-	GenerateKundliReportParamsLangPt GenerateKundliReportParamsLang = "pt"
-	GenerateKundliReportParamsLangRu GenerateKundliReportParamsLang = "ru"
-	GenerateKundliReportParamsLangTr GenerateKundliReportParamsLang = "tr"
+	GenerateKundliReportParamsLangDe     GenerateKundliReportParamsLang = "de"
+	GenerateKundliReportParamsLangEn     GenerateKundliReportParamsLang = "en"
+	GenerateKundliReportParamsLangEs     GenerateKundliReportParamsLang = "es"
+	GenerateKundliReportParamsLangFr     GenerateKundliReportParamsLang = "fr"
+	GenerateKundliReportParamsLangHi     GenerateKundliReportParamsLang = "hi"
+	GenerateKundliReportParamsLangPt     GenerateKundliReportParamsLang = "pt"
+	GenerateKundliReportParamsLangRu     GenerateKundliReportParamsLang = "ru"
+	GenerateKundliReportParamsLangTr     GenerateKundliReportParamsLang = "tr"
+	GenerateKundliReportParamsLangZhHans GenerateKundliReportParamsLang = "zh-Hans"
+	GenerateKundliReportParamsLangZhHant GenerateKundliReportParamsLang = "zh-Hant"
 )
 
 // Valid indicates whether the value is a known member of the GenerateKundliReportParamsLang enum.
@@ -20835,6 +20849,10 @@ func (e GenerateKundliReportParamsLang) Valid() bool {
 	case GenerateKundliReportParamsLangRu:
 		return true
 	case GenerateKundliReportParamsLangTr:
+		return true
+	case GenerateKundliReportParamsLangZhHans:
+		return true
+	case GenerateKundliReportParamsLangZhHant:
 		return true
 	default:
 		return false
@@ -20864,14 +20882,16 @@ func (e GenerateKundliReport200JSONResponseBodyFormat) Valid() bool {
 
 // Defines values for GenerateMatchmakingReportParamsLang.
 const (
-	GenerateMatchmakingReportParamsLangDe GenerateMatchmakingReportParamsLang = "de"
-	GenerateMatchmakingReportParamsLangEn GenerateMatchmakingReportParamsLang = "en"
-	GenerateMatchmakingReportParamsLangEs GenerateMatchmakingReportParamsLang = "es"
-	GenerateMatchmakingReportParamsLangFr GenerateMatchmakingReportParamsLang = "fr"
-	GenerateMatchmakingReportParamsLangHi GenerateMatchmakingReportParamsLang = "hi"
-	GenerateMatchmakingReportParamsLangPt GenerateMatchmakingReportParamsLang = "pt"
-	GenerateMatchmakingReportParamsLangRu GenerateMatchmakingReportParamsLang = "ru"
-	GenerateMatchmakingReportParamsLangTr GenerateMatchmakingReportParamsLang = "tr"
+	GenerateMatchmakingReportParamsLangDe     GenerateMatchmakingReportParamsLang = "de"
+	GenerateMatchmakingReportParamsLangEn     GenerateMatchmakingReportParamsLang = "en"
+	GenerateMatchmakingReportParamsLangEs     GenerateMatchmakingReportParamsLang = "es"
+	GenerateMatchmakingReportParamsLangFr     GenerateMatchmakingReportParamsLang = "fr"
+	GenerateMatchmakingReportParamsLangHi     GenerateMatchmakingReportParamsLang = "hi"
+	GenerateMatchmakingReportParamsLangPt     GenerateMatchmakingReportParamsLang = "pt"
+	GenerateMatchmakingReportParamsLangRu     GenerateMatchmakingReportParamsLang = "ru"
+	GenerateMatchmakingReportParamsLangTr     GenerateMatchmakingReportParamsLang = "tr"
+	GenerateMatchmakingReportParamsLangZhHans GenerateMatchmakingReportParamsLang = "zh-Hans"
+	GenerateMatchmakingReportParamsLangZhHant GenerateMatchmakingReportParamsLang = "zh-Hant"
 )
 
 // Valid indicates whether the value is a known member of the GenerateMatchmakingReportParamsLang enum.
@@ -20892,6 +20912,10 @@ func (e GenerateMatchmakingReportParamsLang) Valid() bool {
 	case GenerateMatchmakingReportParamsLangRu:
 		return true
 	case GenerateMatchmakingReportParamsLangTr:
+		return true
+	case GenerateMatchmakingReportParamsLangZhHans:
+		return true
+	case GenerateMatchmakingReportParamsLangZhHant:
 		return true
 	default:
 		return false
@@ -20921,14 +20945,16 @@ func (e GenerateMatchmakingReport200JSONResponseBodyFormat) Valid() bool {
 
 // Defines values for GenerateNatalReportParamsLang.
 const (
-	GenerateNatalReportParamsLangDe GenerateNatalReportParamsLang = "de"
-	GenerateNatalReportParamsLangEn GenerateNatalReportParamsLang = "en"
-	GenerateNatalReportParamsLangEs GenerateNatalReportParamsLang = "es"
-	GenerateNatalReportParamsLangFr GenerateNatalReportParamsLang = "fr"
-	GenerateNatalReportParamsLangHi GenerateNatalReportParamsLang = "hi"
-	GenerateNatalReportParamsLangPt GenerateNatalReportParamsLang = "pt"
-	GenerateNatalReportParamsLangRu GenerateNatalReportParamsLang = "ru"
-	GenerateNatalReportParamsLangTr GenerateNatalReportParamsLang = "tr"
+	GenerateNatalReportParamsLangDe     GenerateNatalReportParamsLang = "de"
+	GenerateNatalReportParamsLangEn     GenerateNatalReportParamsLang = "en"
+	GenerateNatalReportParamsLangEs     GenerateNatalReportParamsLang = "es"
+	GenerateNatalReportParamsLangFr     GenerateNatalReportParamsLang = "fr"
+	GenerateNatalReportParamsLangHi     GenerateNatalReportParamsLang = "hi"
+	GenerateNatalReportParamsLangPt     GenerateNatalReportParamsLang = "pt"
+	GenerateNatalReportParamsLangRu     GenerateNatalReportParamsLang = "ru"
+	GenerateNatalReportParamsLangTr     GenerateNatalReportParamsLang = "tr"
+	GenerateNatalReportParamsLangZhHans GenerateNatalReportParamsLang = "zh-Hans"
+	GenerateNatalReportParamsLangZhHant GenerateNatalReportParamsLang = "zh-Hant"
 )
 
 // Valid indicates whether the value is a known member of the GenerateNatalReportParamsLang enum.
@@ -20949,6 +20975,10 @@ func (e GenerateNatalReportParamsLang) Valid() bool {
 	case GenerateNatalReportParamsLangRu:
 		return true
 	case GenerateNatalReportParamsLangTr:
+		return true
+	case GenerateNatalReportParamsLangZhHans:
+		return true
+	case GenerateNatalReportParamsLangZhHant:
 		return true
 	default:
 		return false
@@ -20978,14 +21008,16 @@ func (e GenerateNatalReport200JSONResponseBodyFormat) Valid() bool {
 
 // Defines values for GenerateNumerologyReportParamsLang.
 const (
-	GenerateNumerologyReportParamsLangDe GenerateNumerologyReportParamsLang = "de"
-	GenerateNumerologyReportParamsLangEn GenerateNumerologyReportParamsLang = "en"
-	GenerateNumerologyReportParamsLangEs GenerateNumerologyReportParamsLang = "es"
-	GenerateNumerologyReportParamsLangFr GenerateNumerologyReportParamsLang = "fr"
-	GenerateNumerologyReportParamsLangHi GenerateNumerologyReportParamsLang = "hi"
-	GenerateNumerologyReportParamsLangPt GenerateNumerologyReportParamsLang = "pt"
-	GenerateNumerologyReportParamsLangRu GenerateNumerologyReportParamsLang = "ru"
-	GenerateNumerologyReportParamsLangTr GenerateNumerologyReportParamsLang = "tr"
+	GenerateNumerologyReportParamsLangDe     GenerateNumerologyReportParamsLang = "de"
+	GenerateNumerologyReportParamsLangEn     GenerateNumerologyReportParamsLang = "en"
+	GenerateNumerologyReportParamsLangEs     GenerateNumerologyReportParamsLang = "es"
+	GenerateNumerologyReportParamsLangFr     GenerateNumerologyReportParamsLang = "fr"
+	GenerateNumerologyReportParamsLangHi     GenerateNumerologyReportParamsLang = "hi"
+	GenerateNumerologyReportParamsLangPt     GenerateNumerologyReportParamsLang = "pt"
+	GenerateNumerologyReportParamsLangRu     GenerateNumerologyReportParamsLang = "ru"
+	GenerateNumerologyReportParamsLangTr     GenerateNumerologyReportParamsLang = "tr"
+	GenerateNumerologyReportParamsLangZhHans GenerateNumerologyReportParamsLang = "zh-Hans"
+	GenerateNumerologyReportParamsLangZhHant GenerateNumerologyReportParamsLang = "zh-Hant"
 )
 
 // Valid indicates whether the value is a known member of the GenerateNumerologyReportParamsLang enum.
@@ -21006,6 +21038,10 @@ func (e GenerateNumerologyReportParamsLang) Valid() bool {
 	case GenerateNumerologyReportParamsLangRu:
 		return true
 	case GenerateNumerologyReportParamsLangTr:
+		return true
+	case GenerateNumerologyReportParamsLangZhHans:
+		return true
+	case GenerateNumerologyReportParamsLangZhHant:
 		return true
 	default:
 		return false
@@ -21035,14 +21071,16 @@ func (e GenerateNumerologyReport200JSONResponseBodyFormat) Valid() bool {
 
 // Defines values for GenerateSynastryReportParamsLang.
 const (
-	GenerateSynastryReportParamsLangDe GenerateSynastryReportParamsLang = "de"
-	GenerateSynastryReportParamsLangEn GenerateSynastryReportParamsLang = "en"
-	GenerateSynastryReportParamsLangEs GenerateSynastryReportParamsLang = "es"
-	GenerateSynastryReportParamsLangFr GenerateSynastryReportParamsLang = "fr"
-	GenerateSynastryReportParamsLangHi GenerateSynastryReportParamsLang = "hi"
-	GenerateSynastryReportParamsLangPt GenerateSynastryReportParamsLang = "pt"
-	GenerateSynastryReportParamsLangRu GenerateSynastryReportParamsLang = "ru"
-	GenerateSynastryReportParamsLangTr GenerateSynastryReportParamsLang = "tr"
+	GenerateSynastryReportParamsLangDe     GenerateSynastryReportParamsLang = "de"
+	GenerateSynastryReportParamsLangEn     GenerateSynastryReportParamsLang = "en"
+	GenerateSynastryReportParamsLangEs     GenerateSynastryReportParamsLang = "es"
+	GenerateSynastryReportParamsLangFr     GenerateSynastryReportParamsLang = "fr"
+	GenerateSynastryReportParamsLangHi     GenerateSynastryReportParamsLang = "hi"
+	GenerateSynastryReportParamsLangPt     GenerateSynastryReportParamsLang = "pt"
+	GenerateSynastryReportParamsLangRu     GenerateSynastryReportParamsLang = "ru"
+	GenerateSynastryReportParamsLangTr     GenerateSynastryReportParamsLang = "tr"
+	GenerateSynastryReportParamsLangZhHans GenerateSynastryReportParamsLang = "zh-Hans"
+	GenerateSynastryReportParamsLangZhHant GenerateSynastryReportParamsLang = "zh-Hant"
 )
 
 // Valid indicates whether the value is a known member of the GenerateSynastryReportParamsLang enum.
@@ -21063,6 +21101,10 @@ func (e GenerateSynastryReportParamsLang) Valid() bool {
 	case GenerateSynastryReportParamsLangRu:
 		return true
 	case GenerateSynastryReportParamsLangTr:
+		return true
+	case GenerateSynastryReportParamsLangZhHans:
+		return true
+	case GenerateSynastryReportParamsLangZhHant:
 		return true
 	default:
 		return false
@@ -21092,14 +21134,16 @@ func (e GenerateSynastryReport200JSONResponseBodyFormat) Valid() bool {
 
 // Defines values for GenerateTarotReportParamsLang.
 const (
-	GenerateTarotReportParamsLangDe GenerateTarotReportParamsLang = "de"
-	GenerateTarotReportParamsLangEn GenerateTarotReportParamsLang = "en"
-	GenerateTarotReportParamsLangEs GenerateTarotReportParamsLang = "es"
-	GenerateTarotReportParamsLangFr GenerateTarotReportParamsLang = "fr"
-	GenerateTarotReportParamsLangHi GenerateTarotReportParamsLang = "hi"
-	GenerateTarotReportParamsLangPt GenerateTarotReportParamsLang = "pt"
-	GenerateTarotReportParamsLangRu GenerateTarotReportParamsLang = "ru"
-	GenerateTarotReportParamsLangTr GenerateTarotReportParamsLang = "tr"
+	GenerateTarotReportParamsLangDe     GenerateTarotReportParamsLang = "de"
+	GenerateTarotReportParamsLangEn     GenerateTarotReportParamsLang = "en"
+	GenerateTarotReportParamsLangEs     GenerateTarotReportParamsLang = "es"
+	GenerateTarotReportParamsLangFr     GenerateTarotReportParamsLang = "fr"
+	GenerateTarotReportParamsLangHi     GenerateTarotReportParamsLang = "hi"
+	GenerateTarotReportParamsLangPt     GenerateTarotReportParamsLang = "pt"
+	GenerateTarotReportParamsLangRu     GenerateTarotReportParamsLang = "ru"
+	GenerateTarotReportParamsLangTr     GenerateTarotReportParamsLang = "tr"
+	GenerateTarotReportParamsLangZhHans GenerateTarotReportParamsLang = "zh-Hans"
+	GenerateTarotReportParamsLangZhHant GenerateTarotReportParamsLang = "zh-Hant"
 )
 
 // Valid indicates whether the value is a known member of the GenerateTarotReportParamsLang enum.
@@ -21120,6 +21164,10 @@ func (e GenerateTarotReportParamsLang) Valid() bool {
 	case GenerateTarotReportParamsLangRu:
 		return true
 	case GenerateTarotReportParamsLangTr:
+		return true
+	case GenerateTarotReportParamsLangZhHans:
+		return true
+	case GenerateTarotReportParamsLangZhHant:
 		return true
 	default:
 		return false
@@ -21149,14 +21197,16 @@ func (e GenerateTarotReport200JSONResponseBodyFormat) Valid() bool {
 
 // Defines values for GenerateYearlyForecastReportParamsLang.
 const (
-	GenerateYearlyForecastReportParamsLangDe GenerateYearlyForecastReportParamsLang = "de"
-	GenerateYearlyForecastReportParamsLangEn GenerateYearlyForecastReportParamsLang = "en"
-	GenerateYearlyForecastReportParamsLangEs GenerateYearlyForecastReportParamsLang = "es"
-	GenerateYearlyForecastReportParamsLangFr GenerateYearlyForecastReportParamsLang = "fr"
-	GenerateYearlyForecastReportParamsLangHi GenerateYearlyForecastReportParamsLang = "hi"
-	GenerateYearlyForecastReportParamsLangPt GenerateYearlyForecastReportParamsLang = "pt"
-	GenerateYearlyForecastReportParamsLangRu GenerateYearlyForecastReportParamsLang = "ru"
-	GenerateYearlyForecastReportParamsLangTr GenerateYearlyForecastReportParamsLang = "tr"
+	GenerateYearlyForecastReportParamsLangDe     GenerateYearlyForecastReportParamsLang = "de"
+	GenerateYearlyForecastReportParamsLangEn     GenerateYearlyForecastReportParamsLang = "en"
+	GenerateYearlyForecastReportParamsLangEs     GenerateYearlyForecastReportParamsLang = "es"
+	GenerateYearlyForecastReportParamsLangFr     GenerateYearlyForecastReportParamsLang = "fr"
+	GenerateYearlyForecastReportParamsLangHi     GenerateYearlyForecastReportParamsLang = "hi"
+	GenerateYearlyForecastReportParamsLangPt     GenerateYearlyForecastReportParamsLang = "pt"
+	GenerateYearlyForecastReportParamsLangRu     GenerateYearlyForecastReportParamsLang = "ru"
+	GenerateYearlyForecastReportParamsLangTr     GenerateYearlyForecastReportParamsLang = "tr"
+	GenerateYearlyForecastReportParamsLangZhHans GenerateYearlyForecastReportParamsLang = "zh-Hans"
+	GenerateYearlyForecastReportParamsLangZhHant GenerateYearlyForecastReportParamsLang = "zh-Hant"
 )
 
 // Valid indicates whether the value is a known member of the GenerateYearlyForecastReportParamsLang enum.
@@ -21177,6 +21227,10 @@ func (e GenerateYearlyForecastReportParamsLang) Valid() bool {
 	case GenerateYearlyForecastReportParamsLangRu:
 		return true
 	case GenerateYearlyForecastReportParamsLangTr:
+		return true
+	case GenerateYearlyForecastReportParamsLangZhHans:
+		return true
+	case GenerateYearlyForecastReportParamsLangZhHant:
 		return true
 	default:
 		return false
@@ -32883,7 +32937,7 @@ type BirthChartResponse struct {
 
 	// Houses The twelve bhavas (houses) in order, each with its classical name and significations. Houses are counted whole-sign from the Lagna.
 	Houses []struct {
-		// Description Reading of the bhava (house), written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish: where its lord sits, each graha it holds, and, for a bhava no graha occupies, the drishti Jupiter or Saturn casts on it.
+		// Description Reading of the bhava (house), written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional): where its lord sits, each graha it holds, and, for a bhava no graha occupies, the drishti Jupiter or Saturn casts on it.
 		Description string `json:"description"`
 
 		// Name Classical name of the bhava (house).
@@ -32896,7 +32950,7 @@ type BirthChartResponse struct {
 		Themes []string `json:"themes"`
 	} `json:"houses"`
 
-	// Interpretation Whole-chart Vedic birth chart reading written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, the kundli at a glance.
+	// Interpretation Whole-chart Vedic birth chart reading written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional), the kundli at a glance.
 	Interpretation struct {
 		// Detailed The whole-chart reading in three paragraphs: how the Lagna (ascendant) rashi and the Moon rashi relate, counted from each other, with the paksha (lunar fortnight) of birth, or the dark Moon when the Moon is combust; where the Lagna lord sits, its strength and its distance from the Moon; then the chart signature, such as a Pancha Mahapurusha or Gajakesari yoga, a cluster of grahas in one bhava, or an exalted graha. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 		Detailed string `json:"detailed"`
@@ -32905,7 +32959,7 @@ type BirthChartResponse struct {
 		Summary string `json:"summary"`
 	} `json:"interpretation"`
 
-	// Interpretations Rashi and nakshatra readings for every graha and the Lagna, keyed by planet name, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+	// Interpretations Rashi and nakshatra readings for every graha and the Lagna, keyed by planet name, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
 	Interpretations map[string]struct {
 		// Nakshatra Reading of the graha in its nakshatra and the star lord it serves; for the Moon, the janma nakshatra.
 		Nakshatra string `json:"nakshatra"`
@@ -37105,7 +37159,7 @@ type NatalChartResponse struct {
 		// Degree Degree within the Ascendant sign (0-29.999).
 		Degree float32 `json:"degree"`
 
-		// Interpretation Interpretation of the rising sign: how you meet the world and how others first meet you. Present when lang is one the natal engine writes (English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish); absent otherwise.
+		// Interpretation Interpretation of the rising sign: how you meet the world and how others first meet you. Present when lang is one the natal engine writes (English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional)); absent otherwise.
 		Interpretation *struct {
 			// Detailed A paragraph on the rising sign: how you meet the world and how others first meet you: the strengths it brings, the habit to watch and how it shows in daily life.
 			Detailed string `json:"detailed"`
@@ -37226,7 +37280,7 @@ type NatalChartResponse struct {
 		SignLocalized *string `json:"signLocalized,omitempty"`
 	} `json:"houses"`
 
-	// Interpretation Whole-chart natal interpretation. Present when lang is one the natal engine writes (English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish); absent otherwise.
+	// Interpretation Whole-chart natal interpretation. Present when lang is one the natal engine writes (English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional)); absent otherwise.
 	Interpretation *struct {
 		// Career Career chapter connecting the tenth-house ruler and occupants with the Midheaven sign.
 		Career string `json:"career"`
@@ -37249,7 +37303,7 @@ type NatalChartResponse struct {
 		// Degree Degree within the Midheaven sign (0-29.999).
 		Degree float32 `json:"degree"`
 
-		// Interpretation Interpretation of the Midheaven sign: your public direction and the work you want to be known for. Present when lang is one the natal engine writes (English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish); absent otherwise.
+		// Interpretation Interpretation of the Midheaven sign: your public direction and the work you want to be known for. Present when lang is one the natal engine writes (English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional)); absent otherwise.
 		Interpretation *struct {
 			// Detailed A paragraph on the Midheaven sign: your public direction and the work you want to be known for: the strengths it brings, the habit to watch and how it shows in daily life.
 			Detailed string `json:"detailed"`
@@ -44439,7 +44493,7 @@ type CalculateSoulUrge200JSONResponseBodyType string
 
 // GenerateBaziReportParams defines parameters for GenerateBaziReport.
 type GenerateBaziReportParams struct {
-	// Lang Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
+	// Lang Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.
 	Lang *GenerateBaziReportParamsLang `form:"lang,omitempty" json:"lang,omitempty"`
 }
 
@@ -44451,7 +44505,7 @@ type GenerateBaziReport200JSONResponseBodyFormat string
 
 // GenerateHumanDesignReportParams defines parameters for GenerateHumanDesignReport.
 type GenerateHumanDesignReportParams struct {
-	// Lang Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
+	// Lang Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.
 	Lang *GenerateHumanDesignReportParamsLang `form:"lang,omitempty" json:"lang,omitempty"`
 }
 
@@ -44463,7 +44517,7 @@ type GenerateHumanDesignReport200JSONResponseBodyFormat string
 
 // GenerateKundliReportParams defines parameters for GenerateKundliReport.
 type GenerateKundliReportParams struct {
-	// Lang Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
+	// Lang Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.
 	Lang *GenerateKundliReportParamsLang `form:"lang,omitempty" json:"lang,omitempty"`
 }
 
@@ -44475,7 +44529,7 @@ type GenerateKundliReport200JSONResponseBodyFormat string
 
 // GenerateMatchmakingReportParams defines parameters for GenerateMatchmakingReport.
 type GenerateMatchmakingReportParams struct {
-	// Lang Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
+	// Lang Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.
 	Lang *GenerateMatchmakingReportParamsLang `form:"lang,omitempty" json:"lang,omitempty"`
 }
 
@@ -44487,7 +44541,7 @@ type GenerateMatchmakingReport200JSONResponseBodyFormat string
 
 // GenerateNatalReportParams defines parameters for GenerateNatalReport.
 type GenerateNatalReportParams struct {
-	// Lang Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
+	// Lang Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.
 	Lang *GenerateNatalReportParamsLang `form:"lang,omitempty" json:"lang,omitempty"`
 }
 
@@ -44499,7 +44553,7 @@ type GenerateNatalReport200JSONResponseBodyFormat string
 
 // GenerateNumerologyReportParams defines parameters for GenerateNumerologyReport.
 type GenerateNumerologyReportParams struct {
-	// Lang Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
+	// Lang Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.
 	Lang *GenerateNumerologyReportParamsLang `form:"lang,omitempty" json:"lang,omitempty"`
 }
 
@@ -44511,7 +44565,7 @@ type GenerateNumerologyReport200JSONResponseBodyFormat string
 
 // GenerateSynastryReportParams defines parameters for GenerateSynastryReport.
 type GenerateSynastryReportParams struct {
-	// Lang Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
+	// Lang Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.
 	Lang *GenerateSynastryReportParamsLang `form:"lang,omitempty" json:"lang,omitempty"`
 }
 
@@ -44523,7 +44577,7 @@ type GenerateSynastryReport200JSONResponseBodyFormat string
 
 // GenerateTarotReportParams defines parameters for GenerateTarotReport.
 type GenerateTarotReportParams struct {
-	// Lang Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
+	// Lang Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.
 	Lang *GenerateTarotReportParamsLang `form:"lang,omitempty" json:"lang,omitempty"`
 }
 
@@ -44535,7 +44589,7 @@ type GenerateTarotReport200JSONResponseBodyFormat string
 
 // GenerateYearlyForecastReportParams defines parameters for GenerateYearlyForecastReport.
 type GenerateYearlyForecastReportParams struct {
-	// Lang Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru. Defaults to en.
+	// Lang Report language (BCP 47): the labels, headings and readings are written in it. Supported: en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant. Defaults to en.
 	Lang *GenerateYearlyForecastReportParamsLang `form:"lang,omitempty" json:"lang,omitempty"`
 }
 
@@ -55309,28 +55363,28 @@ type ClientInterface interface {
 
 	// GetDailyHoroscope Daily horoscope by zodiac sign - Transit-based editorial columns
 	//
-	// A publish-ready daily horoscope for any zodiac sign, written like a seasoned columnist from the real transits over that sign. It comes with a focus topic to route your own content on, overview, love, career, health, finance and advice, and the dated events and planet positions behind every claim, with no language model involved, so the same sign and date always returns the same checkable text. Pass date to schedule ahead and timezone to read the day on the clock of the end user, UTC by default. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Daily horoscope API, zodiac forecast, sun sign horoscope, astrology prediction.
+	// A publish-ready daily horoscope for any zodiac sign, written like a seasoned columnist from the real transits over that sign. It comes with a focus topic to route your own content on, overview, love, career, health, finance and advice, and the dated events and planet positions behind every claim, with no language model involved, so the same sign and date always returns the same checkable text. Pass date to schedule ahead and timezone to read the day on the clock of the end user, UTC by default. Composed in 10 languages (en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant). Daily horoscope API, zodiac forecast, sun sign horoscope, astrology prediction.
 	//
 	// Corresponds with GET /astrology/horoscope/{sign}/daily (the `GetDailyHoroscope` operationId).
 	GetDailyHoroscope(ctx context.Context, sign GetDailyHoroscopeParamsSign, params *GetDailyHoroscopeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMonthlyHoroscope Monthly horoscope by zodiac sign - Editorial column with key dates
 	//
-	// A month-long horoscope column for any zodiac sign, written like a seasoned columnist around the aspects, lunations and stations it holds. It comes with a focus topic to route on, a week-by-week breakdown, key dates for a calendar page, overview, love, career, health, finance and advice, and every event at its exact instant, checkable against NASA JPL Horizons, with no language model involved, so the same sign and month always returns the same text. Pass any date inside a month to retrieve it, or timezone to roll the month over on a local clock. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Monthly horoscope API, zodiac monthly forecast, astrology monthly prediction.
+	// A month-long horoscope column for any zodiac sign, written like a seasoned columnist around the aspects, lunations and stations it holds. It comes with a focus topic to route on, a week-by-week breakdown, key dates for a calendar page, overview, love, career, health, finance and advice, and every event at its exact instant, checkable against NASA JPL Horizons, with no language model involved, so the same sign and month always returns the same text. Pass any date inside a month to retrieve it, or timezone to roll the month over on a local clock. Composed in 10 languages (en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant). Monthly horoscope API, zodiac monthly forecast, astrology monthly prediction.
 	//
 	// Corresponds with GET /astrology/horoscope/{sign}/monthly (the `GetMonthlyHoroscope` operationId).
 	GetMonthlyHoroscope(ctx context.Context, sign GetMonthlyHoroscopeParamsSign, params *GetMonthlyHoroscopeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetWeeklyHoroscope Weekly horoscope by zodiac sign - Seven-day editorial column
 	//
-	// A Monday to Sunday horoscope column for any zodiac sign, written like a seasoned columnist around the transits that perfect that week. It comes with a focus topic to route on, overview, love, career, health, finance and advice, lucky days, compatible signs and every event dated beside the prose, with no language model involved, so the same sign and week always returns the same checkable text. Pass any date inside a week to retrieve it, or timezone to roll the week over on a local clock. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Weekly horoscope API, zodiac weekly forecast, astrology weekly prediction.
+	// A Monday to Sunday horoscope column for any zodiac sign, written like a seasoned columnist around the transits that perfect that week. It comes with a focus topic to route on, overview, love, career, health, finance and advice, lucky days, compatible signs and every event dated beside the prose, with no language model involved, so the same sign and week always returns the same checkable text. Pass any date inside a week to retrieve it, or timezone to roll the week over on a local clock. Composed in 10 languages (en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant). Weekly horoscope API, zodiac weekly forecast, astrology weekly prediction.
 	//
 	// Corresponds with GET /astrology/horoscope/{sign}/weekly (the `GetWeeklyHoroscope` operationId).
 	GetWeeklyHoroscope(ctx context.Context, sign GetWeeklyHoroscopeParamsSign, params *GetWeeklyHoroscopeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetYearlyHoroscope Yearly horoscope by zodiac sign - Year ahead forecast with themes, key periods, eclipses and retrogrades
 	//
-	// The year ahead for any zodiac sign as a long-form columnist reading, with a focus topic to route on and every array a year-ahead page needs. It returns slow-body themes, a key period for each house, the best month for love, career, health and finance, every eclipse and station placed in its house, and the dated events and planet positions behind the copy, so the same sign and year always returns the same checkable text. Omit the year for the one in progress, or pass any year from 1900 to 2100 to build an archive or plan ahead. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Yearly horoscope API, year ahead astrology, annual zodiac forecast, eclipse and retrograde calendar.
+	// The year ahead for any zodiac sign as a long-form columnist reading, with a focus topic to route on and every array a year-ahead page needs. It returns slow-body themes, a key period for each house, the best month for love, career, health and finance, every eclipse and station placed in its house, and the dated events and planet positions behind the copy, so the same sign and year always returns the same checkable text. Omit the year for the one in progress, or pass any year from 1900 to 2100 to build an archive or plan ahead. Composed in 10 languages (en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant). Yearly horoscope API, year ahead astrology, annual zodiac forecast, eclipse and retrograde calendar.
 	//
 	// Corresponds with GET /astrology/horoscope/{sign}/yearly (the `GetYearlyHoroscope` operationId).
 	GetYearlyHoroscope(ctx context.Context, sign GetYearlyHoroscopeParamsSign, params *GetYearlyHoroscopeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -55430,7 +55484,7 @@ type ClientInterface interface {
 
 	// GenerateNatalChartWithBody Generate natal chart - Birth chart API with houses, aspects and a written reading
 	//
-	// Calculate a Western astrology natal chart (birth chart) with planets, houses, aspects and a written reading for that birth. It returns all 14 celestial bodies in the tropical zodiac (the 10 classical planets Sun through Pluto, the lunar nodes, Chiron and Black Moon Lilith) with sign, house and dignity, 12 house cusps in Placidus, Whole Sign, Equal or Koch, major and minor aspects, Ascendant, Midheaven, and the dominant elements and modalities. Every chart carries an editorial reading written for that birth: an opening synthesis, love, career and home chapters, a closing, and a reading for each planet, aspect, the Ascendant and the Midheaven, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish. Verified against NASA JPL Horizons.
+	// Calculate a Western astrology natal chart (birth chart) with planets, houses, aspects and a written reading for that birth. It returns all 14 celestial bodies in the tropical zodiac (the 10 classical planets Sun through Pluto, the lunar nodes, Chiron and Black Moon Lilith) with sign, house and dignity, 12 house cusps in Placidus, Whole Sign, Equal or Koch, major and minor aspects, Ascendant, Midheaven, and the dominant elements and modalities. Every chart carries an editorial reading written for that birth: an opening synthesis, love, career and home chapters, a closing, and a reading for each planet, aspect, the Ascendant and the Midheaven, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional). Verified against NASA JPL Horizons.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -55439,7 +55493,7 @@ type ClientInterface interface {
 
 	// GenerateNatalChart Generate natal chart - Birth chart API with houses, aspects and a written reading
 	//
-	// Calculate a Western astrology natal chart (birth chart) with planets, houses, aspects and a written reading for that birth. It returns all 14 celestial bodies in the tropical zodiac (the 10 classical planets Sun through Pluto, the lunar nodes, Chiron and Black Moon Lilith) with sign, house and dignity, 12 house cusps in Placidus, Whole Sign, Equal or Koch, major and minor aspects, Ascendant, Midheaven, and the dominant elements and modalities. Every chart carries an editorial reading written for that birth: an opening synthesis, love, career and home chapters, a closing, and a reading for each planet, aspect, the Ascendant and the Midheaven, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish. Verified against NASA JPL Horizons.
+	// Calculate a Western astrology natal chart (birth chart) with planets, houses, aspects and a written reading for that birth. It returns all 14 celestial bodies in the tropical zodiac (the 10 classical planets Sun through Pluto, the lunar nodes, Chiron and Black Moon Lilith) with sign, house and dignity, 12 house cusps in Placidus, Whole Sign, Equal or Koch, major and minor aspects, Ascendant, Midheaven, and the dominant elements and modalities. Every chart carries an editorial reading written for that birth: an opening synthesis, love, career and home chapters, a closing, and a reading for each planet, aspect, the Ascendant and the Midheaven, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional). Verified against NASA JPL Horizons.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -58012,7 +58066,7 @@ type ClientInterface interface {
 
 	// GenerateBirthChartWithBody Get birth chart (D1 Rashi chart) - Kundli API with a written chart reading
 	//
-	// Calculate a Vedic birth chart (Janam Kundli): all 9 grahas, Sun through Ketu, and the Lagna, grouped by rashi with nakshatra and pada. Every chart carries a Vedic chart reading written for that birth: the kundli at a glance, every graha read in its rashi and its nakshatra, and every bhava read from its lord and the grahas it holds, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
+	// Calculate a Vedic birth chart (Janam Kundli): all 9 grahas, Sun through Ketu, and the Lagna, grouped by rashi with nakshatra and pada. Every chart carries a Vedic chart reading written for that birth: the kundli at a glance, every graha read in its rashi and its nakshatra, and every bhava read from its lord and the grahas it holds, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional). Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -58021,7 +58075,7 @@ type ClientInterface interface {
 
 	// GenerateBirthChart Get birth chart (D1 Rashi chart) - Kundli API with a written chart reading
 	//
-	// Calculate a Vedic birth chart (Janam Kundli): all 9 grahas, Sun through Ketu, and the Lagna, grouped by rashi with nakshatra and pada. Every chart carries a Vedic chart reading written for that birth: the kundli at a glance, every graha read in its rashi and its nakshatra, and every bhava read from its lord and the grahas it holds, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
+	// Calculate a Vedic birth chart (Janam Kundli): all 9 grahas, Sun through Ketu, and the Lagna, grouped by rashi with nakshatra and pada. Every chart carries a Vedic chart reading written for that birth: the kundli at a glance, every graha read in its rashi and its nakshatra, and every bhava read from its lord and the grahas it holds, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional). Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -58699,7 +58753,7 @@ type ClientInterface interface {
 
 	// ListRashis List all 12 Rashis - Vedic Zodiac Signs Reference
 	//
-	// Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations for each rashi. Reference data for Mesha through Meen. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.
+	// Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations for each rashi. Reference data for Mesha through Meena. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.
 	//
 	// Corresponds with GET /vedic-astrology/rashis (the `ListRashis` operationId).
 	ListRashis(ctx context.Context, params *ListRashisParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -59287,7 +59341,7 @@ func (c *Client) GenerateFixedStars(ctx context.Context, params *GenerateFixedSt
 
 // GetDailyHoroscope Daily horoscope by zodiac sign - Transit-based editorial columns
 //
-// A publish-ready daily horoscope for any zodiac sign, written like a seasoned columnist from the real transits over that sign. It comes with a focus topic to route your own content on, overview, love, career, health, finance and advice, and the dated events and planet positions behind every claim, with no language model involved, so the same sign and date always returns the same checkable text. Pass date to schedule ahead and timezone to read the day on the clock of the end user, UTC by default. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Daily horoscope API, zodiac forecast, sun sign horoscope, astrology prediction.
+// A publish-ready daily horoscope for any zodiac sign, written like a seasoned columnist from the real transits over that sign. It comes with a focus topic to route your own content on, overview, love, career, health, finance and advice, and the dated events and planet positions behind every claim, with no language model involved, so the same sign and date always returns the same checkable text. Pass date to schedule ahead and timezone to read the day on the clock of the end user, UTC by default. Composed in 10 languages (en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant). Daily horoscope API, zodiac forecast, sun sign horoscope, astrology prediction.
 //
 // Corresponds with GET /astrology/horoscope/{sign}/daily (the `GetDailyHoroscope` operationId).
 func (c *Client) GetDailyHoroscope(ctx context.Context, sign GetDailyHoroscopeParamsSign, params *GetDailyHoroscopeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -59304,7 +59358,7 @@ func (c *Client) GetDailyHoroscope(ctx context.Context, sign GetDailyHoroscopePa
 
 // GetMonthlyHoroscope Monthly horoscope by zodiac sign - Editorial column with key dates
 //
-// A month-long horoscope column for any zodiac sign, written like a seasoned columnist around the aspects, lunations and stations it holds. It comes with a focus topic to route on, a week-by-week breakdown, key dates for a calendar page, overview, love, career, health, finance and advice, and every event at its exact instant, checkable against NASA JPL Horizons, with no language model involved, so the same sign and month always returns the same text. Pass any date inside a month to retrieve it, or timezone to roll the month over on a local clock. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Monthly horoscope API, zodiac monthly forecast, astrology monthly prediction.
+// A month-long horoscope column for any zodiac sign, written like a seasoned columnist around the aspects, lunations and stations it holds. It comes with a focus topic to route on, a week-by-week breakdown, key dates for a calendar page, overview, love, career, health, finance and advice, and every event at its exact instant, checkable against NASA JPL Horizons, with no language model involved, so the same sign and month always returns the same text. Pass any date inside a month to retrieve it, or timezone to roll the month over on a local clock. Composed in 10 languages (en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant). Monthly horoscope API, zodiac monthly forecast, astrology monthly prediction.
 //
 // Corresponds with GET /astrology/horoscope/{sign}/monthly (the `GetMonthlyHoroscope` operationId).
 func (c *Client) GetMonthlyHoroscope(ctx context.Context, sign GetMonthlyHoroscopeParamsSign, params *GetMonthlyHoroscopeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -59321,7 +59375,7 @@ func (c *Client) GetMonthlyHoroscope(ctx context.Context, sign GetMonthlyHorosco
 
 // GetWeeklyHoroscope Weekly horoscope by zodiac sign - Seven-day editorial column
 //
-// A Monday to Sunday horoscope column for any zodiac sign, written like a seasoned columnist around the transits that perfect that week. It comes with a focus topic to route on, overview, love, career, health, finance and advice, lucky days, compatible signs and every event dated beside the prose, with no language model involved, so the same sign and week always returns the same checkable text. Pass any date inside a week to retrieve it, or timezone to roll the week over on a local clock. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Weekly horoscope API, zodiac weekly forecast, astrology weekly prediction.
+// A Monday to Sunday horoscope column for any zodiac sign, written like a seasoned columnist around the transits that perfect that week. It comes with a focus topic to route on, overview, love, career, health, finance and advice, lucky days, compatible signs and every event dated beside the prose, with no language model involved, so the same sign and week always returns the same checkable text. Pass any date inside a week to retrieve it, or timezone to roll the week over on a local clock. Composed in 10 languages (en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant). Weekly horoscope API, zodiac weekly forecast, astrology weekly prediction.
 //
 // Corresponds with GET /astrology/horoscope/{sign}/weekly (the `GetWeeklyHoroscope` operationId).
 func (c *Client) GetWeeklyHoroscope(ctx context.Context, sign GetWeeklyHoroscopeParamsSign, params *GetWeeklyHoroscopeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -59338,7 +59392,7 @@ func (c *Client) GetWeeklyHoroscope(ctx context.Context, sign GetWeeklyHoroscope
 
 // GetYearlyHoroscope Yearly horoscope by zodiac sign - Year ahead forecast with themes, key periods, eclipses and retrogrades
 //
-// The year ahead for any zodiac sign as a long-form columnist reading, with a focus topic to route on and every array a year-ahead page needs. It returns slow-body themes, a key period for each house, the best month for love, career, health and finance, every eclipse and station placed in its house, and the dated events and planet positions behind the copy, so the same sign and year always returns the same checkable text. Omit the year for the one in progress, or pass any year from 1900 to 2100 to build an archive or plan ahead. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Yearly horoscope API, year ahead astrology, annual zodiac forecast, eclipse and retrograde calendar.
+// The year ahead for any zodiac sign as a long-form columnist reading, with a focus topic to route on and every array a year-ahead page needs. It returns slow-body themes, a key period for each house, the best month for love, career, health and finance, every eclipse and station placed in its house, and the dated events and planet positions behind the copy, so the same sign and year always returns the same checkable text. Omit the year for the one in progress, or pass any year from 1900 to 2100 to build an archive or plan ahead. Composed in 10 languages (en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant). Yearly horoscope API, year ahead astrology, annual zodiac forecast, eclipse and retrograde calendar.
 //
 // Corresponds with GET /astrology/horoscope/{sign}/yearly (the `GetYearlyHoroscope` operationId).
 func (c *Client) GetYearlyHoroscope(ctx context.Context, sign GetYearlyHoroscopeParamsSign, params *GetYearlyHoroscopeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -59558,7 +59612,7 @@ func (c *Client) GetUpcomingMoonPhases(ctx context.Context, params *GetUpcomingM
 
 // GenerateNatalChartWithBody Generate natal chart - Birth chart API with houses, aspects and a written reading
 //
-// Calculate a Western astrology natal chart (birth chart) with planets, houses, aspects and a written reading for that birth. It returns all 14 celestial bodies in the tropical zodiac (the 10 classical planets Sun through Pluto, the lunar nodes, Chiron and Black Moon Lilith) with sign, house and dignity, 12 house cusps in Placidus, Whole Sign, Equal or Koch, major and minor aspects, Ascendant, Midheaven, and the dominant elements and modalities. Every chart carries an editorial reading written for that birth: an opening synthesis, love, career and home chapters, a closing, and a reading for each planet, aspect, the Ascendant and the Midheaven, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish. Verified against NASA JPL Horizons.
+// Calculate a Western astrology natal chart (birth chart) with planets, houses, aspects and a written reading for that birth. It returns all 14 celestial bodies in the tropical zodiac (the 10 classical planets Sun through Pluto, the lunar nodes, Chiron and Black Moon Lilith) with sign, house and dignity, 12 house cusps in Placidus, Whole Sign, Equal or Koch, major and minor aspects, Ascendant, Midheaven, and the dominant elements and modalities. Every chart carries an editorial reading written for that birth: an opening synthesis, love, career and home chapters, a closing, and a reading for each planet, aspect, the Ascendant and the Midheaven, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional). Verified against NASA JPL Horizons.
 //
 // Takes any type of body and a specified content type.
 //
@@ -59577,7 +59631,7 @@ func (c *Client) GenerateNatalChartWithBody(ctx context.Context, params *Generat
 
 // GenerateNatalChart Generate natal chart - Birth chart API with houses, aspects and a written reading
 //
-// Calculate a Western astrology natal chart (birth chart) with planets, houses, aspects and a written reading for that birth. It returns all 14 celestial bodies in the tropical zodiac (the 10 classical planets Sun through Pluto, the lunar nodes, Chiron and Black Moon Lilith) with sign, house and dignity, 12 house cusps in Placidus, Whole Sign, Equal or Koch, major and minor aspects, Ascendant, Midheaven, and the dominant elements and modalities. Every chart carries an editorial reading written for that birth: an opening synthesis, love, career and home chapters, a closing, and a reading for each planet, aspect, the Ascendant and the Midheaven, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish. Verified against NASA JPL Horizons.
+// Calculate a Western astrology natal chart (birth chart) with planets, houses, aspects and a written reading for that birth. It returns all 14 celestial bodies in the tropical zodiac (the 10 classical planets Sun through Pluto, the lunar nodes, Chiron and Black Moon Lilith) with sign, house and dignity, 12 house cusps in Placidus, Whole Sign, Equal or Koch, major and minor aspects, Ascendant, Midheaven, and the dominant elements and modalities. Every chart carries an editorial reading written for that birth: an opening synthesis, love, career and home chapters, a closing, and a reading for each planet, aspect, the Ascendant and the Midheaven, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional). Verified against NASA JPL Horizons.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -65200,7 +65254,7 @@ func (c *Client) CalculateBhavaBala(ctx context.Context, params *CalculateBhavaB
 
 // GenerateBirthChartWithBody Get birth chart (D1 Rashi chart) - Kundli API with a written chart reading
 //
-// Calculate a Vedic birth chart (Janam Kundli): all 9 grahas, Sun through Ketu, and the Lagna, grouped by rashi with nakshatra and pada. Every chart carries a Vedic chart reading written for that birth: the kundli at a glance, every graha read in its rashi and its nakshatra, and every bhava read from its lord and the grahas it holds, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
+// Calculate a Vedic birth chart (Janam Kundli): all 9 grahas, Sun through Ketu, and the Lagna, grouped by rashi with nakshatra and pada. Every chart carries a Vedic chart reading written for that birth: the kundli at a glance, every graha read in its rashi and its nakshatra, and every bhava read from its lord and the grahas it holds, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional). Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
 //
 // Takes any type of body and a specified content type.
 //
@@ -65219,7 +65273,7 @@ func (c *Client) GenerateBirthChartWithBody(ctx context.Context, params *Generat
 
 // GenerateBirthChart Get birth chart (D1 Rashi chart) - Kundli API with a written chart reading
 //
-// Calculate a Vedic birth chart (Janam Kundli): all 9 grahas, Sun through Ketu, and the Lagna, grouped by rashi with nakshatra and pada. Every chart carries a Vedic chart reading written for that birth: the kundli at a glance, every graha read in its rashi and its nakshatra, and every bhava read from its lord and the grahas it holds, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
+// Calculate a Vedic birth chart (Janam Kundli): all 9 grahas, Sun through Ketu, and the Lagna, grouped by rashi with nakshatra and pada. Every chart carries a Vedic chart reading written for that birth: the kundli at a glance, every graha read in its rashi and its nakshatra, and every bhava read from its lord and the grahas it holds, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional). Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -66657,7 +66711,7 @@ func (c *Client) GetMonthlyEphemeris(ctx context.Context, params *GetMonthlyEphe
 
 // ListRashis List all 12 Rashis - Vedic Zodiac Signs Reference
 //
-// Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations for each rashi. Reference data for Mesha through Meen. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.
+// Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations for each rashi. Reference data for Mesha through Meena. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.
 //
 // Corresponds with GET /vedic-astrology/rashis (the `ListRashis` operationId).
 func (c *Client) ListRashis(ctx context.Context, params *ListRashisParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -85473,7 +85527,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetDailyHoroscopeWithResponse Daily horoscope by zodiac sign - Transit-based editorial columns
 	//
-	// A publish-ready daily horoscope for any zodiac sign, written like a seasoned columnist from the real transits over that sign. It comes with a focus topic to route your own content on, overview, love, career, health, finance and advice, and the dated events and planet positions behind every claim, with no language model involved, so the same sign and date always returns the same checkable text. Pass date to schedule ahead and timezone to read the day on the clock of the end user, UTC by default. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Daily horoscope API, zodiac forecast, sun sign horoscope, astrology prediction.
+	// A publish-ready daily horoscope for any zodiac sign, written like a seasoned columnist from the real transits over that sign. It comes with a focus topic to route your own content on, overview, love, career, health, finance and advice, and the dated events and planet positions behind every claim, with no language model involved, so the same sign and date always returns the same checkable text. Pass date to schedule ahead and timezone to read the day on the clock of the end user, UTC by default. Composed in 10 languages (en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant). Daily horoscope API, zodiac forecast, sun sign horoscope, astrology prediction.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -85482,7 +85536,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetMonthlyHoroscopeWithResponse Monthly horoscope by zodiac sign - Editorial column with key dates
 	//
-	// A month-long horoscope column for any zodiac sign, written like a seasoned columnist around the aspects, lunations and stations it holds. It comes with a focus topic to route on, a week-by-week breakdown, key dates for a calendar page, overview, love, career, health, finance and advice, and every event at its exact instant, checkable against NASA JPL Horizons, with no language model involved, so the same sign and month always returns the same text. Pass any date inside a month to retrieve it, or timezone to roll the month over on a local clock. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Monthly horoscope API, zodiac monthly forecast, astrology monthly prediction.
+	// A month-long horoscope column for any zodiac sign, written like a seasoned columnist around the aspects, lunations and stations it holds. It comes with a focus topic to route on, a week-by-week breakdown, key dates for a calendar page, overview, love, career, health, finance and advice, and every event at its exact instant, checkable against NASA JPL Horizons, with no language model involved, so the same sign and month always returns the same text. Pass any date inside a month to retrieve it, or timezone to roll the month over on a local clock. Composed in 10 languages (en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant). Monthly horoscope API, zodiac monthly forecast, astrology monthly prediction.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -85491,7 +85545,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetWeeklyHoroscopeWithResponse Weekly horoscope by zodiac sign - Seven-day editorial column
 	//
-	// A Monday to Sunday horoscope column for any zodiac sign, written like a seasoned columnist around the transits that perfect that week. It comes with a focus topic to route on, overview, love, career, health, finance and advice, lucky days, compatible signs and every event dated beside the prose, with no language model involved, so the same sign and week always returns the same checkable text. Pass any date inside a week to retrieve it, or timezone to roll the week over on a local clock. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Weekly horoscope API, zodiac weekly forecast, astrology weekly prediction.
+	// A Monday to Sunday horoscope column for any zodiac sign, written like a seasoned columnist around the transits that perfect that week. It comes with a focus topic to route on, overview, love, career, health, finance and advice, lucky days, compatible signs and every event dated beside the prose, with no language model involved, so the same sign and week always returns the same checkable text. Pass any date inside a week to retrieve it, or timezone to roll the week over on a local clock. Composed in 10 languages (en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant). Weekly horoscope API, zodiac weekly forecast, astrology weekly prediction.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -85500,7 +85554,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetYearlyHoroscopeWithResponse Yearly horoscope by zodiac sign - Year ahead forecast with themes, key periods, eclipses and retrogrades
 	//
-	// The year ahead for any zodiac sign as a long-form columnist reading, with a focus topic to route on and every array a year-ahead page needs. It returns slow-body themes, a key period for each house, the best month for love, career, health and finance, every eclipse and station placed in its house, and the dated events and planet positions behind the copy, so the same sign and year always returns the same checkable text. Omit the year for the one in progress, or pass any year from 1900 to 2100 to build an archive or plan ahead. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Yearly horoscope API, year ahead astrology, annual zodiac forecast, eclipse and retrograde calendar.
+	// The year ahead for any zodiac sign as a long-form columnist reading, with a focus topic to route on and every array a year-ahead page needs. It returns slow-body themes, a key period for each house, the best month for love, career, health and finance, every eclipse and station placed in its house, and the dated events and planet positions behind the copy, so the same sign and year always returns the same checkable text. Omit the year for the one in progress, or pass any year from 1900 to 2100 to build an archive or plan ahead. Composed in 10 languages (en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant). Yearly horoscope API, year ahead astrology, annual zodiac forecast, eclipse and retrograde calendar.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -85608,7 +85662,7 @@ type ClientWithResponsesInterface interface {
 
 	// GenerateNatalChartWithBodyWithResponse Generate natal chart - Birth chart API with houses, aspects and a written reading
 	//
-	// Calculate a Western astrology natal chart (birth chart) with planets, houses, aspects and a written reading for that birth. It returns all 14 celestial bodies in the tropical zodiac (the 10 classical planets Sun through Pluto, the lunar nodes, Chiron and Black Moon Lilith) with sign, house and dignity, 12 house cusps in Placidus, Whole Sign, Equal or Koch, major and minor aspects, Ascendant, Midheaven, and the dominant elements and modalities. Every chart carries an editorial reading written for that birth: an opening synthesis, love, career and home chapters, a closing, and a reading for each planet, aspect, the Ascendant and the Midheaven, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish. Verified against NASA JPL Horizons.
+	// Calculate a Western astrology natal chart (birth chart) with planets, houses, aspects and a written reading for that birth. It returns all 14 celestial bodies in the tropical zodiac (the 10 classical planets Sun through Pluto, the lunar nodes, Chiron and Black Moon Lilith) with sign, house and dignity, 12 house cusps in Placidus, Whole Sign, Equal or Koch, major and minor aspects, Ascendant, Midheaven, and the dominant elements and modalities. Every chart carries an editorial reading written for that birth: an opening synthesis, love, career and home chapters, a closing, and a reading for each planet, aspect, the Ascendant and the Midheaven, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional). Verified against NASA JPL Horizons.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -85617,7 +85671,7 @@ type ClientWithResponsesInterface interface {
 
 	// GenerateNatalChartWithResponse Generate natal chart - Birth chart API with houses, aspects and a written reading
 	//
-	// Calculate a Western astrology natal chart (birth chart) with planets, houses, aspects and a written reading for that birth. It returns all 14 celestial bodies in the tropical zodiac (the 10 classical planets Sun through Pluto, the lunar nodes, Chiron and Black Moon Lilith) with sign, house and dignity, 12 house cusps in Placidus, Whole Sign, Equal or Koch, major and minor aspects, Ascendant, Midheaven, and the dominant elements and modalities. Every chart carries an editorial reading written for that birth: an opening synthesis, love, career and home chapters, a closing, and a reading for each planet, aspect, the Ascendant and the Midheaven, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish. Verified against NASA JPL Horizons.
+	// Calculate a Western astrology natal chart (birth chart) with planets, houses, aspects and a written reading for that birth. It returns all 14 celestial bodies in the tropical zodiac (the 10 classical planets Sun through Pluto, the lunar nodes, Chiron and Black Moon Lilith) with sign, house and dignity, 12 house cusps in Placidus, Whole Sign, Equal or Koch, major and minor aspects, Ascendant, Midheaven, and the dominant elements and modalities. Every chart carries an editorial reading written for that birth: an opening synthesis, love, career and home chapters, a closing, and a reading for each planet, aspect, the Ascendant and the Midheaven, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional). Verified against NASA JPL Horizons.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -88362,7 +88416,7 @@ type ClientWithResponsesInterface interface {
 
 	// GenerateBirthChartWithBodyWithResponse Get birth chart (D1 Rashi chart) - Kundli API with a written chart reading
 	//
-	// Calculate a Vedic birth chart (Janam Kundli): all 9 grahas, Sun through Ketu, and the Lagna, grouped by rashi with nakshatra and pada. Every chart carries a Vedic chart reading written for that birth: the kundli at a glance, every graha read in its rashi and its nakshatra, and every bhava read from its lord and the grahas it holds, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
+	// Calculate a Vedic birth chart (Janam Kundli): all 9 grahas, Sun through Ketu, and the Lagna, grouped by rashi with nakshatra and pada. Every chart carries a Vedic chart reading written for that birth: the kundli at a glance, every graha read in its rashi and its nakshatra, and every bhava read from its lord and the grahas it holds, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional). Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -88371,7 +88425,7 @@ type ClientWithResponsesInterface interface {
 
 	// GenerateBirthChartWithResponse Get birth chart (D1 Rashi chart) - Kundli API with a written chart reading
 	//
-	// Calculate a Vedic birth chart (Janam Kundli): all 9 grahas, Sun through Ketu, and the Lagna, grouped by rashi with nakshatra and pada. Every chart carries a Vedic chart reading written for that birth: the kundli at a glance, every graha read in its rashi and its nakshatra, and every bhava read from its lord and the grahas it holds, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
+	// Calculate a Vedic birth chart (Janam Kundli): all 9 grahas, Sun through Ketu, and the Lagna, grouped by rashi with nakshatra and pada. Every chart carries a Vedic chart reading written for that birth: the kundli at a glance, every graha read in its rashi and its nakshatra, and every bhava read from its lord and the grahas it holds, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional). Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -89055,7 +89109,7 @@ type ClientWithResponsesInterface interface {
 
 	// ListRashisWithResponse List all 12 Rashis - Vedic Zodiac Signs Reference
 	//
-	// Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations for each rashi. Reference data for Mesha through Meen. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.
+	// Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations for each rashi. Reference data for Mesha through Meena. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -115991,7 +116045,7 @@ type GenerateBodygraphResponse struct {
 			NameLocalized *string `json:"nameLocalized,omitempty"`
 		} `json:"incarnationCross"`
 
-		// Interpretation A reading of the whole bodygraph that connects type, authority, profile, definition and incarnation cross, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+		// Interpretation A reading of the whole bodygraph that connects type, authority, profile, definition and incarnation cross, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
 		Interpretation struct {
 			// Detailed The whole-chart reading in two paragraphs: the shape of your definition and what drives your Throat, then your two Sun gates and the two Earth gates that complete your incarnation cross. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 			Detailed string `json:"detailed"`
@@ -116226,7 +116280,7 @@ func (r GenerateBodygraphResponse) GetJSON200() *struct {
 		NameLocalized *string `json:"nameLocalized,omitempty"`
 	} `json:"incarnationCross"`
 
-	// Interpretation A reading of the whole bodygraph that connects type, authority, profile, definition and incarnation cross, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+	// Interpretation A reading of the whole bodygraph that connects type, authority, profile, definition and incarnation cross, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
 	Interpretation struct {
 		// Detailed The whole-chart reading in two paragraphs: the shape of your definition and what drives your Throat, then your two Sun gates and the two Earth gates that complete your incarnation cross. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 		Detailed string `json:"detailed"`
@@ -116871,7 +116925,7 @@ type CalculateConnectionResponse struct {
 		// CombinedDefinitionLocalized Combined definition name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it.
 		CombinedDefinitionLocalized *string `json:"combinedDefinitionLocalized,omitempty"`
 
-		// Interpretation A reading of the whole connection chart that connects the composite definition, the channel dynamics and the centers between two people, written for this pair in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+		// Interpretation A reading of the whole connection chart that connects the composite definition, the channel dynamics and the centers between two people, written for this pair in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
 		Interpretation struct {
 			// Detailed The connection reading: each dynamic between you, the spark first, its leading channels read through their meaning and the rest named, with one spark channel gate by gate; then the centers one of you defines where the other is open, those only the pair defines and those you both define. Written to person A as you, with person B as they; one pair reads one text in either order. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 			Detailed string `json:"detailed"`
@@ -116980,7 +117034,7 @@ func (r CalculateConnectionResponse) GetJSON200() *struct {
 	// CombinedDefinitionLocalized Combined definition name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it.
 	CombinedDefinitionLocalized *string `json:"combinedDefinitionLocalized,omitempty"`
 
-	// Interpretation A reading of the whole connection chart that connects the composite definition, the channel dynamics and the centers between two people, written for this pair in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+	// Interpretation A reading of the whole connection chart that connects the composite definition, the channel dynamics and the centers between two people, written for this pair in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
 	Interpretation struct {
 		// Detailed The connection reading: each dynamic between you, the spark first, its leading channels read through their meaning and the rest named, with one spark channel gate by gate; then the centers one of you defines where the other is open, those only the pair defines and those you both define. Written to person A as you, with person B as they; one pair reads one text in either order. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 		Detailed string `json:"detailed"`
@@ -117573,7 +117627,7 @@ type CalculatePentaResponse struct {
 			HeldBy []float32 `json:"heldBy"`
 		} `json:"gates"`
 
-		// Interpretation A reading of the whole Penta that connects its complete channels, its upper and lower halves and its gaps, written for this group in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+		// Interpretation A reading of the whole Penta that connects its complete channels, its upper and lower halves and its gaps, written for this group in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
 		Interpretation struct {
 			// Detailed The group reading: what a Penta is; the lead channel, the next complete one and the first with a gap read through their meaning, with how many of you carry each, and the other channels named by state; gaps read as where the group may feel a pull or lean on someone outside; then a close. Written to the group as a whole, no member singled out; one group reads one text in any member order. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 			Detailed string `json:"detailed"`
@@ -117670,7 +117724,7 @@ func (r CalculatePentaResponse) GetJSON200() *struct {
 		HeldBy []float32 `json:"heldBy"`
 	} `json:"gates"`
 
-	// Interpretation A reading of the whole Penta that connects its complete channels, its upper and lower halves and its gaps, written for this group in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+	// Interpretation A reading of the whole Penta that connects its complete channels, its upper and lower halves and its gaps, written for this group in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
 	Interpretation struct {
 		// Detailed The group reading: what a Penta is; the lead channel, the next complete one and the first with a gap read through their meaning, with how many of you carry each, and the other channels named by state; gaps read as where the group may feel a pull or lean on someone outside; then a close. Written to the group as a whole, no member singled out; one group reads one text in any member order. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 		Detailed string `json:"detailed"`
@@ -117959,7 +118013,7 @@ type GenerateTransitResponse struct {
 		// Date Date the transit overlay was computed for, in YYYY-MM-DD UTC.
 		Date string `json:"date"`
 
-		// Interpretation A reading of the transit as it lands on this chart, written in second person for this birth and date in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+		// Interpretation A reading of the transit as it lands on this chart, written in second person for this birth and date in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
 		Interpretation struct {
 			// Detailed The transit reading in two paragraphs: the transit gates meeting your own gates, the longest held first, each with the channel it completes, the day that planet leaves the gate and the two gate themes, then the rest by name and the channels the sky completes for everyone; then what the borrowed centers lend, closing on your authority, which no transit changes. Written for the transit date, so a daily reader meets fresh wording each day. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 			Detailed string `json:"detailed"`
@@ -118080,7 +118134,7 @@ func (r GenerateTransitResponse) GetJSON200() *struct {
 	// Date Date the transit overlay was computed for, in YYYY-MM-DD UTC.
 	Date string `json:"date"`
 
-	// Interpretation A reading of the transit as it lands on this chart, written in second person for this birth and date in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+	// Interpretation A reading of the transit as it lands on this chart, written in second person for this birth and date in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
 	Interpretation struct {
 		// Detailed The transit reading in two paragraphs: the transit gates meeting your own gates, the longest held first, each with the channel it completes, the day that planet leaves the gate and the two gate themes, then the rest by name and the channels the sky completes for everyone; then what the borrowed centers lend, closing on your authority, which no transit changes. Written for the transit date, so a daily reader meets fresh wording each day. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 		Detailed string `json:"detailed"`
@@ -118468,7 +118522,7 @@ type CalculateVariablesResponse struct {
 		// Confident True only when all four arrows are confident. A single knife-edge arrow makes the whole configuration uncertain.
 		Confident bool `json:"confident"`
 
-		// Interpretation A reading of the whole Variables configuration that connects the four arrows, their Colors and their directions, written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+		// Interpretation A reading of the whole Variables configuration that connects the four arrows, their Colors and their directions, written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
 		Interpretation struct {
 			// Detailed The arrows read as one person, the most telling first: each Color through its own arrow, the direction with it, and the strongest sense on Determination; an arrow on a boundary held as a possibility and never read as fact; then where to begin. Written to the chart owner as you. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 			Detailed string `json:"detailed"`
@@ -118598,7 +118652,7 @@ func (r CalculateVariablesResponse) GetJSON200() *struct {
 	// Confident True only when all four arrows are confident. A single knife-edge arrow makes the whole configuration uncertain.
 	Confident bool `json:"confident"`
 
-	// Interpretation A reading of the whole Variables configuration that connects the four arrows, their Colors and their directions, written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+	// Interpretation A reading of the whole Variables configuration that connects the four arrows, their Colors and their directions, written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
 	Interpretation struct {
 		// Detailed The arrows read as one person, the most telling first: each Color through its own arrow, the direction with it, and the strongest sense on Determination; an arrow on a boundary held as a possibility and never read as fact; then where to begin. Written to the chart owner as you. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 		Detailed string `json:"detailed"`
@@ -127470,7 +127524,7 @@ type CalculateBridgeNumbersResponse struct {
 			// Bridge Bridge number (0 to 8). The absolute difference between two core numerology numbers after reducing master numbers to single digits. 0 means the two aspects are already in natural harmony. Higher values indicate greater tension requiring conscious adjustment.
 			Bridge int `json:"bridge"`
 			From   struct {
-				// Name Name of the first core number in this bridge pair. Identifies which aspect of personality or destiny is being compared.
+				// Name Name of the first core number in this bridge pair, in the request language. The pair itself is the key of this object.
 				Name string `json:"name"`
 
 				// Number The reduced single-digit value (1 to 9) of the first core number used in the bridge calculation.
@@ -127480,7 +127534,7 @@ type CalculateBridgeNumbersResponse struct {
 			// Meaning Actionable guidance for bridging the gap between these two aspects of your numerology profile. Explains what adjustments to make to bring these energies into harmony.
 			Meaning string `json:"meaning"`
 			To      struct {
-				// Name Name of the second core number in this bridge pair. Identifies the other aspect of personality or destiny being compared.
+				// Name Name of the second core number in this bridge pair, in the request language.
 				Name string `json:"name"`
 
 				// Number The reduced single-digit value (1 to 9) of the second core number used in the bridge calculation.
@@ -127493,7 +127547,7 @@ type CalculateBridgeNumbersResponse struct {
 			// Bridge Bridge number (0 to 8). The absolute difference between two core numerology numbers after reducing master numbers to single digits. 0 means the two aspects are already in natural harmony. Higher values indicate greater tension requiring conscious adjustment.
 			Bridge int `json:"bridge"`
 			From   struct {
-				// Name Name of the first core number in this bridge pair. Identifies which aspect of personality or destiny is being compared.
+				// Name Name of the first core number in this bridge pair, in the request language. The pair itself is the key of this object.
 				Name string `json:"name"`
 
 				// Number The reduced single-digit value (1 to 9) of the first core number used in the bridge calculation.
@@ -127503,7 +127557,7 @@ type CalculateBridgeNumbersResponse struct {
 			// Meaning Actionable guidance for bridging the gap between these two aspects of your numerology profile. Explains what adjustments to make to bring these energies into harmony.
 			Meaning string `json:"meaning"`
 			To      struct {
-				// Name Name of the second core number in this bridge pair. Identifies the other aspect of personality or destiny being compared.
+				// Name Name of the second core number in this bridge pair, in the request language.
 				Name string `json:"name"`
 
 				// Number The reduced single-digit value (1 to 9) of the second core number used in the bridge calculation.
@@ -127516,7 +127570,7 @@ type CalculateBridgeNumbersResponse struct {
 			// Bridge Bridge number (0 to 8). The absolute difference between two core numerology numbers after reducing master numbers to single digits. 0 means the two aspects are already in natural harmony. Higher values indicate greater tension requiring conscious adjustment.
 			Bridge int `json:"bridge"`
 			From   struct {
-				// Name Name of the first core number in this bridge pair. Identifies which aspect of personality or destiny is being compared.
+				// Name Name of the first core number in this bridge pair, in the request language. The pair itself is the key of this object.
 				Name string `json:"name"`
 
 				// Number The reduced single-digit value (1 to 9) of the first core number used in the bridge calculation.
@@ -127526,7 +127580,7 @@ type CalculateBridgeNumbersResponse struct {
 			// Meaning Actionable guidance for bridging the gap between these two aspects of your numerology profile. Explains what adjustments to make to bring these energies into harmony.
 			Meaning string `json:"meaning"`
 			To      struct {
-				// Name Name of the second core number in this bridge pair. Identifies the other aspect of personality or destiny being compared.
+				// Name Name of the second core number in this bridge pair, in the request language.
 				Name string `json:"name"`
 
 				// Number The reduced single-digit value (1 to 9) of the second core number used in the bridge calculation.
@@ -127539,7 +127593,7 @@ type CalculateBridgeNumbersResponse struct {
 			// Bridge Bridge number (0 to 8). The absolute difference between two core numerology numbers after reducing master numbers to single digits. 0 means the two aspects are already in natural harmony. Higher values indicate greater tension requiring conscious adjustment.
 			Bridge int `json:"bridge"`
 			From   struct {
-				// Name Name of the first core number in this bridge pair. Identifies which aspect of personality or destiny is being compared.
+				// Name Name of the first core number in this bridge pair, in the request language. The pair itself is the key of this object.
 				Name string `json:"name"`
 
 				// Number The reduced single-digit value (1 to 9) of the first core number used in the bridge calculation.
@@ -127549,7 +127603,7 @@ type CalculateBridgeNumbersResponse struct {
 			// Meaning Actionable guidance for bridging the gap between these two aspects of your numerology profile. Explains what adjustments to make to bring these energies into harmony.
 			Meaning string `json:"meaning"`
 			To      struct {
-				// Name Name of the second core number in this bridge pair. Identifies the other aspect of personality or destiny being compared.
+				// Name Name of the second core number in this bridge pair, in the request language.
 				Name string `json:"name"`
 
 				// Number The reduced single-digit value (1 to 9) of the second core number used in the bridge calculation.
@@ -127578,7 +127632,7 @@ func (r CalculateBridgeNumbersResponse) GetJSON200() *struct {
 		// Bridge Bridge number (0 to 8). The absolute difference between two core numerology numbers after reducing master numbers to single digits. 0 means the two aspects are already in natural harmony. Higher values indicate greater tension requiring conscious adjustment.
 		Bridge int `json:"bridge"`
 		From   struct {
-			// Name Name of the first core number in this bridge pair. Identifies which aspect of personality or destiny is being compared.
+			// Name Name of the first core number in this bridge pair, in the request language. The pair itself is the key of this object.
 			Name string `json:"name"`
 
 			// Number The reduced single-digit value (1 to 9) of the first core number used in the bridge calculation.
@@ -127588,7 +127642,7 @@ func (r CalculateBridgeNumbersResponse) GetJSON200() *struct {
 		// Meaning Actionable guidance for bridging the gap between these two aspects of your numerology profile. Explains what adjustments to make to bring these energies into harmony.
 		Meaning string `json:"meaning"`
 		To      struct {
-			// Name Name of the second core number in this bridge pair. Identifies the other aspect of personality or destiny being compared.
+			// Name Name of the second core number in this bridge pair, in the request language.
 			Name string `json:"name"`
 
 			// Number The reduced single-digit value (1 to 9) of the second core number used in the bridge calculation.
@@ -127601,7 +127655,7 @@ func (r CalculateBridgeNumbersResponse) GetJSON200() *struct {
 		// Bridge Bridge number (0 to 8). The absolute difference between two core numerology numbers after reducing master numbers to single digits. 0 means the two aspects are already in natural harmony. Higher values indicate greater tension requiring conscious adjustment.
 		Bridge int `json:"bridge"`
 		From   struct {
-			// Name Name of the first core number in this bridge pair. Identifies which aspect of personality or destiny is being compared.
+			// Name Name of the first core number in this bridge pair, in the request language. The pair itself is the key of this object.
 			Name string `json:"name"`
 
 			// Number The reduced single-digit value (1 to 9) of the first core number used in the bridge calculation.
@@ -127611,7 +127665,7 @@ func (r CalculateBridgeNumbersResponse) GetJSON200() *struct {
 		// Meaning Actionable guidance for bridging the gap between these two aspects of your numerology profile. Explains what adjustments to make to bring these energies into harmony.
 		Meaning string `json:"meaning"`
 		To      struct {
-			// Name Name of the second core number in this bridge pair. Identifies the other aspect of personality or destiny being compared.
+			// Name Name of the second core number in this bridge pair, in the request language.
 			Name string `json:"name"`
 
 			// Number The reduced single-digit value (1 to 9) of the second core number used in the bridge calculation.
@@ -127624,7 +127678,7 @@ func (r CalculateBridgeNumbersResponse) GetJSON200() *struct {
 		// Bridge Bridge number (0 to 8). The absolute difference between two core numerology numbers after reducing master numbers to single digits. 0 means the two aspects are already in natural harmony. Higher values indicate greater tension requiring conscious adjustment.
 		Bridge int `json:"bridge"`
 		From   struct {
-			// Name Name of the first core number in this bridge pair. Identifies which aspect of personality or destiny is being compared.
+			// Name Name of the first core number in this bridge pair, in the request language. The pair itself is the key of this object.
 			Name string `json:"name"`
 
 			// Number The reduced single-digit value (1 to 9) of the first core number used in the bridge calculation.
@@ -127634,7 +127688,7 @@ func (r CalculateBridgeNumbersResponse) GetJSON200() *struct {
 		// Meaning Actionable guidance for bridging the gap between these two aspects of your numerology profile. Explains what adjustments to make to bring these energies into harmony.
 		Meaning string `json:"meaning"`
 		To      struct {
-			// Name Name of the second core number in this bridge pair. Identifies the other aspect of personality or destiny being compared.
+			// Name Name of the second core number in this bridge pair, in the request language.
 			Name string `json:"name"`
 
 			// Number The reduced single-digit value (1 to 9) of the second core number used in the bridge calculation.
@@ -127647,7 +127701,7 @@ func (r CalculateBridgeNumbersResponse) GetJSON200() *struct {
 		// Bridge Bridge number (0 to 8). The absolute difference between two core numerology numbers after reducing master numbers to single digits. 0 means the two aspects are already in natural harmony. Higher values indicate greater tension requiring conscious adjustment.
 		Bridge int `json:"bridge"`
 		From   struct {
-			// Name Name of the first core number in this bridge pair. Identifies which aspect of personality or destiny is being compared.
+			// Name Name of the first core number in this bridge pair, in the request language. The pair itself is the key of this object.
 			Name string `json:"name"`
 
 			// Number The reduced single-digit value (1 to 9) of the first core number used in the bridge calculation.
@@ -127657,7 +127711,7 @@ func (r CalculateBridgeNumbersResponse) GetJSON200() *struct {
 		// Meaning Actionable guidance for bridging the gap between these two aspects of your numerology profile. Explains what adjustments to make to bring these energies into harmony.
 		Meaning string `json:"meaning"`
 		To      struct {
-			// Name Name of the second core number in this bridge pair. Identifies the other aspect of personality or destiny being compared.
+			// Name Name of the second core number in this bridge pair, in the request language.
 			Name string `json:"name"`
 
 			// Number The reduced single-digit value (1 to 9) of the second core number used in the bridge calculation.
@@ -149171,7 +149225,7 @@ func (c *ClientWithResponses) GenerateFixedStarsWithResponse(ctx context.Context
 
 // GetDailyHoroscopeWithResponse Daily horoscope by zodiac sign - Transit-based editorial columns
 //
-// A publish-ready daily horoscope for any zodiac sign, written like a seasoned columnist from the real transits over that sign. It comes with a focus topic to route your own content on, overview, love, career, health, finance and advice, and the dated events and planet positions behind every claim, with no language model involved, so the same sign and date always returns the same checkable text. Pass date to schedule ahead and timezone to read the day on the clock of the end user, UTC by default. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Daily horoscope API, zodiac forecast, sun sign horoscope, astrology prediction.
+// A publish-ready daily horoscope for any zodiac sign, written like a seasoned columnist from the real transits over that sign. It comes with a focus topic to route your own content on, overview, love, career, health, finance and advice, and the dated events and planet positions behind every claim, with no language model involved, so the same sign and date always returns the same checkable text. Pass date to schedule ahead and timezone to read the day on the clock of the end user, UTC by default. Composed in 10 languages (en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant). Daily horoscope API, zodiac forecast, sun sign horoscope, astrology prediction.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -149186,7 +149240,7 @@ func (c *ClientWithResponses) GetDailyHoroscopeWithResponse(ctx context.Context,
 
 // GetMonthlyHoroscopeWithResponse Monthly horoscope by zodiac sign - Editorial column with key dates
 //
-// A month-long horoscope column for any zodiac sign, written like a seasoned columnist around the aspects, lunations and stations it holds. It comes with a focus topic to route on, a week-by-week breakdown, key dates for a calendar page, overview, love, career, health, finance and advice, and every event at its exact instant, checkable against NASA JPL Horizons, with no language model involved, so the same sign and month always returns the same text. Pass any date inside a month to retrieve it, or timezone to roll the month over on a local clock. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Monthly horoscope API, zodiac monthly forecast, astrology monthly prediction.
+// A month-long horoscope column for any zodiac sign, written like a seasoned columnist around the aspects, lunations and stations it holds. It comes with a focus topic to route on, a week-by-week breakdown, key dates for a calendar page, overview, love, career, health, finance and advice, and every event at its exact instant, checkable against NASA JPL Horizons, with no language model involved, so the same sign and month always returns the same text. Pass any date inside a month to retrieve it, or timezone to roll the month over on a local clock. Composed in 10 languages (en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant). Monthly horoscope API, zodiac monthly forecast, astrology monthly prediction.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -149201,7 +149255,7 @@ func (c *ClientWithResponses) GetMonthlyHoroscopeWithResponse(ctx context.Contex
 
 // GetWeeklyHoroscopeWithResponse Weekly horoscope by zodiac sign - Seven-day editorial column
 //
-// A Monday to Sunday horoscope column for any zodiac sign, written like a seasoned columnist around the transits that perfect that week. It comes with a focus topic to route on, overview, love, career, health, finance and advice, lucky days, compatible signs and every event dated beside the prose, with no language model involved, so the same sign and week always returns the same checkable text. Pass any date inside a week to retrieve it, or timezone to roll the week over on a local clock. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Weekly horoscope API, zodiac weekly forecast, astrology weekly prediction.
+// A Monday to Sunday horoscope column for any zodiac sign, written like a seasoned columnist around the transits that perfect that week. It comes with a focus topic to route on, overview, love, career, health, finance and advice, lucky days, compatible signs and every event dated beside the prose, with no language model involved, so the same sign and week always returns the same checkable text. Pass any date inside a week to retrieve it, or timezone to roll the week over on a local clock. Composed in 10 languages (en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant). Weekly horoscope API, zodiac weekly forecast, astrology weekly prediction.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -149216,7 +149270,7 @@ func (c *ClientWithResponses) GetWeeklyHoroscopeWithResponse(ctx context.Context
 
 // GetYearlyHoroscopeWithResponse Yearly horoscope by zodiac sign - Year ahead forecast with themes, key periods, eclipses and retrogrades
 //
-// The year ahead for any zodiac sign as a long-form columnist reading, with a focus topic to route on and every array a year-ahead page needs. It returns slow-body themes, a key period for each house, the best month for love, career, health and finance, every eclipse and station placed in its house, and the dated events and planet positions behind the copy, so the same sign and year always returns the same checkable text. Omit the year for the one in progress, or pass any year from 1900 to 2100 to build an archive or plan ahead. Composed in 8 languages (en, tr, de, es, hi, pt, fr, ru). Yearly horoscope API, year ahead astrology, annual zodiac forecast, eclipse and retrograde calendar.
+// The year ahead for any zodiac sign as a long-form columnist reading, with a focus topic to route on and every array a year-ahead page needs. It returns slow-body themes, a key period for each house, the best month for love, career, health and finance, every eclipse and station placed in its house, and the dated events and planet positions behind the copy, so the same sign and year always returns the same checkable text. Omit the year for the one in progress, or pass any year from 1900 to 2100 to build an archive or plan ahead. Composed in 10 languages (en, tr, de, es, hi, pt, fr, ru, zh-Hans, zh-Hant). Yearly horoscope API, year ahead astrology, annual zodiac forecast, eclipse and retrograde calendar.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -149396,7 +149450,7 @@ func (c *ClientWithResponses) GetUpcomingMoonPhasesWithResponse(ctx context.Cont
 
 // GenerateNatalChartWithBodyWithResponse Generate natal chart - Birth chart API with houses, aspects and a written reading
 //
-// Calculate a Western astrology natal chart (birth chart) with planets, houses, aspects and a written reading for that birth. It returns all 14 celestial bodies in the tropical zodiac (the 10 classical planets Sun through Pluto, the lunar nodes, Chiron and Black Moon Lilith) with sign, house and dignity, 12 house cusps in Placidus, Whole Sign, Equal or Koch, major and minor aspects, Ascendant, Midheaven, and the dominant elements and modalities. Every chart carries an editorial reading written for that birth: an opening synthesis, love, career and home chapters, a closing, and a reading for each planet, aspect, the Ascendant and the Midheaven, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish. Verified against NASA JPL Horizons.
+// Calculate a Western astrology natal chart (birth chart) with planets, houses, aspects and a written reading for that birth. It returns all 14 celestial bodies in the tropical zodiac (the 10 classical planets Sun through Pluto, the lunar nodes, Chiron and Black Moon Lilith) with sign, house and dignity, 12 house cusps in Placidus, Whole Sign, Equal or Koch, major and minor aspects, Ascendant, Midheaven, and the dominant elements and modalities. Every chart carries an editorial reading written for that birth: an opening synthesis, love, career and home chapters, a closing, and a reading for each planet, aspect, the Ascendant and the Midheaven, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional). Verified against NASA JPL Horizons.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -149411,7 +149465,7 @@ func (c *ClientWithResponses) GenerateNatalChartWithBodyWithResponse(ctx context
 
 // GenerateNatalChartWithResponse Generate natal chart - Birth chart API with houses, aspects and a written reading
 //
-// Calculate a Western astrology natal chart (birth chart) with planets, houses, aspects and a written reading for that birth. It returns all 14 celestial bodies in the tropical zodiac (the 10 classical planets Sun through Pluto, the lunar nodes, Chiron and Black Moon Lilith) with sign, house and dignity, 12 house cusps in Placidus, Whole Sign, Equal or Koch, major and minor aspects, Ascendant, Midheaven, and the dominant elements and modalities. Every chart carries an editorial reading written for that birth: an opening synthesis, love, career and home chapters, a closing, and a reading for each planet, aspect, the Ascendant and the Midheaven, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish. Verified against NASA JPL Horizons.
+// Calculate a Western astrology natal chart (birth chart) with planets, houses, aspects and a written reading for that birth. It returns all 14 celestial bodies in the tropical zodiac (the 10 classical planets Sun through Pluto, the lunar nodes, Chiron and Black Moon Lilith) with sign, house and dignity, 12 house cusps in Placidus, Whole Sign, Equal or Koch, major and minor aspects, Ascendant, Midheaven, and the dominant elements and modalities. Every chart carries an editorial reading written for that birth: an opening synthesis, love, career and home chapters, a closing, and a reading for each planet, aspect, the Ascendant and the Midheaven, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional). Verified against NASA JPL Horizons.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -153986,7 +154040,7 @@ func (c *ClientWithResponses) CalculateBhavaBalaWithResponse(ctx context.Context
 
 // GenerateBirthChartWithBodyWithResponse Get birth chart (D1 Rashi chart) - Kundli API with a written chart reading
 //
-// Calculate a Vedic birth chart (Janam Kundli): all 9 grahas, Sun through Ketu, and the Lagna, grouped by rashi with nakshatra and pada. Every chart carries a Vedic chart reading written for that birth: the kundli at a glance, every graha read in its rashi and its nakshatra, and every bhava read from its lord and the grahas it holds, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
+// Calculate a Vedic birth chart (Janam Kundli): all 9 grahas, Sun through Ketu, and the Lagna, grouped by rashi with nakshatra and pada. Every chart carries a Vedic chart reading written for that birth: the kundli at a glance, every graha read in its rashi and its nakshatra, and every bhava read from its lord and the grahas it holds, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional). Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -154001,7 +154055,7 @@ func (c *ClientWithResponses) GenerateBirthChartWithBodyWithResponse(ctx context
 
 // GenerateBirthChartWithResponse Get birth chart (D1 Rashi chart) - Kundli API with a written chart reading
 //
-// Calculate a Vedic birth chart (Janam Kundli): all 9 grahas, Sun through Ketu, and the Lagna, grouped by rashi with nakshatra and pada. Every chart carries a Vedic chart reading written for that birth: the kundli at a glance, every graha read in its rashi and its nakshatra, and every bhava read from its lord and the grahas it holds, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish. Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
+// Calculate a Vedic birth chart (Janam Kundli): all 9 grahas, Sun through Ketu, and the Lagna, grouped by rashi with nakshatra and pada. Every chart carries a Vedic chart reading written for that birth: the kundli at a glance, every graha read in its rashi and its nakshatra, and every bhava read from its lord and the grahas it holds, in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional). Rahu and Ketu are the mean lunar node, referred to the true equinox of date, with Ketu exactly opposite Rahu.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -155141,7 +155195,7 @@ func (c *ClientWithResponses) GetMonthlyEphemerisWithResponse(ctx context.Contex
 
 // ListRashisWithResponse List all 12 Rashis - Vedic Zodiac Signs Reference
 //
-// Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations for each rashi. Reference data for Mesha through Meen. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.
+// Get the complete list of 12 rashis (zodiac signs) in Vedic astrology. Returns Sanskrit names, Western equivalents, sidereal date ranges, symbols, governing Adityas, and traditional significations for each rashi. Reference data for Mesha through Meena. Essential for zodiac sign lookup tables, astrology apps, and rashi-based UI components.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -172055,7 +172109,7 @@ func ParseGenerateBodygraphResponse(rsp *http.Response) (*GenerateBodygraphRespo
 				NameLocalized *string `json:"nameLocalized,omitempty"`
 			} `json:"incarnationCross"`
 
-			// Interpretation A reading of the whole bodygraph that connects type, authority, profile, definition and incarnation cross, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+			// Interpretation A reading of the whole bodygraph that connects type, authority, profile, definition and incarnation cross, written for this chart in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
 			Interpretation struct {
 				// Detailed The whole-chart reading in two paragraphs: the shape of your definition and what drives your Throat, then your two Sun gates and the two Earth gates that complete your incarnation cross. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 				Detailed string `json:"detailed"`
@@ -172567,7 +172621,7 @@ func ParseCalculateConnectionResponse(rsp *http.Response) (*CalculateConnectionR
 			// CombinedDefinitionLocalized Combined definition name in the requested language, for display only. Present only when lang is set to a language other than English, since in English it would repeat its canonical partner field exactly. Never compare against this value, compare against the canonical field beside it.
 			CombinedDefinitionLocalized *string `json:"combinedDefinitionLocalized,omitempty"`
 
-			// Interpretation A reading of the whole connection chart that connects the composite definition, the channel dynamics and the centers between two people, written for this pair in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+			// Interpretation A reading of the whole connection chart that connects the composite definition, the channel dynamics and the centers between two people, written for this pair in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
 			Interpretation struct {
 				// Detailed The connection reading: each dynamic between you, the spark first, its leading channels read through their meaning and the rest named, with one spark channel gate by gate; then the centers one of you defines where the other is open, those only the pair defines and those you both define. Written to person A as you, with person B as they; one pair reads one text in either order. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 				Detailed string `json:"detailed"`
@@ -173005,7 +173059,7 @@ func ParseCalculatePentaResponse(rsp *http.Response) (*CalculatePentaResponse, e
 				HeldBy []float32 `json:"heldBy"`
 			} `json:"gates"`
 
-			// Interpretation A reading of the whole Penta that connects its complete channels, its upper and lower halves and its gaps, written for this group in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+			// Interpretation A reading of the whole Penta that connects its complete channels, its upper and lower halves and its gaps, written for this group in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
 			Interpretation struct {
 				// Detailed The group reading: what a Penta is; the lead channel, the next complete one and the first with a gap read through their meaning, with how many of you carry each, and the other channels named by state; gaps read as where the group may feel a pull or lean on someone outside; then a close. Written to the group as a whole, no member singled out; one group reads one text in any member order. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 				Detailed string `json:"detailed"`
@@ -173267,7 +173321,7 @@ func ParseGenerateTransitResponse(rsp *http.Response) (*GenerateTransitResponse,
 			// Date Date the transit overlay was computed for, in YYYY-MM-DD UTC.
 			Date string `json:"date"`
 
-			// Interpretation A reading of the transit as it lands on this chart, written in second person for this birth and date in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+			// Interpretation A reading of the transit as it lands on this chart, written in second person for this birth and date in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
 			Interpretation struct {
 				// Detailed The transit reading in two paragraphs: the transit gates meeting your own gates, the longest held first, each with the channel it completes, the day that planet leaves the gate and the two gate themes, then the rest by name and the channels the sky completes for everyone; then what the borrowed centers lend, closing on your authority, which no transit changes. Written for the transit date, so a daily reader meets fresh wording each day. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 				Detailed string `json:"detailed"`
@@ -173598,7 +173652,7 @@ func ParseCalculateVariablesResponse(rsp *http.Response) (*CalculateVariablesRes
 			// Confident True only when all four arrows are confident. A single knife-edge arrow makes the whole configuration uncertain.
 			Confident bool `json:"confident"`
 
-			// Interpretation A reading of the whole Variables configuration that connects the four arrows, their Colors and their directions, written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish.
+			// Interpretation A reading of the whole Variables configuration that connects the four arrows, their Colors and their directions, written for this birth in English, German, Spanish, French, Hindi, Portuguese, Russian, Turkish, Chinese (Simplified), Chinese (Traditional).
 			Interpretation struct {
 				// Detailed The arrows read as one person, the most telling first: each Color through its own arrow, the direction with it, and the strongest sense on Determination; an arrow on a boundary held as a possibility and never read as fact; then where to begin. Written to the chart owner as you. Paragraphs, where there is more than one, are separated by a blank line (\n\n).
 				Detailed string `json:"detailed"`
@@ -179443,7 +179497,7 @@ func ParseCalculateBridgeNumbersResponse(rsp *http.Response) (*CalculateBridgeNu
 				// Bridge Bridge number (0 to 8). The absolute difference between two core numerology numbers after reducing master numbers to single digits. 0 means the two aspects are already in natural harmony. Higher values indicate greater tension requiring conscious adjustment.
 				Bridge int `json:"bridge"`
 				From   struct {
-					// Name Name of the first core number in this bridge pair. Identifies which aspect of personality or destiny is being compared.
+					// Name Name of the first core number in this bridge pair, in the request language. The pair itself is the key of this object.
 					Name string `json:"name"`
 
 					// Number The reduced single-digit value (1 to 9) of the first core number used in the bridge calculation.
@@ -179453,7 +179507,7 @@ func ParseCalculateBridgeNumbersResponse(rsp *http.Response) (*CalculateBridgeNu
 				// Meaning Actionable guidance for bridging the gap between these two aspects of your numerology profile. Explains what adjustments to make to bring these energies into harmony.
 				Meaning string `json:"meaning"`
 				To      struct {
-					// Name Name of the second core number in this bridge pair. Identifies the other aspect of personality or destiny being compared.
+					// Name Name of the second core number in this bridge pair, in the request language.
 					Name string `json:"name"`
 
 					// Number The reduced single-digit value (1 to 9) of the second core number used in the bridge calculation.
@@ -179466,7 +179520,7 @@ func ParseCalculateBridgeNumbersResponse(rsp *http.Response) (*CalculateBridgeNu
 				// Bridge Bridge number (0 to 8). The absolute difference between two core numerology numbers after reducing master numbers to single digits. 0 means the two aspects are already in natural harmony. Higher values indicate greater tension requiring conscious adjustment.
 				Bridge int `json:"bridge"`
 				From   struct {
-					// Name Name of the first core number in this bridge pair. Identifies which aspect of personality or destiny is being compared.
+					// Name Name of the first core number in this bridge pair, in the request language. The pair itself is the key of this object.
 					Name string `json:"name"`
 
 					// Number The reduced single-digit value (1 to 9) of the first core number used in the bridge calculation.
@@ -179476,7 +179530,7 @@ func ParseCalculateBridgeNumbersResponse(rsp *http.Response) (*CalculateBridgeNu
 				// Meaning Actionable guidance for bridging the gap between these two aspects of your numerology profile. Explains what adjustments to make to bring these energies into harmony.
 				Meaning string `json:"meaning"`
 				To      struct {
-					// Name Name of the second core number in this bridge pair. Identifies the other aspect of personality or destiny being compared.
+					// Name Name of the second core number in this bridge pair, in the request language.
 					Name string `json:"name"`
 
 					// Number The reduced single-digit value (1 to 9) of the second core number used in the bridge calculation.
@@ -179489,7 +179543,7 @@ func ParseCalculateBridgeNumbersResponse(rsp *http.Response) (*CalculateBridgeNu
 				// Bridge Bridge number (0 to 8). The absolute difference between two core numerology numbers after reducing master numbers to single digits. 0 means the two aspects are already in natural harmony. Higher values indicate greater tension requiring conscious adjustment.
 				Bridge int `json:"bridge"`
 				From   struct {
-					// Name Name of the first core number in this bridge pair. Identifies which aspect of personality or destiny is being compared.
+					// Name Name of the first core number in this bridge pair, in the request language. The pair itself is the key of this object.
 					Name string `json:"name"`
 
 					// Number The reduced single-digit value (1 to 9) of the first core number used in the bridge calculation.
@@ -179499,7 +179553,7 @@ func ParseCalculateBridgeNumbersResponse(rsp *http.Response) (*CalculateBridgeNu
 				// Meaning Actionable guidance for bridging the gap between these two aspects of your numerology profile. Explains what adjustments to make to bring these energies into harmony.
 				Meaning string `json:"meaning"`
 				To      struct {
-					// Name Name of the second core number in this bridge pair. Identifies the other aspect of personality or destiny being compared.
+					// Name Name of the second core number in this bridge pair, in the request language.
 					Name string `json:"name"`
 
 					// Number The reduced single-digit value (1 to 9) of the second core number used in the bridge calculation.
@@ -179512,7 +179566,7 @@ func ParseCalculateBridgeNumbersResponse(rsp *http.Response) (*CalculateBridgeNu
 				// Bridge Bridge number (0 to 8). The absolute difference between two core numerology numbers after reducing master numbers to single digits. 0 means the two aspects are already in natural harmony. Higher values indicate greater tension requiring conscious adjustment.
 				Bridge int `json:"bridge"`
 				From   struct {
-					// Name Name of the first core number in this bridge pair. Identifies which aspect of personality or destiny is being compared.
+					// Name Name of the first core number in this bridge pair, in the request language. The pair itself is the key of this object.
 					Name string `json:"name"`
 
 					// Number The reduced single-digit value (1 to 9) of the first core number used in the bridge calculation.
@@ -179522,7 +179576,7 @@ func ParseCalculateBridgeNumbersResponse(rsp *http.Response) (*CalculateBridgeNu
 				// Meaning Actionable guidance for bridging the gap between these two aspects of your numerology profile. Explains what adjustments to make to bring these energies into harmony.
 				Meaning string `json:"meaning"`
 				To      struct {
-					// Name Name of the second core number in this bridge pair. Identifies the other aspect of personality or destiny being compared.
+					// Name Name of the second core number in this bridge pair, in the request language.
 					Name string `json:"name"`
 
 					// Number The reduced single-digit value (1 to 9) of the second core number used in the bridge calculation.
